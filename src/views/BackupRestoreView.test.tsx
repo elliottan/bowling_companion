@@ -14,8 +14,11 @@ async function backupFileWith(alley: string): Promise<File> {
 }
 
 /** Past the copy step, once the copy it opens with has been saved. */
+// Reading the backup and comparing it with the local data runs on fake IndexedDB; on a loaded CI runner it has taken past the 1 s default.
+const GATE_MS = 5000;
+
 async function continuePastCopy() {
-  const next = await screen.findByRole("button", { name: "Continue" });
+  const next = await screen.findByRole("button", { name: "Continue" }, { timeout: GATE_MS });
   await waitFor(() => expect(next).toBeEnabled());
   fireEvent.click(next);
 }
@@ -71,7 +74,7 @@ describe("BackupRestoreView", () => {
     await waitFor(() => expect(downloads).toHaveLength(2));
 
     await continuePastCopy();
-    const gate = (await screen.findByText("Replace all data?")).closest(
+    const gate = (await screen.findByText("Replace all data?", {}, { timeout: GATE_MS })).closest(
       "[role=dialog]"
     ) as HTMLElement;
     expect(within(gate).queryByRole("textbox")).toBeNull();
@@ -103,7 +106,7 @@ describe("BackupRestoreView", () => {
     fireEvent.change(document.querySelector('input[type="file"]')!, { target: { files: [file] } });
     await continuePastCopy();
 
-    const gate = (await screen.findByText("Replace all data?")).closest(
+    const gate = (await screen.findByText("Replace all data?", {}, { timeout: GATE_MS })).closest(
       "[role=dialog]"
     ) as HTMLElement;
     fireEvent.click(within(gate).getByRole("button", { name: "Cancel" }));
