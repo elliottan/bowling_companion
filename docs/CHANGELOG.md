@@ -9,6 +9,19 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.118.9: The lane stays on the lane while your hand moves the camera (2026-11-28)
+
+- Fixed: on a handheld video, the shot tracer could lose the lane while the
+  camera moved and slide it 4 to 6 boards off, so the same shot read a
+  different laydown depending on which frame it learned the lane from (and on
+  tiny brightness differences between phones). It now keeps finding the lane
+  on every frame near where it was. On one test video the laydown read
+  anywhere from 10.7 to 18.5 depending on that frame; it now reads 18.3 to
+  18.7.
+- Fixed: the ball's speed is no longer fitted to sightings bunched in front
+  of the pins only, and a ball seen only near the foul line is looked for
+  again further down the lane.
+
 ## 0.118.8: A video the phone could not decode from the middle is decoded from the start (2026-11-28)
 
 - Fixed: on some iPhone clips the decoder refused to start reading at a point

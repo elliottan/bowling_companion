@@ -18,6 +18,7 @@ npx tsx scripts/shot-tracker/diff.ts <clip> <first> <last> <step> <x0> <y0> <w> 
 npx tsx scripts/shot-tracker/foul.ts <clip> <out.png> <frame> [<frame> ...]
 npx tsx scripts/shot-tracker/foul-look.ts <clip> <outDir> [<frame> ...]   # the foul line's region, found, hand and every candidate
 npx tsx scripts/shot-tracker/review-app.ts <outDir> <video>[:left] ... [--frames dumpDir] [--check]   # the review pictures and every reading from the app's own read, with the circle check
+npx tsx scripts/shot-tracker/stability.ts [--only name] [--video file] [--tweaks 0,+1,-1,g0.98,g1.02,phone] [--json out.json]   # each reading under tiny brightness changes, with the decisions behind it; about 16 minutes for all
 ```
 
 `foul.ts` is the release aid: the near end of each frame named, with the foul
@@ -152,6 +153,202 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
 - 7.5: a handful of sightings past a long unseen stretch (more than 15 ft,
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
+
+## Stability: readings under a level of gray (2026-11-28, not released)
+
+**The question.** The iPhone hands an HDR video over as 8-bit full range, on
+average 0.43 levels brighter than ffmpeg's `--gray full` and never more than
+2 (`app-read.ts --gray phone`), and its readings still move by boards:
+IMG_2986 laid down on 13.3 in phone mode against 17.7.
+
+**The tool.** `stability.ts` reads each regression video (and any `--video`)
+as the app does, once per tweak of its gray frames, first look included:
+`0` (the plain read), `+1` and `-1` (every level moved by one), `g0.98` and
+`g1.02` (a gamma) and, for an HDR video, `phone`. Each tweak's readings are
+printed with the decisions behind them (the window and frames read, the
+calibration frame, the lanes found and kept, the lane check, the touchdown,
+pin and pins-read frames, the sightings), and each reading's spread over
+the tweaks. `app-read.ts` takes the tweak as `appRead(..., tweak)`.
+
+**What it found** (0.118.7; spreads over the six reads, readings off the
+plain read's margin in all: 154 of 17 videos times 5 tweaks times 7):
+
+| Video | Laydown | Arrows | Pins | Off margin |
+|---|---|---|---|---|
+| IMG_2986 | 6.79, one lost | 5.70, one lost | 1.48, one lost | 24 |
+| 6602 | 10.40 | 12.81 | 1.44, two lost | 24 |
+| 8133 | 8.35 | 5.30 | four lost | 25 |
+| 1856 | 4.76 | 5.04 | 1.40 | 10 |
+| 6447 | two lost | two lost | 3.26 | 23 |
+| shot-02 | 0.16 | 0.10 | three lost | 11 |
+| IMG_2938 | 0.40 | 0.50 | 3.76, one lost | 8 |
+| the other ten | 0.53 at most | 0.88 at most | 1.71 at most | 0 to 9 |
+
+No threshold on absolute gray is behind it: almost everything the tracer
+compares is a difference, and a level's offset leaves those as they were.
+The jumps come from discrete choices that a level tips, each feeding the next:
+
+1. **The lane finder's consensus.** The camera's distance and the foul
+   line's tilt are the mode over the frames (`laneSteps`), and each frame's
+   foul line is chosen near them. A level moved IMG_2986's camera from
+   21.95 to 21.99 ft, frame 229 took another foul line (camera 22.95 to
+   20.50 ft) and its quality went from 0.80 to 1.04; frames 112 and 166
+   moved by 0.3 the same way (the two-ended foul line's bonus).
+2. **The calibration frame**, the finder's best by that quality, where the
+   next lanes score within a few hundredths (IMG_2986: 1.26, 1.24, 1.21;
+   8133: 0.98, 0.98, 0.97). Every frame is registered to it, and the trace
+   from each differs: IMG_2986 traced on the same frames and lanes from
+   frames 202, 211 and 220 laid down on 17.7, 11.0 and 10.7; 8133 from 93
+   and 89 on 14.6 and 12.2, the pins lost from 89; IMG_9960 from 66 and 79
+   on 12.4 and 11.2.
+3. **The floor's registration**, which is why the calibration frame matters
+   so much. `PlanePass` takes the floor's homography over the turn when it
+   agrees with 1.3 times as many patches; when it does not, it carries the
+   last floor by the turn. IMG_2986 from frame 211: at frame 137 the floor
+   agreed with 1.22 times the turn's patches, was refused, and every frame
+   before it was carried; the camera travels about 0.6 pixels a frame there
+   (the turn is 50 to 60 pixels off at the foul line by the release), so
+   the carried floor drifted out of the patch search and the lane reached
+   the release 8 boards off the gutters (drawn on frame 40: the lane from
+   frame 202 on the gutters, from 211 8 boards left, and the frame's own found lane
+   on the next lane over). From frame 202 the same frames passed 1.3. Neither
+   a lower threshold once the floor has traveled (1.0) nor one held to the
+   last floor (within 2, 3 or 4 times a quarter board) made the three
+   frames agree: each moved which frames lost the floor, and the laydowns
+   from 202, 211, 220 and 193 went to 11.7/9.4/8.3/8.4, 17.4/17.8/16.8/9.2
+   and 18.6/18.5/18.5/25.0. Changed since: the floor is followed, not
+   chosen (next section).
+4. **The window** (`seenWindow`): the ball's speed in the first part sets
+   the read's end, and a level moved it by a frame to a second (6602
+   `g1.02`: 5.07 s against 6.07 s, the pins outside the read). A shorter or
+   longer read changes the lane finder's frames and so items 1 and 2.
+
+**Tried: several calibration frames** (`steady.ts`, `SHOT_STEADY=1`): the
+shot traced from three found lanes half a second or more apart, the trace
+nearest the others kept whole. 129 readings off margin against 154, the
+largest jumps (IMG_2986, 6602, 1856) as they were (they come from items 1,
+3 and 4, which every calibration frame shares), for three times the trace.
+It also moves 13 readings of `regress.ts` out of their margins (shot-02,
+6447, 8133, IMG_9960: another calibration frame's reading, no closer to
+the owner's), and `--gray phone` still fails 16 against 18. Left in the
+harness, not in the app.
+
+**What it would take**: the floor's registration that does not choose
+between the turn and the floor and then carry one (a floor fitted with the
+predicted one as a prior, and the camera's travel extrapolated rather than
+held), and the finder's consensus and best frame chosen with margins. Each
+moves every reading of the regression set a little, so each is its own
+change, measured with `stability.ts` and `regress.ts`.
+
+## The floor followed, not chosen (2026-11-28, not released)
+
+**The change** (`PlanePass` in `registration.ts`). Until the camera is seen
+to travel nothing changes: a frame takes the floor's homography over the
+turn only with 1.3 times the turn's patches and a quarter board apart. From
+the first frame it does, the turn is known to be wrong and the floor is
+followed (`follow`):
+
+1. **Predicted.** Three guesses, each moved as the whole picture moved: the
+   last frame's floor, the last measured floor, and that carried on by the
+   camera's travel (`FloorTrack`: five lane points through the correction
+   `S_pic^-1 S_floor` of the measured frames, their speed over at least
+   `TRAVEL_SPAN_S`, carried on for at most `TRAVEL_AHEAD_S`). The floor's
+   patches are searched for around each; the one that finds most is the
+   prior.
+2. **Fitted to the prior** (`anchoredHomography`): the five lane points are
+   pinned where the prior puts them, worth `FLOOR_PRIOR_PATCHES` patches,
+   and the patch pairs are taken in stages within 4, 2 and 1 tolerance of
+   the fit so far. Plenty of agreeing patches move the fit where they say;
+   a few cannot bend it; nothing far from the prediction (a repeat a board
+   over) is ever taken. RANSAC over the whole frame, which the old pass
+   accepted when it beat 1.3, is not used here: its consensus jumped by
+   pixels from frame to frame (shot-02 from frame 160, 8133 all through),
+   and taking it whenever it beat 1.3 broke a trace that this fixed
+   (IMG_2986 from frame 193: laydown 11.4).
+3. **Measured** when at least 12 patches agree, spread 20 ft along the lane
+   and a lane's width across (`FLOOR_ACROSS_BOARDS`): only then does the
+   frame feed the travel. Otherwise the frame is the prior moved as far as
+   its few patches can move it. A measured floor within a quarter board of
+   the turn puts the camera back on the turn.
+
+Nothing is carried unchanged any more, so a refused fit cannot let the lane
+slide out of the patch search. The cost: where the bowler covers the near
+floor the fit lags a camera that keeps moving by up to a frame's travel
+(`floorFollow.test.ts`: 1.4 pixels a frame, half the floor covered, the
+foul line 0.5 to 1.2 pixels behind; held, it would be 5.5 by the fourth
+frame), about 0.1 board on IMG_2986.
+
+**The floor itself, traced from four calibration frames** (`regcons`: the
+largest gap between the four lanes at the foul line and at 60 ft, over the
+frames, boards; median / 90th percentile / largest):
+
+| Video, calibration frames | Foul line before | Foul line after | 60 ft before | 60 ft after |
+|---|---|---|---|---|
+| IMG_2986, 202 211 220 193 | 3.28 / 7.89 / 8.80 | 0.09 / 0.37 / 0.66 | 0.80 / 3.14 / 5.03 | 0.32 / 2.21 / 2.99 |
+| 8133, 93 116 89 98 | 0.43 / 2.47 / 4.46 | 0.15 / 0.26 / 0.59 | 0.69 / 1.50 / 2.33 | 0.61 / 0.96 / 1.38 |
+| shot-02, 45 63 90 81 | 0.17 / 0.68 / 0.95 | 0.06 / 0.14 / 0.38 | 0.17 / 0.36 / 0.58 | 0.11 / 0.24 / 0.63 |
+| shot-05, 185 104 95 158 | 0.04 / 0.19 / 0.56 | 0.03 / 0.13 / 0.31 | 0.11 / 0.23 / 0.60 | 0.08 / 0.17 / 0.30 |
+| IMG_9960, 66 79 93 88 | 0.17 / 1.20 / 1.35 | 0.19 / 1.21 / 1.37 | 0.12 / 0.30 / 0.41 | 0.12 / 0.27 / 0.42 |
+| shot-01, 105 33 114 132 | 0.06 / 0.20 / 0.42 | 0.03 / 0.17 / 0.42 | 0.16 / 0.63 / 1.12 | 0.09 / 0.38 / 1.12 |
+
+IMG_2986 phone decode (198 207 189 216): 1.97 / 5.77 / 7.59 before, 0.08
+/ 0.33 / 0.66 after. The 60 ft gaps left are early frames, where the
+bowler covers the far lane.
+
+**Two fixes downstream**, both found by tracing IMG_2986 from each frame:
+
+- `MOTION_SPAN_FT` (`pipeline.ts`): the rolling ball's sightings judge the
+  touchdown and time the laydown only when they spread 10 ft down the lane.
+  From frame 193 the run was lost from 8 ft to 53, and a speed of 11 ft/s
+  fitted to the dozen sightings in front of the rack (24 from the foul
+  line) put the laydown's frame three early: 19.7 for 18.3.
+- A ball seen over the near lane only is looked for again
+  (`reacquireBall`), and kept when that carries it down the lane: from
+  frame 211 the change lost it at 8 ft and its dark disk found it to the
+  pins (no breakpoint and no pins before).
+
+**IMG_2986 from its five best calibration frames** (laydown, arrows,
+breakpoint at feet, pins; the owner: 18.9, 12.2, 5.3 at 37, 14.7):
+
+| From | Before | After |
+|---|---|---|
+| 202 (the app's) | 17.69, 12.16, 5.31 at 37.5, 14.67 | 18.71, 12.10, 5.33 at 38.7, 14.42 |
+| 211 | 10.98, 6.42, 4.39 at 29.1, 10.13 | 18.55, 11.97, 5.37 at 38.3, 15.17 |
+| 220 | 10.71, 6.13, 3.66 at 30.7, 16.12 | 18.37, 12.20, 5.22 at 38.4, 16.18 |
+| 193 | 18.51, 11.73, 5.19 at 37.9, 14.92 | 18.33, 12.03, 5.16 at 38.2, 16.33 |
+| 157 | 15.71, 10.10, 5.10 at 37.0, 16.13 | 18.35, 12.18, 5.18 at 38.9, 13.36 |
+
+Over the 17 videos traced from their top five calibration frames each, the
+laydown, arrows and pins spreads add to 26.5 boards against 47.1 (8133's
+laydown 2.5 to 0.3, its arrows 1.5 to 0.2), with 97 readings missing of 588
+against 96. `stability.ts`: 141 readings off the plain read's margin
+against 154 (8133 25 to 8, IMG_2986 24 to 18, 6447 23 to 20; shot-02 11 to
+14, shot-05 2 to 5, IMG_9960 9 to 13).
+
+**Left as it was.**
+
+- The pins spread, IMG_2986's 13.4 to 16.3 among them: the follow to the
+  rack (`followForward`) is not the floor's.
+- IMG_2986 `+1`: the change does not see the ball from about 8 ft to 30,
+  and the run then follows something standing still beside the lane at 20
+  ft (it jitters a foot, so the stillness test misses it): laydown 35.5.
+  `g0.98` and `--gray phone` lose the ball there too (laydown 18.9 and 18.3,
+  arrows estimated, no breakpoint or pins). Tried: a stillness test scaled
+  by the slowest ball's travel. It fixed these, but moved 6447's and
+  shot-01's pins by 3.2 and 1.3 boards and lost 1856's; not kept.
+- 6602 from frame 84: the camera never travels, so nothing here moves it.
+  Its pins are still not read: the face follow loses the ball three frames
+  short of the pins (frames 35 and 107 read 17.6 and 17.1). Tried: matching
+  the face again on the frame before once it is lost. Frame 84 then read
+  17.9, but IMG_0047's follow walked onto the bowler's arm (pins 14.3 to
+  13.0); not kept.
+- `regress.ts` readings that moved out of their margins and have no
+  owner's value to judge them by (each within the spread its own
+  calibration frames gave before): shot-02 breakpoint 43.25 to 46.75 ft
+  (43.3 to 47.8 before) and its estimated entry speed no longer read; shot-05
+  breakpoint 48.61 to 44.87 ft (42.1 to 49.9); 8133 launch speed 17.21 to
+  16.66 (16.5 to 17.4) and its estimated entry speed 12.08 to 9.90;
+  IMG_9960's estimated entry speed 16.16 to 13.62 (15.5 to 16.8).
 
 ## A camera far behind the approach, and the hand from a clear release (2026-11-24, not released)
 

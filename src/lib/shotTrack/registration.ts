@@ -923,9 +923,110 @@ export function planeSlots(calibFrame: number, dir: 1 | -1, first: number, pictu
 }
 
 /**
+ * Lane points (board, feet) the floor is followed by once the camera has
+ * traveled: where the floor's prediction puts them is the prior of each
+ * frame's fit (`anchoredHomography`), and how they moved over the last
+ * measured frames is the camera's travel, carried on (`FloorTrack`).
+ */
+export const FLOOR_ANCHORS: readonly [number, number][] = [[0.5, 0], [39.5, 0], [0.5, 60], [39.5, 60], [20, 30]];
+
+/** What the prior is worth in the floor's fit, in patches (spread over `FLOOR_ANCHORS`): a frame's own floor needs more than this to move it far. */
+export const FLOOR_PRIOR_PATCHES = 12;
+
+/** Once the camera has traveled, a frame's floor is measured only where its agreeing patches spread at least a lane's width across, boards. */
+export const FLOOR_ACROSS_BOARDS = 39;
+
+/** The camera's travel is measured over at least this long of the last measured frames, seconds... */
+export const TRAVEL_SPAN_S = 0.15;
+
+/** ...and carried on for at most this long past the last of them, seconds. */
+export const TRAVEL_AHEAD_S = 0.25;
+
+/**
+ * A homography held to a prior (`prior`, the frame's predicted floor) and
+ * moved off it by the patches that agree: `controls` (calibration frame
+ * pixels) are pinned where the prior puts them, `weight` patches' worth
+ * between them, and the patch pairs are taken in stages, those within four,
+ * then two, then one `tol` of the fit so far. Plenty of agreeing patches
+ * move the fit wherever they say; a few cannot bend it, and none leave the
+ * prior. Unlike `robustHomography` it never looks far from the prediction,
+ * so it cannot jump to a repeating pattern a board over.
+ */
+export function anchoredHomography(P: Point[], Q: Point[], prior: Mat3, controls: readonly Point[], weight: number, tol: number): { H: Mat3; inliers: number[] } {
+  const near = (H: Mat3, within: number) => {
+    const inl: number[] = [];
+    for (let k = 0; k < P.length; k++) {
+      const r = apply(H, P[k]);
+      if (Math.hypot(r.x - Q[k].x, r.y - Q[k].y) < within) inl.push(k);
+    }
+    return inl;
+  };
+  const pinned = controls.map((c) => apply(prior, c));
+  const w = weight / controls.length;
+  let H = prior;
+  for (const k of [4, 2, 1]) {
+    const inl = near(H, k * tol);
+    H = solveHomography([...inl.map((i) => P[i]), ...controls], [...inl.map((i) => Q[i]), ...pinned], [...inl.map(() => 1), ...controls.map(() => w)]);
+  }
+  return { H, inliers: near(H, tol) };
+}
+
+/**
+ * The floor's correction to the picture's registration, frame after frame,
+ * once the camera has traveled: E = S_pic^-1 S_floor (calibration frame
+ * pixels to themselves), kept at the anchors for each measured frame.
+ * `predict` carries the last measured E on by the anchors' recent speed
+ * (over `TRAVEL_SPAN_S`, for at most `TRAVEL_AHEAD_S`); null before two
+ * measured frames.
+ */
+export class FloorTrack {
+  private readonly controls: readonly Point[];
+  private readonly seen: { t: number; at: Point[] }[] = [];
+
+  constructor(controls: readonly Point[]) {
+    this.controls = controls;
+  }
+
+  /** A measured frame at time `t`, its correction `E`. */
+  add(t: number, E: Mat3): void {
+    this.seen.push({ t, at: this.controls.map((c) => apply(E, c)) });
+    while (this.seen.length > 2 && Math.abs(t - this.seen[1].t) >= TRAVEL_SPAN_S) this.seen.shift();
+  }
+
+  /** Forget the travel (the camera is back on the turn). */
+  clear(): void {
+    this.seen.length = 0;
+  }
+
+  /** The correction expected at time `t`, or null without a speed to carry. */
+  predict(t: number): Mat3 | null {
+    const n = this.seen.length;
+    if (n < 2) return null;
+    const last = this.seen[n - 1];
+    const first = this.seen[0];
+    const dt = Math.abs(last.t - first.t);
+    if (dt <= 0) return null;
+    const ahead = Math.min(Math.abs(t - last.t), TRAVEL_AHEAD_S) / dt;
+    return solveHomography([...this.controls], last.at.map((p, j) => ({ x: p.x + ahead * (p.x - first.at[j].x), y: p.y + ahead * (p.y - first.at[j].y) })));
+  }
+}
+
+/**
  * One direction of `registerPlane`, a frame at a time, each frame's guess
  * chained from the frame before it in the pass: `step` takes the frames in
  * `planeSlots` order. The two directions share nothing.
+ *
+ * Until the camera is seen to travel, a frame takes the floor's own
+ * homography only where it earns its four extra unknowns over the turn (see
+ * `step`). Once it has traveled the turn is known to be wrong, and the floor
+ * is followed, not chosen (`follow`): each frame's floor is predicted, its
+ * patches are searched for around the prediction, and the fit is held to the
+ * prediction as a prior (`anchoredHomography`). On a frame the bowler covers
+ * the prior holds it; wherever the floor shows, the floor moves it. Taking
+ * the floor or carrying the last one unchanged, which this replaces, let a
+ * carried floor drift out of the patch search over the frames the fit was
+ * refused (IMG_2986 traced from frame 211: refused from frame 137 back, the
+ * lane 4 to 6 boards off by the release).
  */
 export class PlanePass {
   private readonly c0: GrayFrame;
@@ -935,17 +1036,17 @@ export class PlanePass {
   private readonly focal?: number;
   private readonly patches: Patch[];
   private readonly laneV: number[];
+  private readonly laneU: number[];
   private readonly travelled: number;
+  private readonly anchors: Point[];
   // The guess for each frame: the last frame's transform, moved as the whole
-  // picture moved since...
+  // picture moved since.
   private prevPlane: Mat3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
   private prevPic: Mat3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-  // ...and, after a frame whose floor could not be measured, also the last
-  // floor that was. On a camera that travels the turn puts the near floor
-  // 20 pixels out (shot-01 from frame 210, a hand over a third of the
-  // floor's patches), beyond the patch search, and chained from the turn the
-  // floor was never found again; the guess that finds more patches is used.
-  private lastFloor: { S: Mat3; pic: Mat3 } | null = null;
+  // Once the camera has traveled: the last measured floor's correction to
+  // the picture's registration (null until then), and its travel.
+  private lastFloor: Mat3 | null = null;
+  private readonly track: FloorTrack;
 
   constructor(c0: GrayFrame, H0: Mat3, opts: PlaneOptions = {}) {
     this.c0 = c0;
@@ -970,72 +1071,132 @@ export class PlanePass {
     const b = apply(H0, { x: 21, y: 0 });
     this.travelled = Math.max(1.5, 0.25 * Math.hypot(b.x - a.x, b.y - a.y));
     this.laneV = this.patches.map((p) => apply(G0, p).y);
+    this.laneU = this.patches.map((p) => apply(G0, p).x);
+    this.anchors = FLOOR_ANCHORS.map(([u, v]) => apply(H0, { x: u, y: v }));
+    this.track = new FloorTrack(this.anchors);
+  }
+
+  /** The floor patches found in `f` around where `guess` puts them, with their lane positions (boards `U`, feet `V`). */
+  private matchFrom(f: GrayFrame, guess: Mat3) {
+    const { c0, patches, laneV, laneU } = this;
+    const P: Point[] = [];
+    const Q: Point[] = [];
+    const V: number[] = [];
+    const U: number[] = [];
+    patches.forEach((pt, n) => {
+      const m = matchPatch(c0, f, pt, apply(guess, pt));
+      if (m) {
+        P.push(pt);
+        Q.push(m);
+        V.push(laneV[n]);
+        U.push(laneU[n]);
+      }
+    });
+    return { P, Q, V, U, guess };
+  }
+
+  /** The camera's turn fitted to floor patches, as a transform when enough agree (else the picture's own). */
+  private turnOf(g: FrameGeometry, lens: Lens, P: Point[], Q: Point[]) {
+    const turn = robustTurn(lens, [g.turn[0], g.turn[1], g.turn[2], fdlibm.log(g.zoom)], P, Q, this.tol);
+    return { turn, St: turn && turn.inliers.length >= this.minPatches ? turnHomography(lens, turn.p) : g.S };
   }
 
   /** The next frame of the pass: `g` its picture's registration, `f` the frame. */
   step(g: FrameGeometry, f: GrayFrame): FrameGeometry {
     // The picture's registration stopped looking (`GIVE_UP_S`): so does the floor's.
     if (g.reason === "lane-left") return { ...g };
-    const { c0, H0, tol, minPatches, patches, laneV } = this;
-    const matchFrom = (guess: Mat3) => {
-      const P: Point[] = [];
-      const Q: Point[] = [];
-      const V: number[] = [];
-      patches.forEach((pt, n) => {
-        const m = matchPatch(c0, f, pt, apply(guess, pt));
-        if (m) {
-          P.push(pt);
-          Q.push(m);
-          V.push(laneV[n]);
-        }
-      });
-      return { P, Q, V };
-    };
-    let { P, Q, V } = matchFrom(normalize(multiply(multiply(g.S, invert(this.prevPic)), this.prevPlane)));
-    // (Only after such a frame: right after a measured floor the two guesses are one.)
-    if (this.lastFloor && this.lastFloor.pic !== this.prevPic) {
-      const other = matchFrom(normalize(multiply(multiply(g.S, invert(this.lastFloor.pic)), this.lastFloor.S)));
-      if (other.P.length > P.length) ({ P, Q, V } = other);
-    }
+    const { H0, tol, minPatches } = this;
+    const chained = normalize(multiply(multiply(g.S, invert(this.prevPic)), this.prevPlane));
+    this.prevPic = g.S;
+    const lens = this.focal ? { ...g.lens, f: this.focal } : g.lens;
+    if (this.lastFloor) return this.follow(g, f, chained, lens);
+    const { P, Q, V } = this.matchFrom(f, chained);
     const fit = robustHomography(P, Q, tol);
-    const span = fit ? Math.max(...fit.inliers.map((i) => V[i])) - Math.min(...fit.inliers.map((i) => V[i])) : 0;
     // The turn (a camera that does not travel) is the simpler model, so it
     // is fitted to the same floor patches and kept unless the floor's own
     // homography moves the lane by more than a quarter of a board at the foul
     // line from where the turn puts it (a camera that travelled), with
     // enough agreeing patches spread along the lane to be trusted.
-    const lens = this.focal ? { ...g.lens, f: this.focal } : g.lens;
-    const turn = robustTurn(lens, [g.turn[0], g.turn[1], g.turn[2], fdlibm.log(g.zoom)], P, Q, tol);
-    const St = turn && turn.inliers.length >= minPatches ? turnHomography(lens, turn.p) : g.S;
+    const { turn, St } = this.turnOf(g, lens, P, Q);
     // With four more unknowns than the turn, the floor fit must earn them:
     // it must agree with clearly more patches (a third more), or it has
     // only bent itself around noise and repeating patterns.
-    const planeOk = fit !== null && fit.inliers.length >= minPatches && span >= 20 && fit.inliers.length >= 1.3 * (turn?.inliers.length ?? 0);
-    this.prevPic = g.S;
-    if (!planeOk && this.lastFloor) {
-      // The floor not measured on this frame (the bowler over it) after
-      // frames where it had traveled from the turn: the last floor
-      // measured, moved as the whole picture moved since. The turn alone
-      // jumps back by what the camera traveled: on shot-01 read from just
-      // before the foul line (the calibration frame then 1.6 s on), the
-      // release frames that the bowler hides put the foul line 23 pixels,
-      // 4 boards, from the frames either side, and the laydown with it.
-      const S = normalize(multiply(multiply(g.S, invert(this.lastFloor.pic)), this.lastFloor.S));
+    const planeOk = fit !== null && fit.inliers.length >= minPatches && spanOf(fit.inliers, V) >= 20 && fit.inliers.length >= 1.3 * (turn?.inliers.length ?? 0);
+    if (!planeOk || disagreement(St, fit.H, H0) < this.travelled) {
+      const H = normalize(multiply(St, H0));
+      this.prevPlane = St;
+      return { ...g, S: St, H, marks: laneMarksOf(H), lens };
+    }
+    // The camera has traveled: from here on the floor is followed.
+    return this.measured(g, f, fit.H, fit.inliers.length);
+  }
+
+  /** A frame whose floor was measured once the camera has traveled: kept, and its correction fed to the travel. */
+  private measured(g: FrameGeometry, f: GrayFrame, S: Mat3, patches: number): FrameGeometry {
+    this.prevPlane = S;
+    this.lastFloor = normalize(multiply(invert(g.S), S));
+    this.track.add(f.t, this.lastFloor);
+    const H = normalize(multiply(S, this.H0));
+    return { ...g, S, H, marks: laneMarksOf(H), plane: patches };
+  }
+
+  /**
+   * A frame once the camera has traveled. The floor is searched for from
+   * each of three predictions (the last frame's floor, the last measured
+   * floor, and that carried on by the camera's travel), all moved as the
+   * whole picture moved; the one that finds the most patches is the prior.
+   * (After frames the bowler covered the last measured floor finds it where
+   * the last frame's does not: shot-01 from frame 210, a hand over a third
+   * of the floor's patches, the turn alone 20 pixels out.)
+   * A frame whose floor agrees with enough patches, spread along the lane
+   * and across it, is measured and feeds the travel; one that agrees with the turn again
+   * (within a quarter board) puts the camera back on the turn.
+   */
+  private follow(g: FrameGeometry, f: GrayFrame, chained: Mat3, lens: Lens): FrameGeometry {
+    const { H0, tol, minPatches } = this;
+    const guesses = [chained, normalize(multiply(g.S, this.lastFloor!))];
+    const E = this.track.predict(f.t);
+    if (E) guesses.push(normalize(multiply(g.S, E)));
+    let best = this.matchFrom(f, guesses[0]);
+    for (const guess of guesses.slice(1)) {
+      const other = this.matchFrom(f, guess);
+      if (other.P.length > best.P.length) best = other;
+    }
+    const { P, Q, V, U } = best;
+    const fit = anchoredHomography(P, Q, best.guess, this.anchors, FLOOR_PRIOR_PATCHES, tol);
+    const S = normalize(fit.H);
+    // Measured: enough patches agree, spread along the lane and across it
+    // (a strip the bowler leaves uncovered fixes nothing either side of it,
+    // and a frame taken as measured feeds the travel carried on).
+    if (fit.inliers.length < minPatches || spanOf(fit.inliers, V) < 20 || spanOf(fit.inliers, U) < FLOOR_ACROSS_BOARDS) {
+      // Too little floor to measure (the bowler over it): the prediction, moved only as far as the few patches seen can move it.
       this.prevPlane = S;
       const H = normalize(multiply(S, H0));
       return { ...g, S, H, marks: laneMarksOf(H), lens };
     }
-    if (!planeOk || disagreement(St, fit.H, H0) < this.travelled) {
-      const H = normalize(multiply(St, H0));
+    const { St } = this.turnOf(g, lens, P, Q);
+    if (St !== g.S && disagreement(St, S, H0) < this.travelled) {
+      // Back where the turn puts it: the camera's travel is undone.
+      this.lastFloor = null;
+      this.track.clear();
       this.prevPlane = St;
-      if (planeOk) this.lastFloor = null;
+      const H = normalize(multiply(St, H0));
       return { ...g, S: St, H, marks: laneMarksOf(H), lens };
     }
-    this.prevPlane = fit.H;
-    this.lastFloor = { S: fit.H, pic: g.S };
-    const H = normalize(multiply(fit.H, H0));
-    return { ...g, S: fit.H, H, marks: laneMarksOf(H), plane: fit.inliers.length };
+    return this.measured(g, f, S, fit.inliers.length);
   }
+}
+
+/** How far the agreeing patches spread, in whatever lane coordinate `V` holds (feet along, or boards across). */
+function spanOf(inliers: number[], V: number[]): number {
+  if (!inliers.length) return 0;
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const i of inliers) {
+    lo = Math.min(lo, V[i]);
+    hi = Math.max(hi, V[i]);
+  }
+  return hi - lo;
 }
 
 /** The largest distance in pixels between where two transforms put the lane's foul line ends and middle. */
