@@ -154,6 +154,70 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## The ball kept mid-lane, and followed into the pins (2026-11-29, not released)
+
+**Why the ball was lost from 8 ft to 30** (IMG_2986, every read, not only
+under a tweak). The change sees it plainly (every pixel of it over the
+threshold), but its blob is never the ball's size: from 8 ft on it is joined
+to its mirror image below and to the bowler's legs and their shadow beside
+it, 2 to 3 times its width, and the size test drops it. The plain read is
+saved by the near follow and the dark disk (`reacquireBall`) from wherever
+the detector last saw it. Under `+1` the near run was lost a few frames
+earlier, and the run the fit kept instead was the bowler's foot at 5 to 7 ft
+going back up the lane, something at 13 ft and the falling pins at 52 ft:
+one straight line in time at 17 ft/s from piece to piece, though no piece
+rolls. As a phone decodes it, the run went from the ball to 8 ft at 23 ft/s
+on to something standing at 21 to 27 ft 1.1 s later, where the ball was at
+30 to 37. Three changes, none of them a threshold on the picture:
+
+1. `rollsOn` (`associate.ts`): a piece of the run short of `FAR_FT` seen over
+   `STILL_SPAN_S` with `STILL_MIN_SIGHTINGS` shows its own pace, and one under
+   `MIN_PIECE_PACE` (six tenths of the slowest ball) is not a ball rolling.
+   From `FAR_FT` on nothing is judged (a pixel is a foot, and the ball slows
+   in front of the rack: 6602 and shot-02 have real pieces there going back).
+2. `GAP_PACE` 0.6 to 0.75: across a gap the ball keeps three quarters of the
+   longest piece's pace, as the fit itself assumes.
+3. The near follow (`traceTail`): a seed's own run counts with its follow,
+   not only the detector's last run, and a stretch from the foul line wins
+   over a shorter-than-a-lane one that starts far up it.
+
+**Into the pins** (`followFace`, `release.ts`). The face follow matched the
+first frame's face only; on 6602 from frame 84 that face no longer matched 3
+frames short of the pins (the ball's face changes against the pins and the
+picture's sharpening). Once lost it is matched again by the last frame's
+face, but only where the match is held to the ball: the rim shows round it
+(`arcFit`'s support at least `REFACE_RIM`) and its step across the picture
+is within `REFACE_STEP` radii of the run's own over its last `REFACE_RUN`
+frames (`onTheRun`, the seen sightings counted). On IMG_0047 the arm comes
+over the ball from frame 194: the faces matched there (0.68 to 0.76) but the
+rim showed 0.35 to 0.38 of the way round, and the follow stops as before
+(pins 14.3; without the rim test it walked onto the arm, 13.1).
+
+**Results.** `regress.ts`: 0 outside their margins (IMG_2986's laydown
+18.71 to 18.64); `--gray phone` 15 against 21 (IMG_2986's six back). From
+each clip's top 5 calibration frames, every reading that moved past its
+margin, was lost or was gained: 6602 from 84, pins 17.0 (the owner: about
+17); IMG_2986 one level brighter from 211 and 220, as a phone decodes it from
+189, 198 and 225, and with `g0.98` from 198: laydown 18.2 to 19.0, arrows
+12.0 to 12.4, breakpoint 5.2 to 5.5 at 38.0 to 38.7 ft, all read; IMG_2986
+pins from 211 15.2 to 16.4 and from 157 13.4 to 16.0 (now followed to the
+pins); 6447 from 93, pins 15.2 to 13.5 and breakpoint 36.9 to 34.6 ft.
+`stability.ts`: 125 readings off the plain read's margin against 141
+(IMG_2986 18 to 2, its laydown spread 17.5 to 0.9 and arrows 17.3 to 0.5;
+every other video as it was, 6602's pins now read on the plain read too).
+
+**Left as it was.**
+
+- IMG_2986's pins: the app's read (frame 202) is 14.4 off the path, the
+  owner 14.7. Followed into the rack, the ball's center on frame 187 sits on
+  16.0 to 16.4 from every calibration frame, the pin spots drawn on the
+  pins. Which the owner reads is open.
+- 6602's rack seen to move early from frames 30 and 93 (114 and 112, the
+  owner's ball in front of the rack to 117): pins 2 and 8, 8 boards from the
+  ball, change from 112 as the bowler moves in front of them, and the path
+  puts them within `REACH_BOARDS`. The read is then taken 5 to 7 frames
+  early (15.2, 14.6).
+
 ## Stability: readings under a level of gray (2026-11-28, not released)
 
 **The question.** The iPhone hands an HDR video over as 8-bit full range, on

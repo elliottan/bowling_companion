@@ -30,6 +30,11 @@ export const MIN_ADVANCE_FT = 0.3;
  * `MIN_RUN` or more that moves `MIN_ADVANCE_FT` up the lane, longest first.
  */
 export function nearSeeds(cands: Candidate[], maxV = NEAR_SEED_FT): Candidate[] {
+  return nearRuns(cands, maxV).map((r) => r[r.length - 1]);
+}
+
+/** The runs behind `nearSeeds`, each in frame order, longest first. */
+export function nearRuns(cands: Candidate[], maxV = NEAR_SEED_FT): Candidate[][] {
   const runs: Candidate[][] = [];
   for (const c of [...cands].filter((c) => c.v >= -1 && c.v <= maxV).sort((a, b) => a.frame - b.frame)) {
     const run = runs.find((r) => {
@@ -42,8 +47,7 @@ export function nearSeeds(cands: Candidate[], maxV = NEAR_SEED_FT): Candidate[] 
   }
   return runs
     .filter((r) => r.length >= MIN_RUN && r[r.length - 1].v - r[0].v >= MIN_ADVANCE_FT)
-    .sort((a, b) => b.length - a.length)
-    .map((r) => r[r.length - 1]);
+    .sort((a, b) => b.length - a.length);
 }
 
 /**

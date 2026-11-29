@@ -346,13 +346,14 @@ export function followForward(
   start: { cx: number; cy: number; r: number },
   to: number,
   minContrast = 0.6,
-  predict?: FollowPrediction
+  predict?: FollowPrediction,
+  before: { frame: number; cx: number }[] = []
 ): ReleaseFrame[] {
   const f0 = frame(from);
   if (!f0) return [];
   const rough0 = findDisc(f0, { x: start.cx, y: start.cy }, [0.95, 1, 1.05].map((k) => k * start.r), Math.max(2, 0.3 * start.r));
   if (!rough0) return [];
-  if (predict) return followFace(frame, f0, from, start, to, rough0.contrast, predict);
+  if (predict) return followFace(frame, f0, from, start, to, rough0.contrast, predict, before);
   let d = fitOutline(f0, rough0);
   const out: ReleaseFrame[] = [];
   for (let i = from + 1; i <= to; i++) {
@@ -420,17 +421,23 @@ function followFace(
   start: { cx: number; cy: number; r: number },
   to: number,
   contrast: number,
-  predict: FollowPrediction
+  predict: FollowPrediction,
+  before: { frame: number; cx: number }[]
 ): ReleaseFrame[] {
   const offs: [number, number][] = [];
   const R = 0.8 * start.r;
   for (let j = -Math.floor(R); j <= R; j++) for (let i = -Math.floor(R); i <= R; i++) if (Math.hypot(i, j) <= R) offs.push([i, j]);
-  const face = offs.map(([i, j]) => sample(f0, start.cx + i, start.cy + j));
-  if (offs.length < 9 || face.some((v) => !Number.isFinite(v))) return [];
-  const fm = face.reduce((a, b) => a + b, 0) / face.length;
-  const fz = face.map((v) => v - fm);
-  const fn = Math.sqrt(fz.reduce((a, b) => a + b * b, 0)) || 1;
-  const ncc = (f: GrayFrame, x: number, y: number): number => {
+  // A face: the picture inside 0.8 of a radius, less its mean, and its norm.
+  const faceAt = (f: GrayFrame, x: number, y: number): { fz: number[]; fn: number } | null => {
+    const face = offs.map(([i, j]) => sample(f, x + i, y + j));
+    if (face.some((v) => !Number.isFinite(v))) return null;
+    const fm = face.reduce((a, b) => a + b, 0) / face.length;
+    const fz = face.map((v) => v - fm);
+    return { fz, fn: Math.sqrt(fz.reduce((a, b) => a + b * b, 0)) || 1 };
+  };
+  const first = offs.length < 9 ? null : faceAt(f0, start.cx, start.cy);
+  if (!first) return [];
+  const ncc = (f: GrayFrame, x: number, y: number, { fz, fn }: { fz: number[]; fn: number } = first): number => {
     let m = 0;
     const vals = new Array<number>(offs.length);
     for (let k = 0; k < offs.length; k++) {
@@ -456,18 +463,39 @@ function followFace(
   // own row can be a pixel or two out where a foot down the lane is one).
   const p0 = predict(from, cx);
   let off = p0 ? start.cy - p0.cy : 0;
-  for (let i = from + 1; i <= to; i++) {
-    const f = frame(i);
-    const p = f ? predict(i, cx) : null;
-    if (!f || !p) break;
+  // The face the follow matches: the first frame's until it no longer
+  // matches, then the last frame's it matched (`REFACE_STEP`).
+  let face = first;
+  let refaced = false;
+  let last = { f: f0, x: start.cx, y: start.cy };
+  const search = (f: GrayFrame, p: { cy: number; r: number }, against: { fz: number[]; fn: number }) => {
     const yc = p.cy + off;
     let best = { x: cx, y: yc, c: -Infinity };
     const rx = Math.max(3, 0.6 * p.r);
     const ry = Math.max(1, p.r / 6);
     for (let y = yc - ry; y <= yc + ry + 1e-9; y += 0.25) {
       for (let x = cx - rx; x <= cx + rx + 1e-9; x += 0.25) {
-        const c = ncc(f, x, y);
+        const c = ncc(f, x, y, against);
         if (c > best.c) best = { x, y, c };
+      }
+    }
+    return best;
+  };
+  for (let i = from + 1; i <= to; i++) {
+    const f = frame(i);
+    const p = f ? predict(i, cx) : null;
+    if (!f || !p) break;
+    let best = search(f, p, face);
+    let fromLast = false;
+    if (best.c < MATCH_MIN) {
+      // The ball's face changes as it nears the pins (their white behind
+      // its edge, the picture's sharpening): matched again by the last
+      // frame's face, held to the ball's own run (`onTheRun`).
+      const prev = faceAt(last.f, last.x, last.y);
+      if (prev) {
+        best = search(f, p, prev);
+        fromLast = true;
+        face = prev;
       }
     }
     if (best.c < MATCH_MIN) break;
@@ -476,12 +504,39 @@ function followFace(
     // (`arcFit`, its size known), all the way round: on the dry pin deck its
     // lower rim shows, and against the pit often only that and a side do.
     const a = arcFit(f, p.down ?? { x: 0, y: 1 }, { x: best.x, y: best.y }, p.r, ARC_REACH * p.r, true);
-    const at = a && a.support >= ARC_MIN ? { x: a.cx, y: a.cy } : best;
+    const rim = a && a.support >= ARC_MIN;
+    const at = rim ? { x: a.cx, y: a.cy } : best;
+    if ((fromLast || refaced) && !(a && a.support >= REFACE_RIM && onTheRun([...before.filter((b) => b.frame < from), { frame: from, cx: start.cx }, ...out], i, at.x, p.r))) break;
+    refaced ||= fromLast;
     cx = at.x;
     off = at.y - p.cy;
+    last = { f, x: best.x, y: best.y };
     out.push({ frame: i, cx: at.x, cy: at.y, r: p.r, contrast: contrast * best.c });
   }
   return out;
+}
+
+/** Across the picture, how far a frame matched by a later face may step from the run's own step, in the ball's radii. */
+export const REFACE_STEP = 0.25;
+/** A frame matched by a later face must show this much of the ball's rim round it (`arcFit`'s support): an arm over the ball hides it. */
+export const REFACE_RIM = 0.5;
+/** The run's step is taken over its last this many frames followed or seen. */
+export const REFACE_RUN = 6;
+
+/**
+ * Whether a center at column `x` on frame `i` goes on with the ball's run
+ * across the picture: its step from the frame before within `REFACE_STEP`
+ * radii of the run's mean step over the frames followed so far (from the
+ * start), and not against it. Pure.
+ */
+export function onTheRun(run: { frame: number; cx: number }[], i: number, x: number, r: number): boolean {
+  const tail = run.slice(-REFACE_RUN);
+  if (tail.length < 3) return false;
+  const a = tail[0];
+  const b = tail[tail.length - 1];
+  const step = (b.cx - a.cx) / (b.frame - a.frame);
+  const now = (x - b.cx) / (i - b.frame);
+  return Math.abs(now - step) <= REFACE_STEP * r;
 }
 
 /** Lane u at the picture column `x` on the lane line `v` feet (board lines run nearly upright at the far end). */

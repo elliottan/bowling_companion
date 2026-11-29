@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeFrame } from "./image";
-import { atFoulLineTime, CHAIN_GAP_FRAMES, chainCandidates, findDisc, followForward, MATCH_MIN, overFoulLine } from "./release";
+import { atFoulLineTime, CHAIN_GAP_FRAMES, chainCandidates, findDisc, followForward, MATCH_MIN, onTheRun, overFoulLine, REFACE_RUN, REFACE_STEP } from "./release";
 import type { GrayFrame, Mat3 } from "./types";
 
 // A lane seen square on: x = 100 + 10 u, y = 400 - 5 v (the foul line is row 400).
@@ -114,6 +114,56 @@ describe("following the ball forward", () => {
     expect(followForward(at, 0, { cx: 200, cy: 300, r: R }, 2, 0.6, (i) => (i < 2 ? { cy: 300, r: R } : null))).toHaveLength(1);
     expect(followForward((i) => (i === 0 ? frames[0] : null), 0, { cx: 200, cy: 300, r: R }, 2, 0.6, () => ({ cy: 300, r: R }))).toEqual([]);
     expect(MATCH_MIN).toBeGreaterThan(0);
+  });
+
+  /** The ball with its highlight turned round its center by `turn` radians (its face changes as it rolls on). */
+  const turnedAt = (cx: number, cy: number, turn: number, cover?: { x0: number; x1: number }) => {
+    const f = makeFrame(400, 480, 0, 120);
+    const hx = cx + 3 * Math.cos(turn);
+    const hy = cy + 3 * Math.sin(turn);
+    for (let y = Math.floor(cy - 3 * R); y <= cy + 3 * R; y++) {
+      for (let x = Math.floor(cx - 3 * R); x <= cx + 3 * R; x++) {
+        const cov = Math.max(0, Math.min(1, R + 0.5 - Math.hypot(x - cx, y - cy)));
+        const face = 40 + 60 * Math.max(0, Math.min(1, 2 - Math.hypot(x - hx, y - hy)));
+        let v = cov * face + (1 - cov) * 120;
+        // An arm over the ball: one flat gray, no rim.
+        if (cover && x >= cover.x0 && x <= cover.x1) v = 90;
+        f.data[y * f.width + x] = v;
+      }
+    }
+    return f;
+  };
+
+  it("matches the ball again by the last frame's face once its face has changed, on the ball's own run", () => {
+    const frames = Array.from({ length: 12 }, (_, k) => turnedAt(path(k).cx, 300, (k * Math.PI) / 7));
+    const track = followForward((i) => frames[i] ?? null, 0, { cx: 200, cy: 300, r: R }, 11, 0.6, () => ({ cy: 300, r: R }), [-3, -2, -1].map((k) => ({ frame: k, cx: path(k).cx })));
+    expect(track.map((d) => d.frame)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    for (const d of track) expect(Math.abs(d.cx - path(d.frame).cx)).toBeLessThan(1);
+  });
+
+  it("does not match it again where an arm covers it, or with no run to hold it to", () => {
+    const arm = (k: number) => (k >= 6 ? { x0: 0, x1: 400 } : undefined);
+    const frames = Array.from({ length: 12 }, (_, k) => turnedAt(path(k).cx, 300, (k * Math.PI) / 7, arm(k)));
+    const before = [-3, -2, -1].map((k) => ({ frame: k, cx: path(k).cx }));
+    const covered = followForward((i) => frames[i] ?? null, 0, { cx: 200, cy: 300, r: R }, 11, 0.6, () => ({ cy: 300, r: R }), before);
+    expect(Math.max(...covered.map((d) => d.frame))).toBeLessThan(6);
+    // The first face alone, with nothing seen before the start: lost where it no longer matches.
+    const clear = Array.from({ length: 12 }, (_, k) => turnedAt(path(k).cx, 300, (k * Math.PI) / 7));
+    const alone = followForward((i) => clear[i] ?? null, 0, { cx: 200, cy: 300, r: R }, 11, 0.6, () => ({ cy: 300, r: R }));
+    expect(alone.length).toBeLessThan(11);
+  });
+
+  it("onTheRun holds a step to the run's own across the picture", () => {
+    const run = [0, 1, 2, 3].map((k) => ({ frame: k, cx: 200 - 1.3 * k }));
+    expect(onTheRun(run, 4, 200 - 1.3 * 4, R)).toBe(true);
+    expect(onTheRun(run, 4, 200 - 1.3 * 3 - 1.3 - 0.9 * REFACE_STEP * R, R)).toBe(true);
+    expect(onTheRun(run, 4, 200 - 1.3 * 3 + 1.3, R)).toBe(false);
+    expect(onTheRun(run, 5, 200 - 1.3 * 5, R)).toBe(true);
+    expect(onTheRun(run.slice(0, 2), 2, 200 - 2.6, R)).toBe(false);
+    // Only the last REFACE_RUN frames set the step: a ball that slowed across the picture.
+    const slowed = [...[0, 1, 2, 3, 4, 5].map((k) => ({ frame: k, cx: 200 - 5 * k })), ...[6, 7, 8, 9, 10, 11].map((k) => ({ frame: k, cx: 175 - (k - 5) }))];
+    expect(REFACE_RUN).toBeLessThanOrEqual(6);
+    expect(onTheRun(slowed, 12, 175 - 7, R)).toBe(true);
   });
 
   it("left free, follows the ball by its darkness and outline", () => {
