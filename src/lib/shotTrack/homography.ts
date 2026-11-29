@@ -101,10 +101,11 @@ function normalizer(pts: Point[]): Mat3 {
 
 /**
  * The homography taking each `src` point to its `dst` point. Four pairs fix
- * it exactly; more are solved in the least squares sense. Points are
- * normalised first, or the solve is badly conditioned at a lane's aspect ratio.
+ * it exactly; more are solved in the least squares sense, each pair counted
+ * `weights[i]` times when given. Points are normalised first, or the solve is
+ * badly conditioned at a lane's aspect ratio.
  */
-export function solveHomography(src: Point[], dst: Point[]): Mat3 {
+export function solveHomography(src: Point[], dst: Point[], weights?: readonly number[]): Mat3 {
   if (src.length !== dst.length || src.length < 4) throw new Error("need 4 or more point pairs");
   const Ts = normalizer(src);
   const Td = normalizer(dst);
@@ -113,17 +114,18 @@ export function solveHomography(src: Point[], dst: Point[]): Mat3 {
   // Unknowns h0..h7 with h8 = 1. Normal equations of the 2n by 8 system.
   const AtA = Array.from({ length: 8 }, () => new Array<number>(8).fill(0));
   const Atb = new Array<number>(8).fill(0);
-  const addRow = (row: number[], rhs: number) => {
+  const addRow = (row: number[], rhs: number, w: number) => {
     for (let i = 0; i < 8; i++) {
-      Atb[i] += row[i] * rhs;
-      for (let j = 0; j < 8; j++) AtA[i][j] += row[i] * row[j];
+      Atb[i] += w * row[i] * rhs;
+      for (let j = 0; j < 8; j++) AtA[i][j] += w * row[i] * row[j];
     }
   };
   for (let i = 0; i < s.length; i++) {
     const { x, y } = s[i];
     const { x: X, y: Y } = d[i];
-    addRow([x, y, 1, 0, 0, 0, -X * x, -X * y], X);
-    addRow([0, 0, 0, x, y, 1, -Y * x, -Y * y], Y);
+    const w = weights ? weights[i] : 1;
+    addRow([x, y, 1, 0, 0, 0, -X * x, -X * y], X, w);
+    addRow([0, 0, 0, x, y, 1, -Y * x, -Y * y], Y, w);
   }
   const h = solveLinear(AtA, Atb);
   const Hn: Mat3 = [h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7], 1];

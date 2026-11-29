@@ -42,6 +42,7 @@ import { nearestStamp, readVideoTrack, spanStamps, type VideoTrack } from "../..
 import { laneCheckNote, Notes } from "../../src/lib/shotTrack/notes";
 import { laneVerdict, type LaneEvidence } from "../../src/lib/shotTrack/laneVerdict";
 import { trace } from "../../src/lib/shotTrack/pipeline";
+import { calibrationFrames, traceSteady } from "./steady";
 import { COARSE_WIDTH, laneBands, readFrom, ShotSearch, type Band, type CoarseFrame, type ShotFound } from "../../src/lib/shotTrack/shotStart";
 import type { GrayFrame } from "../../src/lib/shotTrack/types";
 import { readShot, type ShotFrames } from "../../src/shotTracer/readShot";
@@ -84,6 +85,14 @@ export function hdrSource(path: string): Promise<boolean> {
     p.on("close", () => resolve(HDR_TRANSFERS.has(transferOf(out))));
   });
 }
+
+/**
+ * A change to every gray frame after the decode (first look and read alike),
+ * for `stability.ts`: a level's offset or a gamma, to see which of the
+ * tracer's decisions a decoder's rounding can flip.
+ */
+export type GrayTweak = (g: Uint8ClampedArray) => Uint8ClampedArray;
+const same: GrayTweak = (g) => g;
 
 /** A track as the decoder hands it over: with `convert`, that ffmpeg chain applied first (the phone's), giving 8 bits in full range. */
 export type Decoded = VideoTrack & { convert?: string };
@@ -180,7 +189,7 @@ async function decodeLuma(path: string, track: Decoded, wanted: ReadonlyMap<numb
 }
 
 /** The first look, as `codecScan` gives it to the search worker. */
-export async function look(path: string, track: Decoded, gray: GrayMode): Promise<CoarseFrame[]> {
+export async function look(path: string, track: Decoded, gray: GrayMode, tweak: GrayTweak = same): Promise<CoarseFrame[]> {
   const pick = scanPick(track.samples, track.duration);
   if (!pick) return [];
   const width = COARSE_WIDTH;
@@ -191,7 +200,7 @@ export async function look(path: string, track: Decoded, gray: GrayMode): Promis
   const wanted = new Map(pick.order.map((s, k) => [s, k]));
   await decodeLuma(path, track, wanted, (place, t, plane) => {
     const data = planeGray(plane, track.bitDepth, 0, track.codedWidth * (track.bitDepth > 8 ? 2 : 1), track.codedWidth, track.codedHeight, quarter ? height : width, quarter ? width : height, turn);
-    made[place] = { width, height, data: gray !== "decoded" ? toFullRange(data, lumaRange(null, track.fullRange)) : data, t };
+    made[place] = { width, height, data: tweak(gray !== "decoded" ? toFullRange(data, lumaRange(null, track.fullRange)) : data), t };
   });
   return made.filter(Boolean);
 }
@@ -216,7 +225,7 @@ function savedLook(dir: string, path: string, gray: GrayMode): CoarseFrame[] {
 }
 
 /** A read as `codecRead` gives it. */
-export function reader(path: string, track: Decoded, gray: GrayMode, log: string[]) {
+export function reader(path: string, track: Decoded, gray: GrayMode, log: string[], tweak: GrayTweak = same) {
   return async (plan: PickPlan): Promise<VideoFrames> => {
     const pick = readPick(track, plan);
     const turn = track.rotation;
@@ -228,7 +237,7 @@ export function reader(path: string, track: Decoded, gray: GrayMode, log: string
     if (pick.span)
       await decodeLuma(path, track, pick.wanted, (place, t, plane) => {
         const g = planeGray(plane, track.bitDepth, c.y * track.codedWidth * bytes + c.x * bytes, track.codedWidth * bytes, c.w, c.h, quarter ? pick.height : pick.width, quarter ? pick.width : pick.height, turn);
-        placed[place] = gray !== "decoded" ? toFullRange(g, lumaRange(null, track.fullRange)) : g;
+        placed[place] = tweak(gray !== "decoded" ? toFullRange(g, lumaRange(null, track.fullRange)) : g);
         placedT[place] = t;
       });
     const out: VideoFrames = { width: pick.width, height: pick.height, gray: [], times: [], src: pick.src, step: pick.step, missing: pick.missing, via: "ffmpeg" };
@@ -264,11 +273,11 @@ export interface AppRead {
 }
 
 /** The frames the app gives the tracer for `path`: the first look, the bands, `readShot`. `fromZero` reads from the video's start instead of the window's. */
-export async function appRead(path: string, gray: GrayMode, fromZero = false, lookDir?: string, given?: ShotFound): Promise<AppRead | null> {
+export async function appRead(path: string, gray: GrayMode, fromZero = false, lookDir?: string, given?: ShotFound, tweak: GrayTweak = same): Promise<AppRead | null> {
   const track = await decodedTrack(path, await fileTrack(path), gray);
   const log: string[] = [];
   const notes = new Notes();
-  const coarse = given ? [] : lookDir ? savedLook(lookDir, path, gray) : await look(path, track, gray);
+  const coarse = given ? [] : lookDir ? savedLook(lookDir, path, gray) : await look(path, track, gray, tweak);
   const search = new ShotSearch();
   for (const f of coarse) search.push(f);
   const found = given ?? search.finish();
@@ -278,7 +287,7 @@ export async function appRead(path: string, gray: GrayMode, fromZero = false, lo
     `look: ${given ? "given" : `${coarse.length} frames`}; ${found ? `release ${found.release.toFixed(2)} s, pins ${found.pinHit?.toFixed(2) ?? "not seen"}, ${found.guessed ? "guessed, " : ""}${1 + (found.others?.length ?? 0)} runs` : "no shot"}; read from ${from?.toFixed(2) ?? "nowhere"}; bands ${bands.map((b) => (b ? `${b.top.toFixed(2)}-${b.bottom.toFixed(2)}` : "all")).join(", ")}`
   );
   if (from === null) return null;
-  const read = reader(path, track, gray, log);
+  const read = reader(path, track, gray, log, tweak);
   const video = { width: track.width, height: track.height, duration: track.duration };
   for (let b = 0; b < bands.length; b++) {
     const band = bands[b];
@@ -307,11 +316,14 @@ export async function appRead(path: string, gray: GrayMode, fromZero = false, lo
 }
 
 /** The trace as the view runs it on the read's frames: the lane on 24 of them, then `trace`. */
-export function traceRead(frames: GrayFrame[], hand: Handedness, handFromVideo = false) {
+export function traceRead(frames: GrayFrame[], hand: Handedness, handFromVideo = false, steady = process.env.SHOT_STEADY === "1") {
   const v: VideoFrames = { width: frames[0].width, height: frames[0].height, gray: frames.map((f) => f.data), times: frames.map((f) => f.t), src: null, step: 0, missing: 0 };
   const m = findOn(v, LANE_EVERY);
   if (!m) return null;
-  const out = trace({ source: { count: frames.length, frame: (i) => frames[i] }, calibFrame: m.frame, lanes: m.lanes, hand, handFromVideo });
+  const input = { source: { count: frames.length, frame: (i: number) => frames[i] }, calibFrame: m.frame, lanes: m.lanes, hand, handFromVideo };
+  // `--steady` (or SHOT_STEADY=1): traced from several calibration frames, the medoid kept (`steady.ts`).
+  const several = steady ? traceSteady(input, calibrationFrames(m.lanes, m.frame, (i) => frames[i].t)) : null;
+  const out = several ?? trace(input);
   // The view's lane check (`traceShot` in `ShotTracerView`): the finder's best frame and the lanes the trace kept.
   const used = out.debug.lanes;
   const evidence: LaneEvidence = {
@@ -325,7 +337,7 @@ export function traceRead(frames: GrayFrame[], hand: Handedness, handFromVideo =
     pinCheck: out.debug.calibration?.pinError ?? null,
     pinsSeen: out.debug.calibration?.pins.length
   };
-  return { ...out, laneCheck: laneCheckNote(laneVerdict(evidence), evidence) };
+  return { ...out, steady: several?.steady ?? null, calibFrame: several ? several.steady.calibFrames[several.steady.chosen] : m.frame, lanesFound: m.lanes.length, laneCheck: laneCheckNote(laneVerdict(evidence), evidence) };
 }
 
 if (process.argv[1]?.endsWith("app-read.ts")) {

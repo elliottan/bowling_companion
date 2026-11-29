@@ -128,6 +128,9 @@ export interface TraceOutput {
   shots?: ReadingShot[];
 }
 
+/** The rolling ball's sightings judge the touchdown and time the laydown only when they spread this far down the lane, feet; else every sighting does. */
+export const MOTION_SPAN_FT = 10;
+
 const fail = (failure: TrackFailure, detail: string): TrackError => ({ ok: false, failure, detail });
 
 /** Fewer sightings than this, or a visible stretch shorter than 10 ft, is too little to draw a line (plan 7.7). */
@@ -748,8 +751,14 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
   // lane), by the fallback of plan 7.4 step 5: mapped through the contact
   // rule, a ball above the lane appears too far down-lane, so it runs ahead of
   // the distance-against-time fit of the rolling ball.
+  // The rolling ball's sightings must also spread down the lane: a dozen in
+  // front of the rack alone say nothing of its speed (IMG_2986 traced from
+  // frame 193, the run lost from 8 ft to 53: 11 ft/s fitted to two feet of
+  // sightings, against 24 from the foul line, put the laydown's frame three
+  // early and a board off).
   const rolling = sightings.filter((s) => s.v >= 8);
-  const base = rolling.length >= 6 ? rolling : sightings;
+  const rollingSpan = rolling.length ? Math.max(...rolling.map((s) => s.v)) - Math.min(...rolling.map((s) => s.v)) : 0;
+  const base = rolling.length >= 6 && rollingSpan >= MOTION_SPAN_FT ? rolling : sightings;
   const m0 = fitMotion(base.map((s) => ({ t: s.t, v: s.v, w: s.weight })));
   const resid = base.map((s) => s.v - (m0.v0 + m0.w * s.t + 0.5 * m0.d * s.t * s.t));
   const sigma = Math.max(0.25, 1.4826 * median(resid.map(Math.abs)));
@@ -773,7 +782,7 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
   const svOf = new Map(sightings.map((s, k) => [s.frame, sv[k]]));
   let vs = seen.map((s) => s.v);
   const seenSpan = Math.max(...vs) - Math.min(...vs);
-  const nearOnly = seenSpan < MIN_SPAN_FT && Math.min(...vs) <= NEAR_FROM_FT && seenSpan >= NEAR_SPAN_FT;
+  let nearOnly = seenSpan < MIN_SPAN_FT && Math.min(...vs) <= NEAR_FROM_FT && seenSpan >= NEAR_SPAN_FT;
   if (seen.length < MIN_SIGHTINGS || (seenSpan < MIN_SPAN_FT && !nearOnly)) {
     return { result: fail("too-little-seen", `${seen.length} sightings over ${seenSpan.toFixed(1)} ft`), debug };
   }
@@ -831,9 +840,15 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
   let motion = fitMotion(motionPts);
   // Lost well short of the pins: looked for again by its dark disk in the
   // frames themselves (`reacquire.ts`), at its own pace, to the pins.
-  if (!nearOnly) {
+  {
     const { late, sv: lateSv, after } = reacquireBall(source, geometry, first, seen, motion, ownInset(insets));
-    if (late.length && after) {
+    // Seen over the near lane only, the ball found again counts only when it
+    // carries the run down the lane (IMG_2986 from frame 211: the change lost
+    // it at 8 ft, its dark disk found it from there to the pins).
+    const reach = late.length ? Math.max(...late.map((s) => s.v)) - Math.min(...vs) : 0;
+    if (late.length && after && (!nearOnly || reach >= MIN_SPAN_FT)) {
+      nearOnly = false;
+      debug.nearOnly = false;
       // Past where the ball was lost, the track found again is the ball: a
       // sighting up to its end gives way to it (one the islands rule left
       // out, or one of a few blobs it was seen as across the gap), and so
