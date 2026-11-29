@@ -145,15 +145,60 @@ export function associate<T extends Track3>(cands: T[], opts: AssociateOptions =
     const last = mono[mono.length - 1];
     if (!last || c.v > last.v - (last.v >= FAR_FT ? FAR_SLACK_FT : 0.5)) mono.push(c);
   }
-  return onePace(mono);
+  return onePace(rollsOn(mono));
+}
+
+/** A piece of the run seen over this long or more, seconds, short of `FAR_FT`, shows its own pace... */
+export const STILL_SPAN_S = 0.08;
+/** ...from this many sightings. */
+export const STILL_MIN_SIGHTINGS = 5;
+/** Below this pace, feet a second, such a piece is not a ball rolling: six tenths of the slowest ball. */
+export const MIN_PIECE_PACE = 0.6 * MIN_SPEED_FTS;
+
+/**
+ * The run without its pieces that stand still or go back up the lane. Short
+ * of `FAR_FT` a sighting's place is good to a few tenths of a foot, so a
+ * piece seen over `STILL_SPAN_S` shows its own pace, and a rolling ball's is
+ * never under `MIN_PIECE_PACE`. The fit above judges the set as one straight
+ * line in time, which pieces that each hardly move can still lie along:
+ * IMG_2986 under a level's tweak, the change lost the ball from 4 ft to the
+ * pins, and the run was the bowler's foot at 5 to 7 ft going back for 0.2 s,
+ * something at 13 ft, and the falling pins at 52 ft, 17 ft/s from one to the
+ * next (laydown 35.5 for 18.9). From `FAR_FT` a pixel is a foot or more and
+ * a ball slows in front of the rack, so pieces there are not judged. Pure.
+ */
+export function rollsOn<T extends Track3>(set: T[]): T[] {
+  const pieces = piecesOf(set);
+  if (pieces.length < 2) return set;
+  const still = (p: T[]) => {
+    if (p.length < STILL_MIN_SIGHTINGS || p[p.length - 1].t - p[0].t < STILL_SPAN_S || p.some((c) => c.v >= FAR_FT)) return false;
+    return polyfit(p.map((c) => c.t), p.map((c) => c.v), 1)[1] < MIN_PIECE_PACE;
+  };
+  return pieces.filter((p) => !still(p)).flat();
+}
+
+function piecesOf<T extends Track3>(set: T[]): T[][] {
+  const pieces: T[][] = [];
+  for (const c of set) {
+    const last = pieces[pieces.length - 1];
+    if (last && c.t - last[last.length - 1].t < PIECE_GAP_S) last.push(c);
+    else pieces.push([c]);
+  }
+  return pieces;
 }
 
 /** Sightings this far apart in time or more are two pieces of the ball's run, seconds. */
 export const PIECE_GAP_S = 0.1;
 /** A piece's speed is trusted when it is seen over this long, seconds. */
 export const PACE_SPAN_S = 0.2;
-/** Across a gap the ball goes on at no less than this share of the longest piece's speed... */
-export const GAP_PACE = 0.6;
+/**
+ * Across a gap the ball goes on at no less than this share of the longest
+ * piece's speed: it loses a quarter at most over the lane (the fit's own
+ * premise). At 0.6, IMG_2986 as a phone decodes it kept the ball to 8 ft
+ * at 23 ft/s and then something standing at 21 to 27 ft 1.1 s later, where
+ * the ball was at 30 to 37 (breakpoint and pins lost)...
+ */
+export const GAP_PACE = 0.75;
 /** ...give or take this many feet (a sighting's own error far down the lane). */
 export const GAP_SLACK_FT = 1.5;
 
@@ -174,12 +219,7 @@ export const GAP_SLACK_FT = 1.5;
  * sightings, not its end: a stray at a piece's end is common. Pure.
  */
 export function onePace<T extends Track3>(set: T[]): T[] {
-  const pieces: T[][] = [];
-  for (const c of set) {
-    const last = pieces[pieces.length - 1];
-    if (last && c.t - last[last.length - 1].t < PIECE_GAP_S) last.push(c);
-    else pieces.push([c]);
-  }
+  const pieces = piecesOf(set);
   if (pieces.length < 2) return set;
   const weightOf = (p: T[]) => p.reduce((s, c) => s + (c.weight ?? 1), 0);
   const main = pieces.reduce((a, p) => (weightOf(p) > weightOf(a) ? p : a));

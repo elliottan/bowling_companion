@@ -14,7 +14,7 @@ import { FTS_TO_MPH, fitMotion, fitPath, handedMetrics, pathU, pinContactFeet, t
 import { bodyAtRelease, decideHand, driftCue, hookAgainstDrift, hookCue, lineCue, pinsCue, releaseCue, type HandCue, type HandFound } from "./handFind";
 import { laneTrack, type FrameLane, type LaneTrack, type LaneTrackOptions } from "./laneTrack";
 import { atFoulLineTime, chainCandidates, followForward, overFoulLine, uAtColumn, type FollowPrediction, type OverFoulLine, type ReleaseFrame } from "./release";
-import { followNear, nearSeeds } from "./nearFollow";
+import { followNear, nearRuns } from "./nearFollow";
 import { firstPinMove, pinScores, pinsInReach, type PinFrame } from "./pinMove";
 import { alignTo, finishRegister, laneMarksOf, passFrames, PlanePass, planeSlots, RegisterPass, type FrameGeometry, type FrameSource, type Matches, type PlaneOptions, type RegisterOptions } from "./registration";
 import { readingShots, type ReadingShot } from "./readingFrame";
@@ -583,25 +583,37 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
     const g = withoutIslands(cs);
     return g.length ? Math.max(...g.map((c) => c.v)) - Math.min(...g.map((c) => c.v)) : 0;
   };
+  const fromNear = (cs: Candidate[]) => {
+    const g = withoutIslands(cs);
+    return g.length > 0 && Math.min(...g.map((c) => c.v)) <= NEAR_FROM_FT;
+  };
   if (spanOf(chosen) < MIN_SPAN_FT) {
     const okFrame = (i: number) => (i >= first && i <= last && geometry[i - first]?.ok ? source.frame(i) : null);
     const okH = (i: number) => (i >= first && i <= last && geometry[i - first]?.ok ? geometry[i - first].H : null);
     let best: Candidate[] = [];
     let followed: Candidate[] = [];
     const lastChosen = chosen[chosen.length - 1];
-    for (const seed of nearSeeds(cands).slice(0, 6)) {
+    for (const seedRun of nearRuns(cands).slice(0, 6)) {
+      const seed = seedRun[seedRun.length - 1];
       const near = followNear(okFrame, okH, seed, last);
       // Followed on from the detector's own last sighting, the follow carries
       // its run on, and the two are one stretch (2026-11-17, shot-04: seen to
       // 9 ft, the ball plain to the eye to 13.4 ft but its change joined to
-      // the bowler's leg; the follow alone, 4 ft, never beat the run).
-      const run = seed === lastChosen ? [...chosen, ...near] : near;
+      // the bowler's leg; the follow alone, 4 ft, never beat the run). So too
+      // from a seed's own run the fit left out (IMG_2986 under a level's
+      // tweak: the run 0.9 to 5.9 ft, the follow two frames on from it).
+      const run = seed === lastChosen ? [...chosen, ...near] : [...seedRun, ...near];
       if (run.length >= MIN_SIGHTINGS && spanOf(run) > spanOf(best)) {
         best = run;
         followed = near;
       }
     }
-    if (spanOf(best) >= NEAR_SPAN_FT && spanOf(best) > spanOf(chosen)) {
+    // The ball comes down at the foul line: a stretch seen from there wins
+    // over a shorter-than-a-lane one that starts far up it (IMG_2986 under a
+    // level's tweak: the falling pins over 43 to 53 ft against the ball from
+    // the foul line to 6.8 ft, found again from there to the pins by its
+    // dark disk, `reacquireBall`).
+    if (spanOf(best) >= NEAR_SPAN_FT && (spanOf(best) > spanOf(chosen) || (fromNear(best) && !fromNear(chosen)))) {
       chosen = best;
       debug.nearFollow = followed;
     }
@@ -954,7 +966,8 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
     // Followed two frames on, for the pictures of the frames after (the
     // owner picks among them when unsure); read only up to `lastBefore`.
     const frameOk = (i: number) => (geometry[i - first]?.ok ? source.frame(i) : null);
-    debug.toPins = followForward(frameOk, lastSeen.frame, lastSeen, lastBefore + 2, 0.6, predict);
+    const seenRun = seen.map((x) => ({ frame: x.frame, cx: x.cx }));
+    debug.toPins = followForward(frameOk, lastSeen.frame, lastSeen, lastBefore + 2, 0.6, predict, seenRun);
     const reached = (t: ReleaseFrame[]) => t.filter((d) => d.frame <= lastBefore).reduce((m, d) => Math.max(m, d.frame), lastSeen.frame);
     if (reached(debug.toPins) < lastBefore - 2) {
       // Lost by its face short of the pins: carried on by the detector's own
@@ -973,7 +986,7 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
       });
       if (carried.length) {
         const seed = carried[carried.length - 1];
-        const on = [...carried, ...followForward(frameOk, seed.frame, seed, lastBefore + 2, 0.6, predict)];
+        const on = [...carried, ...followForward(frameOk, seed.frame, seed, lastBefore + 2, 0.6, predict, [...seenRun, ...carried.map((c) => ({ frame: c.frame, cx: c.cx }))])];
         if (reached(on) > reached(debug.toPins)) debug.toPins = on;
       }
     }

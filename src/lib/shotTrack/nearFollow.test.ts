@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { Candidate } from "./ballDetect";
 import { makeFrame } from "./image";
 import { BALL_DIAMETER_BOARDS } from "./laneModel";
-import { followNear, nearSeeds } from "./nearFollow";
+import { followNear, nearRuns, nearSeeds } from "./nearFollow";
 import type { GrayFrame, Mat3 } from "./types";
 
 /** Lane (u boards, v feet) to picture: 5 px a board across, 20 px a foot up the picture from row 400. */
@@ -35,6 +35,12 @@ describe("nearSeeds", () => {
     expect(nearSeeds([...shoe, ...ball, ...short, ...far, ...fast])).toEqual([ball[3]]);
     const longer = [...ball, cand(6, 20.4, 3)];
     expect(nearSeeds([...longer, cand(30, 10, 1), cand(31, 10, 1.4), cand(32, 10, 1.8)])[0]).toBe(longer[4]);
+  });
+
+  it("nearRuns gives each seed's whole run, in frame order", () => {
+    const ball = [cand(1, 20, 1), cand(2, 20.2, 1.4), cand(4, 20.3, 2.2), cand(5, 20.3, 2.6)];
+    const other = [cand(30, 10, 1), cand(31, 10, 1.4), cand(32, 10, 1.8)];
+    expect(nearRuns([...other, ...ball])).toEqual([ball, other]);
   });
 });
 

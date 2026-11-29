@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { associate, FAR_FT, FAR_SLACK_FT, onePace, polyfit } from "./associate";
+import { associate, FAR_FT, FAR_SLACK_FT, GAP_PACE, MIN_PIECE_PACE, onePace, polyfit, rollsOn, STILL_MIN_SIGHTINGS, STILL_SPAN_S } from "./associate";
 import { laneRoi, medianBackground, steady } from "./background";
 import { closeGaps, findCandidates, placedScale, refineCircle, steadiedScale, ZOOM_PLACE } from "./ballDetect";
 import { PIN_POSITIONS } from "../pinGeometry";
@@ -460,6 +460,44 @@ describe("associate", () => {
 
   it("drops the stray pieces when it associates", () => {
     expect(associate([...ball, ...stray])).toEqual(ball);
+  });
+
+  it("goes on past a gap only at three quarters of the ball's pace or more", () => {
+    // IMG_2986 as a phone decodes it: the ball to 8 ft at 23 ft/s, then
+    // something at 21 to 27 ft 1.1 s later, where the ball would be at 30.
+    const near = Array.from({ length: 20 }, (_, i) => ({ frame: 25 + i, t: 3 + i / 60, v: 0.6 + 23 * (i / 60), u: 23 }));
+    const t1 = near[near.length - 1].t;
+    const late = [0, 5, 6, 7, 12].map((k, j) => ({ frame: 110 + k, t: t1 + 1.1 + k / 60, v: 21.3 + 1.4 * j, u: 28 }));
+    expect(onePace([...near, ...late])).toEqual(near);
+    expect(GAP_PACE).toBe(0.75);
+    // The ball itself, lost over the same gap and seen at 80% of its pace, is kept.
+    const on = Array.from({ length: 6 }, (_, k) => ({ frame: 110 + k, t: t1 + 1.1 + k / 60, v: near[19].v + 0.8 * 23 * (1.1 + k / 60), u: 30 }));
+    expect(onePace([...near, ...on])).toEqual([...near, ...on]);
+  });
+});
+
+describe("rollsOn", () => {
+  // IMG_2986 under a level's tweak: the run the fit kept, one straight line
+  // at 17 ft/s from the first piece to the last, though no piece rolls.
+  const foot = Array.from({ length: 9 }, (_, i) => ({ frame: 56 + i, t: 3.865 + i / 60, v: 6.7 - 0.16 * i, u: 3 }));
+  const mid = [0, 2, 5].map((k) => ({ frame: 82 + k, t: 4.298 + k / 60, v: 12.9 + 0.3 * k, u: 10 }));
+  const pins = Array.from({ length: 8 }, (_, i) => ({ frame: 218 + i, t: 6.567 + i / 60, v: 52.6 - 0.1 * i, u: 42 }));
+
+  it("drops a piece short of FAR_FT that stands still or goes back up the lane", () => {
+    expect(rollsOn([...foot, ...mid, ...pins])).toEqual([...mid, ...pins]);
+    // Too few sightings, or seen too briefly, to show a pace: kept.
+    expect(rollsOn([...foot.slice(0, STILL_MIN_SIGHTINGS - 1), ...mid])).toEqual([...foot.slice(0, STILL_MIN_SIGHTINGS - 1), ...mid]);
+    const brief = foot.map((c, i) => ({ ...c, t: 3.865 + (i * STILL_SPAN_S) / 10 }));
+    expect(rollsOn([...brief, ...mid])).toEqual([...brief, ...mid]);
+    // One piece alone is left to the fit.
+    expect(rollsOn(foot)).toEqual(foot);
+  });
+
+  it("keeps a piece rolling at a ball's pace, however slow, and every piece from FAR_FT on", () => {
+    const slow = Array.from({ length: 10 }, (_, i) => ({ frame: 100 + i, t: 5 + i / 60, v: 20 + (MIN_PIECE_PACE + 0.5) * (i / 60), u: 20 }));
+    expect(rollsOn([...slow, ...mid])).toEqual([...slow, ...mid]);
+    const stillFar = pins.map((c) => ({ ...c, v: FAR_FT + 1 }));
+    expect(rollsOn([...mid, ...stillFar])).toEqual([...mid, ...stillFar]);
   });
 });
 

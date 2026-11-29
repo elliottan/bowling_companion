@@ -9,6 +9,20 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.118.10: The tracer keeps the ball in the middle of the lane and follows it into the pins (2026-11-29)
+
+- Fixed: on some videos the shot tracer lost the ball between about 8 and 30
+  ft, where the ball, its reflection and the bowler's legs run together, and
+  followed the bowler's foot or something standing beside the lane instead.
+  The laydown and arrows then read far off, and the breakpoint and pins were
+  missing. A run of sightings that does not roll down the lane is now
+  dropped, so the ball is kept. On one test video, a tiny brightness change
+  used to move the laydown from 18.7 to 35.5; it now stays at 18.4 to 18.7.
+- Fixed: when the ball was lost a few frames before the pins, there was no
+  pins reading. The tracer now looks for the ball again by how it looked
+  last, and only takes a match that is round and keeps the ball's line, so
+  it does not follow the bowler's arm.
+
 ## 0.118.9: The lane stays on the lane while your hand moves the camera (2026-11-28)
 
 - Fixed: on a handheld video, the shot tracer could lose the lane while the
