@@ -9,6 +9,20 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.119.0: The shot tracer plays your shot back, and reads the pins where the ball is (2026-11-30)
+
+- Added: in Labs, the shot tracer's result now plays the shot back over your
+  video, from the release to the pins. The ball's path grows as it rolls, and
+  each reading (laydown, arrows, breakpoint, pins, and the speeds) appears
+  where and when the ball reaches it. It plays at half speed by default, with
+  play, pause, a scrubber and 1x, 0.5x and 0.25x speeds. With reduced motion
+  on, it waits with every mark shown until you press play.
+- Fixed: the pins reading now comes from where the ball actually is on the
+  last frame before a pin moves, not from the line it was on before it got
+  there. When the ball rolls onto the pin deck and its face lights up, the
+  tracer now keeps it by its round edge. On one test video the pins read 14.4
+  and now read 16.3, where the ball is.
+
 ## 0.118.10: The tracer keeps the ball in the middle of the lane and follows it into the pins (2026-11-29)
 
 - Fixed: on some videos the shot tracer lost the ball between about 8 and 30

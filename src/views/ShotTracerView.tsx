@@ -5,6 +5,7 @@ import { PushScreen } from "../components/PushScreen";
 import { Button } from "../components/ui/Button";
 import { FramePicture, type Crop } from "../components/FramePicture";
 import { ReadingFrameSheet } from "../components/ReadingFrameSheet";
+import { ShotReplay } from "../components/ShotReplay";
 import { Spinner } from "../components/ui/Spinner";
 import { formatNumber } from "../lib/format";
 import { handNote, type HandFound } from "../lib/shotTrack/handFind";
@@ -17,7 +18,8 @@ import { laneVerdict, type LaneEvidence, type LaneVerdict } from "../lib/shotTra
 import { foundNote, laneCheckNote, Notes, timesNote } from "../lib/shotTrack/notes";
 import { Stalled, Watchdog, within } from "../lib/shotTrack/stall";
 import { glimpseIndices } from "../lib/shotTrack/lookFrame";
-import { MARK_LINES, pathInPicture, type MarkLine } from "../lib/shotTrack/marking";
+import { bandRows, MARK_LINES, pathInPicture, type MarkLine } from "../lib/shotTrack/marking";
+import { replayOf, type Replay, type ReplayPicture } from "../lib/shotTrack/replay";
 import { FIRST_LANE_EVERY, gridFrames, LANE_EVERY, readStep } from "../lib/shotTrack/framePick";
 import { laneBands, readFrom, ShotSearch, type Band, type CoarseFrame, type ShotFound } from "../lib/shotTrack/shotStart";
 import type { GrayFrame, Mat3, Metric, Point, TrackError, TrackFailure, TrackResult } from "../lib/shotTrack/types";
@@ -48,7 +50,10 @@ import type { Handedness } from "../types/bowling";
  * picture the lane is in; the shot alone, from the foul line until the ball
  * has left the pin deck (`shotTracer/readShot.ts`), is read at full quality,
  * the lane is found in a worker, and the tracer (`lib/shotTrack`) runs in
- * another, its readings shown on the frame. For the owner to try on real shots before it
+ * another, its readings shown on the frame. The result opens on the shot played
+ * back over the video itself, the path and each reading drawn as the ball
+ * reaches them (`ShotReplay`, `lib/shotTrack/replay.ts`), and falls back to the
+ * still frame where the video will not play. For the owner to try on real shots before it
  * is part of a session.
  */
 
@@ -88,7 +93,20 @@ type Step =
   | { kind: "tracing"; fraction: number }
   /** The shot or the lane was not found: nothing to trace. */
   | { kind: "failed"; missing: "shot" | "lane"; details?: string; pictures?: Glimpses }
-  | { kind: "done"; result: TrackResult | TrackError; H: Mat3 | null; verdict: LaneVerdict | null; timing?: Timing; details?: string; pictures?: Glimpses; shots?: ReadingShot[]; numbering?: Numbering };
+  | {
+      kind: "done";
+      result: TrackResult | TrackError;
+      H: Mat3 | null;
+      verdict: LaneVerdict | null;
+      timing?: Timing;
+      details?: string;
+      pictures?: Glimpses;
+      shots?: ReadingShot[];
+      numbering?: Numbering;
+      /** The shot played back over the video chosen (`ShotReplay`), when the trace has a run to draw. */
+      replay?: Replay | null;
+      video?: File;
+    };
 
 /** The lane as the finder found it: on every frame it could, and what it knows about how sure it is. */
 interface Found {
@@ -144,6 +162,8 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
   const glimpses = useRef<Glimpses>({ look: [], band: null });
   // Each frame's time in the file, to say a frame's number in the video (null when the file's table can't be read).
   const frameTimes = useRef<Promise<number[] | null>>(Promise.resolve(null));
+  // The video chosen, kept for the replay on the result.
+  const chosen = useRef<File | null>(null);
 
   useEffect(
     () => () => {
@@ -218,6 +238,7 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
   async function choose(f: File | undefined) {
     if (!f) return;
     const mine = ++attempt.current;
+    chosen.current = f;
     for (const w of workers.current) w.terminate();
     workers.current.clear();
     pool.current?.terminate();
@@ -361,7 +382,9 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
     if (attempt.current !== mine) return;
     timing.current.lane += now() - finding;
     notes.current.add("lane", m.frame !== null ? `found on ${m.lanes.length} of ${m.looked}, best frame ${m.frame}, camera ${m.evidence.camera?.toFixed(1) ?? "?"} ft` : `not found on ${v.gray.length} frames`);
-    if (m.frame !== null) void traceShot(v, m.frame, { lanes: m.lanes, evidence: m.evidence }, mine);
+    // How the frames read sit in the video as shown, for the replay.
+    const picture: ReplayPicture = { width: v.width, height: v.height, videoWidth: looked.width, videoHeight: looked.height, rows: bandRows(looked.height, bands[0]) };
+    if (m.frame !== null) void traceShot(v, m.frame, { lanes: m.lanes, evidence: m.evidence }, picture, mine);
     // Not found in this band: the next, read again, or nothing to trace.
     else if (bands.length > 1) void readBand(f, looked, bands.slice(1), mine);
     else setStep({ kind: "failed", missing: "lane", details: details(), pictures: pictures() });
@@ -450,7 +473,7 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
   }
 
   /** Traces with the found lanes, each frame on its own, in the pool. */
-  async function traceShot(video: VideoFrames, frame: number, found: Found, mine: number) {
+  async function traceShot(video: VideoFrames, frame: number, found: Found, picture: ReplayPicture, mine: number) {
     setShown({ gray: video.gray[frame].slice(), width: video.width, height: video.height });
     setStep({ kind: "tracing", fraction: 0 });
     const began = now();
@@ -469,7 +492,7 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
       // The frame numbers are a nicety: a table that never reads leaves them out rather than the result.
       const times = await within(frameTimes.current, FRAME_TIMES_MS, "the frame table").catch(() => null);
       if (attempt.current !== mine) return;
-      setStep({ ...next, timing: took, details: details(), pictures: pictures(), shots: next.shots, numbering: { times, step: video.src } });
+      setStep({ ...next, timing: took, details: details(), pictures: pictures(), numbering: { times, step: video.src } });
     };
     let out: TraceOutput;
     const input = {
@@ -514,7 +537,9 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
     const verdict = laneVerdict(all);
     notes.current.set("lane check", laneCheckNote(verdict, all));
     // The calibration frame's mapping as traced: the found lanes' blend there.
-    void finish({ kind: "done", result: out.result, H: out.debug.H0 ?? null, verdict, shots: out.shots });
+    // What the replay draws, kept from the trace's debug, which is let go.
+    const replay = replayOf(out, video.times, picture);
+    void finish({ kind: "done", result: out.result, H: out.debug.H0 ?? null, verdict, shots: out.shots, replay, video: chosen.current ?? undefined });
   }
 
   const another = () => {
@@ -550,6 +575,8 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
             picture={shown}
             shots={step.shots}
             numbering={step.numbering}
+            replay={step.replay ?? null}
+            video={step.video}
             timing={step.timing}
             details={step.details}
             pictures={step.pictures}
@@ -704,6 +731,8 @@ function Result({
   picture,
   shots,
   numbering,
+  replay,
+  video,
   timing,
   details,
   pictures,
@@ -716,11 +745,15 @@ function Result({
   /** The frame behind each reading (`readingShots`). */
   shots?: ReadingShot[];
   numbering?: Numbering;
+  /** The shot to play back over `video`; the still picture where either is missing or the video will not play. */
+  replay: Replay | null;
+  video?: File;
   timing?: Timing;
   details?: string;
   pictures?: Glimpses;
   onAnother: () => void;
 }) {
+  const [unplayable, setUnplayable] = useState(false);
   if (!result.ok) return <Failure text={failureText(result.failure)} details={details} pictures={pictures} onAnother={onAnother} />;
   // The hand comes from the video, never from the bowler (the owner,
   // 2026-11-20): the result says which, with no switch.
@@ -733,7 +766,9 @@ function Result({
   const dots = H ? result.sightings.filter((s) => !s.airborne).map((s) => apply(H, { x: s.u, y: s.v })) : [];
   return (
     <div className="space-y-5">
-      {picture && (
+      {replay && video && !unplayable ? (
+        <ShotReplay src={video} replay={replay} H0={H} onUnplayable={() => setUnplayable(true)} />
+      ) : picture && (
         <FramePicture gray={picture.gray} width={picture.width} height={picture.height} crop={H ? laneCrop(H, picture.width, picture.height) : undefined}>
           {H && <LaneLines H={H} width={picture.width} />}
           {laydownAt && (

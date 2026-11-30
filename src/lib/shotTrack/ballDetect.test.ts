@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { arcFit, ARC_MIN, ARC_REACH, arcReach, carryFace, CARRY_MIN } from "./ballDetect";
 import { boxBlur, makeFrame } from "./image";
-import { lineAt } from "./pipeline";
+import { boardAtFrame, lineAt } from "./pipeline";
 import type { GrayFrame } from "./types";
 
 /** A dark ball with a bright highlight on a bright lane, `cover` pixels right of `coverX` hidden by a mid-gray leg. */
@@ -44,6 +44,26 @@ describe("lineAt", () => {
     expect(lineAt([1, 2, 3], [2, 4, 6], 5)).toBeCloseTo(10, 9);
     expect(lineAt([7], [3.5], 9)).toBe(3.5);
     expect(lineAt([4, 4], [1, 3], 10)).toBe(2);
+  });
+});
+
+describe("boardAtFrame", () => {
+  // A ball hooking harder frame by frame: 25, 24.8, 24.2, 23.2 on frames 184 to 187.
+  const hooking = [184, 185, 186, 187].map((frame, k) => ({ frame, u: 25 - 0.2 * k * k }));
+
+  it("reads the ball's own board on the frame when it is placed there, not a line through the frames before", () => {
+    const read = boardAtFrame(hooking, 187);
+    expect(read.u).toBeCloseTo(23.2, 9);
+    expect(read.frames).toEqual([187]);
+    // The line through the four would hold it back toward where it was.
+    expect(lineAt([184, 185, 186, 187], hooking.map((p) => p.u), 187)).toBeGreaterThan(23.2 + 0.1);
+  });
+
+  it("runs a line through its last places on to the frame only when it is not placed there", () => {
+    const short = hooking.slice(0, 3);
+    const read = boardAtFrame(short, 187);
+    expect(read.u).toBeCloseTo(lineAt([184, 185, 186], short.map((p) => p.u), 187), 9);
+    expect(read.frames).toEqual([184, 185, 186]);
   });
 });
 

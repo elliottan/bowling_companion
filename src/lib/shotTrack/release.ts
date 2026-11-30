@@ -338,7 +338,8 @@ export function atFoulLineTime(
  * correlation, to a quarter pixel) along the column within 0.6 radii and
  * within a sixth of a radius of the row predicted (from the row before); the follow stops when the
  * best match correlates under `MATCH_MIN` (the ball hidden, or among the
- * falling pins).
+ * falling pins) by the first face, the last frame's and, where the face has
+ * changed all at once, the ball's rim alone on its own run.
  */
 export function followForward(
   frame: (i: number) => GrayFrame | null,
@@ -498,7 +499,28 @@ function followFace(
         face = prev;
       }
     }
-    if (best.c < MATCH_MIN) break;
+    if (best.c < MATCH_MIN) {
+      // Neither face matches: the face changed all at once (2026-11-30,
+      // IMG_2986 traced from frame 202: onto the pin deck on frame 184 its
+      // upper half lights up, 0.36 against both faces, and the follow stopped
+      // three frames short of the pins, which were then read off the line
+      // the ball was on, 14.4 where the ball is on 16.2). The ball is placed
+      // by its rim alone where it is to be (its size and row known, across
+      // the column the face is searched in), held as a later face is
+      // (`REFACE_RIM` of it round the ball, on the ball's own run), and
+      // followed on by the face it shows there.
+      const run = [...before.filter((b) => b.frame < from), { frame: from, cx: start.cx }, ...out];
+      const a = arcFit(f, p.down ?? { x: 0, y: 1 }, { x: cx, y: p.cy + off }, p.r, Math.max(3, 0.6 * p.r), true);
+      const nf = a && a.support >= REFACE_RIM && onTheRun(run, i, a.cx, p.r) ? faceAt(f, a.cx, a.cy) : null;
+      if (!a || !nf) break;
+      face = nf;
+      refaced = true;
+      cx = a.cx;
+      off = a.cy - p.cy;
+      last = { f, x: a.cx, y: a.cy };
+      out.push({ frame: i, cx: a.cx, cy: a.cy, r: p.r, contrast: 0 });
+      continue;
+    }
     // The face's match carries any offset of the circle it started from;
     // the rim, where it shows, puts the center on the ball itself
     // (`arcFit`, its size known), all the way round: on the dry pin deck its

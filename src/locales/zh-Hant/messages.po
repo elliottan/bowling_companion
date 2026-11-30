@@ -465,6 +465,11 @@ msgstr "{n, plural, other {# 種殘瓶}}"
 msgid "{n, plural, one {# note} other {# notes}}"
 msgstr "{n, plural, other {# 則備註}}"
 
+#. A playback speed of the shot replay, as in 0.5× for half speed
+#: src/components/ShotReplay.tsx
+msgid "{n}×"
+msgstr "{n}×"
+
 #: src/components/Stats.tsx
 #: src/views/GameTrendView.tsx
 msgid "{name} by game"
@@ -1002,6 +1007,11 @@ msgstr "右手球友的助走道木板示意圖，分為外側、中間、內側
 msgid "Arrows"
 msgstr "箭頭"
 
+#. A label on the shot replay at the aiming arrows, 15 feet down the lane: the board crossed there, as in Arrows 14.2
+#: src/components/ShotReplay.tsx
+msgid "Arrows {board}"
+msgstr "箭頭 {board}"
+
 #: src/components/HomeProfile.tsx
 #: src/views/ArsenalView.tsx
 #: src/views/SearchView.tsx
@@ -1286,6 +1296,16 @@ msgstr "轉折 {board}·{feet}ft"
 #: src/views/ShotTracerView.tsx
 msgid "Breakpoint"
 msgstr "轉折點"
+
+#. A label on the shot replay: the breakpoint's board, as in Breakpoint 7.5
+#: src/components/ShotReplay.tsx
+msgid "Breakpoint {board}"
+msgstr "轉折點 {board}"
+
+#. A label on the shot replay: the breakpoint's board and its distance down the lane, as in Breakpoint 7.5 at 42 ft
+#: src/components/ShotReplay.tsx
+msgid "Breakpoint {board} at {feet} ft"
+msgstr "轉折點 {feet} ft 處第 {board} 板"
 
 #: src/views/ArsenalView.tsx
 msgid "Bring back {name}"
@@ -1943,6 +1963,11 @@ msgstr "啟用即時動態"
 #: src/views/ActiveSessionView.tsx
 msgid "Enter whole numbers for both lanes."
 msgstr "請為兩條球道輸入整數。"
+
+#. On the shot replay: the ball's speed over the last feet before the pins, as in Entry 15.1 mph
+#: src/components/ShotReplay.tsx
+msgid "Entry {speed} mph"
+msgstr "進瓶 {speed} mph"
 
 #. Bowling: the ball's speed over the last feet before it meets the pins, in miles an hour
 #: src/views/ShotTracerView.tsx
@@ -2808,6 +2833,11 @@ msgstr "晚轉且強角度"
 msgid "Later"
 msgstr "稍後"
 
+#. On the shot replay: the ball's speed over the first 15 feet, as in Launch 17.4 mph
+#: src/components/ShotReplay.tsx
+msgid "Launch {speed} mph"
+msgstr "出手 {speed} mph"
+
 #. Bowling: the ball's speed over the first 15 feet past the foul line, in miles an hour
 #: src/views/ShotTracerView.tsx
 msgid "Launch speed"
@@ -2824,7 +2854,9 @@ msgstr "出手球速"
 msgid "Laydown"
 msgstr "出手點"
 
+#. A label on the shot replay at the foul line: the laydown board, as in Laydown 18.6
 #: src/components/LineInput.tsx
+#: src/components/ShotReplay.tsx
 #: src/components/SpareLineBulkSheet.tsx
 msgid "Laydown {board}"
 msgstr "出手點 {board}"
@@ -3702,6 +3734,10 @@ msgstr "油型表連結"
 msgid "Pattern sheet saved"
 msgstr "已儲存油型表"
 
+#: src/components/ShotReplay.tsx
+msgid "Pause"
+msgstr "暫停"
+
 #: src/views/ProOfferView.tsx
 msgid "Pay once and it is yours, with every Pro feature added later included. No subscription, no account."
 msgstr "一次付費即永久擁有，日後新增的所有 Pro 功能也都包含。不需訂閱，不需帳號。"
@@ -3776,6 +3812,11 @@ msgstr "定位銷至 PAP"
 msgid "Pins"
 msgstr "球瓶"
 
+#. A label on the shot replay at the head pin: the board the ball meets the pins on, as in Pins 17.5
+#: src/components/ShotReplay.tsx
+msgid "Pins {board}"
+msgstr "球瓶 {board}"
+
 #: src/components/SpareFilterBar.tsx
 msgid "Pins {pins}"
 msgstr "球瓶 {pins}"
@@ -3788,6 +3829,14 @@ msgstr "站立的球瓶：{pins}"
 #: src/components/statsMetrics.ts
 msgid "Pins the first ball knocks down, on average."
 msgstr "第一球平均擊倒的球瓶數。"
+
+#: src/components/ShotReplay.tsx
+msgid "Play"
+msgstr "播放"
+
+#: src/components/ShotReplay.tsx
+msgid "Play again"
+msgstr "重新播放"
 
 #: src/components/PatternFilterSheet.tsx
 msgid "Play style"
@@ -4025,6 +4074,14 @@ msgstr "全部取代"
 #: src/components/ReplaceConfirmDialog.tsx
 msgid "Replacing"
 msgstr "取代中"
+
+#: src/components/ShotReplay.tsx
+msgid "Replay of the shot, from the laydown to the pins"
+msgstr "投球重播，從出手點到球瓶"
+
+#: src/components/ShotReplay.tsx
+msgid "Replay speed"
+msgstr "重播速度"
 
 #: src/components/CatalogRequest.tsx
 #: src/views/CatalogView.tsx
@@ -5170,6 +5227,11 @@ msgstr "俯視"
 msgid "Touchdown"
 msgstr "落點"
 
+#. A label on the shot replay: the board where the ball first touches the lane, as in Touchdown 18
+#: src/components/ShotReplay.tsx
+msgid "Touchdown {board}"
+msgstr "落點 {board}"
+
 #: src/views/ShotTracerView.tsx
 msgid "Tracing the shot…"
 msgstr "正在追蹤…"
@@ -5494,6 +5556,10 @@ msgstr "追蹤看到的畫面：影片四分之一、一半和四分之三處的
 #: src/components/BallEstimates.tsx
 msgid "What you'd average with each ball here"
 msgstr "在這裡用每顆球的預估平均分"
+
+#: src/components/ShotReplay.tsx
+msgid "Where in the shot"
+msgstr "投球中的位置"
 
 #: src/components/HomeProfile.tsx
 msgid "Where you shoot each spare"

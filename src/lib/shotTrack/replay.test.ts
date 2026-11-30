@@ -1,0 +1,424 @@
+import { describe, expect, it } from "vitest";
+import { laneU } from "./laneModel";
+import { trace, type TraceDebug, type TraceOutput } from "./pipeline";
+import { PIN_V } from "./readingFrame";
+import {
+  ballTrack,
+  containRect,
+  discAt,
+  headAt,
+  LABEL_GAP,
+  labelSide,
+  laneAt,
+  LEAD_S,
+  markShown,
+  nearestFrame,
+  placeLabels,
+  replayMarks,
+  replayOf,
+  replayView,
+  TAIL_S,
+  timeAtV,
+  timeOfFrame,
+  toVideo,
+  trailAt,
+  uOnTrack,
+  type ReplayPicture,
+  type TrackPoint
+} from "./replay";
+import { timeAt } from "./synthetic";
+import { roughMarks, standardShot, syntheticSource } from "./syntheticSource";
+import type { BallSighting, Mat3, Metric, TrackResult } from "./types";
+
+/** A picture read whole and at its own size. */
+const WHOLE: ReplayPicture = { width: 400, height: 300, videoWidth: 400, videoHeight: 300, rows: { y: 0, h: 300 } };
+
+describe("toVideo", () => {
+  it("puts a frame pixel's centre on the video's own pixel, half a pixel in", () => {
+    expect(toVideo({ x: 0, y: 0 }, WHOLE)).toEqual({ x: 0.5, y: 0.5 });
+    expect(toVideo({ x: 399, y: 299 }, WHOLE)).toEqual({ x: 399.5, y: 299.5 });
+  });
+
+  it("scales a frame read smaller back up, and puts a band read of a portrait video back at its rows", () => {
+    // A 1080 by 1920 portrait video, rows 576 to 1384 read at 961 by 719 (IMG_1996).
+    const band: ReplayPicture = { width: 961, height: 719, videoWidth: 1080, videoHeight: 1920, rows: { y: 576, h: 808 } };
+    const top = toVideo({ x: -0.5, y: -0.5 }, band);
+    expect(top.x).toBeCloseTo(0, 9);
+    expect(top.y).toBeCloseTo(576, 9);
+    const bottom = toVideo({ x: 960.5, y: 718.5 }, band);
+    expect(bottom.x).toBeCloseTo(1080, 9);
+    expect(bottom.y).toBeCloseTo(1384, 9);
+  });
+
+  it("follows the video's size as the element gives it, where that differs from the one read", () => {
+    expect(toVideo({ x: 199.5, y: 149.5 }, WHOLE, 800, 600)).toEqual({ x: 400, y: 300 });
+  });
+});
+
+describe("containRect", () => {
+  it("fits the picture whole and centred, with bars where the shapes differ", () => {
+    // A portrait picture in a square box: bars left and right.
+    expect(containRect(400, 400, 1080, 1920)).toEqual({ x: 87.5, y: 0, w: 225, h: 400, scale: 400 / 1920 });
+    // A landscape picture in a tall box: bars top and bottom.
+    const r = containRect(300, 600, 1920, 1080);
+    expect(r.x).toBe(0);
+    expect(r.w).toBe(300);
+    expect(r.y).toBeCloseTo((600 - 168.75) / 2, 9);
+    // The same shape: no bars.
+    expect(containRect(270, 480, 1080, 1920)).toEqual({ x: 0, y: 0, w: 270, h: 480, scale: 0.25 });
+  });
+
+  it("is nothing before anything has a size", () => {
+    expect(containRect(0, 0, 1080, 1920).scale).toBe(0);
+    expect(containRect(300, 300, 0, 0).w).toBe(0);
+  });
+});
+
+describe("frames and times", () => {
+  const times = [1, 1.1, 1.2, 1.3];
+  it("finds the frame nearest a time, the earlier one on a tie", () => {
+    expect(nearestFrame(times, 0)).toBe(0);
+    expect(nearestFrame(times, 1.14)).toBe(1);
+    expect(nearestFrame(times, 1.16)).toBe(2);
+    expect(nearestFrame(times, 1.15)).toBe(1);
+    expect(nearestFrame(times, 9)).toBe(3);
+    expect(nearestFrame([], 1)).toBe(-1);
+  });
+
+  it("times a fractional frame between the frames either side, and nothing outside them", () => {
+    expect(timeOfFrame(times, 1.5)).toBeCloseTo(1.15, 9);
+    expect(timeOfFrame(times, 3)).toBe(1.3);
+    expect(timeOfFrame(times, 0)).toBe(1);
+    expect(timeOfFrame(times, -0.1)).toBeNull();
+    expect(timeOfFrame(times, 3.5)).toBeNull();
+    expect(timeOfFrame(times, NaN)).toBeNull();
+  });
+});
+
+const metric = (value: number | null, state: Metric["state"] = "measured"): Metric => ({ value, state: value === null ? "missing" : state });
+
+/** A sighting at frame `i` (t = i / 10 s): rolling, `v` feet down, at lane u `u`. */
+const sight = (i: number, v: number, u = 20, airborne = false): BallSighting => ({
+  frame: i,
+  t: i / 10,
+  cx: 100 + i,
+  cy: 300 - 4 * v,
+  r: 10,
+  contact: { x: 100 + i, y: 310 - 4 * v },
+  u,
+  v,
+  weight: 1,
+  airborne
+});
+
+/** A straight shot down board 20 (lane u 21), seen from 4 to 44 ft at 20 ft/s on frames 6 to 26, a tenth of a second apart: the ball at v = 20 t - 8 after the foul line at 0.4 s. */
+function result(over: Partial<TrackResult> = {}): TrackResult {
+  const sightings = [sight(3, -2, 21, true), ...Array.from({ length: 21 }, (_, k) => sight(6 + k, 20 * ((6 + k) / 10) - 8, 21))];
+  return {
+    ok: true,
+    hand: "right",
+    sightings,
+    path: { kind: "hook", u0: 21, a: 0, s: 60, L: 2, k: 0 },
+    from: 4,
+    to: 44,
+    rms: 0.1,
+    metrics: {
+      laydown: metric(20),
+      touchdown: metric(20),
+      touchdownFeet: metric(4),
+      arrows: metric(20),
+      breakpoint: metric(18, "estimated"),
+      breakpointFeet: metric(42),
+      pins: metric(17.5),
+      entryAngle: metric(null),
+      launchAngle: metric(null),
+      speed: metric(13.6),
+      speedAtPins: metric(13.6),
+      launchSpeed: metric(13.7),
+      entrySpeed: metric(13.5, "estimated")
+    },
+    motion: { v0: -8, w: 20, d: 0 },
+    touchdownFrame: 6,
+    pinFrame: null,
+    ...over
+  };
+}
+
+const TIMES = Array.from({ length: 30 }, (_, i) => i / 10);
+const out = (r: TrackResult = result(), debug: Partial<TraceDebug> = {}): TraceOutput => ({ result: r, debug: { first: 0, geometry: [], ...debug } as TraceDebug });
+
+describe("ballTrack", () => {
+  it("runs from the laydown on the foul line through each rolling sighting, ascending in time and feet", () => {
+    const track = ballTrack(out(), TIMES);
+    // The laydown timed by the fitted motion: 0 ft at 0.4 s.
+    expect(track[0]).toEqual({ t: 0.4, u: laneU(20, "right"), v: 0 });
+    // The airborne sighting is not on it; every rolling one is.
+    expect(track.slice(1).map((p) => p.t)).toEqual(Array.from({ length: 21 }, (_, k) => (6 + k) / 10));
+    for (let i = 1; i < track.length; i++) {
+      expect(track[i].t).toBeGreaterThan(track[i - 1].t);
+      expect(track[i].v).toBeGreaterThan(track[i - 1].v);
+    }
+    // Across, the fitted path's u.
+    expect(track[5].u).toBe(21);
+  });
+
+  it("times the laydown by the ball followed back to the foul line, where it was", () => {
+    const track = ballTrack(out(result(), { release: { at: 4.5, track: [], reached: true, point: { x: 0, y: 0 }, u: 21 } }), TIMES);
+    expect(track[0].t).toBeCloseTo(0.45, 9);
+  });
+
+  it("goes no further than the path is drawn, and on to the pins only where the ball was followed there", () => {
+    const short = ballTrack(out(result({ drawTo: 40 })), TIMES);
+    expect(short[short.length - 1].v).toBeLessThanOrEqual(40);
+    const followed = ballTrack(out(result(), { pinsRead: { frame: 29, u: laneU(17.5, "right"), frames: [27, 28, 29] } }), TIMES);
+    const end = followed[followed.length - 1];
+    expect(end).toEqual({ t: TIMES[29], v: PIN_V, u: laneU(17.5, "right") });
+    // A follow whose board is not the reading's is not the pins'.
+    const other = ballTrack(out(result(), { pinsRead: { frame: 29, u: 5, frames: [29] } }), TIMES);
+    expect(other[other.length - 1].v).toBe(44);
+  });
+
+  it("drops a sighting that goes back up the lane, and starts at the first sighting without a laydown", () => {
+    const r = result({ metrics: { ...result().metrics, laydown: metric(null) } });
+    r.sightings.splice(5, 0, { ...sight(8, 3, 21), t: 0.85 });
+    const track = ballTrack(out(r), TIMES);
+    expect(track[0].v).toBe(4);
+    expect(track.some((p) => p.t === 0.85)).toBe(false);
+  });
+
+  it("has nothing for a failed trace or a single point", () => {
+    expect(ballTrack({ result: { ok: false, failure: "too-short", detail: "" }, debug: {} as TraceDebug }, TIMES)).toEqual([]);
+    expect(ballTrack(out(result({ sightings: [sight(6, 4)], metrics: { ...result().metrics, laydown: metric(null) } })), TIMES)).toEqual([]);
+  });
+});
+
+const TRACK: TrackPoint[] = [
+  { t: 1, u: 20, v: 0 },
+  { t: 2, u: 10, v: 20 },
+  { t: 3, u: 12, v: 60 }
+];
+
+describe("the ball along its run", () => {
+  it("is nowhere before the run, between its points along it, and at its end after", () => {
+    expect(headAt(TRACK, 0.9)).toBeNull();
+    expect(headAt(TRACK, 1.5)).toEqual({ t: 1.5, u: 15, v: 10 });
+    expect(headAt(TRACK, 2.5)).toEqual({ t: 2.5, u: 11, v: 40 });
+    expect(headAt(TRACK, 9)).toEqual(TRACK[2]);
+    expect(headAt([], 1)).toBeNull();
+  });
+
+  it("reaches a distance at the time its run says, its first point's short of it and its last's past it", () => {
+    expect(timeAtV(TRACK, 15)).toBeCloseTo(1.75, 9);
+    expect(timeAtV(TRACK, 40)).toBeCloseTo(2.5, 9);
+    expect(timeAtV(TRACK, -3)).toBe(1);
+    expect(timeAtV(TRACK, 70)).toBe(3);
+    expect(timeAtV([], 1)).toBeNull();
+    expect(uOnTrack(TRACK, 10)).toBe(15);
+    expect(uOnTrack(TRACK, -1)).toBe(20);
+    expect(uOnTrack(TRACK, 99)).toBe(12);
+    expect(uOnTrack([], 1)).toBeNaN();
+  });
+
+  it("leaves a trail that grows with the ball, a point a foot and the ball's place at its head", () => {
+    expect(trailAt(TRACK, 0.5)).toEqual([]);
+    expect(trailAt(TRACK, 1)).toEqual([{ u: 20, v: 0 }]);
+    const half = trailAt(TRACK, 1.25);
+    expect(half.map((p) => p.v)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(half[half.length - 1].u).toBeCloseTo(17.5, 9);
+    expect(trailAt(TRACK, 5)).toHaveLength(61);
+    // Its own across where given.
+    expect(trailAt(TRACK, 1.1, () => 0)[1]).toEqual({ u: 0, v: 1 });
+  });
+});
+
+describe("replayMarks", () => {
+  it("marks each reading's spot when the ball reaches it, the speeds as it leaves their stretch, in order", () => {
+    const r = result();
+    const track = ballTrack(out(r, { pinsRead: { frame: 29, u: laneU(17.5, "right"), frames: [29] } }), TIMES);
+    const marks = replayMarks(r, track);
+    const at = Object.fromEntries(marks.map((m) => [m.key, m]));
+    expect(at.laydown.t).toBeCloseTo(0.4, 9);
+    expect(at.laydown.v).toBe(0);
+    expect(at.touchdown.v).toBe(4);
+    // 15 ft: 1.15 s on the ball's run.
+    expect(at.arrows.t).toBeCloseTo(1.15, 9);
+    expect(at.arrows.u).toBe(laneU(20, "right"));
+    expect(at.breakpoint).toMatchObject({ v: 42, feet: 42, estimated: true, value: 18 });
+    expect(at.pins).toMatchObject({ v: PIN_V, t: TIMES[29], estimated: false });
+    // The launch speed's stretch ends with the last sighting inside 15 ft (frame 11, 14 ft).
+    expect(at.launchSpeed.t).toBeCloseTo(1.1, 9);
+    expect(at.entrySpeed.estimated).toBe(true);
+    expect(marks.map((m) => m.t)).toEqual([...marks.map((m) => m.t)].sort((a, b) => a - b));
+  });
+
+  it("puts a spot past the ball's run at its end, and leaves out a reading with no value", () => {
+    const r = result({ metrics: { ...result().metrics, arrows: metric(null), entrySpeed: metric(null) } });
+    const track = ballTrack(out(r), TIMES);
+    const marks = replayMarks(r, track);
+    expect(marks.find((m) => m.key === "arrows")).toBeUndefined();
+    expect(marks.find((m) => m.key === "entrySpeed")).toBeUndefined();
+    expect(marks.find((m) => m.key === "pins")!.t).toBe(track[track.length - 1].t);
+    expect(replayMarks(r, [])).toEqual([]);
+  });
+
+  it("shows a mark from the moment the ball reaches it", () => {
+    const m = replayMarks(result(), ballTrack(out(), TIMES))[0];
+    expect(markShown(m, m.t - 0.01)).toBe(false);
+    expect(markShown(m, m.t)).toBe(true);
+    expect(markShown(m, m.t + 1)).toBe(true);
+  });
+});
+
+describe("discAt", () => {
+  const times = [0, 0.1, 0.2, 0.3, 0.4, 0.5];
+  const discs = [null, { cx: 10, cy: 50, r: 6 }, { cx: 20, cy: 40, r: 5 }, null, { cx: 40, cy: 20, r: 4 }, null];
+  it("is the frame's own ring, or between two neighbouring frames' as the video plays between them", () => {
+    expect(discAt({ times, discs }, 0.1)).toEqual(discs[1]);
+    const mid = discAt({ times, discs }, 0.15)!;
+    expect(mid.cx).toBeCloseTo(15, 9);
+    expect(mid.r).toBeCloseTo(5.5, 9);
+  });
+
+  it("is nothing on a frame the ball was not seen on, nor far from any frame", () => {
+    expect(discAt({ times, discs }, 0)).toBeNull();
+    expect(discAt({ times, discs }, 0.3)).toBeNull();
+    // Half way to a frame with no ball: the nearest one's only when close to it.
+    expect(discAt({ times, discs }, 0.22)).toEqual(discs[2]);
+    expect(discAt({ times, discs }, 0.27)).toBeNull();
+    expect(discAt({ times, discs }, 5)).toBeNull();
+    expect(discAt({ times: [], discs: [] }, 0)).toBeNull();
+  });
+});
+
+describe("laneAt", () => {
+  const A: Mat3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+  const B: Mat3 = [2, 0, 0, 0, 2, 0, 0, 0, 1];
+  it("is the nearest frame's mapping, the nearest that has one, else the calibration frame's", () => {
+    const times = [0, 0.1, 0.2, 0.3];
+    expect(laneAt({ times, lanes: [A, null, null, B] }, 0.04, null)).toBe(A);
+    expect(laneAt({ times, lanes: [A, null, null, B] }, 0.29, null)).toBe(B);
+    expect(laneAt({ times, lanes: [null, null, null, B] }, 0.1, null)).toBe(B);
+    expect(laneAt({ times, lanes: [null, null, null, null] }, 0.1, A)).toBe(A);
+    expect(laneAt({ times: [], lanes: [] }, 0.1, B)).toBe(B);
+  });
+});
+
+describe("replayView", () => {
+  // Boards 10 px apart from x = 100, a foot 8 px up from y = 600: the lane 400 px wide and 504 tall.
+  const H: Mat3 = [10, 0, 100, 0, -8, 600, 0, 0, 1];
+  const pic: ReplayPicture = { width: 1000, height: 800, videoWidth: 1000, videoHeight: 800, rows: { y: 0, h: 800 } };
+  it("holds the lane from behind the foul line to past the deck with a margin, at least three quarters as wide as tall", () => {
+    const v = replayView({ lanes: [H], picture: pic }, null);
+    expect(v.y).toBeLessThan(600 - 63 * 8);
+    expect(v.y + v.h).toBeGreaterThan(600 + 8);
+    expect(v.x).toBeLessThanOrEqual(100 - 30 + 0.5);
+    expect(v.x + v.w).toBeGreaterThanOrEqual(100 + 430);
+    expect(v.w).toBeGreaterThanOrEqual(0.75 * v.h - 1);
+  });
+
+  it("takes in every frame's lane, so a camera that moves keeps it in view, and is the whole video with none", () => {
+    const moved: Mat3 = [10, 0, 300, 0, -8, 600, 0, 0, 1];
+    const both = replayView({ lanes: [H, moved], picture: pic }, null);
+    expect(both.x + both.w).toBeGreaterThanOrEqual(300 + 430);
+    expect(replayView({ lanes: [null], picture: pic }, null)).toEqual({ x: 0, y: 0, w: 1000, h: 800 });
+    expect(replayView({ lanes: [], picture: pic }, H).h).toBeGreaterThan(500);
+  });
+});
+
+describe("replayOf", () => {
+  it("keeps each frame's lane and ball, the run and its marks, and plays from before the laydown to after the pins", () => {
+    const I: Mat3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+    const r = result();
+    const debug: Partial<TraceDebug> = {
+      first: 2,
+      geometry: [{ H: I, ok: true }, { H: I, ok: false }] as TraceDebug["geometry"],
+      release: { at: 4, track: [{ frame: 4, cx: 1, cy: 2, r: 9, contrast: 30 }, { frame: 6, cx: 0, cy: 0, r: 9, contrast: 30 }], reached: true, point: { x: 0, y: 0 }, u: 21 },
+      toPins: [{ frame: 28, cx: 5, cy: 6, r: 3, contrast: 20 }]
+    };
+    const replay = replayOf(out(r, debug), TIMES, WHOLE)!;
+    expect(replay.lanes[2]).toBe(I);
+    expect(replay.lanes[3]).toBeNull();
+    expect(replay.lanes[0]).toBeNull();
+    expect(replay.discs[4]).toEqual({ cx: 1, cy: 2, r: 9 });
+    // A sighting's ring over the ball followed back on the same frame.
+    expect(replay.discs[6]).toEqual({ cx: 106, cy: 300 - 4 * 4, r: 10 });
+    expect(replay.discs[28]).toEqual({ cx: 5, cy: 6, r: 3 });
+    expect(replay.start).toBeCloseTo(Math.max(0, 0.4 - LEAD_S), 9);
+    expect(replay.end).toBeCloseTo(Math.min(TIMES[29], replay.track[replay.track.length - 1].t + TAIL_S), 9);
+    expect(replay.marks.length).toBeGreaterThan(0);
+  });
+
+  it("is nothing for a failed trace, no frames, or no run", () => {
+    expect(replayOf({ result: { ok: false, failure: "too-short", detail: "" }, debug: {} as TraceDebug }, TIMES, WHOLE)).toBeNull();
+    expect(replayOf(out(), [], WHOLE)).toBeNull();
+    expect(replayOf(out(result({ sightings: [], metrics: { ...result().metrics, laydown: metric(null) } })), TIMES, WHOLE)).toBeNull();
+  });
+});
+
+describe("labels", () => {
+  it("lean away from the ball's way across the picture, and the breakpoint's out to its gutter", () => {
+    expect(labelSide("arrows", 25, 12)).toBe("left");
+    expect(labelSide("arrows", 25, -12)).toBe("right");
+    expect(labelSide("breakpoint", 35, 12)).toBe("right");
+    expect(labelSide("breakpoint", 5, -12)).toBe("left");
+  });
+
+  it("stand out from their spot, inside the box, the other side where one would run out of it", () => {
+    const box = { w: 300, h: 400 };
+    const [right, left, flipped] = placeLabels(
+      [
+        { at: { x: 100, y: 350 }, side: "right", width: 80 },
+        { at: { x: 200, y: 250 }, side: "left", width: 80 },
+        { at: { x: 260, y: 150 }, side: "right", width: 80 }
+      ],
+      box,
+      20
+    );
+    expect(right).toEqual({ x: 100 + LABEL_GAP, y: 350, side: "right" });
+    expect(left).toEqual({ x: 200 - LABEL_GAP, y: 250, side: "left" });
+    expect(flipped).toEqual({ x: 260 - LABEL_GAP, y: 150, side: "left" });
+    // Too wide for either side: kept inside on its own.
+    const [wide] = placeLabels([{ at: { x: 150, y: 200 }, side: "right", width: 280 }], box, 20);
+    expect(wide.x).toBe(300 - 6 - 280);
+  });
+
+  it("stack upward on a side so that two never cover each other, and stay inside at the top", () => {
+    const placed = placeLabels(
+      [
+        { at: { x: 200, y: 300 }, side: "left", width: 50 },
+        { at: { x: 200, y: 295 }, side: "left", width: 50 },
+        { at: { x: 200, y: 5 }, side: "left", width: 50 }
+      ],
+      { w: 400, h: 400 },
+      20
+    );
+    expect(placed[0].y).toBe(300);
+    expect(placed[1].y).toBe(280);
+    expect(placed[2].y).toBe(16);
+  });
+});
+
+describe("the replay of a traced synthetic shot", () => {
+  const spec = standardShot({ hand: "right", body: true, fps: 30 });
+  const src = syntheticSource(spec);
+  const calib = src.count - 2;
+  const traced = trace({ source: src, calibFrame: calib, marks: roughMarks(spec, calib), hand: "right" });
+  const times = Array.from({ length: src.count }, (_, i) => src.frame(i).t);
+  const first = src.frame(0);
+  const replay = replayOf(traced, times, { width: first.width, height: first.height, videoWidth: first.width, videoHeight: first.height, rows: { y: 0, h: first.height } })!;
+
+  it("has the ball where the tracer saw it and on its run where it really was", () => {
+    const r = traced.result as TrackResult;
+    for (const s of r.sightings.filter((x) => !x.airborne)) {
+      expect(discAt(replay, s.t)).toEqual({ cx: s.cx, cy: s.cy, r: s.r });
+      const head = headAt(replay.track, s.t)!;
+      expect(Math.abs(head.v - s.v)).toBeLessThan(0.01);
+    }
+    // The arrows marker comes up within a frame or two of the ball really crossing 15 ft.
+    const arrows = replay.marks.find((m) => m.key === "arrows")!;
+    expect(Math.abs(arrows.t - timeAt(spec, 15))).toBeLessThan(2 / 30);
+    expect(replay.marks.map((m) => m.key).sort()).toEqual(["arrows", "breakpoint", "entrySpeed", "launchSpeed", "laydown", "pins", "touchdown"]);
+    // Every frame traced has its lane.
+    expect(replay.lanes.filter(Boolean).length).toBeGreaterThan(0.8 * src.count);
+  });
+}, 60_000);

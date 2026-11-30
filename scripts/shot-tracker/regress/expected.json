@@ -428,8 +428,12 @@
           "state": "measured"
         },
         "pins": {
-          "value": 14.6728,
-          "state": "measured"
+          "value": 16.2575,
+          "state": "measured",
+          "known": {
+            "value": 16.2,
+            "note": "Owner confirmed about 16.2 on 2026-11-30 (\"Definitely not 14\"), the ball on frame 187, the last before a pin moves; this replaces their earlier 14.7. We read 16.26 (14.4 off the line the ball was on, before the ball was followed onto the pin deck by its rim)."
+          }
         },
         "launchSpeed": {
           "value": 16.1669,
