@@ -104,7 +104,7 @@ export interface TraceDebug {
   release?: OverFoulLine | null;
   /** The ball followed by its darkness from its last sighting to the last frame before it touches a pin. */
   toPins?: ReleaseFrame[];
-  /** Where the board at the pins was read from the follow: the frame it is read on, lane u, and the frames the line through the boards used. */
+  /** Where the board at the pins was read from the follow: the frame it is read on, lane u, and the frames it was read from (that frame alone when the ball was followed onto it, else those the line ran through). */
   pinsRead?: { frame: number; u: number; frames: number[] };
   /** The ball followed by its darkness over the near lane, when the empty lane did not show it (`followNear`). */
   nearFollow?: Candidate[];
@@ -993,14 +993,13 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
     const track = debug.toPins.filter((d) => d.frame <= lastBefore);
     const reach = track.length ? track[track.length - 1].frame : lastSeen.frame;
     if (reach >= lastBefore - 2) {
-      // A straight line through the last four frames' boards, read on the last
-      // frame before the ball touches a pin: a hooking ball still turns, and
-      // one frame's column is noisy among the pins.
+      // The ball's own board on the last frame before it touches a pin when it
+      // is followed onto that frame; a line through its last four frames only
+      // when it is lost a frame or two short (`boardAtFrame`).
       const near = [{ frame: lastSeen.frame, cx: lastSeen.cx }, ...track].slice(-4);
-      const xs = near.map((d) => d.frame);
-      const ys = near.map((d) => uAtColumn(geometry[d.frame - first].H, d.cx, PIN_V));
-      pinsU = lineAt(xs, ys, lastBefore);
-      debug.pinsRead = { frame: lastBefore, u: pinsU, frames: xs };
+      const read = boardAtFrame(near.map((d) => ({ frame: d.frame, u: uAtColumn(geometry[d.frame - first].H, d.cx, PIN_V) })), lastBefore);
+      pinsU = read.u;
+      debug.pinsRead = { frame: lastBefore, u: pinsU, frames: read.frames };
     }
   } else if (pinFrame !== null && lastSeen.v > 50 && lastBefore - lastSeen.frame >= 0 && lastBefore - lastSeen.frame < 2) {
     // Seen up to that frame: where the ball stands on the lane, a straight
@@ -1009,6 +1008,11 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
     // where the frame shows it, square in front of the head pin). Their own
     // points under the ball, not their columns: from a camera to the side a
     // column runs across the boards.
+    //
+    // A sighting here is the detector's change against the empty lane, not
+    // the ball placed by its face and rim: among the pins it is pulled about
+    // (shot-06: 2.1 boards from frame 81 to 82, where the ball moves 0.4 a
+    // frame), so the line stays, unlike the followed ball's (`boardAtFrame`).
     const near = seen.filter((x) => x.v > 50 && x.frame >= lastBefore - 3);
     const xs = near.map((d) => d.frame);
     const ys = near.map((d) => d.u);
@@ -1215,6 +1219,22 @@ function releaseBody(state: TailState, source: FrameSource, release: OverFoulLin
   const f = steady(source.frame(i), S, debug.roi);
   const bodyU = bodyAtRelease(f, debug.background as Background, debug.roi, H0, release.u);
   return bodyU === null ? null : { ballU: release.u, bodyU };
+}
+
+/**
+ * The board at the pins from the ball's places on its last frames (`frame`,
+ * lane `u`), read on `frame`, the last frame before it touches a pin: where
+ * the ball is on that frame when it is placed on it (2026-11-30, the owner,
+ * IMG_2986 on frame 187: "16.2 is more correct. Definitely not 14."), and a
+ * straight line through its last places, run on to `frame`, only when it is
+ * not (lost a frame or two short of it). A line through frames the ball is
+ * seen on pulls the reading back toward where it was before: a hooking ball
+ * still turns in its last frames. Pure.
+ */
+export function boardAtFrame(places: { frame: number; u: number }[], frame: number): { u: number; frames: number[] } {
+  const on = places.filter((p) => p.frame === frame);
+  if (on.length) return { u: on.reduce((a, p) => a + p.u, 0) / on.length, frames: [frame] };
+  return { u: lineAt(places.map((p) => p.frame), places.map((p) => p.u), frame), frames: places.map((p) => p.frame) };
 }
 
 /** The least squares straight line through (xs, ys) at x; one point's own y, or flat when the xs are all one. */

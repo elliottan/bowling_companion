@@ -54,8 +54,9 @@ function footDownU(H: Mat3, d: { cx: number; cy: number }): number {
 /**
  * The board at the pins as `pipeline.ts` read it by following the ball past
  * its last sighting (`debug.pinsRead`: the frame it is read on, the last
- * before the ball touches a pin, and the frames the line through the boards
- * used), or null when the reading came from the fitted sightings instead.
+ * before the ball touches a pin, and the frames it was read from: that frame
+ * alone when the ball was followed onto it, else those a line ran through),
+ * or null when the reading came from the fitted sightings instead.
  */
 export function followedPins(run: Ok, hand: Handedness): { u: number; frame: number; frames: number[] } | null {
   const read = run.debug.pinsRead;

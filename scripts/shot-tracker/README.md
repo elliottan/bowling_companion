@@ -154,6 +154,56 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## The pins read where the ball is (2026-11-30, not released)
+
+**The owner** looked at IMG_2986's frame 187, the last before a pin moves:
+"16.2 is more correct. Definitely not 14." (their 14.7 withdrawn). The app
+read 14.4.
+
+**Why 14.4.** From the app's start frame (202) the detector's sightings end
+at frame 182 (59.5 ft) and the ball is followed on by its face
+(`followFace`). On frame 184 it rolls onto the pin deck and its upper half
+lights up: the first face and the last frame's both correlate 0.36 there, the
+follow stopped at 183, three frames short of 187, and no follow read was
+taken. The board at the pins then came from `boardAtPins`, a straight line
+against time through the sightings from 54 ft on, run on to the contact: 14.4,
+behind a ball still hooking. From the other start frames the sightings reach
+184, the face taken there matches on to 189, and the follow read 16.0 to 16.4.
+
+**The change.**
+
+- `followFace`: where neither face matches, the ball is placed by its rim
+  alone (`arcFit` all round, its size and row from the prediction, across
+  the column the face is searched in) and kept only as a later face is kept:
+  `REFACE_RIM` of its rim round it and on its own run across the picture
+  (`onTheRun`). It is followed on by the face it shows there. On IMG_2986
+  from 202: 184 placed by a rim of 0.58, its new face matches 185 to 189 at
+  0.88 to 0.94.
+- The read (`boardAtFrame`): when the ball is followed onto the last frame
+  before a pin moves, the board is its own on that frame (its center's
+  column on the pin row); a line through its last frames, run on to that
+  frame, only when it is lost a frame or two short. On IMG_2986 the two
+  differ by under 0.1 board (from 193, 16.33 by the line, 16.27 on 187
+  itself), but a line through frames the ball has left is not where it
+  is. Where the ball
+  is a detector sighting on that frame, not followed, the line through the
+  sightings stays: among the pins the change is pulled about (shot-06: 2.1
+  boards from frame 81 to 82, where the ball moves 0.4 a frame; read on 82
+  alone it went from 19.0 to 19.6, against the owner's about 18).
+
+**Results** (every clip from its app start frame and its top 5, `r37` sweeps):
+IMG_2986 from 202 14.4 to 16.26 (owner about 16.2), its five start frames
+16.0 to 16.3 (14.4 to 16.4 before); 6602 from 84 17.0 to 17.1 (owner about
+17), from 35 17.6 to 17.1 (followed onto 118 now); IMG_2938 37.5 as it was
+(owner about 38). IMG_2986 under `+1`, `phone` and `g0.98` now 16.0 to 16.3
+from the frames that moved. IMG_5853 as a phone decodes it, from 32, 41 and
+95: 22.0 to 23.0 (174 placed by its rim; before, frame 173's board alone
+stood for 175; from 77 the follow reached 174 before too, 22.8). Nothing
+else past its margin. `regress.ts`: 0 outside (IMG_2986's pins updated to
+16.26, the owner's 16.2 beside it); `--gray phone` 15 outside, as before
+(IMG_2986's pins 16.0, within; IMG_5853's 23.0 for 22.0, outside either way
+against the plain read's 22.1e).
+
 ## The ball kept mid-lane, and followed into the pins (2026-11-29, not released)
 
 **Why the ball was lost from 8 ft to 30** (IMG_2986, every read, not only

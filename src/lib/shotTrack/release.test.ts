@@ -153,6 +153,39 @@ describe("following the ball forward", () => {
     expect(alone.length).toBeLessThan(11);
   });
 
+  /**
+   * The ball whose face changes all at once from frame `at` on (IMG_2986 on
+   * frame 184: onto the pin deck its upper half lights up), its rim as plain
+   * as before; `cover` lays an arm over it.
+   */
+  const litAt = (cx: number, cy: number, lit: boolean, cover?: { x0: number; x1: number }) => {
+    const f = makeFrame(400, 480, 0, 120);
+    for (let y = Math.floor(cy - 3 * R); y <= cy + 3 * R; y++) {
+      for (let x = Math.floor(cx - 3 * R); x <= cx + 3 * R; x++) {
+        const cov = Math.max(0, Math.min(1, R + 0.5 - Math.hypot(x - cx, y - cy)));
+        const face = lit ? (y < cy - 1 && Math.abs(x - cx + 2) < 4 ? 100 : 30) : 40 + 60 * Math.max(0, Math.min(1, 2.5 - Math.hypot(x - cx - 3, y - cy - 2)));
+        let v = cov * face + (1 - cov) * 160;
+        if (cover && x >= cover.x0 && x <= cover.x1) v = 90;
+        f.data[y * f.width + x] = v;
+      }
+    }
+    return f;
+  };
+
+  it("places the ball by its rim where neither face matches, on the ball's own run, and follows its new face on", () => {
+    const frames = Array.from({ length: 12 }, (_, k) => litAt(path(k).cx, 300, k >= 5));
+    const before = [-3, -2, -1].map((k) => ({ frame: k, cx: path(k).cx }));
+    const track = followForward((i) => frames[i] ?? null, 0, { cx: 200, cy: 300, r: R }, 11, 0.6, () => ({ cy: 300, r: R }), before);
+    expect(track.map((d) => d.frame)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    for (const d of track) expect(Math.abs(d.cx - path(d.frame).cx)).toBeLessThan(1);
+    // An arm over it where its face changes: no rim, no run on.
+    const arm = Array.from({ length: 12 }, (_, k) => litAt(path(k).cx, 300, k >= 5, k >= 5 ? { x0: 0, x1: 400 } : undefined));
+    expect(Math.max(...followForward((i) => arm[i] ?? null, 0, { cx: 200, cy: 300, r: R }, 11, 0.6, () => ({ cy: 300, r: R }), before).map((d) => d.frame))).toBe(4);
+    // Placed by its rim off the run (the change jumps it across the picture): lost there.
+    const jump = Array.from({ length: 12 }, (_, k) => litAt(path(k).cx + (k >= 5 ? 4 : 0), 300, k >= 5));
+    expect(Math.max(...followForward((i) => jump[i] ?? null, 0, { cx: 200, cy: 300, r: R }, 11, 0.6, () => ({ cy: 300, r: R }), before).map((d) => d.frame))).toBe(4);
+  });
+
   it("onTheRun holds a step to the run's own across the picture", () => {
     const run = [0, 1, 2, 3].map((k) => ({ frame: k, cx: 200 - 1.3 * k }));
     expect(onTheRun(run, 4, 200 - 1.3 * 4, R)).toBe(true);
