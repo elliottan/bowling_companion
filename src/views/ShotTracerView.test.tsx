@@ -284,6 +284,8 @@ describe("ShotTracerView", () => {
     FakeWorker.all = [];
     FakeWorker.mode = "ready";
     mainSearch.pushed.length = 0;
+    // jsdom plays no video: the replay's element is loaded and let go as a browser's would be, silently.
+    Object.defineProperty(HTMLMediaElement.prototype, "load", { configurable: true, value: () => {} });
     mainSearch.answer = SHOT;
     pooled.pools.length = 0;
     pooled.finds.length = 0;
@@ -532,6 +534,24 @@ describe("ShotTracerView", () => {
     // How it was read and how long each stage took, for runs on a phone.
     expect(screen.getByText(/^Read by \?\. Looking [\d.]+ s, reading [\d.]+ s, lane [\d.]+ s, tracing [\d.]+ s\.$/)).toBeTruthy();
     expect(screen.getByTestId("tracer-details").textContent).toMatch(/lane: found on 2 of 22, best frame 24[\s\S]*trace: 0 sightings, 0\.0 to 60\.0 ft/);
+  });
+
+  it("plays the shot back over the video chosen in place of the picture, and shows the picture where the video won't play", async () => {
+    await chooseVideo();
+    find()!.reply(found());
+    await waitFor(() => expect(trace()).toBeTruthy());
+    const frames = trace()!.frames;
+    // The ball rolling down the middle, seen on twenty frames from 4 ft.
+    const sightings = frames.slice(20, 40).map((f, k) => ({ frame: 20 + k, t: f.t, cx: 4, cy: 3, r: 1, contact: { x: 4, y: 4 }, u: 20, v: 4 + 2 * k, weight: 1, airborne: false }));
+    trace()!.reply(out({ ...TRACED, sightings, from: 4, to: 42, motion: { v0: 4 - 20 * frames[20].t, w: 20, d: 0 } }));
+    expect(await screen.findByTestId("shot-replay")).toBeTruthy();
+    expect(screen.queryByTestId("lane-lines")).toBeNull();
+    expect(screen.getByRole("slider", { name: "Where in the shot" })).toBeTruthy();
+    // The readings are listed under it as before.
+    expect(screen.getByText("Board 23.8")).toBeTruthy();
+    fireEvent.error(document.querySelector("video")!);
+    expect(screen.queryByTestId("shot-replay")).toBeNull();
+    expect(screen.getByTestId("lane-lines")).toBeTruthy();
   });
 
   /** A frame behind a reading: a 12 by 10 crop with the ball, the cross and the line drawn. */

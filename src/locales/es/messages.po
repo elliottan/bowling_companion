@@ -465,6 +465,11 @@ msgstr "{n, plural, one {# dejada} other {# dejadas}}"
 msgid "{n, plural, one {# note} other {# notes}}"
 msgstr "{n, plural, one {# nota} other {# notas}}"
 
+#. A playback speed of the shot replay, as in 0.5× for half speed
+#: src/components/ShotReplay.tsx
+msgid "{n}×"
+msgstr "{n}×"
+
 #: src/components/Stats.tsx
 #: src/views/GameTrendView.tsx
 msgid "{name} by game"
@@ -1002,6 +1007,11 @@ msgstr "Diagrama de las tablas de la aproximación para un jugador diestro, divi
 msgid "Arrows"
 msgstr "Flechas"
 
+#. A label on the shot replay at the aiming arrows, 15 feet down the lane: the board crossed there, as in Arrows 14.2
+#: src/components/ShotReplay.tsx
+msgid "Arrows {board}"
+msgstr "Flechas {board}"
+
 #: src/components/HomeProfile.tsx
 #: src/views/ArsenalView.tsx
 #: src/views/SearchView.tsx
@@ -1286,6 +1296,16 @@ msgstr "Quiebre {board}·{feet}ft"
 #: src/views/ShotTracerView.tsx
 msgid "Breakpoint"
 msgstr "Punto de quiebre"
+
+#. A label on the shot replay: the breakpoint's board, as in Breakpoint 7.5
+#: src/components/ShotReplay.tsx
+msgid "Breakpoint {board}"
+msgstr "Punto de quiebre {board}"
+
+#. A label on the shot replay: the breakpoint's board and its distance down the lane, as in Breakpoint 7.5 at 42 ft
+#: src/components/ShotReplay.tsx
+msgid "Breakpoint {board} at {feet} ft"
+msgstr "Punto de quiebre {board} a {feet} ft"
 
 #: src/views/ArsenalView.tsx
 msgid "Bring back {name}"
@@ -1943,6 +1963,11 @@ msgstr "Activar Actividad en vivo"
 #: src/views/ActiveSessionView.tsx
 msgid "Enter whole numbers for both lanes."
 msgstr "Ingresa números enteros para ambas pistas."
+
+#. On the shot replay: the ball's speed over the last feet before the pins, as in Entry 15.1 mph
+#: src/components/ShotReplay.tsx
+msgid "Entry {speed} mph"
+msgstr "Entrada {speed} mph"
 
 #. Bowling: the ball's speed over the last feet before it meets the pins, in miles an hour
 #: src/views/ShotTracerView.tsx
@@ -2808,6 +2833,11 @@ msgstr "Tardío y angular"
 msgid "Later"
 msgstr "Más tarde"
 
+#. On the shot replay: the ball's speed over the first 15 feet, as in Launch 17.4 mph
+#: src/components/ShotReplay.tsx
+msgid "Launch {speed} mph"
+msgstr "Salida {speed} mph"
+
 #. Bowling: the ball's speed over the first 15 feet past the foul line, in miles an hour
 #: src/views/ShotTracerView.tsx
 msgid "Launch speed"
@@ -2824,7 +2854,9 @@ msgstr "Velocidad de salida"
 msgid "Laydown"
 msgstr "Punto de soltada"
 
+#. A label on the shot replay at the foul line: the laydown board, as in Laydown 18.6
 #: src/components/LineInput.tsx
+#: src/components/ShotReplay.tsx
 #: src/components/SpareLineBulkSheet.tsx
 msgid "Laydown {board}"
 msgstr "Soltada {board}"
@@ -3702,6 +3734,10 @@ msgstr "Enlace a la hoja del patrón"
 msgid "Pattern sheet saved"
 msgstr "Hoja del patrón guardada"
 
+#: src/components/ShotReplay.tsx
+msgid "Pause"
+msgstr "Pausa"
+
 #: src/views/ProOfferView.tsx
 msgid "Pay once and it is yours, with every Pro feature added later included. No subscription, no account."
 msgstr "Paga una vez y es tuyo, con todas las funciones Pro que se agreguen después. Sin suscripción ni cuenta."
@@ -3776,6 +3812,11 @@ msgstr "Pin a PAP"
 msgid "Pins"
 msgstr "Pinos"
 
+#. A label on the shot replay at the head pin: the board the ball meets the pins on, as in Pins 17.5
+#: src/components/ShotReplay.tsx
+msgid "Pins {board}"
+msgstr "Pinos {board}"
+
 #: src/components/SpareFilterBar.tsx
 msgid "Pins {pins}"
 msgstr "Pinos {pins}"
@@ -3788,6 +3829,14 @@ msgstr "Pinos en pie: {pins}"
 #: src/components/statsMetrics.ts
 msgid "Pins the first ball knocks down, on average."
 msgstr "Pinos que tumba la primera bola, en promedio."
+
+#: src/components/ShotReplay.tsx
+msgid "Play"
+msgstr "Reproducir"
+
+#: src/components/ShotReplay.tsx
+msgid "Play again"
+msgstr "Volver a reproducir"
 
 #: src/components/PatternFilterSheet.tsx
 msgid "Play style"
@@ -4025,6 +4074,14 @@ msgstr "Reemplazar todo"
 #: src/components/ReplaceConfirmDialog.tsx
 msgid "Replacing"
 msgstr "Reemplazando"
+
+#: src/components/ShotReplay.tsx
+msgid "Replay of the shot, from the laydown to the pins"
+msgstr "Repetición del tiro, desde la soltada hasta los pinos"
+
+#: src/components/ShotReplay.tsx
+msgid "Replay speed"
+msgstr "Velocidad de la repetición"
 
 #: src/components/CatalogRequest.tsx
 #: src/views/CatalogView.tsx
@@ -5170,6 +5227,11 @@ msgstr "Vista superior"
 msgid "Touchdown"
 msgstr "Punto de contacto"
 
+#. A label on the shot replay: the board where the ball first touches the lane, as in Touchdown 18
+#: src/components/ShotReplay.tsx
+msgid "Touchdown {board}"
+msgstr "Contacto {board}"
+
 #: src/views/ShotTracerView.tsx
 msgid "Tracing the shot…"
 msgstr "Trazando el tiro…"
@@ -5494,6 +5556,10 @@ msgstr "Lo que vio el trazador: el primer vistazo a un cuarto, a la mitad y a tr
 #: src/components/BallEstimates.tsx
 msgid "What you'd average with each ball here"
 msgstr "Tu promedio estimado con cada bola aquí"
+
+#: src/components/ShotReplay.tsx
+msgid "Where in the shot"
+msgstr "Momento del tiro"
 
 #: src/components/HomeProfile.tsx
 msgid "Where you shoot each spare"

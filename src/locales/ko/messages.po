@@ -465,6 +465,11 @@ msgstr "{n, plural, other {남은 핀 #가지}}"
 msgid "{n, plural, one {# note} other {# notes}}"
 msgstr "{n, plural, other {메모 #개}}"
 
+#. A playback speed of the shot replay, as in 0.5× for half speed
+#: src/components/ShotReplay.tsx
+msgid "{n}×"
+msgstr "{n}×"
+
 #: src/components/Stats.tsx
 #: src/views/GameTrendView.tsx
 msgid "{name} by game"
@@ -1002,6 +1007,11 @@ msgstr "오른손 볼러용 어프로치 보드 도식, 바깥쪽·중앙·안�
 msgid "Arrows"
 msgstr "스팟"
 
+#. A label on the shot replay at the aiming arrows, 15 feet down the lane: the board crossed there, as in Arrows 14.2
+#: src/components/ShotReplay.tsx
+msgid "Arrows {board}"
+msgstr "스팟 {board}"
+
 #: src/components/HomeProfile.tsx
 #: src/views/ArsenalView.tsx
 #: src/views/SearchView.tsx
@@ -1286,6 +1296,16 @@ msgstr "브레이크 {board}·{feet}ft"
 #: src/views/ShotTracerView.tsx
 msgid "Breakpoint"
 msgstr "브레이크 포인트"
+
+#. A label on the shot replay: the breakpoint's board, as in Breakpoint 7.5
+#: src/components/ShotReplay.tsx
+msgid "Breakpoint {board}"
+msgstr "브레이크 포인트 {board}"
+
+#. A label on the shot replay: the breakpoint's board and its distance down the lane, as in Breakpoint 7.5 at 42 ft
+#: src/components/ShotReplay.tsx
+msgid "Breakpoint {board} at {feet} ft"
+msgstr "브레이크 포인트 {feet} ft에서 {board}"
 
 #: src/views/ArsenalView.tsx
 msgid "Bring back {name}"
@@ -1943,6 +1963,11 @@ msgstr "실시간 현황 켜기"
 #: src/views/ActiveSessionView.tsx
 msgid "Enter whole numbers for both lanes."
 msgstr "두 레인 모두 정수로 입력하세요."
+
+#. On the shot replay: the ball's speed over the last feet before the pins, as in Entry 15.1 mph
+#: src/components/ShotReplay.tsx
+msgid "Entry {speed} mph"
+msgstr "진입 {speed} mph"
 
 #. Bowling: the ball's speed over the last feet before it meets the pins, in miles an hour
 #: src/views/ShotTracerView.tsx
@@ -2808,6 +2833,11 @@ msgstr "늦고 각진 롤"
 msgid "Later"
 msgstr "나중에"
 
+#. On the shot replay: the ball's speed over the first 15 feet, as in Launch 17.4 mph
+#: src/components/ShotReplay.tsx
+msgid "Launch {speed} mph"
+msgstr "초기 {speed} mph"
+
 #. Bowling: the ball's speed over the first 15 feet past the foul line, in miles an hour
 #: src/views/ShotTracerView.tsx
 msgid "Launch speed"
@@ -2824,7 +2854,9 @@ msgstr "초기 속도"
 msgid "Laydown"
 msgstr "릴리스 지점"
 
+#. A label on the shot replay at the foul line: the laydown board, as in Laydown 18.6
 #: src/components/LineInput.tsx
+#: src/components/ShotReplay.tsx
 #: src/components/SpareLineBulkSheet.tsx
 msgid "Laydown {board}"
 msgstr "릴리스 지점 {board}"
@@ -3702,6 +3734,10 @@ msgstr "패턴 시트 링크"
 msgid "Pattern sheet saved"
 msgstr "패턴 시트를 저장했어요"
 
+#: src/components/ShotReplay.tsx
+msgid "Pause"
+msgstr "일시정지"
+
 #: src/views/ProOfferView.tsx
 msgid "Pay once and it is yours, with every Pro feature added later included. No subscription, no account."
 msgstr "한 번만 결제하면 평생 내 것이고, 이후 추가되는 모든 Pro 기능도 포함돼요. 구독도, 계정도 필요 없어요."
@@ -3776,6 +3812,11 @@ msgstr "핀에서 PAP까지"
 msgid "Pins"
 msgstr "핀"
 
+#. A label on the shot replay at the head pin: the board the ball meets the pins on, as in Pins 17.5
+#: src/components/ShotReplay.tsx
+msgid "Pins {board}"
+msgstr "핀 {board}"
+
 #: src/components/SpareFilterBar.tsx
 msgid "Pins {pins}"
 msgstr "{pins}번 핀"
@@ -3788,6 +3829,14 @@ msgstr "서 있는 핀: {pins}"
 #: src/components/statsMetrics.ts
 msgid "Pins the first ball knocks down, on average."
 msgstr "첫 투구로 쓰러뜨리는 핀의 평균 개수예요."
+
+#: src/components/ShotReplay.tsx
+msgid "Play"
+msgstr "재생"
+
+#: src/components/ShotReplay.tsx
+msgid "Play again"
+msgstr "다시 재생"
 
 #: src/components/PatternFilterSheet.tsx
 msgid "Play style"
@@ -4025,6 +4074,14 @@ msgstr "모두 교체"
 #: src/components/ReplaceConfirmDialog.tsx
 msgid "Replacing"
 msgstr "교체하는 중"
+
+#: src/components/ShotReplay.tsx
+msgid "Replay of the shot, from the laydown to the pins"
+msgstr "샷 리플레이, 릴리스 지점부터 핀까지"
+
+#: src/components/ShotReplay.tsx
+msgid "Replay speed"
+msgstr "재생 속도"
 
 #: src/components/CatalogRequest.tsx
 #: src/views/CatalogView.tsx
@@ -5170,6 +5227,11 @@ msgstr "위에서 보기"
 msgid "Touchdown"
 msgstr "착지 지점"
 
+#. A label on the shot replay: the board where the ball first touches the lane, as in Touchdown 18
+#: src/components/ShotReplay.tsx
+msgid "Touchdown {board}"
+msgstr "착지 {board}"
+
 #: src/views/ShotTracerView.tsx
 msgid "Tracing the shot…"
 msgstr "투구 추적 중…"
@@ -5494,6 +5556,10 @@ msgstr "트레이서가 본 화면: 영상의 4분의 1, 절반, 4분의 3 지�
 #: src/components/BallEstimates.tsx
 msgid "What you'd average with each ball here"
 msgstr "여기서 볼마다 예상되는 에버리지"
+
+#: src/components/ShotReplay.tsx
+msgid "Where in the shot"
+msgstr "샷 안의 위치"
 
 #: src/components/HomeProfile.tsx
 msgid "Where you shoot each spare"
