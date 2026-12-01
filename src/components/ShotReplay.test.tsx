@@ -250,6 +250,8 @@ describe("ShotReplay, by the picture", () => {
   beforeEach(() => {
     showing = 0;
     tainted = false;
+    // Every print costs nothing on this clock, so `Pacer` never skips one: a loaded runner made a print look slow and the frame under test went unprinted.
+    vi.spyOn(performance, "now").mockReturnValue(0);
     // The pictures read back, 3 times the 48 by 64 print.
     for (const f of [0, 2]) colorOf(144, 192, f);
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(
