@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { framePrints } from "../lib/shotTrack/frameSync";
 import { SEEK_PAST_S, type Replay } from "../lib/shotTrack/replay";
 import type { Mat3 } from "../lib/shotTrack/types";
 import { ShotReplay } from "./ShotReplay";
@@ -24,7 +25,8 @@ const REPLAY: Replay = {
     { key: "pins", u: 18, v: 59.7, t: 2.5, value: 23, feet: null, estimated: false }
   ],
   start: 0.1,
-  end: 2.9
+  end: 2.9,
+  prints: null
 };
 
 /** The video element as the browser would run it: a clock the test moves, play and pause that say so, and its frames handed out on request. */
@@ -93,8 +95,8 @@ const present = (t: number) =>
   });
 const shown = (key: string) => screen.getByTestId(`replay-mark-${key}`).getAttribute("data-shown") === "true";
 
-function renderReplay(onUnplayable = vi.fn()) {
-  const view = render(<ShotReplay src={new Blob(["x"], { type: "video/mp4" })} replay={REPLAY} H0={H} onUnplayable={onUnplayable} />);
+function renderReplay(onUnplayable = vi.fn(), replay: Replay = REPLAY) {
+  const view = render(<ShotReplay src={new Blob(["x"], { type: "video/mp4" })} replay={replay} H0={H} onUnplayable={onUnplayable} />);
   fireEvent.loadedMetadata(video());
   return { ...view, onUnplayable };
 }
@@ -216,5 +218,73 @@ describe("ShotReplay", () => {
     const { onUnplayable } = renderReplay();
     fireEvent.error(video());
     expect(onUnplayable).toHaveBeenCalled();
+  });
+});
+
+describe("ShotReplay, by the picture", () => {
+  /** A scene the camera pans across, 12 of a 240 wide picture's pixels a frame, light at (x, y) of a picture `w` wide. */
+  const light = (x: number, y: number, w: number, frame: number) => {
+    const u = (x * 240) / w + 12 * frame;
+    const v = (y * 240) / w;
+    return 120 + 50 * Math.sin(u / 9) * Math.cos(v / 13) + 30 * Math.sin((u + 2 * v) / 23) + 25 * Math.cos((3 * u - v) / 31);
+  };
+  const grayOf = (w: number, h: number, frame: number) => Uint8ClampedArray.from({ length: w * h }, (_, i) => light((i % w) + 0.5, Math.floor(i / w) + 0.5, w, frame));
+  const pic = REPLAY.picture;
+  const PRINTED: Replay = { ...REPLAY, prints: framePrints(REPLAY.times.map((_, i) => grayOf(pic.width, pic.height, i)), pic.width, pic.height) };
+  /** The screen's picture of a frame, in color, made once: a read back that took long would be paced (`Pacer`). */
+  const made = new Map<string, Uint8ClampedArray>();
+  const colorOf = (w: number, h: number, frame: number) => {
+    const key = `${w} ${h} ${frame}`;
+    if (!made.has(key)) {
+      const g = grayOf(w, h, frame);
+      const data = new Uint8ClampedArray(4 * w * h);
+      for (let i = 0; i < g.length; i++) data.set([g[i], g[i] * 0.9, g[i] * 0.8, 255], 4 * i);
+      made.set(key, data);
+    }
+    return made.get(key)!;
+  };
+  /** The frame the screen shows, and whether its picture can be read back. */
+  let showing = 0;
+  let tainted = false;
+
+  beforeEach(() => {
+    showing = 0;
+    tainted = false;
+    // The pictures read back, 3 times the 48 by 64 print.
+    for (const f of [0, 2]) colorOf(144, 192, f);
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(
+      () =>
+        ({
+          imageSmoothingEnabled: true,
+          drawImage: () => {},
+          getImageData: (_x: number, _y: number, w: number, h: number) => {
+            if (tainted) throw new DOMException("tainted", "SecurityError");
+            return { data: colorOf(w, h, showing) };
+          }
+        }) as unknown as CanvasRenderingContext2D
+    );
+  });
+
+  const ballY = () => Number(screen.getByTestId("replay-ball").getAttribute("cy"));
+
+  it("draws the overlay of the frame on the screen, where the browser's time names the one before", () => {
+    renderReplay(vi.fn(), PRINTED);
+    // The clock says the frame at 0.5 (the ball at y 590); the picture is the frame at 1 (the ball at y 500).
+    showing = 2;
+    present(0.5);
+    expect(ballY()).toBeCloseTo(250.25, 6);
+    // And paused, after a seek.
+    act(() => {
+      video().currentTime = 0.5 + SEEK_PAST_S;
+    });
+    expect(ballY()).toBeCloseTo(250.25, 6);
+  });
+
+  it("goes by the time where the picture cannot be read back", () => {
+    tainted = true;
+    renderReplay(vi.fn(), PRINTED);
+    showing = 2;
+    present(0.5);
+    expect(ballY()).toBeCloseTo(295.25, 6);
   });
 });

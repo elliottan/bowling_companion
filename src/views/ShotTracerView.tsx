@@ -19,6 +19,7 @@ import { foundNote, laneCheckNote, Notes, timesNote } from "../lib/shotTrack/not
 import { Stalled, Watchdog, within } from "../lib/shotTrack/stall";
 import { glimpseIndices } from "../lib/shotTrack/lookFrame";
 import { bandRows, MARK_LINES, pathInPicture, type MarkLine } from "../lib/shotTrack/marking";
+import { framePrints } from "../lib/shotTrack/frameSync";
 import { replayOf, type Replay, type ReplayPicture } from "../lib/shotTrack/replay";
 import { FIRST_LANE_EVERY, gridFrames, LANE_EVERY, readStep } from "../lib/shotTrack/framePick";
 import { laneBands, readFrom, ShotSearch, type Band, type CoarseFrame, type ShotFound } from "../lib/shotTrack/shotStart";
@@ -494,6 +495,15 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
       if (attempt.current !== mine) return;
       setStep({ ...next, timing: took, details: details(), pictures: pictures(), numbering: { times, step: video.src } });
     };
+    // Each frame's picture in small, for the replay to tell by the picture which one the video shows; taken now, as the frames are about to move to the pool.
+    let prints: ReturnType<typeof framePrints> | null = null;
+    try {
+      const took = now();
+      prints = framePrints(video.gray, video.width, video.height);
+      notes.current.add("replay", `${video.gray.length} frame prints ${prints.w}x${prints.h} in ${Math.round(now() - took)} ms`);
+    } catch (e) {
+      console.info(`Shot tracer: no frame prints: ${e instanceof Error ? e.message : String(e)}`);
+    }
     let out: TraceOutput;
     const input = {
       calibFrame: frame,
@@ -538,7 +548,7 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
     notes.current.set("lane check", laneCheckNote(verdict, all));
     // The calibration frame's mapping as traced: the found lanes' blend there.
     // What the replay draws, kept from the trace's debug, which is let go.
-    const replay = replayOf(out, video.times, picture);
+    const replay = replayOf(out, video.times, picture, prints);
     void finish({ kind: "done", result: out.result, H: out.debug.H0 ?? null, verdict, shots: out.shots, replay, video: chosen.current ?? undefined });
   }
 

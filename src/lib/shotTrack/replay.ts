@@ -1,3 +1,4 @@
+import type { FramePrints } from "./frameSync";
 import { apply, normalize, solveHomography, solveLinear } from "./homography";
 import { LEFT_U, RIGHT_U, laneU } from "./laneModel";
 import { pathU, timeAtFeet } from "./pathFit";
@@ -19,7 +20,9 @@ import type { Mat3, Point, TrackResult } from "./types";
  * sample's time from the file's table, or a played frame's `mediaTime`) and
  * what a `<video>` element's `currentTime` and `requestVideoFrameCallback`'s
  * `mediaTime` count. So a frame's time is the video time it shows at, with no
- * offset.
+ * offset, where the browser keeps to it. Where it does not (an iPhone's,
+ * playing or paused), the picture on the screen says which frame it is
+ * (`frameSync.ts`).
  *
  * Pixels: the tracer reads a band of a portrait video's rows (`bandRows`)
  * scaled to at most `MAX_PIXELS` (`scaledSize`), with (0, 0) the centre of
@@ -125,6 +128,8 @@ export interface Replay {
   /** The video's stretch to play, seconds: the times of its first and last frames. */
   start: number;
   end: number;
+  /** A small print of each frame's picture, for telling which one the video is showing by the picture (`frameSync.ts`); null where none was made. */
+  prints: FramePrints | null;
 }
 
 /** Played this long before the laydown, seconds: the release and the ball's last bit of swing. */
@@ -498,7 +503,7 @@ export function replayView(replay: Pick<Replay, "lanes" | "picture">, H0: Mat3 |
  * readings' spots, and the stretch to play. Null for a failed trace or a run
  * too short to draw.
  */
-export function replayOf(output: TraceOutput, times: readonly number[], picture: ReplayPicture): Replay | null {
+export function replayOf(output: TraceOutput, times: readonly number[], picture: ReplayPicture, prints: FramePrints | null = null): Replay | null {
   const r = output.result;
   if (!r.ok || !times.length) return null;
   const { debug } = output;
@@ -528,7 +533,7 @@ export function replayOf(output: TraceOutput, times: readonly number[], picture:
   const to = Math.min(times[n - 1], track[track.length - 1].t + TAIL_S);
   const start = times.find((x) => x >= from - 1e-9) ?? times[n - 1];
   const end = [...times].reverse().find((x) => x <= to + 1e-9) ?? times[0];
-  return { picture, times: [...times], lanes, discs, track, marks, start, end: Math.max(end, start) };
+  return { picture, times: [...times], lanes, discs, track, marks, start, end: Math.max(end, start), prints: prints && prints.norms.length === n ? prints : null };
 }
 
 /**
