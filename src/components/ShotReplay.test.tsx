@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { Replay } from "../lib/shotTrack/replay";
+import { SEEK_PAST_S, type Replay } from "../lib/shotTrack/replay";
 import type { Mat3 } from "../lib/shotTrack/types";
 import { ShotReplay } from "./ShotReplay";
 
@@ -8,7 +8,7 @@ import { ShotReplay } from "./ShotReplay";
 const H: Mat3 = [10, 0, 100, 0, -8, 600, 0, 0, 1];
 const REPLAY: Replay = {
   picture: { width: 600, height: 800, videoWidth: 600, videoHeight: 800, rows: { y: 0, h: 800 } },
-  times: [0, 0.5, 1, 1.5, 2, 2.5, 3],
+  times: [0.1, 0.5, 1, 1.5, 2, 2.5, 2.9],
   lanes: [H, H, H, H, H, H, H],
   discs: [null, { cx: 300, cy: 590, r: 12 }, { cx: 300, cy: 500, r: 9 }, null, null, null, null],
   track: [
@@ -103,7 +103,8 @@ describe("ShotReplay", () => {
   it("plays the chosen video at half speed from before the laydown", () => {
     renderReplay();
     expect(video().getAttribute("src")).toBe("blob:shot");
-    expect(video().currentTime).toBe(0.1);
+    // Just inside the first frame, so the browser shows that one.
+    expect(video().currentTime).toBeCloseTo(0.1 + SEEK_PAST_S, 9);
     expect(video().playbackRate).toBe(0.5);
     expect(play).toHaveBeenCalled();
     expect(screen.getByRole("button", { name: "0.5×" })).toHaveAttribute("aria-pressed", "true");
@@ -147,7 +148,7 @@ describe("ShotReplay", () => {
     expect(pause).toHaveBeenCalled();
     expect(screen.getByRole("button", { name: "Play again" })).toBeTruthy();
     act(() => vi.advanceTimersByTime(1500));
-    expect(video().currentTime).toBe(0.1);
+    expect(video().currentTime).toBeCloseTo(0.1 + SEEK_PAST_S, 9);
     expect(play).toHaveBeenCalledTimes(1);
     // Paused by the bowler: it stays where it is.
     fireEvent.click(screen.getByRole("button", { name: "Pause" }));
@@ -158,8 +159,9 @@ describe("ShotReplay", () => {
 
   it("goes where the slider is dragged, paused, and changes speed", () => {
     renderReplay();
+    // Dropped between two frames: the nearer one, never a time between them.
     fireEvent.change(screen.getByRole("slider", { name: "Where in the shot" }), { target: { value: "1.3" } });
-    expect(video().currentTime).toBe(1.3);
+    expect(video().currentTime).toBeCloseTo(1.5 + SEEK_PAST_S, 9);
     expect(pause).toHaveBeenCalled();
     expect(shown("arrows")).toBe(true);
     expect(shown("breakpoint")).toBe(false);
@@ -169,7 +171,7 @@ describe("ShotReplay", () => {
     play.mockClear();
     fireEvent.click(screen.getByRole("button", { name: "Play" }));
     expect(play).toHaveBeenCalled();
-    expect(video().currentTime).toBe(1.3);
+    expect(video().currentTime).toBeCloseTo(1.5 + SEEK_PAST_S, 9);
   });
 
   it("with reduced motion, waits on the last frame with every reading up, and plays once when asked", () => {
@@ -177,14 +179,37 @@ describe("ShotReplay", () => {
     vi.useFakeTimers();
     renderReplay();
     expect(play).not.toHaveBeenCalled();
-    expect(video().currentTime).toBe(2.9);
+    expect(video().currentTime).toBeCloseTo(2.9 + SEEK_PAST_S, 9);
     for (const key of ["laydown", "arrows", "breakpoint", "pins"]) expect(shown(key)).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Play again" }));
-    expect(video().currentTime).toBe(0.1);
+    expect(video().currentTime).toBeCloseTo(0.1 + SEEK_PAST_S, 9);
     expect(play).toHaveBeenCalledTimes(1);
     present(2.9);
     act(() => vi.advanceTimersByTime(5000));
     expect(play).toHaveBeenCalledTimes(1);
+  });
+
+  it("draws the overlay for a frame as the browser hands it over, before it is painted", () => {
+    renderReplay();
+    const cx = () => Number(screen.queryByTestId("replay-ball")?.getAttribute("cx"));
+    let during = NaN;
+    act(() => {
+      const cbs = frameCallbacks;
+      frameCallbacks = [];
+      for (const cb of cbs) cb(0, { mediaTime: 1 });
+      // Still inside the frame's callback: what the screen is painted with next.
+      during = cx();
+    });
+    expect(during).toBeCloseTo(150.25, 6);
+  });
+
+  it("after a seek, shows the frame the time falls in, not the nearest one after it", () => {
+    renderReplay();
+    act(() => {
+      video().currentTime = 1.4;
+    });
+    // 1.4 is in the frame at 1 (the next starts at 1.5): its ring, not the next frame's none.
+    expect(Number(screen.getByTestId("replay-ball").getAttribute("cx"))).toBeCloseTo(150.25, 6);
   });
 
   it("says so when the video will not play here", () => {

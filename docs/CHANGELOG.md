@@ -9,6 +9,16 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.119.1: The replay's lines hold still and its ring stays on the ball (2026-12-01)
+
+- Fixed: in the shot tracer's replay, the overlay was drawn a screen refresh
+  after the video frame it belonged to, so the yellow ring trailed the ball
+  and the lane lines trailed a moving camera. It is now drawn with the frame.
+- Fixed: on a video where the camera moves, the lane lines jumped between
+  frames: they held and then snapped on frames the tracer did not read, and
+  followed small frame-to-frame errors in where the lane was found. They now
+  move smoothly between frames and are steadied without lagging the camera.
+
 ## 0.119.0: The shot tracer plays your shot back, and reads the pins where the ball is (2026-11-30)
 
 - Added: in Labs, the shot tracer's result now plays the shot back over your

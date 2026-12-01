@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { apply, multiply, solveHomography } from "./homography";
 import { laneU } from "./laneModel";
 import { trace, type TraceDebug, type TraceOutput } from "./pipeline";
 import { PIN_V } from "./readingFrame";
@@ -6,17 +7,23 @@ import {
   ballTrack,
   containRect,
   discAt,
+  frameAt,
   headAt,
   LABEL_GAP,
   labelSide,
   laneAt,
   LEAD_S,
+  lerpMapping,
   markShown,
   nearestFrame,
   placeLabels,
   replayMarks,
   replayOf,
   replayView,
+  SEEK_PAST_S,
+  seekTime,
+  shownTime,
+  steadyLanes,
   TAIL_S,
   timeAtV,
   timeOfFrame,
@@ -269,37 +276,151 @@ describe("replayMarks", () => {
   });
 });
 
+describe("the frame on screen", () => {
+  const times = [1, 1.1, 1.2, 1.3];
+  it("is a frame's own place at its stamp, or a little off it, and between two frames for one the tracer did not read", () => {
+    expect(frameAt(times, 1.1)).toBe(1);
+    expect(frameAt(times, 1.1 + 1e-4)).toBe(1);
+    expect(frameAt(times, 1.2 - 0.02)).toBe(2);
+    expect(frameAt(times, 1.15)).toBeCloseTo(1.5, 9);
+    expect(frameAt(times, 1.27)).toBeCloseTo(2.7, 9);
+    expect(frameAt(times, 0.9)).toBeNull();
+    expect(frameAt(times, 1.5)).toBeNull();
+    expect(frameAt(times, Number.NaN)).toBeNull();
+    expect(frameAt([], 1)).toBeNull();
+    expect(frameAt([2], 2)).toBe(0);
+    expect(frameAt([2], 2.01)).toBeNull();
+  });
+
+  it("is the frame a seek lands in, never the next one, and a seek aims just inside a frame", () => {
+    expect(shownTime(times, 1.19)).toBe(1.1);
+    expect(shownTime(times, 1.2)).toBe(1.2);
+    expect(shownTime(times, 1.2 - 5e-5)).toBe(1.2);
+    expect(shownTime(times, 0.5)).toBe(0.5);
+    expect(shownTime([], 0.5)).toBe(0.5);
+    expect(seekTime(times, 1.16)).toBeCloseTo(1.2 + SEEK_PAST_S, 12);
+    expect(shownTime(times, seekTime(times, 1.16))).toBe(1.2);
+    expect(seekTime([], 3)).toBe(3);
+  });
+});
+
 describe("discAt", () => {
-  const times = [0, 0.1, 0.2, 0.3, 0.4, 0.5];
-  const discs = [null, { cx: 10, cy: 50, r: 6 }, { cx: 20, cy: 40, r: 5 }, null, { cx: 40, cy: 20, r: 4 }, null];
-  it("is the frame's own ring, or between two neighbouring frames' as the video plays between them", () => {
+  const times = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6];
+  const discs = [null, { cx: 10, cy: 50, r: 6 }, { cx: 20, cy: 40, r: 5 }, null, { cx: 40, cy: 20, r: 4 }, null, null];
+  it("is the tracer's own ring on a frame it saw the ball on, exactly, and between two frames' for a frame between them", () => {
     expect(discAt({ times, discs }, 0.1)).toEqual(discs[1]);
+    // A played frame's time a hair off its stamp is still that frame, not a blend.
+    expect(discAt({ times, discs }, 0.2 + 1e-4)).toEqual(discs[2]);
     const mid = discAt({ times, discs }, 0.15)!;
     expect(mid.cx).toBeCloseTo(15, 9);
     expect(mid.r).toBeCloseTo(5.5, 9);
+    // A frame the tracer missed the ball on, between two it saw it on.
+    const gap = discAt({ times, discs }, 0.3)!;
+    expect(gap.cx).toBeCloseTo(30, 9);
+    expect(gap.cy).toBeCloseTo(30, 9);
   });
 
-  it("is nothing on a frame the ball was not seen on, nor far from any frame", () => {
+  it("is the nearer frame's next to the last one seen, and nothing further off", () => {
+    expect(discAt({ times, discs }, 0.44)).toEqual(discs[4]);
     expect(discAt({ times, discs }, 0)).toBeNull();
-    expect(discAt({ times, discs }, 0.3)).toBeNull();
-    // Half way to a frame with no ball: the nearest one's only when close to it.
-    expect(discAt({ times, discs }, 0.22)).toEqual(discs[2]);
-    expect(discAt({ times, discs }, 0.27)).toBeNull();
+    expect(discAt({ times, discs }, 0.5)).toBeNull();
+    expect(discAt({ times, discs }, 0.6)).toBeNull();
     expect(discAt({ times, discs }, 5)).toBeNull();
     expect(discAt({ times: [], discs: [] }, 0)).toBeNull();
+    // Two frames seen too far apart are not joined.
+    expect(discAt({ times, discs: [discs[1], null, null, null, discs[4], null, null] }, 0.2)).toBeNull();
   });
 });
 
 describe("laneAt", () => {
   const A: Mat3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
-  const B: Mat3 = [2, 0, 0, 0, 2, 0, 0, 0, 1];
-  it("is the nearest frame's mapping, the nearest that has one, else the calibration frame's", () => {
-    const times = [0, 0.1, 0.2, 0.3];
-    expect(laneAt({ times, lanes: [A, null, null, B] }, 0.04, null)).toBe(A);
-    expect(laneAt({ times, lanes: [A, null, null, B] }, 0.29, null)).toBe(B);
+  const B: Mat3 = [2, 0, 4, 0, 2, 0, 0, 0, 1];
+  const times = [0, 0.1, 0.2, 0.3];
+  it("is the frame's own mapping, exactly, where it has one", () => {
+    expect(laneAt({ times, lanes: [A, null, null, B] }, 0, null)).toBe(A);
+    expect(laneAt({ times, lanes: [A, null, null, B] }, 0.3 - 1e-4, null)).toBe(B);
+  });
+
+  it("moves on between the frames either side that have one, in step with the time, rather than holding and jumping", () => {
+    const H = laneAt({ times, lanes: [A, null, null, B] }, 0.1, null)!;
+    const p = apply(H, { x: 3, y: 5 });
+    const pa = apply(A, { x: 3, y: 5 });
+    const pb = apply(B, { x: 3, y: 5 });
+    expect(p.x).toBeCloseTo(pa.x + (pb.x - pa.x) / 3, 9);
+    expect(p.y).toBeCloseTo(pa.y + (pb.y - pa.y) / 3, 9);
+    // A frame of the video between two the tracer read.
+    const half = laneAt({ times, lanes: [A, B, null, null] }, 0.05, null)!;
+    expect(apply(half, { x: 0, y: 0 }).x).toBeCloseTo(2, 9);
+  });
+
+  it("is the nearest frame's at either end, else the calibration frame's", () => {
     expect(laneAt({ times, lanes: [null, null, null, B] }, 0.1, null)).toBe(B);
+    expect(laneAt({ times, lanes: [A, null, null, null] }, 0.25, null)).toBe(A);
+    expect(laneAt({ times, lanes: [A, null, null, B] }, 9, null)).toBe(B);
+    expect(laneAt({ times, lanes: [A, null, null, B] }, -9, null)).toBe(A);
     expect(laneAt({ times, lanes: [null, null, null, null] }, 0.1, A)).toBe(A);
     expect(laneAt({ times: [], lanes: [] }, 0.1, B)).toBe(B);
+  });
+
+  it("blends two mappings whatever their scale", () => {
+    const M = lerpMapping(A, B.map((x) => 3 * x) as Mat3, 0.5);
+    expect(M).toEqual([1.5, 0, 2, 0, 1.5, 0, 0, 0, 1]);
+  });
+});
+
+describe("steadyLanes", () => {
+  // A lane seen in perspective, the camera moving across and in: each frame's mapping is the picture moved on.
+  const base = solveHomography(
+    [
+      { x: 0.5, y: 0 },
+      { x: 39.5, y: 0 },
+      { x: 0.5, y: 60 },
+      { x: 39.5, y: 60 }
+    ],
+    [
+      { x: 100, y: 700 },
+      { x: 500, y: 700 },
+      { x: 270, y: 120 },
+      { x: 330, y: 120 }
+    ]
+  );
+  const times = Array.from({ length: 30 }, (_, i) => 1 + i / 60);
+  const moved = (t: number, dx = 0): Mat3 => {
+    const s = 1 + 0.4 * (t - 1);
+    const tx = 30 * (t - 1) + 90 * (t - 1) ** 2 + dx;
+    return multiply([s, 0, tx, 0, s, -20 * (t - 1), 0, 0, 1], base);
+  };
+  const at = (H: Mat3 | null, u: number, v: number) => apply(H!, { x: u, y: v });
+  const off = (G: Mat3 | null, H: Mat3 | null) => Math.max(...[[0.5, 0], [39.5, 0], [0.5, 62.6], [39.5, 62.6]].map(([u, v]) => Math.hypot(at(G, u, v).x - at(H, u, v).x, at(G, u, v).y - at(H, u, v).y)));
+
+  it("leaves a camera that moves smoothly, speeding up, where it is: no lag", () => {
+    const lanes = times.map((t) => moved(t));
+    const steady = steadyLanes(times, lanes);
+    for (let i = 0; i < times.length; i++) expect(off(steady[i], lanes[i])).toBeLessThan(0.05);
+  });
+
+  it("puts a frame registered a few pixels off back on its neighbours' course, and the neighbours stay put", () => {
+    const truth = times.map((t) => moved(t));
+    const lanes = times.map((t, i) => (i === 12 ? moved(t, 4) : moved(t)));
+    const steady = steadyLanes(times, lanes);
+    expect(off(lanes[12], truth[12])).toBeGreaterThan(3.9);
+    expect(off(steady[12], truth[12])).toBeLessThan(0.6);
+    for (const i of [9, 10, 11, 13, 14, 15]) expect(off(steady[i], truth[i])).toBeLessThan(0.6);
+  });
+
+  it("keeps a frame's own mapping with too few neighbours either side, and no mapping where there is none", () => {
+    const lanes: (Mat3 | null)[] = times.map((t) => moved(t, Math.sin(t * 50)));
+    lanes[20] = null;
+    lanes[19] = null;
+    const steady = steadyLanes(times, lanes);
+    expect(steady[0]).toBe(lanes[0]);
+    expect(steady[1]).toBe(lanes[1]);
+    expect(steady[29]).toBe(lanes[29]);
+    expect(steady[20]).toBeNull();
+    expect(steady[21]).toBe(lanes[21]);
+    expect(steady[10]).not.toBe(lanes[10]);
+    expect(steadyLanes([], [])).toEqual([]);
+    expect(steadyLanes([1], [base])).toEqual([base]);
   });
 });
 
