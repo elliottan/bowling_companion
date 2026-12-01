@@ -1,4 +1,4 @@
-import { apply } from "./homography";
+import { apply, normalize, solveHomography, solveLinear } from "./homography";
 import { LEFT_U, RIGHT_U, laneU } from "./laneModel";
 import { pathU, timeAtFeet } from "./pathFit";
 import type { TraceOutput } from "./pipeline";
@@ -114,7 +114,7 @@ export interface Replay {
   picture: ReplayPicture;
   /** Each frame's time in the video, ascending. */
   times: number[];
-  /** Each frame's lane mapping (lane u, v to that frame's pixels), null where it has none. */
+  /** Each frame's lane mapping (lane u, v to that frame's pixels), steadied against its neighbours' (`steadyLanes`); null where it has none. */
   lanes: (Mat3 | null)[];
   /** The ball on each frame where the tracer saw or followed it. */
   discs: (Disc | null)[];
@@ -122,7 +122,7 @@ export interface Replay {
   track: TrackPoint[];
   /** The readings' spots in the order the ball reaches them; the speeds have their own place in the corner. */
   marks: ReplayMark[];
-  /** The video's stretch to play, seconds. */
+  /** The video's stretch to play, seconds: the times of its first and last frames. */
   start: number;
   end: number;
 }
@@ -277,35 +277,190 @@ export function replayMarks(result: TrackResult, track: readonly TrackPoint[]): 
 /** Whether a mark is shown at `t`: from the moment the ball reaches it. */
 export const markShown = (mark: ReplayMark, t: number): boolean => t >= mark.t - 1e-6;
 
-/** The ball's ring at `t`: on the frame shown when the tracer saw it there, or between two neighbouring frames it saw it on. */
+/**
+ * A time within this share of the gap to a neighbouring frame is that frame's
+ * own: a played frame's `mediaTime` is its stamp to the microsecond, and a
+ * browser that rounds it a little still lands on the frame it shows.
+ */
+const SNAP = 0.25;
+
+/**
+ * Where the video's frame at `t` sits among the tracer's frames: the frame's
+ * own place (a whole number) when the tracer read it, else a place between
+ * the two frames either side (a frame of a 60 fps video read at 30, or one
+ * the read missed); null outside the frames.
+ */
+export function frameAt(times: readonly number[], t: number): number | null {
+  const n = times.length;
+  if (!n || !Number.isFinite(t)) return null;
+  const i = nearestFrame(times, t);
+  const gap = Math.min(i > 0 ? times[i] - times[i - 1] : Infinity, i < n - 1 ? times[i + 1] - times[i] : Infinity);
+  if (Math.abs(times[i] - t) <= (Number.isFinite(gap) ? SNAP * gap : 0) + 1e-6) return i;
+  if (t < times[0] || t > times[n - 1]) return null;
+  const a = times[i] <= t ? i : i - 1;
+  return a + (t - times[a]) / (times[a + 1] - times[a]);
+}
+
+/**
+ * The time of the frame a paused video shows at `currentTime` `t`: the last
+ * of the tracer's frames at or before it. A seek lands on a time, not a
+ * frame, and the picture shown is the frame that time falls in, never the
+ * next one, which the nearest stamp would be in the frame's second half.
+ */
+export function shownTime(times: readonly number[], t: number): number {
+  if (!times.length || !Number.isFinite(t)) return t;
+  const i = nearestFrame(times, t);
+  const at = times[i] <= t + 1e-4 ? i : i - 1;
+  return at >= 0 ? times[at] : t;
+}
+
+/** How far past a frame's stamp a seek to it aims, seconds: inside the frame, whatever the browser's rounding, and short of the next one at 120 fps. */
+export const SEEK_PAST_S = 0.002;
+
+/** Where to seek the video to show the frame nearest `t`: just past its stamp, so the frame shown is that one and never the one before. */
+export function seekTime(times: readonly number[], t: number): number {
+  const i = nearestFrame(times, t);
+  return i < 0 ? t : times[i] + SEEK_PAST_S;
+}
+
+/** The ball's ring at `t`: the tracer's own on a frame it saw it on, else between the frames either side it saw it on, a couple of frames apart at most. */
 export function discAt(replay: Pick<Replay, "times" | "discs">, t: number): Disc | null {
   const { times, discs } = replay;
-  const i = nearestFrame(times, t);
-  if (i < 0) return null;
-  const step = times.length > 1 ? (times[times.length - 1] - times[0]) / (times.length - 1) : Infinity;
-  if (Math.abs(times[i] - t) > 1.5 * step) return null;
-  const a = times[i] <= t ? i : i - 1;
-  const b = a + 1;
-  if (a >= 0 && b < times.length && discs[a] && discs[b] && times[b] > times[a] && times[b] - times[a] < 2.5 * step) {
-    const k = Math.min(1, Math.max(0, (t - times[a]) / (times[b] - times[a])));
+  const at = frameAt(times, t);
+  if (at === null) return null;
+  if (Number.isInteger(at) && discs[at]) return discs[at];
+  const n = times.length;
+  const step = n > 1 ? (times[n - 1] - times[0]) / (n - 1) : Infinity;
+  const tt = Number.isInteger(at) ? times[at] : t;
+  let a = Math.floor(at);
+  while (a >= 0 && !discs[a]) a--;
+  let b = Math.ceil(at);
+  while (b < n && !discs[b]) b++;
+  if (a >= 0 && b < n && times[b] - times[a] < 2.5 * step) {
+    const k = (tt - times[a]) / (times[b] - times[a]);
     const p = discs[a]!;
     const q = discs[b]!;
     return { cx: p.cx + k * (q.cx - p.cx), cy: p.cy + k * (q.cy - p.cy), r: p.r + k * (q.r - p.r) };
   }
-  return Math.abs(times[i] - t) <= 0.5 * step ? discs[i] : null;
+  // A frame next to one the ball was seen on: that one's, when it is the nearer.
+  const near = [a, b].filter((j) => j >= 0 && j < n && Math.abs(times[j] - tt) <= 0.5 * step + 1e-9);
+  near.sort((x, y) => Math.abs(times[x] - tt) - Math.abs(times[y] - tt));
+  return near.length ? discs[near[0]] : null;
 }
 
-/** The lane mapping to draw with at `t`: the nearest frame's that has one, else the calibration frame's. */
+/** Between two mappings, `k` of the way from `A` to `B`, each scaled to the same last entry first. */
+export function lerpMapping(A: Mat3, B: Mat3, k: number): Mat3 {
+  const a = normalize(A);
+  const b = normalize(B);
+  return a.map((x, i) => x + k * (b[i] - x)) as Mat3;
+}
+
+/**
+ * The lane mapping to draw with at `t`: the frame's own where the tracer has
+ * one; between the frames either side that have one, in proportion to the
+ * time, so a moving camera's lane moves on smoothly through a frame the
+ * tracer did not read rather than holding and jumping; the nearest frame's at
+ * either end; the calibration frame's when no frame has one.
+ */
 export function laneAt(replay: Pick<Replay, "times" | "lanes">, t: number, fallback: Mat3 | null): Mat3 | null {
-  const i = nearestFrame(replay.times, t);
-  if (i < 0) return fallback;
-  for (let k = 0; k < replay.lanes.length; k++) {
-    for (const j of [i - k, i + k]) {
-      const H = replay.lanes[j];
-      if (H) return H;
+  const { times, lanes } = replay;
+  const n = times.length;
+  if (!n) return fallback;
+  const at = frameAt(times, t) ?? (t < times[0] ? 0 : n - 1);
+  if (Number.isInteger(at) && lanes[at]) return lanes[at];
+  let a = Math.floor(at);
+  while (a >= 0 && !lanes[a]) a--;
+  let b = Math.ceil(at);
+  while (b < n && !lanes[b]) b++;
+  if (a >= 0 && b < n) {
+    const tt = Number.isInteger(at) ? times[at] : t;
+    return lerpMapping(lanes[a]!, lanes[b]!, (tt - times[a]) / (times[b] - times[a]));
+  }
+  if (a >= 0) return lanes[a];
+  if (b < n) return lanes[b];
+  return fallback;
+}
+
+/** The lane points a mapping is steadied by: both gutter edges at the foul line, the arrows' stretch, the middle of the lane and the pin deck. */
+const STEADY_POINTS: Point[] = [0, 20, 40, 60].flatMap((v) => [{ x: LEFT_U, y: v }, { x: RIGHT_U, y: v }]);
+/** The mappings steadied together are those within this long either side of a frame, seconds, and at least two frames either side. */
+export const STEADY_S = 0.05;
+/** A frame whose lane sits further than this off its neighbours' smooth course counts less in it, pixels (the tracer's). */
+const STEADY_PX = 1;
+
+/**
+ * Each frame's lane mapping steadied against its neighbours': a camera held
+ * in the hand is registered a pixel or a few off on some frames, alone, and
+ * the lane drawn with it jumps there and back. Each frame's lane is put on
+ * the smooth course of the frames around it: the lane's points (`STEADY_POINTS`)
+ * through each frame's mapping, a curve of the second degree in time fitted
+ * to each over `STEADY_S` either side, a frame that sits off it counted less
+ * (twice over, so one bad frame does not pull the rest), and the mapping
+ * through the points where the curves put them. The window is symmetric and
+ * the curve follows a camera that speeds up or slows down, so the lane keeps
+ * up with a moving camera, with no lag. A frame with too few neighbours
+ * either side, and one with no mapping, keep their own.
+ */
+export function steadyLanes(times: readonly number[], lanes: readonly (Mat3 | null)[]): (Mat3 | null)[] {
+  const n = times.length;
+  const pts = lanes.map((H) => (H ? STEADY_POINTS.map((p) => apply(H, p)) : null));
+  const gaps = times.slice(1).map((x, i) => x - times[i]).sort((a, b) => a - b);
+  const step = gaps.length ? gaps[gaps.length >> 1] : 0;
+  const reach = step > 0 ? Math.max(2, Math.round(STEADY_S / step)) : 2;
+  const finite = (q: Point[] | null): q is Point[] => !!q && q.every((p) => Number.isFinite(p.x) && Number.isFinite(p.y));
+  return lanes.map((H, i) => {
+    if (!H || !finite(pts[i])) return H;
+    const near: number[] = [];
+    for (let j = Math.max(0, i - reach); j <= Math.min(n - 1, i + reach); j++) if (finite(pts[j])) near.push(j);
+    if (near.filter((j) => j < i).length < 2 || near.filter((j) => j > i).length < 2) return H;
+    const dt = near.map((j) => times[j] - times[i]);
+    const seen = near.map((j) => pts[j]!);
+    let w = near.map(() => 1);
+    for (let round = 0; ; round++) {
+      // Each lane point's course in x and in y, a + b dt + c dt^2.
+      const courses = STEADY_POINTS.map((_, k) => [quadratic(dt, seen.map((q) => q[k].x), w), quadratic(dt, seen.map((q) => q[k].y), w)] as const);
+      if (courses.some(([cx, cy]) => !cx || !cy)) return H;
+      const at = (c: readonly number[] | null, x: number) => c![0] + c![1] * x + c![2] * x * x;
+      if (round === 2) {
+        try {
+          return solveHomography(STEADY_POINTS, courses.map(([cx, cy]) => ({ x: at(cx, 0), y: at(cy, 0) })));
+        } catch {
+          return H;
+        }
+      }
+      w = seen.map((q, m) => {
+        const off = Math.max(...courses.map(([cx, cy], k) => Math.hypot(q[k].x - at(cx, dt[m]), q[k].y - at(cy, dt[m]))));
+        return off <= STEADY_PX ? 1 : STEADY_PX / off;
+      });
+    }
+  });
+}
+
+/** The weighted least squares curve a + b x + c x^2 through (x, y): [a, b, c], null when the points do not fix one. */
+function quadratic(x: readonly number[], y: readonly number[], w: readonly number[]): [number, number, number] | null {
+  const S = [0, 0, 0, 0, 0];
+  const T = [0, 0, 0];
+  for (let i = 0; i < x.length; i++) {
+    let p = w[i];
+    for (let k = 0; k < 5; k++) {
+      S[k] += p;
+      if (k < 3) T[k] += p * y[i];
+      p *= x[i];
     }
   }
-  return fallback;
+  try {
+    const [a, b, c] = solveLinear(
+      [
+        [S[0], S[1], S[2]],
+        [S[1], S[2], S[3]],
+        [S[2], S[3], S[4]]
+      ],
+      T
+    );
+    return [a, b, c];
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -350,10 +505,13 @@ export function replayOf(output: TraceOutput, times: readonly number[], picture:
   const n = times.length;
   const geometry = debug.geometry ?? [];
   const first = debug.first ?? 0;
-  const lanes: (Mat3 | null)[] = Array.from({ length: n }, (_, i) => {
-    const g = geometry[i - first];
-    return g && g.ok !== false && g.H ? g.H : null;
-  });
+  const lanes = steadyLanes(
+    times,
+    Array.from({ length: n }, (_, i) => {
+      const g = geometry[i - first];
+      return g && g.ok !== false && g.H ? g.H : null;
+    })
+  );
   const discs: (Disc | null)[] = Array(n).fill(null);
   const put = (frame: number, d: Disc, over: boolean) => {
     if (frame < 0 || frame >= n || !(d.r > 0)) return;
@@ -365,8 +523,11 @@ export function replayOf(output: TraceOutput, times: readonly number[], picture:
   const track = ballTrack(output, times);
   if (track.length < 2) return null;
   const marks = replayMarks(r, track);
-  const start = Math.max(times[0], track[0].t - LEAD_S);
-  const end = Math.min(times[n - 1], track[track.length - 1].t + TAIL_S);
+  // Each end on a frame, so the replay opens and rests on a frame the overlay is drawn for.
+  const from = Math.max(times[0], track[0].t - LEAD_S);
+  const to = Math.min(times[n - 1], track[track.length - 1].t + TAIL_S);
+  const start = times.find((x) => x >= from - 1e-9) ?? times[n - 1];
+  const end = [...times].reverse().find((x) => x <= to + 1e-9) ?? times[0];
   return { picture, times: [...times], lanes, discs, track, marks, start, end: Math.max(end, start) };
 }
 

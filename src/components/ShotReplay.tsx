@@ -1,6 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { formatNumber } from "../lib/format";
 import { apply } from "../lib/shotTrack/homography";
 import { BACK_ROW_FT, LEFT_U, RIGHT_U } from "../lib/shotTrack/laneModel";
@@ -12,6 +13,8 @@ import {
   markShown,
   placeLabels,
   replayView,
+  seekTime,
+  shownTime,
   toVideo,
   trailAt,
   uOnTrack,
@@ -113,7 +116,7 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
   // Whether the replay goes round again by itself: until the bowler pauses it, and never with reduced motion.
   const looping = useRef(!reduce);
   const again = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const { start, end } = replay;
+  const { start, end, times } = replay;
 
   // The file chosen, played from memory: nothing leaves the phone.
   useEffect(() => {
@@ -145,21 +148,28 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
     return () => ro.disconnect();
   }, []);
 
-  // The clock: the frame on screen (`requestVideoFrameCallback`'s own time where the browser has it), and the end of the shot.
+  // The clock: the frame on screen, and the end of the shot. Where the
+  // browser has `requestVideoFrameCallback`, its `mediaTime` is the frame
+  // being shown, to the microsecond; elsewhere a frame loop reads
+  // `currentTime`, taken back to the frame it falls in. The overlay is drawn
+  // there and then (`flushSync`), so it goes on the screen with that frame:
+  // left to React's own schedule it would be drawn a task later, after the
+  // frame was painted, and every new frame would show for a moment with the
+  // last one's ring and lane.
   useEffect(() => {
     const v = video.current;
     if (!v) return;
     let handle = 0;
     let raf = 0;
     const tick = (at: number) => {
-      setNow(at);
+      flushSync(() => setNow(at));
       if (at >= end - 1e-3 && !v.paused) {
         v.pause();
         if (looping.current) {
           clearTimeout(again.current);
           again.current = setTimeout(() => {
             if (!looping.current) return;
-            v.currentTime = start;
+            v.currentTime = seekTime(times, start);
             void v.play().catch(() => {});
           }, HOLD_MS);
         }
@@ -170,7 +180,7 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
       handle = v.requestVideoFrameCallback!(onFrame);
     };
     const loop = () => {
-      tick(v.currentTime);
+      tick(shownTime(times, v.currentTime));
       if (!v.paused) raf = requestAnimationFrame(loop);
     };
     const onPlay = () => {
@@ -178,7 +188,7 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
       if (!v.requestVideoFrameCallback) raf = requestAnimationFrame(loop);
     };
     const onPause = () => setPlaying(false);
-    const onSeeked = () => setNow(v.currentTime);
+    const onSeeked = () => setNow(shownTime(times, v.currentTime));
     if (v.requestVideoFrameCallback) handle = v.requestVideoFrameCallback(onFrame);
     v.addEventListener("play", onPlay);
     v.addEventListener("pause", onPause);
@@ -191,7 +201,7 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
       v.removeEventListener("pause", onPause);
       v.removeEventListener("seeked", onSeeked);
     };
-  }, [start, end]);
+  }, [start, end, times]);
 
   useEffect(() => {
     const v = video.current;
@@ -204,9 +214,9 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
     if (v.videoWidth > 0 && v.videoHeight > 0) setShown({ w: v.videoWidth, h: v.videoHeight });
     v.playbackRate = Number(rate);
     // With reduced motion the replay waits on its last frame, every marker drawn.
-    const at = reduce ? end : start;
+    const at = seekTime(times, reduce ? end : start);
     v.currentTime = at;
-    setNow(at);
+    setNow(shownTime(times, at));
     if (!reduce) void v.play().catch(() => {});
   }
 
@@ -221,8 +231,8 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
     }
     looping.current = !reduce;
     if (v.currentTime >= end - 0.02 || v.currentTime < start - 0.02) {
-      v.currentTime = start;
-      setNow(start);
+      v.currentTime = seekTime(times, start);
+      setNow(shownTime(times, v.currentTime));
     }
     void v.play().catch(() => {});
   }
@@ -233,8 +243,10 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
     looping.current = false;
     clearTimeout(again.current);
     v.pause();
-    v.currentTime = to;
-    setNow(to);
+    // The frame nearest where the thumb is, never a time between two frames.
+    const at = seekTime(times, to);
+    v.currentTime = at;
+    setNow(shownTime(times, at));
   }
 
   const view = useMemo(() => replayView(replay, H0), [replay, H0]);
