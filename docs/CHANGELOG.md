@@ -9,6 +9,14 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.119.2: The replay draws over the frame you actually see (2026-12-01)
+
+- Fixed: on an iPhone, the shot tracer's replay could draw the ring and the
+  lane lines for a neighboring frame, so the ring sat slightly off the ball
+  and the foul line slipped while the camera moved. The replay now matches
+  the picture on screen to the frames the tracer read and draws the overlay
+  for the frame that is actually shown, playing or paused.
+
 ## 0.119.1: The replay's lines hold still and its ring stays on the ball (2026-12-01)
 
 - Fixed: in the shot tracer's replay, the overlay was drawn a screen refresh

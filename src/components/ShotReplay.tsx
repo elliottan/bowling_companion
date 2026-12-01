@@ -3,6 +3,7 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { formatNumber } from "../lib/format";
+import { FrameSync, Pacer, PrintCanvas } from "../lib/shotTrack/frameSync";
 import { apply } from "../lib/shotTrack/homography";
 import { BACK_ROW_FT, LEFT_U, RIGHT_U } from "../lib/shotTrack/laneModel";
 import {
@@ -55,6 +56,14 @@ type FrameVideo = HTMLVideoElement & {
 };
 
 const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+
+/** A canvas for printing the picture on the screen (`PrintCanvas`), never attached to the page. */
+function canvasOf(w: number, h: number): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  return c;
+}
 
 /** The text size the app is set to, as a multiple of the default (`--type-scale`), for a label's width. */
 function typeScale(): number {
@@ -116,7 +125,7 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
   // Whether the replay goes round again by itself: until the bowler pauses it, and never with reduced motion.
   const looping = useRef(!reduce);
   const again = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const { start, end, times } = replay;
+  const { start, end, times, prints, picture } = replay;
 
   // The file chosen, played from memory: nothing leaves the phone.
   useEffect(() => {
@@ -156,12 +165,33 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
   // left to React's own schedule it would be drawn a task later, after the
   // frame was painted, and every new frame would show for a moment with the
   // last one's ring and lane.
+  //
+  // The time is only the first guess: where the replay has its frames'
+  // prints, the picture on the screen is printed too and says which frame it
+  // is (`frameSync.ts`), as an iPhone's clock and the frames' stamps can be a
+  // frame apart. A picture that cannot be read leaves the time.
   useEffect(() => {
     const v = video.current;
     if (!v) return;
     let handle = 0;
     let raf = 0;
-    const tick = (at: number) => {
+    const sync = new FrameSync(times, prints);
+    const printer = prints && typeof document !== "undefined" ? new PrintCanvas({ w: prints.w, h: prints.h }, picture.videoWidth, canvasOf) : null;
+    const pacer = new Pacer();
+    let readable = !!printer;
+    // The time to draw at for the clock's `t`, the picture's frame where it says so; `still`: a paused picture, always printed.
+    const seen = (t: number, still = false) => {
+      if (!readable || !printer || !(v.videoWidth > 0 && v.videoHeight > 0) || !(still || pacer.due())) return sync.pick(t, null).t;
+      const k = v.videoHeight / picture.videoHeight;
+      const began = performance.now();
+      const p = printer.print(v, v.videoWidth, { y: picture.rows.y * k, h: picture.rows.h * k });
+      pacer.took(performance.now() - began);
+      // A canvas the video taints, or one that will not draw it, will not do better on the next frame.
+      if (printer.failed) readable = false;
+      return sync.pick(t, p).t;
+    };
+    const tick = (clock: number) => {
+      const at = seen(clock);
       flushSync(() => setNow(at));
       if (at >= end - 1e-3 && !v.paused) {
         v.pause();
@@ -188,7 +218,7 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
       if (!v.requestVideoFrameCallback) raf = requestAnimationFrame(loop);
     };
     const onPause = () => setPlaying(false);
-    const onSeeked = () => setNow(shownTime(times, v.currentTime));
+    const onSeeked = () => setNow(seen(shownTime(times, v.currentTime), v.paused));
     if (v.requestVideoFrameCallback) handle = v.requestVideoFrameCallback(onFrame);
     v.addEventListener("play", onPlay);
     v.addEventListener("pause", onPause);
@@ -201,7 +231,7 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
       v.removeEventListener("pause", onPause);
       v.removeEventListener("seeked", onSeeked);
     };
-  }, [start, end, times]);
+  }, [start, end, times, prints, picture]);
 
   useEffect(() => {
     const v = video.current;

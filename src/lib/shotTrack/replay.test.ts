@@ -60,6 +60,29 @@ describe("toVideo", () => {
   it("follows the video's size as the element gives it, where that differs from the one read", () => {
     expect(toVideo({ x: 199.5, y: 149.5 }, WHOLE, 800, 600)).toEqual({ x: 400, y: 300 });
   });
+
+  it("puts a band read of a phone's portrait video where the element shows it, turned and fitted into its box", () => {
+    // IMG_6602: HEVC stored 1920 by 1080 and turned a quarter, which the element gives as 1080 by 1920; rows 576 to 1384 read at 961 by 719.
+    const band: ReplayPicture = { width: 961, height: 719, videoWidth: 1080, videoHeight: 1920, rows: { y: 576, h: 808 } };
+    // The stage the whole picture is fitted into, 1075.5 by 1912 CSS px (the replay's at an iPhone's width).
+    const fit = containRect(1075.5, 1912, 1080, 1920);
+    const onScreen = (p: { x: number; y: number }) => {
+      const q = toVideo(p, band, 1080, 1920);
+      return { x: fit.x + q.x * fit.scale, y: fit.y + q.y * fit.scale };
+    };
+    // The band's corners on the picture's own edges and rows, whatever the box's rounding.
+    const a = onScreen({ x: -0.5, y: -0.5 });
+    const b = onScreen({ x: 960.5, y: 718.5 });
+    expect(a.x).toBeCloseTo(fit.x, 9);
+    expect(b.x).toBeCloseTo(fit.x + fit.w, 9);
+    expect(a.y).toBeCloseTo(fit.y + (576 / 1920) * fit.h, 9);
+    expect(b.y).toBeCloseTo(fit.y + (1384 / 1920) * fit.h, 9);
+    // The same picture handed over at half size (a smaller rendition) lands on the same place.
+    const half = toVideo({ x: 480, y: 359 }, band, 540, 960);
+    const full = toVideo({ x: 480, y: 359 }, band, 1080, 1920);
+    expect(half.x * 2).toBeCloseTo(full.x, 9);
+    expect(half.y * 2).toBeCloseTo(full.y, 9);
+  });
 });
 
 describe("containRect", () => {
@@ -467,6 +490,13 @@ describe("replayOf", () => {
     expect(replay.start).toBeCloseTo(Math.max(0, 0.4 - LEAD_S), 9);
     expect(replay.end).toBeCloseTo(Math.min(TIMES[29], replay.track[replay.track.length - 1].t + TAIL_S), 9);
     expect(replay.marks.length).toBeGreaterThan(0);
+    expect(replay.prints).toBeNull();
+  });
+
+  it("keeps the frames' prints where there is one for each frame", () => {
+    const prints = { w: 2, h: 1, data: new Int8Array(2 * TIMES.length), norms: new Float32Array(TIMES.length) };
+    expect(replayOf(out(), TIMES, WHOLE, prints)!.prints).toBe(prints);
+    expect(replayOf(out(), TIMES, WHOLE, { ...prints, norms: new Float32Array(3) })!.prints).toBeNull();
   });
 
   it("is nothing for a failed trace, no frames, or no run", () => {
