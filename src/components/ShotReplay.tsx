@@ -4,38 +4,17 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { formatNumber } from "../lib/format";
 import { FrameSync, Pacer, PrintCanvas } from "../lib/shotTrack/frameSync";
-import { apply } from "../lib/shotTrack/homography";
-import { BACK_ROW_FT, LEFT_U, RIGHT_U } from "../lib/shotTrack/laneModel";
-import {
-  containRect,
-  discAt,
-  labelSide,
-  laneAt,
-  markShown,
-  placeLabels,
-  replayView,
-  seekTime,
-  shownTime,
-  toVideo,
-  trailAt,
-  uOnTrack,
-  type Replay,
-  type ReplayMark
-} from "../lib/shotTrack/replay";
-import type { Mat3, Point } from "../lib/shotTrack/types";
+import { labelSide, markShown, placeLabels, replayView, seekTime, shownTime, uOnTrack, type Replay, type ReplayMark } from "../lib/shotTrack/replay";
+import { FrameGrab, LINE, PICTURE_CANVAS, RING, TRAIL, paintReplay, picturePart, replayScene, rowsToCopy, type GrabSurface } from "../lib/shotTrack/replayCanvas";
+import type { Mat3 } from "../lib/shotTrack/types";
 import { IconButton } from "./ui/IconButton";
 import { SegmentedControl } from "./ui/SegmentedControl";
 
-/**
- * What the replay draws over the video, in the picture's own colors, as the
- * reading frames do (`ReadingFrameSheet`): bright yellow for the ball and the
- * spots it is read at, white for the lane and the labels' leaders, and the
- * path in a broadcast tracer's red. They sit on a moving photograph, whose
- * brightness is not the app's to choose.
- */
-const RING = "#ffe600";
-const TRAIL = "#ff3b30";
-const LINE = "#ffffff";
+// What the replay draws over the video is in the picture's own colors, as the
+// reading frames do (`ReadingFrameSheet`), from `replayCanvas.ts`: bright
+// yellow for the ball and the spots it is read at, white for the lane and the
+// labels' leaders, and the path in a broadcast tracer's red. They sit on a
+// moving photograph, whose brightness is not the app's to choose.
 
 /** The speeds the replay plays at; a shot is over in two or three seconds, so it opens at half. */
 const RATES = ["1", "0.5", "0.25"] as const;
@@ -115,6 +94,15 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
   const video = useRef<FrameVideo | null>(null);
   const outer = useRef<HTMLDivElement | null>(null);
   const stage = useRef<HTMLDivElement | null>(null);
+  // The canvas the picture and the overlay's moving parts are drawn on together (`replayCanvas.ts`), the copy of the picture it is drawn from, and that copy's time.
+  const display = useRef<HTMLCanvasElement | null>(null);
+  const grab = useRef<FrameGrab | null>(null);
+  const grabbedAt = useRef<number | null>(null);
+  const viewRows = useRef({ y: 0, h: replay.picture.videoHeight });
+  // Draws the copy of the picture with the overlay at a time; whether it could.
+  const paint = useRef<(t: number) => boolean>(() => false);
+  // The picture on the screen is the canvas's: false until the first copy is drawn, and for good once a copy fails.
+  const [onCanvas, setOnCanvas] = useState(false);
   const [now, setNow] = useState(replay.start);
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState<Rate>(FIRST_RATE);
@@ -160,16 +148,24 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
   // The clock: the frame on screen, and the end of the shot. Where the
   // browser has `requestVideoFrameCallback`, its `mediaTime` is the frame
   // being shown, to the microsecond; elsewhere a frame loop reads
-  // `currentTime`, taken back to the frame it falls in. The overlay is drawn
-  // there and then (`flushSync`), so it goes on the screen with that frame:
-  // left to React's own schedule it would be drawn a task later, after the
-  // frame was painted, and every new frame would show for a moment with the
-  // last one's ring and lane.
+  // `currentTime` each time it moves, taken back to the frame it falls in.
   //
   // The time is only the first guess: where the replay has its frames'
-  // prints, the picture on the screen is printed too and says which frame it
-  // is (`frameSync.ts`), as an iPhone's clock and the frames' stamps can be a
+  // prints, the picture is printed too and says which frame it is
+  // (`frameSync.ts`), as an iPhone's clock and the frames' stamps can be a
   // frame apart. A picture that cannot be read leaves the time.
+  //
+  // And the page always hears of a frame after the video has put it on the
+  // screen, a refresh or more on an iPhone, where the video is composited on
+  // its own: an overlay drawn over the playing video, however quickly, showed
+  // each new frame for a moment with the last one's ring. So the picture is
+  // copied once each time (`FrameGrab`), printed from the copy, and the copy
+  // and the overlay for its frame are drawn on one canvas over the video
+  // (`replayCanvas.ts`): late, on such a phone, but always together. The rest
+  // of the overlay (the readings' markers and labels) is committed in the
+  // same task (`flushSync`), so it goes on the screen with them. Where the
+  // copy cannot be made or read, the video shows itself with the whole
+  // overlay over it, as before.
   useEffect(() => {
     const v = video.current;
     if (!v) return;
@@ -179,20 +175,40 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
     const printer = prints && typeof document !== "undefined" ? new PrintCanvas({ w: prints.w, h: prints.h }, picture.videoWidth, canvasOf) : null;
     const pacer = new Pacer();
     let readable = !!printer;
-    // The time to draw at for the clock's `t`, the picture's frame where it says so; `still`: a paused picture, always printed.
-    const seen = (t: number, still = false) => {
+    const copier = typeof document !== "undefined" ? new FrameGrab(canvasOf as (w: number, h: number) => GrabSurface) : null;
+    grab.current = copier;
+    let copying = !!copier;
+    // The time to draw at for the clock's `t`, the picture's frame where it says so, from the copy where there is one; `still`: a paused picture, always printed.
+    const seen = (t: number, still: boolean, copy: boolean) => {
       if (!readable || !printer || !(v.videoWidth > 0 && v.videoHeight > 0) || !(still || pacer.due())) return sync.pick(t, null).t;
-      const k = v.videoHeight / picture.videoHeight;
+      const kv = v.videoHeight / picture.videoHeight;
+      const c = copy ? copier!.copy! : { w: v.videoWidth, y0: 0, k: 1 };
       const began = performance.now();
-      const p = printer.print(v, v.videoWidth, { y: picture.rows.y * k, h: picture.rows.h * k });
+      const p = printer.print((copy ? copier!.surface : v) as CanvasImageSource, c.w, { y: (picture.rows.y * kv - c.y0) * c.k, h: picture.rows.h * kv * c.k });
       pacer.took(performance.now() - began);
       // A canvas the video taints, or one that will not draw it, will not do better on the next frame.
       if (printer.failed) readable = false;
       return sync.pick(t, p).t;
     };
+    // The picture now and its overlay, for the clock's `t`, on the screen together.
+    const show = (t: number, still: boolean) => {
+      const copy = copying && copier!.grab(v, v.videoWidth, v.videoHeight, rowsToCopy(viewRows.current, picture.rows, picture.videoHeight, v.videoHeight));
+      if (copier?.failed) copying = false;
+      const at = seen(t, still, copy);
+      let drawn = false;
+      if (copy) {
+        drawn = paint.current(at);
+        if (drawn) grabbedAt.current = at;
+        else copying = false;
+      }
+      flushSync(() => {
+        setNow(at);
+        setOnCanvas(drawn);
+      });
+      return at;
+    };
     const tick = (clock: number) => {
-      const at = seen(clock);
-      flushSync(() => setNow(at));
+      const at = show(clock, false);
       if (at >= end - 1e-3 && !v.paused) {
         v.pause();
         if (looping.current) {
@@ -209,16 +225,23 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
       tick(meta.mediaTime);
       handle = v.requestVideoFrameCallback!(onFrame);
     };
+    // Without frame callbacks: each refresh, a new frame where the clock has moved (the copy and its print are the cost, so not on a refresh that has none).
+    let last = NaN;
     const loop = () => {
-      tick(shownTime(times, v.currentTime));
+      const ct = v.currentTime;
+      if (ct !== last) {
+        last = ct;
+        tick(shownTime(times, ct));
+      }
       if (!v.paused) raf = requestAnimationFrame(loop);
     };
     const onPlay = () => {
       setPlaying(true);
+      last = NaN;
       if (!v.requestVideoFrameCallback) raf = requestAnimationFrame(loop);
     };
     const onPause = () => setPlaying(false);
-    const onSeeked = () => setNow(seen(shownTime(times, v.currentTime), v.paused));
+    const onSeeked = () => void show(shownTime(times, v.currentTime), v.paused);
     if (v.requestVideoFrameCallback) handle = v.requestVideoFrameCallback(onFrame);
     v.addEventListener("play", onPlay);
     v.addEventListener("pause", onPause);
@@ -280,32 +303,24 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
   }
 
   const view = useMemo(() => replayView(replay, H0), [replay, H0]);
+  // The rows the box shows, which the copy of the picture holds besides the band it prints.
+  useLayoutEffect(() => {
+    viewRows.current = { y: view.y, h: view.h };
+  }, [view]);
   // The stage holds the whole picture, placed so the view fills the box.
-  const k = { x: shown.w / replay.picture.videoWidth, y: shown.h / replay.picture.videoHeight };
   const stageStyle = {
     left: `${(-100 * view.x) / view.w}%`,
     top: `${(-100 * view.y) / view.h}%`,
     width: `${(100 * replay.picture.videoWidth) / view.w}%`,
     height: `${(100 * replay.picture.videoHeight) / view.h}%`
   };
-  // Where the picture lies in the stage, letterboxed or not, and a tracer point on the screen.
-  const fit = containRect(box.stageW, box.stageH, shown.w, shown.h);
-  const screen = (p: Point): Point => {
-    const q = toVideo(p, replay.picture, shown.w, shown.h);
-    return { x: box.stageX + fit.x + q.x * fit.scale, y: box.stageY + fit.y + q.y * fit.scale };
-  };
-  const H = laneAt(replay, now, H0);
-  const onLane = (u: number, v: number): Point | null => (H ? screen(apply(H, { x: u, y: v })) : null);
-  const ready = box.w > 0 && fit.scale > 0;
-
-  const trail = ready && H ? trailAt(replay.track, now).map((p) => onLane(p.u, p.v)!) : [];
-  const disc = ready ? discAt(replay, now) : null;
-  const ring = disc ? { c: screen({ x: disc.cx, y: disc.cy }), r: disc.r * (replay.picture.videoWidth / replay.picture.width) * k.x * fit.scale } : null;
+  // Where the picture lies in the stage, letterboxed or not, and the overlay's moving parts on the screen.
+  const { ready, onLane, trail, ring, lane } = replayScene(replay, H0, now, box, shown);
   const boards = replay.marks.filter((m) => !isSpeed(m));
   const speeds = replay.marks.filter(isSpeed);
 
   const labelH = LABEL_H * scale;
-  const spots = ready && H
+  const spots = ready && lane.length
     ? boards.map((m) => {
         // The way the ball crosses the picture about the spot, along its run.
         const near = (v: number) => onLane(uOnTrack(replay.track, v), v)!;
@@ -314,16 +329,33 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
       })
     : [];
   const placed = placeLabels(spots, box, labelH);
-  const lane: [Point, Point][] = H
-    ? (
-        [
-          [[LEFT_U, 0], [LEFT_U, BACK_ROW_FT]],
-          [[RIGHT_U, 0], [RIGHT_U, BACK_ROW_FT]],
-          [[LEFT_U, 0], [RIGHT_U, 0]],
-          [[LEFT_U, BACK_ROW_FT], [RIGHT_U, BACK_ROW_FT]]
-        ] as const
-      ).map(([a, b]) => [onLane(a[0], a[1])!, onLane(b[0], b[1])!])
-    : [];
+
+  // The canvas's drawing, for the props and the box as they are now: the copy of the picture, and the overlay at `t` over it.
+  useLayoutEffect(() => {
+    paint.current = (t: number) => {
+      const c = display.current;
+      const surface = grab.current?.surface;
+      const copy = grab.current?.copy;
+      if (!c || !surface || !copy) return false;
+      try {
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.max(1, Math.round(box.w * dpr));
+        const h = Math.max(1, Math.round(box.h * dpr));
+        if (c.width !== w) c.width = w;
+        if (c.height !== h) c.height = h;
+        const ctx = c.getContext("2d", PICTURE_CANVAS);
+        if (!ctx) return false;
+        paintReplay(ctx, { w: box.w, h: box.h, dpr }, surface as unknown as CanvasImageSource, picturePart(box, shown, copy), replayScene(replay, H0, t, box, shown));
+        return true;
+      } catch {
+        return false;
+      }
+    };
+  });
+  // The box resized, or the picture's size known: the copy drawn again, with its own frame's overlay.
+  useLayoutEffect(() => {
+    if (onCanvas && grabbedAt.current !== null) paint.current(grabbedAt.current);
+  }, [onCanvas, box, shown, replay, H0]);
 
   const rateLabel = (r: Rate) => {
     const n = formatNumber(Number(r), 2);
@@ -355,14 +387,18 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
             onError={onUnplayable}
           />
         </div>
+        {/* Over the video, which plays on under it (never hidden: a phone stops decoding a video it is not showing): the picture and the overlay's moving parts, drawn together. */}
+        <canvas ref={display} data-testid="replay-picture" aria-hidden="true" hidden={!onCanvas} className="pointer-events-none absolute inset-0 h-full w-full" />
         {ready && (
           <svg data-testid="replay-overlay" viewBox={`0 0 ${box.w} ${box.h}`} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
-            <g stroke={LINE} strokeOpacity={0.3} strokeWidth={1} strokeLinecap="round">
-              {lane.map(([a, b], i) => (
-                <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
-              ))}
-            </g>
-            {trail.length > 1 && (
+            {!onCanvas && (
+              <g stroke={LINE} strokeOpacity={0.3} strokeWidth={1} strokeLinecap="round">
+                {lane.map(([a, b], i) => (
+                  <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
+                ))}
+              </g>
+            )}
+            {!onCanvas && trail.length > 1 && (
               <g data-testid="replay-trail" fill="none" strokeLinejoin="round" strokeLinecap="round">
                 <polyline points={trail.map((p) => `${p.x},${p.y}`).join(" ")} stroke="#000000" strokeOpacity={0.35} strokeWidth={7} />
                 <polyline points={trail.map((p) => `${p.x},${p.y}`).join(" ")} stroke={TRAIL} strokeWidth={4} />
@@ -380,7 +416,7 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
                 </g>
               );
             })}
-            {ring && <circle data-testid="replay-ball" cx={ring.c.x} cy={ring.c.y} r={Math.max(4, ring.r)} fill="none" stroke={RING} strokeWidth={2.5} />}
+            {!onCanvas && ring && <circle data-testid="replay-ball" cx={ring.c.x} cy={ring.c.y} r={Math.max(4, ring.r)} fill="none" stroke={RING} strokeWidth={2.5} />}
           </svg>
         )}
         {ready &&

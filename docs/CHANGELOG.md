@@ -9,6 +9,14 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.119.3: The replay's ring no longer trails the ball while it plays (2026-12-02)
+
+- Fixed: on an iPhone, while the replay played, each new video frame showed
+  before the ring moved, so the ring sat behind the ball and then jumped onto
+  it, over and over. The replay now copies each frame into one picture and
+  draws its ring and lines into that same picture, so they always change
+  together. Paused and scrubbed frames look the same as before.
+
 ## 0.119.2: The replay draws over the frame you actually see (2026-12-01)
 
 - Fixed: on an iPhone, the shot tracer's replay could draw the ring and the
