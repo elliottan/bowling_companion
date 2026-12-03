@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { framePrints } from "../lib/shotTrack/frameSync";
 import { SEEK_PAST_S, type Replay } from "../lib/shotTrack/replay";
+import { RING, TRAIL } from "../lib/shotTrack/replayCanvas";
 import type { Mat3 } from "../lib/shotTrack/types";
 import { ShotReplay } from "./ShotReplay";
 
@@ -42,12 +43,66 @@ const pause = vi.fn(function (this: HTMLMediaElement) {
   this.dispatchEvent(new Event("pause"));
 });
 
+/**
+ * The canvases, as a browser's 2D contexts would draw them, written down:
+ * each holds the frame of the video last drawn into it (`frame`), carried
+ * from canvas to canvas, and reads back that frame's picture (`pictureOf`).
+ * `showing`: the frame the video shows; `afterDraw`: the video moves on once
+ * it has been drawn. `canvas`: "ok", none to be had, the video taints them,
+ * or only the replay's own canvas has none.
+ */
+let showing = 0;
+let afterDraw: (() => void) | null = null;
+let canvas: "ok" | "none" | "tainted" | "noDisplay" = "ok";
+let pictureOf: (w: number, h: number, frame: number) => Uint8ClampedArray = (w, h) => new Uint8ClampedArray(4 * w * h);
+type Op = [string, ...unknown[]];
+interface Fake {
+  frame: number | null;
+  ops: Op[];
+}
+const fakes = new WeakMap<object, Fake>();
+function fakeContext(owner: HTMLCanvasElement): CanvasRenderingContext2D | null {
+  if (canvas === "none" || (canvas === "noDisplay" && owner.dataset.testid === "replay-picture")) return null;
+  if (!fakes.has(owner)) fakes.set(owner, { frame: null, ops: [] });
+  const fake = fakes.get(owner)!;
+  const state: Record<string, unknown> = {};
+  return new Proxy(
+    {},
+    {
+      get: (_t, k: string) => {
+        if (k === "drawImage")
+          return (src: object, ...a: unknown[]) => {
+            if (src instanceof HTMLVideoElement) {
+              fake.frame = showing;
+              afterDraw?.();
+            } else fake.frame = fakes.get(src)?.frame ?? null;
+            fake.ops.push(["drawImage", fake.frame, ...a]);
+          };
+        if (k === "getImageData")
+          return (_x: number, _y: number, w: number, h: number) => {
+            if (canvas === "tainted") throw new DOMException("tainted", "SecurityError");
+            return { data: pictureOf(w, h, fake.frame ?? 0) };
+          };
+        return k in state ? state[k] : (...a: unknown[]) => void fake.ops.push([k, ...a]);
+      },
+      set: (_t, k: string, v) => {
+        state[k] = v;
+        fake.ops.push([`${k}=`, v]);
+        return true;
+      }
+    }
+  ) as unknown as CanvasRenderingContext2D;
+}
+
 let reduce = false;
 const realMatchMedia = window.matchMedia;
 
 beforeEach(() => {
   frameCallbacks = [];
   reduce = false;
+  showing = 0;
+  afterDraw = null;
+  canvas = "ok";
   play.mockClear();
   pause.mockClear();
   URL.createObjectURL = vi.fn(() => "blob:shot");
@@ -73,6 +128,11 @@ beforeEach(() => {
     value: (cb: (now: number, meta: { mediaTime: number }) => void) => frameCallbacks.push(cb)
   });
   Object.defineProperty(HTMLVideoElement.prototype, "cancelVideoFrameCallback", { configurable: true, value: () => {} });
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(function (this: HTMLCanvasElement) {
+    return fakeContext(this);
+  } as unknown as HTMLCanvasElement["getContext"]);
+  // A print never looks slow on this clock, so `Pacer` never skips one: a loaded runner must not change which frame is printed.
+  vi.spyOn(performance, "now").mockReturnValue(0);
   // The box the video is shown in: 300 by 400 on the screen, the view the whole picture (the lane fills it).
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({ left: 0, top: 0, width: 300, height: 400, right: 300, bottom: 400, x: 0, y: 0, toJSON: () => ({}) } as DOMRect);
   window.matchMedia = ((query: string) => ({ ...realMatchMedia(query), matches: reduce && query.includes("reduced-motion") })) as typeof window.matchMedia;
@@ -94,6 +154,45 @@ const present = (t: number) =>
     for (const cb of cbs) cb(0, { mediaTime: t });
   });
 const shown = (key: string) => screen.getByTestId(`replay-mark-${key}`).getAttribute("data-shown") === "true";
+
+/** The replay's own canvas, and whether the picture on the screen is its. */
+const pictureCanvas = () => screen.getByTestId("replay-picture") as HTMLCanvasElement;
+const onCanvas = () => !pictureCanvas().hidden;
+
+/** What the replay's canvas was last drawn with: the frame of the picture, and each stroke's color, path and circles. */
+function lastPaint() {
+  const ops = fakes.get(pictureCanvas())?.ops ?? [];
+  const from = ops.map((o) => o[0]).lastIndexOf("setTransform");
+  let frame: number | null = null;
+  let style: unknown = null;
+  let path: { x: number; y: number }[] = [];
+  let arcs: { x: number; y: number; r: number }[] = [];
+  const strokes: { style: unknown; path: { x: number; y: number }[]; arcs: { x: number; y: number; r: number }[] }[] = [];
+  for (const [k, ...a] of ops.slice(from)) {
+    const n = a as number[];
+    if (k === "drawImage") frame = a[0] as number;
+    else if (k === "strokeStyle=") style = a[0];
+    else if (k === "beginPath") {
+      path = [];
+      arcs = [];
+    } else if (k === "moveTo" || k === "lineTo") path.push({ x: n[0], y: n[1] });
+    else if (k === "arc") arcs.push({ x: n[0], y: n[1], r: n[2] });
+    else if (k === "stroke") strokes.push({ style, path, arcs });
+  }
+  return { frame, strokes };
+}
+/** The ring on the ball, wherever the replay draws it. */
+function ball(): { x: number; y: number; r: number } | null {
+  if (onCanvas()) return lastPaint().strokes.find((s) => s.style === RING)?.arcs[0] ?? null;
+  const c = screen.queryByTestId("replay-ball");
+  return c ? { x: Number(c.getAttribute("cx")), y: Number(c.getAttribute("cy")), r: Number(c.getAttribute("r")) } : null;
+}
+/** The path's points, wherever the replay draws it. */
+function trail(): { x: number; y: number }[] {
+  if (onCanvas()) return lastPaint().strokes.find((s) => s.style === TRAIL)?.path ?? [];
+  const p = screen.queryByTestId("replay-trail")?.querySelector("polyline");
+  return p ? p.getAttribute("points")!.split(" ").map((s) => ({ x: Number(s.split(",")[0]), y: Number(s.split(",")[1]) })) : [];
+}
 
 function renderReplay(onUnplayable = vi.fn(), replay: Replay = REPLAY) {
   const view = render(<ShotReplay src={new Blob(["x"], { type: "video/mp4" })} replay={replay} H0={H} onUnplayable={onUnplayable} />);
@@ -119,27 +218,24 @@ describe("ShotReplay", () => {
   it("grows the path behind the ball and brings each reading up as the ball reaches it", () => {
     renderReplay();
     present(0.3);
-    expect(screen.queryByTestId("replay-trail")).toBeNull();
+    expect(trail()).toEqual([]);
     expect(shown("laydown")).toBe(false);
     present(1);
     // The path from the foul line to the ball: the laydown up, the arrows not yet.
-    const trail = screen.getByTestId("replay-trail").querySelector("polyline")!;
-    const points = trail.getAttribute("points")!.split(" ");
-    expect(points.length).toBe(11);
+    expect(trail()).toHaveLength(11);
     expect(shown("laydown")).toBe(true);
     expect(shown("arrows")).toBe(false);
     expect(screen.getByTestId("replay-label-laydown")).toHaveTextContent("Laydown 20");
     expect(screen.getByTestId("replay-label-arrows")).toHaveClass("opacity-0");
     // The ball's ring on the frame it was seen on, the lane half the size on the screen.
-    const ball = screen.getByTestId("replay-ball");
-    expect(Number(ball.getAttribute("cx"))).toBeCloseTo(150.25, 6);
-    expect(Number(ball.getAttribute("r"))).toBeCloseTo(4.5, 6);
+    expect(ball()!.x).toBeCloseTo(150.25, 6);
+    expect(ball()!.r).toBeCloseTo(4.5, 6);
     present(2.6);
     for (const key of ["laydown", "arrows", "breakpoint", "pins"]) expect(shown(key)).toBe(true);
     expect(screen.getByTestId("replay-label-breakpoint")).toHaveTextContent("Breakpoint 11 at 40 ft");
     expect(screen.getByTestId("replay-label-pins")).toHaveTextContent("Pins 23");
     expect(screen.getByTestId("replay-label-launchSpeed")).toHaveTextContent("Launch 16.8 mph");
-    expect(screen.queryByTestId("replay-ball")).toBeNull();
+    expect(ball()).toBeNull();
   });
 
   it("rests on the last frame, then plays again, until it is paused", () => {
@@ -191,18 +287,36 @@ describe("ShotReplay", () => {
     expect(play).toHaveBeenCalledTimes(1);
   });
 
-  it("draws the overlay for a frame as the browser hands it over, before it is painted", () => {
+  it("draws the picture and its overlay for a frame as the browser hands it over, before it is painted", () => {
     renderReplay();
-    const cx = () => Number(screen.queryByTestId("replay-ball")?.getAttribute("cx"));
-    let during = NaN;
+    let during: ReturnType<typeof ball> = null;
+    let hidden = true;
     act(() => {
       const cbs = frameCallbacks;
       frameCallbacks = [];
       for (const cb of cbs) cb(0, { mediaTime: 1 });
       // Still inside the frame's callback: what the screen is painted with next.
-      during = cx();
+      during = ball();
+      hidden = pictureCanvas().hidden;
     });
-    expect(during).toBeCloseTo(150.25, 6);
+    expect(hidden).toBe(false);
+    expect(during!.x).toBeCloseTo(150.25, 6);
+    // The overlay's moving parts are the canvas's alone; the markers stay over it.
+    expect(screen.queryByTestId("replay-ball")).toBeNull();
+    expect(screen.getByTestId("replay-mark-laydown")).toBeTruthy();
+  });
+
+  it("shows the video's picture on its own canvas, at the screen's density, with the video playing on under it", () => {
+    vi.spyOn(window, "devicePixelRatio", "get").mockReturnValue(2);
+    renderReplay();
+    present(1);
+    expect(onCanvas()).toBe(true);
+    expect([pictureCanvas().width, pictureCanvas().height]).toEqual([600, 800]);
+    // The picture the copy holds, the whole video in the 300 by 400 box.
+    const image = fakes.get(pictureCanvas())!.ops.find((o) => o[0] === "drawImage")!;
+    expect(image.slice(2)).toEqual([0, 0, 600, 800, 0, 0, 300, 400]);
+    expect(video()).toBeVisible();
+    expect(video().paused).toBe(false);
   });
 
   it("after a seek, shows the frame the time falls in, not the nearest one after it", () => {
@@ -211,7 +325,50 @@ describe("ShotReplay", () => {
       video().currentTime = 1.4;
     });
     // 1.4 is in the frame at 1 (the next starts at 1.5): its ring, not the next frame's none.
+    expect(ball()!.x).toBeCloseTo(150.25, 6);
+  });
+
+  it("where no canvas can be had, the video shows itself with the whole overlay over it", () => {
+    canvas = "none";
+    renderReplay();
+    present(1);
+    expect(onCanvas()).toBe(false);
     expect(Number(screen.getByTestId("replay-ball").getAttribute("cx"))).toBeCloseTo(150.25, 6);
+    expect(screen.getByTestId("replay-trail")).toBeTruthy();
+  });
+
+  it("goes back to the video and its overlay for good where its own canvas will not draw", () => {
+    canvas = "noDisplay";
+    renderReplay();
+    present(1);
+    expect(onCanvas()).toBe(false);
+    expect(screen.getByTestId("replay-ball")).toBeTruthy();
+    canvas = "ok";
+    present(1.5);
+    expect(onCanvas()).toBe(false);
+  });
+
+  it("without frame callbacks, draws a frame each refresh the clock has moved on", () => {
+    Object.defineProperty(HTMLVideoElement.prototype, "requestVideoFrameCallback", { configurable: true, value: undefined });
+    const refreshes: FrameRequestCallback[] = [];
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => refreshes.push(cb));
+    vi.spyOn(window, "cancelAnimationFrame").mockImplementation(() => {});
+    renderReplay();
+    const refresh = () => act(() => refreshes.splice(0).forEach((cb) => cb(0)));
+    const images = () => fakes.get(pictureCanvas())?.ops.filter((o) => o[0] === "drawImage").length ?? 0;
+    media.time.set(video(), 1.02);
+    refresh();
+    expect(onCanvas()).toBe(true);
+    expect(ball()!.x).toBeCloseTo(150.25, 6);
+    const drawn = images();
+    // The same time: nothing new to draw.
+    refresh();
+    expect(images()).toBe(drawn);
+    media.time.set(video(), 2.92);
+    refresh();
+    expect(images()).toBeGreaterThan(drawn);
+    expect(pause).toHaveBeenCalled();
+    expect(refreshes).toHaveLength(0);
   });
 
   it("says so when the video will not play here", () => {
@@ -231,7 +388,7 @@ describe("ShotReplay, by the picture", () => {
   const grayOf = (w: number, h: number, frame: number) => Uint8ClampedArray.from({ length: w * h }, (_, i) => light((i % w) + 0.5, Math.floor(i / w) + 0.5, w, frame));
   const pic = REPLAY.picture;
   const PRINTED: Replay = { ...REPLAY, prints: framePrints(REPLAY.times.map((_, i) => grayOf(pic.width, pic.height, i)), pic.width, pic.height) };
-  /** The screen's picture of a frame, in color, made once: a read back that took long would be paced (`Pacer`). */
+  /** The screen's picture of a frame, in color, made once. */
   const made = new Map<string, Uint8ClampedArray>();
   const colorOf = (w: number, h: number, frame: number) => {
     const key = `${w} ${h} ${frame}`;
@@ -243,50 +400,46 @@ describe("ShotReplay, by the picture", () => {
     }
     return made.get(key)!;
   };
-  /** The frame the screen shows, and whether its picture can be read back. */
-  let showing = 0;
-  let tainted = false;
+  const plain = pictureOf;
 
   beforeEach(() => {
-    showing = 0;
-    tainted = false;
-    // Every print costs nothing on this clock, so `Pacer` never skips one: a loaded runner made a print look slow and the frame under test went unprinted.
-    vi.spyOn(performance, "now").mockReturnValue(0);
-    // The pictures read back, 3 times the 48 by 64 print.
-    for (const f of [0, 2]) colorOf(144, 192, f);
-    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(
-      () =>
-        ({
-          imageSmoothingEnabled: true,
-          drawImage: () => {},
-          getImageData: (_x: number, _y: number, w: number, h: number) => {
-            if (tainted) throw new DOMException("tainted", "SecurityError");
-            return { data: colorOf(w, h, showing) };
-          }
-        }) as unknown as CanvasRenderingContext2D
-    );
+    pictureOf = colorOf;
   });
-
-  const ballY = () => Number(screen.getByTestId("replay-ball").getAttribute("cy"));
+  afterEach(() => {
+    pictureOf = plain;
+  });
 
   it("draws the overlay of the frame on the screen, where the browser's time names the one before", () => {
     renderReplay(vi.fn(), PRINTED);
     // The clock says the frame at 0.5 (the ball at y 590); the picture is the frame at 1 (the ball at y 500).
     showing = 2;
     present(0.5);
-    expect(ballY()).toBeCloseTo(250.25, 6);
+    expect(lastPaint().frame).toBe(2);
+    expect(ball()!.y).toBeCloseTo(250.25, 6);
     // And paused, after a seek.
     act(() => {
       video().currentTime = 0.5 + SEEK_PAST_S;
     });
-    expect(ballY()).toBeCloseTo(250.25, 6);
+    expect(ball()!.y).toBeCloseTo(250.25, 6);
   });
 
-  it("goes by the time where the picture cannot be read back", () => {
-    tainted = true;
+  it("shows the picture it printed, with that picture's overlay, though the video moves on between two reads of it", () => {
+    renderReplay(vi.fn(), PRINTED);
+    // A callback heard late: the frame at 1 on the screen, and the next one up the moment it has been read.
+    showing = 2;
+    afterDraw = () => (showing = 3);
+    present(0.5);
+    const paint = lastPaint();
+    expect(paint.frame).toBe(2);
+    expect(paint.strokes.find((s) => s.style === RING)!.arcs[0].y).toBeCloseTo(250.25, 6);
+  });
+
+  it("goes by the time, over the video, where the picture cannot be read back", () => {
+    canvas = "tainted";
     renderReplay(vi.fn(), PRINTED);
     showing = 2;
     present(0.5);
-    expect(ballY()).toBeCloseTo(295.25, 6);
+    expect(onCanvas()).toBe(false);
+    expect(ball()!.y).toBeCloseTo(295.25, 6);
   });
 });
