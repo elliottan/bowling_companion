@@ -154,6 +154,56 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## The ball followed to the pins counts as seen (0.119.4, 2026-12-04)
+
+**The report** (IMG_9366, iPhone, 0.119.3; HEVC HLG, handheld, a spare with
+two pins standing, a tablet over the lower right): the red path stopped short
+of the pins, no breakpoint and no board at the pins were shown, though the
+ball plainly hooks into the 1 pin.
+
+**What it was** (`app-read.ts --gray phone`, then the trace of its frames).
+Not the lane: every found lane puts the back row on the rack within a pixel
+or two, and the registration follows the camera's tilt (the pin row climbs
+from y 381 to 338 over the read; each found lane on its own frame agrees
+with the traced one there). The change against the empty lane loses the
+dark ball as it rolls in front of the dark pit (read frames 161 to 182,
+from about 51 ft; the arm then covers it from 184). With the rack never
+seen to move, the ball was followed on by its face (`followForward`) to the
+frame before the head pin, cleanly (read frame 182: board 15.3, where the
+picture has it), but that follow was used for the board at the pins alone,
+as an estimate, and `pinsPlausible` threw the estimate out: the line
+through the last 10 ft of sightings, 41 to 51 ft, straddles the breakpoint
+(about 46 ft) and runs on to board 10, five boards from where the ball
+went. Without the pins the path is drawn only to the last sighting
+(`drawnTo`), and the breakpoint, near the end of what was seen, has few or
+no sightings past it (`breakpointState`): on the phone it was missing, in
+Node's phone decode it sat at 49.3 ft with sightings to 51.
+
+**What changed** (`pipeline.ts`): in that branch (no rack movement, last
+seen past 45 ft, the follow reaching 57 ft), the frames followed become
+sightings (`followedSightings`, `followed: true`, weight 0.5 as a sighting
+found again): placed down the lane by their time on the fitted motion (next
+to the rack a pixel is a foot) and across by the ball's column there, each
+with its half pixel of distance uncertainty (`followedSv`). The path is
+fitted again with them; the motion and the speeds are not (their distance
+is the motion's own, so they carry no time into the readings timed off the
+sightings). So the path is drawn to the pins, the breakpoint has the ball
+seen past it, and `pinsPlausible` checks the board at the pins against the
+last 10 ft the ball was followed over.
+
+**IMG_9366** (`--gray phone`; laydown, arrows, breakpoint at feet, pins):
+21.19, 15.96, 8.52 at 49.3, none, drawn to 51.1 ft, before; 21.19, 15.96,
+8.22 at 44.0, 15.30 estimated, drawn to the pins, after. `--gray full` and
+`--gray decoded` see the rack move (the arm swings in front of it) and read
+the same before and after (8.93 at 43.8, 15.83; 8.78 at 43.8, 15.29). By eye:
+laydown about 21, arrows about 16, out to about board 8 or 9 at 44 to 48
+ft, into the right side of the nearer pin at about 15.
+
+**`regress.ts`**: no reading moved on any video. `--gray phone` (not a
+gate; 15 readings outside before): only shot-02 moved, from no breakpoint
+and no pins to 8.63 at 42.50 ft and 15.39 estimated (the full read's 8.57
+at 46.75 and 15.83), the same failure as IMG_9366.
+
 ## The pins read where the ball is (2026-11-30, not released)
 
 **The owner** looked at IMG_2986's frame 187, the last before a pin moves:

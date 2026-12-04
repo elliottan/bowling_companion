@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { gridFrames, LANE_EVERY, readStep } from "./framePick";
-import { DRAW_GAP_FT, drawnTo, lostAfter, ownInset, ownRadius, predictCenter, PREDICT_FRAMES, reacquireBall, REACQUIRE_BELOW_FT, REACQUIRE_GAP_FT, trace } from "./pipeline";
+import { DRAW_GAP_FT, drawnTo, FOLLOWED_WEIGHT, followedSightings, followedSv, lostAfter, ownInset, ownRadius, predictCenter, PREDICT_FRAMES, reacquireBall, REACQUIRE_BELOW_FT, REACQUIRE_GAP_FT, trace } from "./pipeline";
 import { makeFrame } from "./image";
-import { BALL_DIAMETER_BOARDS, CONTACT_IN } from "./laneModel";
+import { BALL_DIAMETER_BOARDS, CONTACT_IN, handedBoard, hookU, type HookShape } from "./laneModel";
+import { fitPath, handedMetrics, type PathPoint } from "./pathFit";
 import type { FrameGeometry } from "./registration";
-import { multiply, normalize } from "./homography";
+import { apply, multiply, normalize } from "./homography";
 import { laneVerdict, PINS_PLACE_LANE } from "./laneVerdict";
 import { PIN_HIT_FT, timeAt, truthAt } from "./synthetic";
 import { roughMarks, standardShot, syntheticSource, truthBoard, truthBoardAtPins, truthSpeedMph } from "./syntheticSource";
@@ -369,5 +370,76 @@ describe("reacquireBall", () => {
     expect(reacquireBall(source, geometry, 0, far, motion, 0).late).toEqual([]);
     expect(reacquireBall(source, geometry, 0, seen, { v0: 0, w: 2, d: 0 }, 0).late).toEqual([]);
     expect(reacquireBall(source, geometry, 0, [], motion, 0).late).toEqual([]);
+  });
+});
+
+describe("followedSightings", () => {
+  // A plain lane, 4 px a board and 6 px a foot: u = (x - 20) / 4, v = (400 - y) / 6.
+  const H: Mat3 = [4, 0, 20, 0, -6, 400, 0, 0, 1];
+  const vAt = (t: number) => 50 + 20 * t;
+  const track = [10, 11, 12, 13, 14, 15].map((frame) => ({ frame, cx: 20 + 4 * (30 - 0.5 * (frame - 10)), cy: 100, r: 5, contrast: 60 }));
+
+  it("places each followed frame after the last sighting down the lane by its time and across by its column", () => {
+    const out = followedSightings(track, () => H, (i) => i / 10, vAt, 59.5, 11);
+    expect(out.map((s) => s.frame)).toEqual([12, 13, 14, 15]);
+    for (const s of out) {
+      expect(s.followed).toBe(true);
+      expect(s.airborne).toBe(false);
+      expect(s.weight).toBe(FOLLOWED_WEIGHT);
+      expect(s.v).toBeCloseTo(Math.min(vAt(s.t), 59.5), 9);
+      expect(s.u).toBeCloseTo(30 - 0.5 * (s.frame - 10), 9);
+      const c = apply(H, { x: s.u, y: s.v });
+      expect(s.contact.x).toBeCloseTo(c.x, 9);
+      expect(s.contact.y).toBeCloseTo(c.y, 9);
+      expect(s.rExpected!).toBeGreaterThan(0);
+    }
+    // No further than the head pin's row, however far the motion runs on.
+    expect(out[out.length - 1].v).toBe(59.5);
+  });
+
+  it("leaves out the frames with no lane mapping", () => {
+    const out = followedSightings(track, (i) => (i === 13 ? null : H), (i) => i / 10, vAt, 60, 9);
+    expect(out.map((s) => s.frame)).toEqual([10, 11, 12, 14, 15]);
+  });
+
+  it("gives each a distance uncertainty of half a pixel down the picture", () => {
+    const [s] = followedSightings(track, () => H, (i) => i / 10, vAt, 60, 11);
+    expect(followedSv(H, s)).toBeCloseTo(0.5 / 6, 9);
+  });
+});
+
+describe("a ball that turns in its last feet, lost short of the pins and followed on to them", () => {
+  // Out to its breakpoint and back toward the pocket, the hook in the last 12 ft
+  // (IMG_9366: seen to 51 ft, then the dark ball in front of the dark pit).
+  const readOf = (shape: HookShape, seenTo: number, withFollowed: boolean) => {
+    const seen: PathPoint[] = [];
+    for (let v = 2; v <= seenTo + 1e-9; v += 1) seen.push({ v, u: hookU(shape, v), w: 1, t: v / 22 });
+    const followed: PathPoint[] = [];
+    for (let v = seenTo + 3; v <= 59.5 + 1e-9; v += 0.5) followed.push({ v, u: hookU(shape, v), w: FOLLOWED_WEIGHT });
+    const pts = withFollowed ? [...seen, ...followed] : seen;
+    const pinsU = hookU(shape, 59.5);
+    const m = handedMetrics({
+      path: fitPath(pts).path, hand: "right", seen: pts.map((p) => p.v), touchdown: 2, motion: { v0: 0, w: 22, d: 0 },
+      tFirst: 2 / 22, tLast: seenTo / 22, speedMeasured: false, points: pts, pinsU, pinsEstimated: true
+    });
+    return { m, pins: handedBoard(pinsU, "right") };
+  };
+
+  it("holds the board at the pins to where the ball went, not to the line it was on before it turned", () => {
+    const shape = { u0: 19, a: 0.333, s: 41.5, L: 30, k: -0.0373 };
+    const without = readOf(shape, 51, false);
+    expect(without.m.pins.value).toBeNull();
+    const followed = readOf(shape, 51, true);
+    expect(followed.m.pins.state).toBe("estimated");
+    expect(followed.m.pins.value!).toBeCloseTo(followed.pins, 6);
+    expect(followed.m.breakpointFeet.value!).toBeCloseTo(46, 0);
+  });
+
+  it("reads a breakpoint past the last sighting off the places followed beyond it", () => {
+    const shape = { u0: 19, a: 0.333, s: 49.2, L: 30, k: -0.06 };
+    expect(readOf(shape, 51, false).m.breakpoint.value).toBeNull();
+    const followed = readOf(shape, 51, true).m;
+    expect(followed.breakpoint.value).not.toBeNull();
+    expect(Math.abs(followed.breakpointFeet.value! - 52)).toBeLessThan(1.5);
   });
 });
