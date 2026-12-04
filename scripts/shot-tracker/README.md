@@ -204,6 +204,83 @@ gate; 15 readings outside before): only shot-02 moved, from no breakpoint
 and no pins to 8.63 at 42.50 ft and 15.39 estimated (the full read's 8.57
 at 46.75 and 15.83), the same failure as IMG_9366.
 
+## The foul line at the frame's own slope (0.119.5, 2026-12-04)
+
+**The owner** on IMG_0837 (HEVC portrait, handheld from about 18 ft behind
+the line and to the right of the lane, left-handed bowler): "Foul line is off
+here", the line drawn nearly level where the real one slants up to the right.
+
+**Why.** From beside the lane and near it, the foul line and the pin row are
+the same direction on the floor but not in the picture: on IMG_0837 the foul
+line runs 0.02 to 0.07 steeper than the house's pin row, frame to frame.
+Only frames 61 and 70 show both gutters' ends, fewer than `MIN_GUTTER_FRAMES`,
+so the clip has no tilt of its own and `holdToTilt` takes each frame's first
+end as it is. On every other frame that end is one gutter's corner with its
+line drawn at the pin row's slope (`loneEndFoulLine`), or a pair searched
+within a few hundredths of it: the far corner 15 to 25 pixels below the
+line on the release frames (frame 30: 621.5 to 620.7 across the lane, the
+seam at 622.9 to 602.8).
+
+**The change.**
+
+- `slopeAcross`: of the lines through a point within `ACROSS_REACH` of the
+  slope given, the one along which the lane's columns change most (a step or
+  a thin dark line, each column capped at `ACROSS_CAP`), taken only when it
+  stands out (`ACROSS_CLEAR` over the median slope, `ACROSS_MIN`). The middle
+  of a run of near-equal slopes (`ACROSS_FLAT`), as a wide step scores flat.
+- `acrossLead`: `findFoulLines` puts ahead of its own list, when its first is
+  not two gutter ends, the line through a sure gutter end at the frame's own
+  slope (`acrossFoulLine`) where the first is a line through one point or
+  disagrees by more than `FOUL_TILT_TOL`; with no such end, a pair turned
+  about its middle when the frame disagrees with it. Marked `across`.
+- `holdToTilt` (and `atTilt`): with a tilt for the clip, the `across` lines
+  are left out and everything is weighed as before; with none, the first end
+  stands, which is now the line at the frame's own slope. The measure
+  summary (the clip's camera and tilt) and `MAX_ENDS` skip them too, so a
+  clip with a tilt reads exactly as it did. Letting them stand there as well
+  moved IMG_2938's pins from 37.45 to 35.68 (owner about 38): its lines moved
+  under a pixel, and the far detector lost the ball in front of the rack.
+
+**IMG_0837** (Node, `app-read.ts --hand auto`; the app read 19.4 / 20.2 /
+25.5 on the phone):
+
+| mode | laydown | arrows | pins | launch | entry |
+|---|---|---|---|---|---|
+| phone, before | 20.03 | 19.97 | 24.13 | 17.93 | 15.38 |
+| phone, after | 19.81 | 19.92 | 22.76e | 18.03 | none |
+| full, before | 20.04 | 19.91 | 22.57e | 17.66 | none |
+| full, after | 20.06 | 19.87 | 22.40 | 17.92 | 14.99 |
+| decoded | 19.46 | 20.15 | 23.37 | 16.83 | 12.74 (unchanged: the clip has a tilt) |
+
+The foul line on frames 7 to 100 now lies within 2 pixels of the seam
+(frame 30: 621.2 to 604.0, the seam 623.7 to 603.9). The pins move with the
+far detector, not the foul line: the lanes at 50 to 60 ft differ by under 4
+pixels, yet in phone mode the candidates after frame 146 vanish and the read
+falls back to following the ball's face (22.76e); before, the same clip read
+24.1 measured in phone mode and 22.6e in full. By eye the ball meets the
+pins at about board 24.5 to 25.
+
+`regress.ts --verbose`: all 128 readings of the 16 videos the same as
+before the change, to the last digit shown (every one of them has a tilt, or
+both gutters' ends on its first lines).
+
+**Not changed.**
+
+- From frame 130 on the foul line is below the rows the tracer reads, and
+  the replay draws it from registration fitted inside the band and carried
+  on from frames 88 and 97 while the camera walks forward (the floor
+  followed by `PlanePass`). On frames 121 to 133, as the ball reaches the
+  pins, the line is now 7 to 24 pixels up the lane (it was within 1 to 7).
+  That is not the new line being wrong but the follow beyond the band being
+  unsettled: with the lane unchanged and only the focal length the pass is
+  given (`focalFromPlane` on the calibration frame's lane, 1072 now) set by
+  hand, frame 130 is off by -14, -20, -2, +13 and -25 rows at 1150, 1300,
+  1340, 1400 and 1500, and the pins read 22.2 to 24.0 with it.
+- From frame 185 the camera zooms faster than registration follows, no lane
+  is found, and `laneAt` holds the last one: the outline the owner marked
+  ("Lane lines are off in second zoomed in pic") is that stale lane. The
+  ball is already among the pins by then.
+
 ## The pins read where the ball is (2026-11-30, not released)
 
 **The owner** looked at IMG_2986's frame 187, the last before a pin moves:

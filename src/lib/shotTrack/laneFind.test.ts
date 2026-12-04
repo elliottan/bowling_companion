@@ -15,6 +15,12 @@ import {
   EDGE_LINE_DEPTH,
   foulEnds,
   foulAnchors,
+  acrossFoulLine,
+  slopeAcross,
+  ACROSS_CAP,
+  ACROSS_CLEAR,
+  ACROSS_MIN,
+  ACROSS_REACH,
   FOUL_TILT_TOL,
   holdToTilt,
   lineAtSlope,
@@ -1023,6 +1029,91 @@ describe("findFoulLines on a built picture", () => {
       expect(loneEndFoulLine([null, e], 0)).toBeNull();
       expect(loneEndFoulLine([{ ...g, drop: 1 }, null], 0)).toBeNull();
     });
+
+    // IMG_0837 in miniature: a camera beside the lane and near it, where the
+    // foul line runs 0.06 steeper than the pin row. The left gutter ends at
+    // the line's corner (70, 160); the line itself is a thin, soft dark seam
+    // (20 below the lane's 200) across the lane at `seam`; the right gutter and the
+    // right third of the lane are under the bowler's legs (dark, 40, from row
+    // 120 down), so only the left end shows.
+    const beside = (seam: number, line = true) => {
+      const f = makeFrame(300, 220, 0, 200);
+      for (let y = 0; y < 220; y++) {
+        for (let x = 0; x < 300; x++) {
+          const i = y * 300 + x;
+          const yl = 160 + seam * (x - 70);
+          if (x >= 35 && x < 68 && y < 160) f.data[i] = Math.floor(x / 3) % 2 ? 60 : 190;
+          else if (line && x >= 70 && x <= 230) f.data[i] = 200 - 20 * Math.exp(-(((y - yl) / 0.8) ** 2));
+          if (x > 180 && y >= 120) f.data[i] = 40;
+        }
+      }
+      return f;
+    };
+
+    it("slopeAcross finds the foul line's own slope through its end, the legs over part of it", () => {
+      const s = slopeAcross(beside(-0.06), { x: 70, y: 160 }, L, R, 0)!;
+      expect(Math.abs(s - -0.06)).toBeLessThan(0.002);
+      // From a slope given on the other side of it, and a row off the end.
+      expect(Math.abs(slopeAcross(beside(-0.06), { x: 70, y: 161 }, L, R, -0.08)! - -0.06)).toBeLessThan(0.004);
+      // Nothing across the lane: no slope.
+      expect(slopeAcross(makeFrame(300, 220, 0, 200), { x: 70, y: 160 }, L, R, 0)).toBeNull();
+      // A lane too narrow to look across.
+      expect(slopeAcross(beside(-0.06), { x: 70, y: 160 }, L, [1, 0, -80], 0)).toBeNull();
+    });
+
+    it("slopeAcross wants the line to stand out over the other slopes", () => {
+      // Stripes down the lane: no change across it on any slope.
+      const f = makeFrame(300, 220, 0, 200);
+      for (let i = 0; i < f.data.length; i++) f.data[i] = (i % 300) % 2 ? 100 : 200;
+      expect(slopeAcross(f, { x: 70, y: 160 }, L, R, 0)).toBeNull();
+      expect(ACROSS_CLEAR).toBeGreaterThan(1);
+      expect(ACROSS_MIN).toBeGreaterThan(0);
+      expect(ACROSS_CAP).toBeGreaterThan(ACROSS_MIN);
+      expect(ACROSS_REACH).toBeGreaterThan(0.06);
+    });
+
+    it("findFoulLines runs a lone gutter end's line at the frame's own slope, not the pin row's", () => {
+      const fl = findFoulLines(beside(-0.06), L, R, 160, 100, 0);
+      expect(fl[0].across).toBe(true);
+      expect(fl[0].points).toHaveLength(1);
+      expect(Math.abs(fl[0].points[0].y - 160)).toBeLessThan(1);
+      expect(Math.abs(-fl[0].line[0] / fl[0].line[1] - -0.06)).toBeLessThan(0.006);
+      // The lines found as before follow it, for a clip with a tilt of its own (`holdToTilt`).
+      expect(fl.slice(1).every((l) => !l.across)).toBe(true);
+      expect(fl.some((l) => l.points.length === 1 && Math.abs(l.line[0]) < 1e-9)).toBe(true);
+      // With nothing across the lane the lone end keeps the pin row's slope, as before.
+      const plain = beside(-0.06, false);
+      const lone = findFoulLines(plain, L, R, 160, 100, 0.01)[0];
+      expect(lone.across).toBeUndefined();
+      expect(-lone.line[0] / lone.line[1]).toBeCloseTo(0.01, 6);
+    });
+
+    it("acrossFoulLine wants an end that counts", () => {
+      const f = beside(-0.06);
+      expect(acrossFoulLine(f, L, R, [null, null], 0)).toBeNull();
+      expect(acrossFoulLine(f, L, R, [{ x: 70, y: 160, drop: GUTTER_DROP - 1 }, { x: 230, y: 150, drop: 0, edgeOnly: true }], 0)).toBeNull();
+      // Of two ends, the stronger; one with no clear slope through it gives way to the other.
+      const a = acrossFoulLine(f, L, R, [{ x: 70, y: 160, drop: 10 }, { x: 230, y: 60, drop: 30 }], 0)!;
+      expect(a.points).toEqual([{ x: 70, y: 160 }]);
+      expect(a.strength).toBe(2.5);
+    });
+
+    it("findFoulLines turns a pair the frame contradicts to the frame's own slope through its middle", () => {
+      // No gutters; a soft dark seam across the whole lane at 0.045 through
+      // (150, 150), which the side strips see too steep for a pair at the
+      // slope given (0.01), and short marks in each strip at rows 148.7 and
+      // 151.3: a pair at 0.02 through the same middle.
+      const f = makeFrame(300, 220, 0, 200);
+      for (let y = 0; y < 220; y++) for (let x = 70; x <= 230; x++) f.data[y * 300 + x] = 200 - 20 * Math.exp(-(((y - 150 - 0.045 * (x - 150)) / 0.8) ** 2));
+      for (let x = 76; x <= 224; x++) {
+        if (x > 94 && x < 206) continue;
+        f.data[(x < 150 ? 149 : 151) * 300 + x] = 120;
+      }
+      const fl = findFoulLines(f, L, R, 160, 100, 0.01);
+      expect(fl[0].across).toBe(true);
+      expect(Math.abs(-fl[0].line[0] / fl[0].line[1] - 0.045)).toBeLessThan(0.006);
+      expect(fl[1].points).toHaveLength(2);
+    });
   });
 
   it("reads strips that run partly outside the picture", () => {
@@ -1100,6 +1191,20 @@ describe("the foul line held to the clip's tilt", () => {
     expect(held.camera).toBeCloseTo(20 + 461 + 100 * 0.016 - 460, 6);
     // Where the camera that puts is not believable, the line as it was.
     expect(holdToTilt([lone], 0.006, 21, { ...look([]), cameraOf: () => null })).toBe(lone);
+  });
+
+  it("takes the line at the frame's own slope only where the clip gives no tilt", () => {
+    const own: TiltEnd & { tag: string } = { foul: { line: lineAtSlope({ x: 200, y: 461 }, -0.05), points: [{ x: 200, y: 461 }], strength: 4, across: true }, camera: 21, tilt: -0.06, pinSlope: 0.01, tag: "own" };
+    const fit = end(461, 464.2, 21);
+    // No tilt for the clip: it stands, ahead of the rest.
+    expect(holdToTilt([own, fit], NaN, 21, look([]))).toBe(own);
+    // With one, it is left out and the rest weighed as before.
+    expect(holdToTilt([own, fit], 0.006, 21, look([]))).toBe(fit);
+    // Alone, it is held to the tilt about its end like any line through one point.
+    const alone = holdToTilt([own], 0.006, 21, look([]));
+    expect(alone.foul.tilted).toBe(true);
+    expect(rowOf(alone.foul.line, 200)).toBeCloseTo(461, 9);
+    expect(-alone.foul.line[0] / alone.foul.line[1]).toBeCloseTo(0.016, 9);
   });
 
   it("takes, of the ends at the tilt and the lines through the frame's own ends, the one that puts the camera nearest the clip's", () => {

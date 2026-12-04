@@ -1046,6 +1046,8 @@ export interface FoulLine {
   oneGutter?: boolean;
   /** Turned to the clip's tilt against the pin row, its own being out or not measured (`holdToTilt`). */
   tilted?: boolean;
+  /** At the slope the frame shows across the lane (`acrossLead`), weighed only where the clip gives no tilt (`holdToTilt`). */
+  across?: boolean;
 }
 
 /** A gutter's structure above its end at least this, grey levels per pixel, for the end to count. */
@@ -1147,6 +1149,128 @@ export function loneEndFoulLine(ends: [FoulEnd | null, FoulEnd | null], slope: n
   return { line: [end.y - b.y, b.x - end.x, end.x * b.y - b.x * end.y], points: [end], strength: end.drop / 4 };
 }
 
+/**
+ * How far from the slope it is given (the pin row's, or the camera's roll)
+ * `slopeAcross` looks for the foul line's own. The two are the same
+ * direction on the floor, but not in the picture: a camera standing beside
+ * the lane and near it sees them converge (2026-12-04: IMG_0837, filmed from
+ * 18 ft behind the line and to the right of the lane, the foul line ran
+ * 0.02 to 0.07 steeper than the house's pin row from frame to frame).
+ */
+export const ACROSS_REACH = 0.1;
+
+/** `slopeAcross` takes a slope only when its line stands out this much over the typical slope's (its mean response over their median). */
+export const ACROSS_CLEAR = 1.6;
+
+/** ...and when its mean response across the lane is at least this, grey levels (a response is capped at `ACROSS_CAP`). */
+export const ACROSS_MIN = 5;
+
+/** One column's response is capped at this, grey levels, so a shoe or a leg over the line cannot carry a slope alone. */
+export const ACROSS_CAP = 12;
+
+/** Slopes scoring within this share of the best are one run, and `slopeAcross` takes its middle. */
+export const ACROSS_FLAT = 0.98;
+
+/**
+ * The slope of the line across the lane through `p`, as the frame itself
+ * shows it: of the lines through `p` within `ACROSS_REACH` of `slope`, the
+ * one along which the lane's columns, from 4 to 96 hundredths of its width,
+ * change most (a step of brightness or a thin dark line, each column capped
+ * at `ACROSS_CAP`), to a fraction of the step searched. The foul line runs
+ * across the whole lane from its corner, where nothing else through that
+ * corner does, so it is clear on a frame where only one of its ends shows
+ * (the bowler over the other). Rows a pixel either side of `p` are tried
+ * too, so the end being a row off does not lose the line. Null when no line
+ * stands out (`ACROSS_CLEAR`, `ACROSS_MIN`): hidden, or not there.
+ */
+export function slopeAcross(f: GrayFrame, p: Point, left: Line3, right: Line3, slope: number): number | null {
+  const X = (l: Line3, y: number) => -(l[1] * y + l[2]) / l[0];
+  const xl = X(left, p.y);
+  const xr = X(right, p.y);
+  const w = xr - xl;
+  if (!(w > 20)) return null;
+  const xs: number[] = [];
+  for (let x = xl + 0.04 * w; x <= xr - 0.04 * w; x += 2) xs.push(x);
+  const response = (s: number): number => {
+    let best = 0;
+    for (const dy of [-1, 0, 1]) {
+      let sum = 0;
+      let n = 0;
+      for (const x of xs) {
+        const y = p.y + dy + s * (x - p.x);
+        const up = sample(f, x, y - 1);
+        const down = sample(f, x, y + 1);
+        const mid = sample(f, x, y);
+        if (!Number.isFinite(up) || !Number.isFinite(down) || !Number.isFinite(mid)) continue;
+        const step = Math.abs(down - up) / 2;
+        const dip = (up + down) / 2 - mid;
+        sum += Math.min(ACROSS_CAP, Math.max(step, dip));
+        n++;
+      }
+      if (n >= 0.6 * xs.length) best = Math.max(best, sum / n);
+    }
+    return best;
+  };
+  const step = 0.0025;
+  const n = Math.round(ACROSS_REACH / step);
+  const scores: number[] = [];
+  for (let i = -n; i <= n; i++) scores.push(response(slope + i * step));
+  let k = 0;
+  for (let i = 1; i < scores.length; i++) if (scores[i] > scores[k]) k = i;
+  const typical = median(scores);
+  if (!(scores[k] >= ACROSS_MIN && scores[k] >= ACROSS_CLEAR * typical)) return null;
+  // A wide step of brightness, or a line a row off the end, scores as well
+  // over a run of slopes (each column is capped): the middle of the run.
+  let a = k;
+  let b = k;
+  while (a > 0 && scores[a - 1] >= ACROSS_FLAT * scores[k]) a--;
+  while (b < scores.length - 1 && scores[b + 1] >= ACROSS_FLAT * scores[k]) b++;
+  const off = a === b && k > 0 && k < scores.length - 1 ? parabolaPeak(scores[k - 1], scores[k], scores[k + 1]) : 0;
+  return slope + ((a + b) / 2 - n + off) * step;
+}
+
+/**
+ * The foul line through one end the frame shows for certain (`foulEnds`: a
+ * gutter's end), at the slope the frame shows across the lane through it
+ * (`slopeAcross`), marked `across`. Null with no such end or no clear slope.
+ * Of two such ends, the stronger.
+ */
+export function acrossFoulLine(f: GrayFrame, left: Line3, right: Line3, ends: [FoulEnd | null, FoulEnd | null], slope: number): FoulLine | null {
+  const ok = ends.filter((e): e is FoulEnd => !!e && !e.edgeOnly && e.drop >= GUTTER_DROP).sort((p, q) => q.drop - p.drop);
+  for (const end of ok) {
+    const s = slopeAcross(f, end, left, right, slope);
+    if (s === null) continue;
+    return { line: lineAtSlope(end, s), points: [{ x: end.x, y: end.y }], strength: end.drop / 4, across: true };
+  }
+  return null;
+}
+
+/**
+ * The line `findFoulLines` puts ahead of its own (`across`), or null: when
+ * the frame does not show both gutters' ends, its own choice runs at the pin
+ * row's slope or near it (one end alone at it, one end and a pair, or a pair,
+ * each looked for within a few hundredths of it), and on a camera standing
+ * beside the lane and near it the foul line runs at another (IMG_0837: 0.02
+ * to 0.07 steeper than the house's pin row from frame to frame, the lone
+ * ends' lines 15 to 25 pixels off at the far corner). So the line through a
+ * gutter's end at the frame's own slope (`acrossFoulLine`), when the choice
+ * is a line through one point or disagrees with it by more than
+ * `FOUL_TILT_TOL`; with no such end, a pair turned about its middle to the
+ * slope the frame shows there, when the two disagree. `holdToTilt` weighs it
+ * only where the clip gives no tilt of its own.
+ */
+export function acrossLead(f: GrayFrame, left: Line3, right: Line3, ends: [FoulEnd | null, FoulEnd | null], lines: FoulLine[], slope: number): FoulLine | null {
+  const first = lines[0];
+  if (first?.gutters) return null;
+  const slopeOf = (l: FoulLine) => -l.line[0] / l.line[1];
+  const viaEnd = acrossFoulLine(f, left, right, ends, slope);
+  if (viaEnd) return !first || first.points.length === 1 || Math.abs(slopeOf(first) - slopeOf(viaEnd)) > FOUL_TILT_TOL ? viaEnd : null;
+  if (!first || first.points.length !== 2) return null;
+  const mid = { x: (first.points[0].x + first.points[1].x) / 2, y: (first.points[0].y + first.points[1].y) / 2 };
+  const own = slopeAcross(f, mid, left, right, slope);
+  return own !== null && Math.abs(own - slopeOf(first)) > FOUL_TILT_TOL ? { line: lineAtSlope(mid, own), points: [mid], strength: first.strength, across: true } : null;
+}
+
 /** How near a change of brightness on both sides must pass to a lone gutter end to back it, as a share of the lane's span in rows (about 0.15 ft at the foul line on the sample clips). */
 export const ONE_GUTTER_TOL = 0.008;
 
@@ -1240,7 +1364,8 @@ export function findFoulLines(f: GrayFrame, left: Line3, right: Line3, near: num
     const b = { x: one.x + 100, y: one.y + 100 * slope };
     out.push({ line: [a.y - b.y, b.x - a.x, a.x * b.y - b.x * a.y], points: [a], strength: one.g / 2 });
   }
-  return out;
+  const lead = acrossLead(f, left, right, ends, out, slope);
+  return lead ? [lead, ...out] : out;
 }
 
 /** Where one gutter's channel ends at the approach: a picture point in the middle of the gutter, and how much lengthwise structure stops there. */
@@ -1573,7 +1698,7 @@ interface Measured {
   slope: number;
 }
 
-/** Ends kept per frame for `findLane` to choose among. */
+/** Ends kept per frame for `findLane` to choose among, not counting the lines at the frame's own slope (`acrossLead`). */
 const MAX_ENDS = 16;
 
 /** Edges, and the candidate pin rows and foul lines, on one frame for the lane picked there. */
@@ -1597,6 +1722,7 @@ function measure(f: GrayFrame, r: FrameLanes, pick: LanePick): Measured | null {
   // lane's middle, (pin row - vp) / (foul - vp) = d / (d + 62.6) for a camera d
   // feet behind the foul line: 18 to 25 ft on the sample clips.
   const ends: Ends[] = [];
+  let counted = 0;
   const pins: PinRow[] = [];
   let slope0 = r.fan.roll;
   for (const p of pinRows(f, pick.far, (wFar * 15) / 41.5)) {
@@ -1613,9 +1739,10 @@ function measure(f: GrayFrame, r: FrameLanes, pick: LanePick): Measured | null {
       const d = cameraFeet(vp, p.line, fl.line, mid, pick.far, pick.near);
       if (d === null) continue;
       ends.push({ pin: p, foul: fl, camera: d, tilt: wide ? -fl.line[0] / fl.line[1] - slope : NaN, pinSlope: wide ? slope : NaN });
-      if (ends.length >= MAX_ENDS) break;
+      if (!fl.across) counted++;
+      if (counted >= MAX_ENDS) break;
     }
-    if (ends.length >= MAX_ENDS) break;
+    if (counted >= MAX_ENDS) break;
   }
   if (!ends.length && !pins.length) return null;
   return { f, pick, vp, sl, sr, ends, pins, slope: slope0 };
@@ -1720,6 +1847,12 @@ export interface TiltLook {
  * - A foul line seen at one point only (one end, or one side's change of
  *   brightness) has no tilt of its own, only the slope it was drawn at: it
  *   is turned about that point to the clip's.
+ * - With no tilt for the clip, the first end stands, and that is the line at
+ *   the frame's own slope across the lane where `findFoulLines` leads with
+ *   one (`acrossLead`). With a tilt those lines are left out and the rest
+ *   weighed as before (IMG_2938: the clip's tilt puts its frames' lines
+ *   within a pixel of them, and the sub-pixel difference lost the ball in
+ *   front of its rack).
  * - Otherwise one of its ends is hidden, or something else was taken for it
  *   (on IMG_9960 the trailing shoe over the right corner, 2026-11-21). Of
  *   the other ends within the tolerance, and lines at the clip's tilt through
@@ -1728,7 +1861,11 @@ export interface TiltLook {
  *   end's line turned about the lane's middle. Its `points` are those seen
  *   (one or none), so the frame weighs less as the one to show.
  */
-export function holdToTilt<E extends TiltEnd>(ends: E[], tilt: number, camera: number, look: TiltLook): E {
+export function holdToTilt<E extends TiltEnd>(given: E[], tilt: number, camera: number, look: TiltLook): E {
+  // With the clip's own tilt, as before the frame's own slope was looked at:
+  // the lines at it (`across`) are left out.
+  const kept = Number.isFinite(tilt) ? given.filter((e) => !e.foul.across) : given;
+  const ends = kept.length ? kept : given;
   const first = ends[0];
   if (!Number.isFinite(tilt) || !Number.isFinite(first.pinSlope)) return first;
   const slope = first.pinSlope + tilt;
@@ -1754,8 +1891,12 @@ export function holdToTilt<E extends TiltEnd>(ends: E[], tilt: number, camera: n
 }
 
 /** `holdToTilt` on a measured frame. */
-function atTilt(m: Measured, ends: Ends[], tilt: number, camera: number): Ends {
+function atTilt(m: Measured, given: Ends[], tilt: number, camera: number): Ends {
   const { f, pick, vp, sl, sr } = m;
+  // The pin row the camera is measured from is the first end's that
+  // `holdToTilt` weighs: with a tilt, not a line at the frame's own slope.
+  const kept = Number.isFinite(tilt) ? given.filter((e) => !e.foul.across) : given;
+  const ends = kept.length ? kept : given;
   const span = pick.near - pick.far;
   const X = (l: Line3, y: number) => -(l[1] * y + l[2]) / l[0];
   const mid = (y: number) => (X(sl.line, y) + X(sr.line, y)) / 2;
@@ -1944,7 +2085,10 @@ export function runLaneJob(job: LaneJob, f: GrayFrame, store: LaneStore): FrameL
     case "measure": {
       const m = measure(f, atNear(store.per.get(job.index)!, job.pick.near), job.pick);
       store.measured.set(job.index, m);
-      return m && { ends: m.ends.length, camera: m.ends[0]?.camera ?? NaN, gutters: !!m.ends[0]?.foul.gutters, tilt: m.ends[0]?.tilt ?? NaN };
+      // The clip's camera and tilt come from the lines found as before the
+      // frame's own slope was looked at (`acrossLead`), so they stay as they were.
+      const e = m?.ends.find((x) => !x.foul.across) ?? m?.ends[0];
+      return m && { ends: m.ends.length, camera: e?.camera ?? NaN, gutters: !!e?.foul.gutters, tilt: e?.tilt ?? NaN };
     }
     case "attempt": {
       const m = store.measured.get(job.index)!;
