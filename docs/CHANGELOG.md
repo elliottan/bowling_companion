@@ -9,6 +9,20 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.119.5: The foul line follows the lane when you film from beside it (2026-12-04)
+
+- Fixed: in the shot tracer, on a video filmed from close behind and to one
+  side of the lane, the foul line could be drawn nearly level while the real
+  one slanted, its far corner 15 to 25 pixels off, on the frames around the
+  release. Where the video never showed both gutters' ends clearly, the
+  tracer drew the line at the angle of the pin row, which from the side is
+  not the foul line's angle. It now measures the foul line's own angle on
+  each frame, so the line sits on the real one and the laydown is read from
+  it. Videos where both gutters' ends show read as before.
+- Known: once the camera walks forward and the foul line drops below the
+  part of the picture the tracer reads, the replay still places it from
+  earlier frames and it can sit a little up the lane from the real one.
+
 ## 0.119.4: The shot tracer follows a late-hooking ball all the way to the pins (2026-12-04)
 
 - Fixed: when a dark ball rolled in front of the dark pit behind the pins,
