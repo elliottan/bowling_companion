@@ -97,6 +97,12 @@ export interface BallSighting {
    * front of the rack is in the empty lane there.
    */
   reacquired?: boolean;
+  /**
+   * Followed on to the pins by its face past its last sighting, the rack not
+   * seen to move (`followedSightings`): placed across by the picture, down
+   * the lane by its time.
+   */
+  followed?: boolean;
 }
 
 /** The fitted path across the lane, in lane `u` against feet (plan 7.5). */

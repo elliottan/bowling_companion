@@ -114,6 +114,8 @@ export interface TraceDebug {
   hand?: HandFound;
   /** The frames the ball was found on again past a long gap (`reacquireBall`). */
   reacquired?: number[];
+  /** The frames the ball was followed on to the pins by its face, the rack not seen to move, taken as sightings (`followedSightings`). */
+  followed?: number[];
 }
 
 export interface TraceOutput {
@@ -841,7 +843,9 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
   debug.release = byTime ? { ...byTime, image: byImage ? { at: byImage.at, u: byImage.u, reached: byImage.reached } : undefined } : byImage ? { ...byImage, by: "image" } : null;
 
   progress("path", 0.85);
-  const pathOf = (ss: BallSighting[]) => ss.map((s) => ({ v: s.v, u: s.u, w: s.weight, sv: svOf.get(s.frame), t: s.t }));
+  // A place followed has its distance from the fitted motion, so it carries no
+  // time of its own into the readings timed off the sightings (the speeds).
+  const pathOf = (ss: BallSighting[]) => ss.map((s) => ({ v: s.v, u: s.u, w: s.weight, sv: svOf.get(s.frame), t: s.followed ? undefined : s.t }));
   let pathPts = pathOf(seen);
   let fit = fitPath(pathPts);
   const touchdown = seen[0].v <= 6 ? seen[0].v : null;
@@ -1032,6 +1036,26 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
       pinsU = tail.reduce((a, d) => a + uAtColumn(geometry[d.frame - first].H, d.cx, PIN_V), 0) / tail.length;
       pinsEstimated = true;
       debug.pinsRead = { frame: tail[tail.length - 1].frame, u: pinsU, frames: tail.map((d) => d.frame) };
+      // The ball followed is the ball, seen: its places join the sightings
+      // the path is fitted to and drawn through (`followedSightings`), so a
+      // ball lost to the change in front of the dark pit 8 ft short of the
+      // pins (IMG_9366: seen to 51 ft, turning there) is still drawn and read
+      // to them, its breakpoint has sightings past it, and the board at the
+      // pins is held to where it went rather than to the line it was on
+      // before it turned. The motion stays the rolling ball's: their
+      // distance is its own.
+      const followed = followedSightings(track, (i) => geometry[i - first]?.H ?? null, (i) => source.frame(i).t, vPast, PIN_V, lastSeen.frame);
+      if (followed.length) {
+        for (const s of followed) {
+          sightings.push(s);
+          svOf.set(s.frame, followedSv(geometry[s.frame - first].H, s));
+        }
+        seen = [...seen, ...followed];
+        debug.followed = followed.map((s) => s.frame);
+        vs = seen.map((s) => s.v);
+        pathPts = pathOf(seen);
+        fit = fitPath(pathPts);
+      }
     }
   }
 
@@ -1046,8 +1070,10 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
     calibFrame, H0
   );
 
-  const tFirst = seen[0].t;
-  const tLast = seen[seen.length - 1].t;
+  // The speeds are the rolling ball's: a place followed has its distance from them.
+  const timed = seen.filter((s) => !s.followed);
+  const tFirst = timed[0].t;
+  const tLast = timed[timed.length - 1].t;
   const distance = state.distance ?? "foul";
   const readOff: ReadOff = {
     path: fit.path, seen: vs, points: pathPts, touchdown, motion, tFirst, tLast, rackMovesAt: pinT,
@@ -1113,6 +1139,49 @@ export function drawnTo(vs: number[], pinsShown: boolean): number {
     end = v;
   }
   return end;
+}
+
+/** A place the ball was followed to by its face counts for this much in the path's fit (a sighting found again's share). */
+export const FOLLOWED_WEIGHT = 0.5;
+
+/**
+ * The ball's places followed on by its face (`followForward`, from the
+ * sighting in frame `after`), as sightings: each at the distance its time
+ * gives (`vAt`, the fitted motion shifted onto the last far sightings, no
+ * further than `maxV`), across by its centre's column on that row
+ * (`uAtColumn`), with the ball's size there. Next to the rack a pixel is a
+ * foot, so the time places the ball down the lane and the picture only
+ * across. Frames without a lane mapping are left out. Pure.
+ */
+export function followedSightings(
+  track: ReleaseFrame[],
+  laneOf: (frame: number) => Mat3 | null,
+  timeOf: (frame: number) => number,
+  vAt: (t: number) => number,
+  maxV: number,
+  after: number
+): BallSighting[] {
+  const out: BallSighting[] = [];
+  for (const d of track) {
+    if (d.frame <= after) continue;
+    const H = laneOf(d.frame);
+    if (!H) continue;
+    const t = timeOf(d.frame);
+    const v = Math.min(vAt(t), maxV);
+    if (!Number.isFinite(v)) continue;
+    const u = uAtColumn(H, d.cx, v);
+    if (!Number.isFinite(u)) continue;
+    out.push({
+      frame: d.frame, t, cx: d.cx, cy: d.cy, r: d.r, contact: apply(H, { x: u, y: v }), u, v, weight: FOLLOWED_WEIGHT,
+      rExpected: expectedRadiusPx(H, u, v), airborne: false, followed: true
+    });
+  }
+  return out;
+}
+
+/** How uncertain a followed place's distance is, feet: what half a pixel down the picture spans at its point (as a sighting found again's). */
+export function followedSv(H: Mat3, s: BallSighting): number {
+  return Math.abs(imageToLane(H, { x: s.contact.x, y: s.contact.y + 0.5 }).v - s.v);
 }
 
 /** The change against the empty lane lost the ball this far short of the pins or more, feet: it is looked for again (`reacquireBall`). */

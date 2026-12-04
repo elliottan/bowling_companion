@@ -9,6 +9,20 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.119.4: The shot tracer follows a late-hooking ball all the way to the pins (2026-12-04)
+
+- Fixed: when a dark ball rolled in front of the dark pit behind the pins,
+  the shot tracer could lose it several feet short of them. The ball was
+  still followed to the pins, but only to read the board there, and that
+  board was then thrown out whenever the ball hooked hard in its last feet,
+  because it did not match the line the ball was on before it turned. So
+  the red path stopped partway down the lane, and the breakpoint and the
+  board at the pins could go missing on a shot that plainly showed them.
+  The ball followed to the pins now counts as seen: the path is drawn and
+  read through it to the pins, the breakpoint is read with the ball seen
+  past it, and the board at the pins is checked against where the ball
+  actually went.
+
 ## 0.119.3: The replay's ring no longer trails the ball while it plays (2026-12-02)
 
 - Fixed: on an iPhone, while the replay played, each new video frame showed
