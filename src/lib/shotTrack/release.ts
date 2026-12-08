@@ -171,6 +171,26 @@ export function fitOutline(f: GrayFrame, d: { cx: number; cy: number; r: number;
   return { cx, cy, r, contrast: d.contrast };
 }
 
+/**
+ * Most a followed-back ball's radius changes from one frame to the next. Going
+ * back in time it comes nearer the camera and grows, a few percent a frame
+ * (IMG_2438: 43.4, 44.2, 45.6). A ball in the air under the hand smears
+ * sideways with its speed, and the outline fit took the whole smear (IMG_2438
+ * frame 71, the owner 2026-12-08: "completely off"): 45.6 to 58.0 in a frame,
+ * 23 pixels off the ball.
+ */
+export const FOLLOW_GROWTH = 1.1;
+
+/** The outline-fitted disc, or the darkness match when the fit changes the size more than a ball can in a frame (`FOLLOW_GROWTH`). */
+export function followedDisc(
+  f: GrayFrame,
+  rough: { cx: number; cy: number; r: number; contrast: number },
+  lastR: number
+): { cx: number; cy: number; r: number; contrast: number } {
+  const d = fitOutline(f, rough);
+  return d.r > lastR * FOLLOW_GROWTH || d.r < lastR / FOLLOW_GROWTH ? rough : d;
+}
+
 /** Least-squares circle through points (Kasa), or null when they do not fix one. */
 function circleThrough(pts: { x: number; y: number }[]): { cx: number; cy: number; r: number } | null {
   const n = pts.length;
@@ -242,7 +262,7 @@ export function overFoulLine(
     if (!f || !H(i)) break;
     const rough = findDisc(f, { x: last.cx, y: last.cy }, [last.r, last.r * 1.04, last.r * 1.08], Math.max(4, 0.9 * last.r));
     if (!rough || rough.contrast < d0.contrast / 3) break;
-    const d = fitOutline(f, rough);
+    const d = followedDisc(f, rough, last.r);
     const now = below(i, d)!;
     track.push({ frame: i, ...d });
     gaps.push(now.gap);
@@ -305,7 +325,7 @@ export function atFoulLineTime(
     if (!f || !H(i)) return null;
     const rough = findDisc(f, { x: last.cx, y: last.cy }, [last.r, last.r * 1.04, last.r * 1.08], Math.max(4, 0.9 * last.r));
     if (!rough || rough.contrast < rough0.contrast / 3) return null;
-    track.push({ frame: i, ...fitOutline(f, rough) });
+    track.push({ frame: i, ...followedDisc(f, rough, last.r) });
   }
   const a = track[track.length - 1];
   const b = track.length >= 2 ? track[track.length - 2] : a;

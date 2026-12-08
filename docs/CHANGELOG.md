@@ -9,6 +9,15 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.120.1: The shot tracer's ring stays a ball's size at the release (2026-12-08)
+
+- Fixed: on the laydown frame the yellow ring could be far bigger than the
+  ball and off to one side of it. A ball in the air, under the hand, blurs
+  sideways with its speed, and the ring was fitted round the whole blur. As
+  the ball is followed back from the lane to the hand, its ring may now
+  change size only as fast as a ball coming nearer the camera can, a tenth
+  a frame.
+
 ## 0.120.0: The shot tracer reads backup balls, finds a foul line low in the picture, and keeps its ring on the ball (2026-12-08)
 
 - New: a backup ball (one that turns the other way from the bowler's usual

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeFrame } from "./image";
-import { atFoulLineTime, CHAIN_GAP_FRAMES, chainCandidates, findDisc, followForward, MATCH_MIN, onTheRun, overFoulLine, REFACE_RUN, REFACE_STEP } from "./release";
+import { atFoulLineTime, CHAIN_GAP_FRAMES, chainCandidates, findDisc, fitOutline, FOLLOW_GROWTH, followedDisc, followForward, MATCH_MIN, onTheRun, overFoulLine, REFACE_RUN, REFACE_STEP } from "./release";
 import type { GrayFrame, Mat3 } from "./types";
 
 // A lane seen square on: x = 100 + 10 u, y = 400 - 5 v (the foul line is row 400).
@@ -238,5 +238,37 @@ describe("carrying the ball on by the candidates left out", () => {
     expect(chainCandidates([at(103, 536, 345)], start, 119)).toEqual([]);
     expect(chainCandidates([at(103, 536, 342, 9)], start, 119)).toEqual([]);
     expect(chainCandidates([at(103, 536, 342, 3.5)], start, 119)).toEqual([]);
+  });
+});
+
+describe("a followed-back ball keeps a ball's size", () => {
+  /** A dark ball of radius `r`, with a dark smear of `smear` pixels to its right (its speed in the air). */
+  function smeared(r: number, smear: number): GrayFrame {
+    const f = makeFrame(200, 200, 0, 200);
+    for (let y = 0; y < f.height; y++) {
+      for (let x = 0; x < f.width; x++) {
+        const dx = x < 100 ? x - 100 : Math.max(0, x - 100 - smear);
+        if (Math.hypot(dx, y - 100) <= r) f.data[y * f.width + x] = 30;
+      }
+    }
+    return f;
+  }
+
+  it("keeps the outline fit when it is a ball's size", () => {
+    const f = smeared(20, 0);
+    const rough = findDisc(f, { x: 100, y: 100 }, [19, 20, 21], 6)!;
+    const d = followedDisc(f, rough, 19.5);
+    expect(Math.abs(d.cx - 100)).toBeLessThan(1);
+    expect(Math.abs(d.r - 20)).toBeLessThan(1);
+  });
+
+  it("falls back to the darkness match when the outline takes in the smear (IMG_2438 frame 71)", () => {
+    const f = smeared(20, 14);
+    const rough = findDisc(f, { x: 107, y: 100 }, [20, 20.8, 21.6], 18)!;
+    // Left free, the outline fit wraps the smear.
+    expect(fitOutline(f, rough).r).toBeGreaterThan(20 * FOLLOW_GROWTH);
+    const d = followedDisc(f, rough, 20);
+    expect(d.r).toBeLessThanOrEqual(20 * FOLLOW_GROWTH);
+    expect(d).toEqual(rough);
   });
 });
