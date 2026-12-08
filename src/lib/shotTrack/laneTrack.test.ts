@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { apply, invert, multiply, normalize } from "./homography";
-import { blendLanes, laneDisagreement, laneTrack, type FrameLane } from "./laneTrack";
+import { blendLanes, laneDisagreement, laneTrack, SAME_LENGTH_FEET, type FrameLane } from "./laneTrack";
 import { cameraAt, laneHomography } from "./synthetic";
 import { standardShot } from "./syntheticSource";
 import type { Mat3 } from "./types";
@@ -95,6 +95,24 @@ describe("laneTrack", () => {
     expect(uncut.dropped.map((l) => l.frame)).toEqual([0, 5, 10, 15]);
     // Unchecked is not elsewhere.
     expect(uncut.elsewhere).toEqual([]);
+  });
+
+  it("drops a run of lanes that agree with each other but put the foul line feet from the anchor's", () => {
+    // IMG_2438: the bowler's shoe over the foul line moved it 6 to 7 ft on the first frames, within a board across.
+    const long = (k: number) => normalize(multiply(truth(k), shift(0, 2 * SAME_LENGTH_FEET)));
+    const lanes: FrameLane[] = [
+      ...[0, 5, 10, 15, 20, 25].map((k) => ({ frame: k, H: long(k), weight: 0.8 })),
+      ...[30, 35, 40, 45].map((k) => ({ frame: k, H: truth(k), weight: 1.2 }))
+    ];
+    const r = laneTrack(lanes, carry, frames);
+    expect(r.kept.map((l) => l.frame)).toEqual([30, 35, 40, 45]);
+    expect(r.dropped.map((l) => l.frame)).toEqual([0, 5, 10, 15, 20, 25]);
+    // The same lane, only measured wrong: not elsewhere.
+    expect(r.elsewhere).toEqual([]);
+    expect(laneDisagreement(r.H.get(0)!, truth(0)).feet).toBeLessThan(1e-6);
+    // A foot out is noise, and kept.
+    const near = lanes.map((l) => (l.frame < 30 ? { ...l, H: normalize(multiply(truth(l.frame), shift(0, 1))) } : l));
+    expect(laneTrack(near, carry, frames).kept).toHaveLength(10);
   });
 
   it("averages the noise of single frames and counts a guess for less", () => {

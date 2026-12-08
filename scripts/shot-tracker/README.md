@@ -154,6 +154,45 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## The ring a ball's size at the release, the foul line under a shoe (0.120.1, 2026-12-08)
+
+**The reports** (the 0.120.0 review page, IMG_2438). The laydown ring "is
+completely off" the ball the owner circled; the foul line sits below the
+one they drew; the breakpoint is "around here", the ball just in front of
+the right side of the rack, about 50 ft.
+
+**The ring.** On the release frames the ball, in the air under the hand,
+blurs sideways with its speed. Followed back from the lane (`overFoulLine`,
+`atFoulLineTime`), the outline fit (`fitOutline`, radius free to 1.6x) took
+the whole blur: frame 71 went from 45.6 to 58.0 pixels in one frame, 23
+pixels off the ball. A ball comes nearer the camera by a few percent a
+frame, so `followedDisc` keeps the fit only while it changes the radius by
+less than `FOLLOW_GROWTH` (1.1) on the last one, and takes the darkness
+match (`findDisc`) otherwise. Frame 69: radius 57.8 to 49.3, on the owner's
+circle. Every other clip the same.
+
+**The foul line.** The bowler's shoe stood over the foul line's far end on
+IMG_2438's first 90 frames, and the finder took the line a little off it
+there, frame after frame. Carried to the anchor (frame 163) those lanes are
+within a board across but 6 to 7 ft out along the lane at the pin row; the
+good ones sit within 1.3 ft. They agreed with each other, so the neighbour
+check kept them, and they set the lane on the laydown and arrows frames.
+`laneTrack` now drops a found lane more than `SAME_LENGTH_FEET` (3) from
+the anchor's along the lane (more than `SAME_LANE_BOARDS` across is still
+another lane, `elsewhere`). IMG_2438: laydown 20.0 to 21.46 (now followed,
+and agreeing with the rolling line), touchdown 21.01 at 1.74 ft, arrows
+23.44, breakpoint 29.64 at 45.74 ft, pins 19.23 (the phone showed 19.3).
+IMG_2435 had the same, early lanes 5 to 13 ft out, up to 90 pixels above
+the seam: laydown 23.3 to 24.45, arrows 20.1 to 21.8. IMG_2436 (phone
+gray) and the other 14 clips the same.
+
+**The breakpoint, open.** IMG_2438's sightings sit flat at 29.4 to 29.9
+from 45 to 49 ft, then turn (28.1 at 51.6, 22.7 at 57). The hook model puts
+the extreme at the start of the flat, 45.7 ft; the owner sees it at its
+end, about 50. Taking the end of a flat, or the corner, moves IMG_2986 from
+37 (the owner's own reading) to 41.7 or 44.4, so it waits on the owner's
+ruling of which they mean.
+
 ## A backup ball, a foul line low in the picture, the ring on the ball (0.120.0, 2026-12-08)
 
 **The reports** (iPhone, 0.119.x). IMG_2438, a left-hander's backup ball: the
