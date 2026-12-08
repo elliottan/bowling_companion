@@ -358,6 +358,13 @@ export const PINS_FROM_FT = 54;
 export const LOCAL_SPAN_FT = 10;
 
 /**
+ * The ball followed back to the foul line is read there unless it is further
+ * than this, boards, from the line its first feet on the lane run back to.
+ * On the 16 clips of the regression check the two lie 0.05 to 0.9 apart.
+ */
+export const LAYDOWN_LINE_TOL = 1.5;
+
+/**
  * The board at `at` feet from the sightings between `lo` and `hi` feet alone:
  * a weighted straight line through them, with far outliers weighed down. Null
  * with fewer than `minCount` sightings there or less than `minSpan` feet of
@@ -390,6 +397,23 @@ export function localU(pts: PathPoint[], lo: number, hi: number, at: number, min
     wts = near.map((p, i) => p.w * (Math.abs(r[i]) <= 2 * sigma ? 1 : ((2 * sigma) / Math.abs(r[i])) ** 2));
   }
   return u0 + a * at;
+}
+
+/** A bend of at least this many boards over the path's bend says which way the ball turns; a smaller one is taken as a hook (`bendSign`). */
+export const BACKUP_MIN_BOARDS = 2;
+
+/**
+ * Which way the path bends in the bowler's handed boards: 1 for a hook (the
+ * ball goes out toward the bowler's own gutter, then comes back), -1 for a
+ * backup ball, which bends the other way (2026-12-08, IMG_2438: a
+ * left-hander's backup, out from 22 to about 25 and back to 19 at the pins,
+ * had its turn looked for at the lowest board and got no breakpoint). Only a
+ * bend of `BACKUP_MIN_BOARDS` or more is taken as a backup: a straight ball's
+ * slight bend says nothing either way.
+ */
+export function bendSign(path: PathModel, hand: Handedness): 1 | -1 {
+  const bend = path.k * path.L * path.L * (hand === "right" ? -1 : 1);
+  return bend <= -BACKUP_MIN_BOARDS ? -1 : 1;
 }
 
 /** A breakpoint is this far down the lane, feet, or it is not one (they lie at 30 to 50 ft; a turn nearer the foul line is the path's shape, not the ball's). */
@@ -486,22 +510,36 @@ export function metrics(inp: MetricInput): TrackMetrics {
   // is seen within 6 ft of it, so the line through the first 10 ft of
   // sightings runs back a few feet at most. Where the ball lands is reported
   // beside it.
+  //
+  // The ball followed back to the foul line is read there, unless it is off
+  // the line the ball rolls on by more than `LAYDOWN_LINE_TOL`: once the ball
+  // leaves the hand nothing pushes it across, so from the release over the
+  // foul line to its first feet on the lane it runs straight, and the line
+  // through those feet, run back to the foul line, is where it crossed
+  // (2026-12-08, IMG_2438: a backup ball followed back in the hand read 22.4,
+  // its first 10 ft on the lane run back to 20.0; the owner: 20 to 21).
+  const followed = inp.overFoulLineU !== undefined ? handedBoard(inp.overFoulLineU, hand) : null;
+  const onLine = from <= 6 ? localU(pts, from, from + LOCAL_SPAN_FT, 0) : null;
   const laydown =
-    inp.overFoulLineU !== undefined
-      ? M(handedBoard(inp.overFoulLineU, hand), "measured")
+    followed !== null
+      ? M(onLine !== null && Math.abs(followed - handedBoard(onLine, hand)) > LAYDOWN_LINE_TOL ? handedBoard(onLine, hand) : followed, "measured")
       : inp.touchdown !== null ? M(board0, "measured") : from <= 30 ? M(board0, "estimated") : M(null, "missing");
   const touchdown = inp.touchdown !== null ? M(board(inp.touchdown), "measured") : M(null, "missing");
   const touchdownFeet = inp.touchdown !== null ? M(inp.touchdown, "measured") : M(null, "missing");
   const arrows = near(15, 3) ? M(board15, "measured") : from <= 30 && skidCount >= 6 ? M(board15, "estimated") : M(null, "missing");
 
-  // Breakpoint: the point furthest toward the bowler's own gutter (lowest handed board).
+  // Breakpoint: the point furthest out before the ball turns back. For a
+  // hook that is the lowest handed board (furthest toward the bowler's own
+  // gutter); for a backup ball, which bends the other way, the highest
+  // (`turn`).
+  const turn = bendSign(path, hand);
   let bpV: number | null = null;
   let bpB = Infinity;
   const lo = Math.max(0, from);
   const hi = Math.min(60, to + 5);
   for (let v = lo; v <= hi; v += 0.25) {
     const b = board(v);
-    if (b < bpB) {
+    if (turn * b < turn * bpB || bpV === null) {
       bpB = b;
       bpV = v;
     }
@@ -542,7 +580,7 @@ export function metrics(inp: MetricInput): TrackMetrics {
   if (pinsValue !== null && !pinsPlausible(pinsValue, pinState, pts, to, contactV, hand)) pinsValue = null;
   let breakpoint = bpState === "missing" ? M(null, "missing") : M(bpB, bpState);
   let breakpointFeet = bpState === "missing" ? M(null, "missing") : M(bpV, bpState);
-  if (pinsValue !== null && Number.isFinite(bpB) && pinsValue - hookFrom(board, bpV!, lo, contactV) > MAX_HOOK_BOARDS) {
+  if (pinsValue !== null && Number.isFinite(bpB) && turn * pinsValue - hookFrom((v) => turn * board(v), bpV!, lo, contactV) > MAX_HOOK_BOARDS) {
     // More hook than a ball has, from the path's furthest point out to the
     // pins, wherever that is: the far end of the path is not the ball's.
     pinsValue = null;

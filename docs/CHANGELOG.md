@@ -9,6 +9,32 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.120.0: The shot tracer reads backup balls, finds a foul line low in the picture, and keeps its ring on the ball (2026-12-08)
+
+- New: a backup ball (one that turns the other way from the bowler's usual
+  hook) now gets a breakpoint. The tracer only ever looked for the turn at
+  the board furthest toward the bowler's own gutter, so a backup ball's turn,
+  furthest the other way, was never found. It now looks in whichever
+  direction the ball's path bends.
+- Fixed: the laydown could be read a couple of boards off when the ball was
+  still followed in the hand as it crossed the foul line. Once the ball
+  leaves the hand nothing pushes it sideways, so its first feet on the lane,
+  run straight back, show where it crossed. Where the ball followed back
+  sits more than a board and a half off that line, the line is used.
+- Fixed: on a video filmed from further back, where the foul line sits low
+  in the picture, the tracer could cut it off and take a bright reflection
+  up the lane for it. Touchdown then read 0 ft and the arrows were drawn
+  short of the real ones. When the foul line found sits near the bottom of
+  the part of the picture read, the tracer now reads lower too and uses the
+  real foul line when it is there.
+- Fixed: the replay's yellow ring could jump off the ball for a frame, where
+  the tracer's circle on that frame took in part of the ball's reflection or
+  the lane's shine. The ring is now held to the ball's smooth run down the
+  lane, so a frame that strays is drawn where the ball actually is.
+- Fixed: after leaving the app with the replay paused and coming back, the
+  ring could sit far from the ball. The replay now redraws the frame it is
+  on when the app comes back.
+
 ## 0.119.5: The foul line follows the lane when you film from beside it (2026-12-04)
 
 - Fixed: in the shot tracer, on a video filmed from close behind and to one

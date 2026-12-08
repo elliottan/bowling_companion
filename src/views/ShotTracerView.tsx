@@ -325,6 +325,8 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
   async function readBand(f: File, looked: { found: ShotFound | null; width: number; height: number; duration: number }, bands: (Band | null)[], mine: number) {
     setStep({ kind: "reading", fraction: 0 });
     let v: VideoFrames;
+    // The band the frames are of: the one asked for, or a lower one where its foul line was cut off (`readShot`).
+    let usedBand: Band | null = bands[0];
     const began = now();
     let counted = false;
     try {
@@ -364,6 +366,7 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
         return;
       }
       v = read.frames;
+      usedBand = read.band;
       if (v.gray.length < 10) throw new Error(`only ${v.gray.length} frames read (${v.via ?? "?"})`);
     } catch (e) {
       if (attempt.current === mine) {
@@ -384,7 +387,7 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
     timing.current.lane += now() - finding;
     notes.current.add("lane", m.frame !== null ? `found on ${m.lanes.length} of ${m.looked}, best frame ${m.frame}, camera ${m.evidence.camera?.toFixed(1) ?? "?"} ft` : `not found on ${v.gray.length} frames`);
     // How the frames read sit in the video as shown, for the replay.
-    const picture: ReplayPicture = { width: v.width, height: v.height, videoWidth: looked.width, videoHeight: looked.height, rows: bandRows(looked.height, bands[0]) };
+    const picture: ReplayPicture = { width: v.width, height: v.height, videoWidth: looked.width, videoHeight: looked.height, rows: bandRows(looked.height, usedBand) };
     if (m.frame !== null) void traceShot(v, m.frame, { lanes: m.lanes, evidence: m.evidence }, picture, mine);
     // Not found in this band: the next, read again, or nothing to trace.
     else if (bands.length > 1) void readBand(f, looked, bands.slice(1), mine);

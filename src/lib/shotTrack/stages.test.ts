@@ -9,7 +9,7 @@ import { fitLine, robustLine, snapEdge } from "./edgeSnap";
 import { apply, intersect, multiply, segmentLine } from "./homography";
 import { makeFrame, warp } from "./image";
 import { BALL_RADIUS_FT, BOARD_FT, CONTACT_IN, expectedRadiusPx, laneToWorld } from "./laneModel";
-import { boardAtPins, BREAKPOINT_FT, breakpointState, fitMotion, fitPath, hookFrom, localU, MAX_HOOK_BOARDS, metrics, nelderMead, pathU, pinContactFeet, pinsPlausible, ROUGH_RMS, timeAtFeet, withoutIslands } from "./pathFit";
+import { bendSign, boardAtPins, BREAKPOINT_FT, LAYDOWN_LINE_TOL, breakpointState, fitMotion, fitPath, hookFrom, localU, MAX_HOOK_BOARDS, metrics, nelderMead, pathU, pinContactFeet, pinsPlausible, ROUGH_RMS, timeAtFeet, withoutIslands } from "./pathFit";
 import { globalShift, register } from "./registration";
 import { project, timeAt, truthAt } from "./synthetic";
 import { standardShot, syntheticSource } from "./syntheticSource";
@@ -535,6 +535,48 @@ describe("pathFit", () => {
     expect(off.speed.state).toBe("estimated");
     expect(off.speed.value!).toBeCloseTo(23.35 * (3600 / 5280), 1);
     expect(pinContactFeet(fit.path)).toBeGreaterThan(59);
+  });
+
+  it("reads a backup ball's breakpoint where it turns back, the other way from a hook", () => {
+    // A left-hander's backup: out to the right (higher handed boards), back to the left.
+    const backup = { u0: 21, a: 0.25, s: 24, L: 22, k: -0.02 };
+    const bpts = Array.from({ length: 80 }, (_, i) => {
+      const v = 1 + i * 0.73;
+      return { v, u: pathU({ kind: "hook", ...backup }, v) + 0.05 * Math.sin(i * 1.3), w: 1, sv: 0.1 };
+    });
+    const fit = fitPath(bpts);
+    expect(bendSign(fit.path, "left")).toBe(-1);
+    // The same path thrown right-handed is a hook (handed boards fall, then rise).
+    expect(bendSign(fit.path, "right")).toBe(1);
+    const m = metrics({
+      path: fit.path, hand: "left", seen: bpts.map((p) => p.v), touchdown: 1, points: bpts,
+      motion: { v0: -10, w: 25, d: -1 }, tFirst: 0.5, tLast: 2.8, speedMeasured: true
+    });
+    let top = -Infinity;
+    for (let v = 0; v <= 60; v += 0.25) top = Math.max(top, pathU(fit.path, v));
+    expect(m.breakpoint.state).not.toBe("missing");
+    expect(m.breakpoint.value!).toBeCloseTo(top, 1);
+    expect(m.breakpointFeet.value!).toBeGreaterThan(30);
+    expect(m.breakpointFeet.value!).toBeLessThan(40);
+    expect(m.pins.value).not.toBeNull();
+    // A straight ball's slight bend is taken as neither.
+    expect(bendSign({ kind: "hook", u0: 20, a: 0, s: 30, L: 20, k: -0.004 }, "left")).toBe(1);
+  });
+
+  it("takes the laydown from the line the ball rolls on when the ball followed back to the foul line is far off it", () => {
+    const line = (v: number) => 20 + 0.2 * v;
+    const rolled = Array.from({ length: 60 }, (_, i) => ({ v: 2 + i * 0.5, u: line(2 + i * 0.5), w: 1, sv: 0.1 }));
+    const fit = fitPath(rolled);
+    const input = {
+      path: fit.path, hand: "left" as const, seen: rolled.map((p) => p.v), touchdown: 2, points: rolled,
+      motion: { v0: -10, w: 25, d: -1 }, tFirst: 0.5, tLast: 2.8, speedMeasured: true
+    };
+    // Within the tolerance the ball followed back is read as it was.
+    expect(metrics({ ...input, overFoulLineU: 20 + LAYDOWN_LINE_TOL - 0.1 }).laydown.value).toBeCloseTo(20 + LAYDOWN_LINE_TOL - 0.1, 9);
+    // Beyond it (IMG_2438: 22.4 against 20.0), the line run back to the foul line.
+    const far = metrics({ ...input, overFoulLineU: 22.4 }).laydown;
+    expect(far.state).toBe("measured");
+    expect(far.value!).toBeCloseTo(20, 2);
   });
 
   it("reads the laydown and the arrows off the sightings around them", () => {

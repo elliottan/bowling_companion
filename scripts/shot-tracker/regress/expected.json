@@ -19,31 +19,31 @@
       "hand": "right",
       "readings": {
         "laydown": {
-          "value": 24.3031,
+          "value": 24.3063,
           "state": "measured"
         },
         "arrows": {
-          "value": 17.5336,
+          "value": 17.4469,
           "state": "measured"
         },
         "breakpoint": {
-          "value": 7.5034,
+          "value": 7.4566,
           "state": "measured"
         },
         "breakpointFeet": {
-          "value": 43.3117,
+          "value": 43.3264,
           "state": "measured"
         },
         "pins": {
-          "value": 17.5729,
+          "value": 17.5061,
           "state": "measured"
         },
         "launchSpeed": {
-          "value": 16.3675,
+          "value": 16.279,
           "state": "measured"
         },
         "entrySpeed": {
-          "value": 13.9581,
+          "value": 14.334,
           "state": "measured"
         }
       }
@@ -70,7 +70,7 @@
           "state": "measured"
         },
         "pins": {
-          "value": 15.83,
+          "value": 15.8625,
           "state": "measured"
         },
         "launchSpeed": {
@@ -86,7 +86,7 @@
       "hand": "right",
       "readings": {
         "laydown": {
-          "value": 13.5923,
+          "value": 13.5921,
           "state": "measured"
         },
         "arrows": {
@@ -94,7 +94,7 @@
           "state": "measured"
         },
         "breakpoint": {
-          "value": 6.4981,
+          "value": 6.498,
           "state": "estimated"
         },
         "breakpointFeet": {
@@ -102,7 +102,7 @@
           "state": "estimated"
         },
         "pins": {
-          "value": 13.9578,
+          "value": 14.0914,
           "state": "measured"
         },
         "launchSpeed": {
@@ -110,7 +110,7 @@
           "state": "measured"
         },
         "entrySpeed": {
-          "value": 14.0235,
+          "value": 14.0103,
           "state": "measured"
         }
       }
@@ -121,7 +121,7 @@
       "hand": "right",
       "readings": {
         "laydown": {
-          "value": 6.244,
+          "value": 6.2458,
           "state": "measured"
         },
         "arrows": {
@@ -283,19 +283,31 @@
       "sha256": "1833fb341c2b4814b544bfb835ee1b73b64b0db20f5baf49af66ec9876bf4f44",
       "bytes": 4089690,
       "readings": {
-        "laydown": null,
-        "arrows": null,
-        "breakpoint": null,
-        "breakpointFeet": null,
-        "pins": {
-          "value": 17.2616,
+        "laydown": {
+          "value": 10.4988,
           "state": "measured"
         },
-        "launchSpeed": null,
-        "entrySpeed": {
-          "value": 17.1925,
+        "arrows": {
+          "value": 9.3538,
+          "state": "estimated"
+        },
+        "breakpoint": {
+          "value": 8.1171,
+          "state": "estimated"
+        },
+        "breakpointFeet": {
+          "value": 34.7516,
+          "state": "estimated"
+        },
+        "pins": {
+          "value": 16.513,
           "state": "measured"
-        }
+        },
+        "launchSpeed": {
+          "value": 16.3736,
+          "state": "measured"
+        },
+        "entrySpeed": null
       }
     },
     {
@@ -408,7 +420,7 @@
       "bytes": 14693727,
       "readings": {
         "laydown": {
-          "value": 18.7081,
+          "value": 18.635,
           "state": "measured",
           "known": {
             "value": 18.9,
@@ -416,15 +428,15 @@
           }
         },
         "arrows": {
-          "value": 12.1552,
+          "value": 12.1169,
           "state": "measured"
         },
         "breakpoint": {
-          "value": 5.309,
+          "value": 5.3421,
           "state": "measured"
         },
         "breakpointFeet": {
-          "value": 37.4472,
+          "value": 38.427,
           "state": "measured"
         },
         "pins": {
@@ -436,11 +448,11 @@
           }
         },
         "launchSpeed": {
-          "value": 16.1669,
+          "value": 15.9624,
           "state": "measured"
         },
         "entrySpeed": {
-          "value": 14.6772,
+          "value": 14.861,
           "state": "measured"
         }
       }
@@ -453,23 +465,23 @@
       "bytes": 14415232,
       "readings": {
         "laydown": {
-          "value": 14.1911,
+          "value": 14.1902,
           "state": "measured"
         },
         "arrows": {
-          "value": 9.5399,
+          "value": 9.5381,
           "state": "measured"
         },
         "breakpoint": {
-          "value": 6.6906,
+          "value": 6.6684,
           "state": "measured"
         },
         "breakpointFeet": {
-          "value": 29.3105,
+          "value": 29.5605,
           "state": "measured"
         },
         "pins": {
-          "value": 22.0751,
+          "value": 22.0927,
           "state": "estimated"
         },
         "launchSpeed": {
@@ -490,7 +502,7 @@
       "bytes": 8106993,
       "readings": {
         "laydown": {
-          "value": 18.5409,
+          "value": 18.541,
           "state": "measured"
         },
         "arrows": {
@@ -498,7 +510,7 @@
           "state": "measured"
         },
         "breakpoint": {
-          "value": 8.9304,
+          "value": 8.9308,
           "state": "measured"
         },
         "breakpointFeet": {
@@ -521,24 +533,24 @@
       "bytes": 6059503,
       "readings": {
         "laydown": {
-          "value": 18.4459,
+          "value": 18.4408,
           "state": "measured"
         },
         "arrows": {
-          "value": 13.3563,
+          "value": 13.3448,
           "state": "measured"
         },
         "breakpoint": {
-          "value": 8.9875,
+          "value": 8.9768,
           "state": "measured"
         },
         "breakpointFeet": {
-          "value": 48.6082,
+          "value": 48.8582,
           "state": "measured"
         },
         "pins": null,
         "launchSpeed": {
-          "value": 16.3496,
+          "value": 16.357,
           "state": "measured"
         },
         "entrySpeed": null

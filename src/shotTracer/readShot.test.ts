@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { apply } from "../lib/shotTrack/homography";
 import { Notes } from "../lib/shotTrack/notes";
-import type { ShotFound } from "../lib/shotTrack/shotStart";
+import type { Band, ShotFound } from "../lib/shotTrack/shotStart";
+import type { Mat3 } from "../lib/shotTrack/types";
 import { frameCount, timeAt, truthAt, type SyntheticShot } from "../lib/shotTrack/synthetic";
 import { standardShot, syntheticSource } from "../lib/shotTrack/syntheticSource";
-import { readShot, type FrameReader } from "./readShot";
+import { foulInBand, FOUL_ROOM, readShot, type FrameReader, type ShotFrames } from "./readShot";
 import type { VideoFrames } from "./videoFrames";
 
 /**
@@ -118,4 +119,60 @@ describe("readShot finds the ball whatever the first look picked", () => {
     const r = await readShot(v.read, found({ release: 0.5, run: lookRun(hidden, 0.5, -12, 6), guessed: true }), v.info, null, v.look, () => {}, true);
     expect(r).toBe("no-shot");
   }, SLOW);
+});
+
+describe("readShot reads lower where the foul line sits at the band's bottom", () => {
+  const spec: SyntheticShot = { ...standardShot({ duration: 3, seed: 5 }), releaseT: 1.2, distractor: false, drift: undefined, jitter: 0 };
+  const h = spec.camera.height;
+  /** A reader that keeps the band each read asked for, and a lane search that finds the foul line at `foulAt(band)` of the frame's height. */
+  function banded(foulAt: (band: Band | null) => number) {
+    const v = video(spec);
+    const bands: (Band | null)[] = [];
+    const read: FrameReader = async (plan, p) => {
+      bands.push(plan.band ?? null);
+      const out = await v.read(plan, p);
+      return { ...out, band: plan.band } as VideoFrames & { band?: Band | null };
+    };
+    const look = async (part: VideoFrames) => {
+      const y0 = foulAt((part as VideoFrames & { band?: Band | null }).band ?? null) * h;
+      const H: Mat3 = [10, 0, 0, 0, -5, y0, 0, 0, 1];
+      return part.times.flatMap((_, k) => (k % 6 === 0 ? [{ frame: k, H, weight: 1 }] : []));
+    };
+    return { read, look, bands, info: v.info };
+  }
+  const asked: Band = { top: 0.3, bottom: 0.72 };
+  const run = [{ t: 1.2, x: 0.5, y: 0.6 }, { t: 1.3, x: 0.5, y: 0.5 }];
+
+  it("takes a band reaching lower when the foul line found there is clearly further down the picture", async () => {
+    // At 95% of the asked band (69.9% of the picture), at 80% of the lower one (79.6%).
+    const v = banded((b) => (b && b.bottom > 0.8 ? 0.8 : 0.95));
+    const notes = new Notes();
+    const r = await readShot(v.read, found({ release: 1.2, start: 0.8, run }), v.info, asked, v.look, () => {}, true, notes);
+    expect(r).not.toBe("no-lane");
+    const lower = { top: 0.3, bottom: 0.72 + FOUL_ROOM };
+    expect((r as ShotFrames).band!.bottom).toBeCloseTo(lower.bottom, 9);
+    // Every read after the switch is of the lower band.
+    const at = v.bands.findIndex((b) => b !== null && b.bottom > 0.8);
+    expect(at).toBe(1);
+    expect(v.bands.slice(at).every((b) => b !== null && b.bottom > 0.8)).toBe(true);
+    expect(notes.text()).toMatch(/foul line low in the band \(at 70% of the picture\): read to 92%, foul line at 80%, taken/);
+  }, SLOW);
+
+  it("keeps its band when the lower one finds the same foul line, and reads no lower when it sits higher", async () => {
+    // The same picture row from both bands: 0.3 + 0.95 * 0.42 = 0.3 + y * 0.62.
+    const same = banded((b) => (b && b.bottom > 0.8 ? (0.95 * 0.42) / 0.62 : 0.95));
+    const r = await readShot(same.read, found({ release: 1.2, start: 0.8, run }), same.info, asked, same.look, () => {}, true);
+    expect((r as ShotFrames).band).toEqual(asked);
+    expect(same.bands.filter((b) => b !== null && b.bottom > 0.8)).toHaveLength(1);
+    const high = banded(() => 0.6);
+    const r2 = await readShot(high.read, found({ release: 1.2, start: 0.8, run }), high.info, asked, high.look, () => {}, true);
+    expect((r2 as ShotFrames).band).toEqual(asked);
+    expect(high.bands.every((b) => b === asked)).toBe(true);
+  }, SLOW);
+
+  it("finds the foul line's row at the lane's middle, the median over the lanes", () => {
+    const at = (y0: number) => ({ frame: 0, H: [10, 0, 0, 0, -5, y0, 0, 0, 1] as Mat3 });
+    expect(foulInBand([at(300), at(500), at(310)], 1000)).toBeCloseTo(0.31, 9);
+    expect(foulInBand([], 1000)).toBe(0);
+  });
 });
