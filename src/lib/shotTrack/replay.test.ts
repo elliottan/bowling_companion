@@ -23,6 +23,7 @@ import {
   SEEK_PAST_S,
   seekTime,
   shownTime,
+  steadyDiscs,
   steadyLanes,
   TAIL_S,
   timeAtV,
@@ -352,6 +353,51 @@ describe("discAt", () => {
     expect(discAt({ times: [], discs: [] }, 0)).toBeNull();
     // Two frames seen too far apart are not joined.
     expect(discAt({ times, discs: [discs[1], null, null, null, discs[4], null, null] }, 0.2)).toBeNull();
+  });
+});
+
+describe("steadyDiscs", () => {
+  // A lane seen square on: u boards to x pixels, v feet to y pixels.
+  const H: Mat3 = [10, 0, 0, 0, -10, 600, 0, 0, 1];
+  const run = Array.from({ length: 30 }, (_, i) => {
+    const t = i / 60;
+    const u = 20 + 3 * t;
+    const v = 2 + 20 * t;
+    const p = apply(H, { x: u, y: v });
+    return { frame: i, t, u, v, cx: p.x, cy: p.y - 12, r: 12, airborne: false };
+  });
+
+  it("leaves a ring on the ball's run where it is", () => {
+    const out = steadyDiscs(run, () => H);
+    out.forEach((s, i) => expect(s).toBe(run[i]));
+  });
+
+  it("puts a ring that strayed off the run back where the run has the ball on that frame, its size kept", () => {
+    // Frame 15 took part of the reflection with the ball: a board and a half right, half a foot short.
+    const bad = run.map((s) => (s.frame === 15 ? { ...s, u: s.u + 1.5, v: s.v - 0.5, cx: s.cx + 15, cy: s.cy + 5 } : s));
+    const out = steadyDiscs(bad, () => H);
+    expect(out[15].cx).toBeCloseTo(run[15].cx, 6);
+    expect(out[15].cy).toBeCloseTo(run[15].cy, 6);
+    expect(out[15].r).toBe(12);
+    // Its neighbours, on the run, are not pulled toward it.
+    expect(out[14]).toBe(bad[14]);
+    expect(out[16]).toBe(bad[16]);
+    // In the air, at either end with too few neighbours, or with no mapping, a sighting keeps its own.
+    expect(steadyDiscs([{ ...bad[15], airborne: true }], () => H)[0].cx).toBe(bad[15].cx);
+    const ends = bad.map((s) => (s.frame === 0 ? { ...s, cx: s.cx + 30, u: s.u + 3 } : s));
+    expect(steadyDiscs(ends, () => H)[0].cx).toBe(ends[0].cx);
+    expect(steadyDiscs(bad, () => null)[15].cx).toBe(bad[15].cx);
+  });
+
+  it("follows the picture's own mapping, so a camera that moves carries the ring with it", () => {
+    const shifted = (f: number): Mat3 => [10, 0, f, 0, -10, 600, 0, 0, 1];
+    const moving = run.map((s) => {
+      const p = apply(shifted(s.frame), { x: s.u, y: s.v });
+      return { ...s, cx: p.x, cy: p.y - 12 };
+    });
+    const bad = moving.map((s) => (s.frame === 10 ? { ...s, u: s.u - 2, cx: s.cx - 20 } : s));
+    const out = steadyDiscs(bad, shifted);
+    expect(out[10].cx).toBeCloseTo(moving[10].cx, 6);
   });
 });
 

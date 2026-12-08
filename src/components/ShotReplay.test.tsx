@@ -328,6 +328,23 @@ describe("ShotReplay", () => {
     expect(ball()!.x).toBeCloseTo(150.25, 6);
   });
 
+  it("back from the background, paused, seeks its frame again so the picture and its ring are drawn afresh", () => {
+    renderReplay();
+    fireEvent.change(screen.getByRole("slider", { name: "Where in the shot" }), { target: { value: "1.4" } });
+    act(() => {
+      // The phone hands the video back a little off the frame it was paused on, and says nothing.
+      media.time.set(video(), 1.47);
+    });
+    const seeks: number[] = [];
+    video().addEventListener("seeked", () => seeks.push(video().currentTime));
+    act(() => {
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    expect(seeks).toHaveLength(1);
+    expect(video().currentTime).toBeCloseTo(1 + SEEK_PAST_S, 9);
+    expect(ball()!.x).toBeCloseTo(150.25, 6);
+  });
+
   it("where no canvas can be had, the video shows itself with the whole overlay over it", () => {
     canvas = "none";
     renderReplay();

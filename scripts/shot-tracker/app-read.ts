@@ -308,9 +308,9 @@ export async function appRead(path: string, gray: GrayMode, fromZero = false, lo
       // The same frames from the video's start: the same rate and band, to the same last frame.
       const fps = Math.round(1 / r.frames.step);
       const to = r.frames.times[r.frames.times.length - 1] + 0.5 / fps;
-      frames = await read({ from: 0, to, fps, band });
+      frames = await read({ from: 0, to, fps, band: r.band });
     }
-    return { name: basename(path), found, window: r.window, band, frames: framesOf(frames), log, notes: notes.text() };
+    return { name: basename(path), found, window: r.window, band: r.band, frames: framesOf(frames), log, notes: notes.text() };
   }
   return null;
 }

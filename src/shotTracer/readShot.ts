@@ -1,3 +1,5 @@
+import { apply } from "../lib/shotTrack/homography";
+import { CENTER_U } from "../lib/shotTrack/laneModel";
 import type { FrameLane } from "../lib/shotTrack/laneTrack";
 import { bandRows, keptFps, MAX_PIXELS, READ_FPS, scaledSize } from "../lib/shotTrack/marking";
 import { findBall, type BallSearch } from "../lib/shotTrack/ballFind";
@@ -54,6 +56,8 @@ export interface ShotFrames {
   frames: VideoFrames;
   /** Where the shot was found to be in the video; null when no shot was found and the video was read whole. */
   window: ShotWindow | null;
+  /** The band of the picture the frames are of: the one asked for, or one reaching lower where its foul line was cut off (`FOUL_LOW`). */
+  band: Band | null;
 }
 
 /**
@@ -72,21 +76,25 @@ export async function readShot(
   read: FrameReader,
   found: ShotFound | null,
   video: { width: number; height: number; duration: number },
-  band: Band | null,
+  bandAsked: Band | null,
   look: (first: VideoFrames) => Promise<FrameLane[] | null>,
   onProgress: (fraction: number) => void,
   lastBand = true,
   notes?: Notes,
   seek: BallSeeker = seekFrames
 ): Promise<ShotFrames | "no-lane" | "no-shot"> {
+  let band = bandAsked;
   const key = `band ${band ? `${band.top.toFixed(2)}-${band.bottom.toFixed(2)}` : "all"}`;
-  const shown = scaledSize(video.width, bandRows(video.height, band).h, MAX_PIXELS);
-  const frameBytes = shown.width * shown.height;
+  const bytesOf = (b: Band | null) => {
+    const shown = scaledSize(video.width, bandRows(video.height, b).h, MAX_PIXELS);
+    return shown.width * shown.height;
+  };
+  let frameBytes = bytesOf(band);
   if (!found) {
     const to = Number.isFinite(video.duration) ? video.duration : 0;
     const frames = await read({ from: 0, to, fps: Math.min(READ_FPS, keptFps(to, frameBytes)), band }, onProgress);
     notes?.add(key, `no shot: whole video read, ${frames.gray.length} frames`);
-    return { frames, window: null };
+    return { frames, window: null, band };
   }
   let part = firstPart(found, video.duration);
   let first = await read({ ...part, fps: READ_FPS, band }, (f) => onProgress(FIRST_SHARE * f));
@@ -120,6 +128,26 @@ export async function readShot(
   if (!lanes && !lastBand) {
     console.info(`Shot tracer: no lane in ${tried.length} part${tried.length === 1 ? "" : "s"} of the video in this band; the next band`);
     return "no-lane";
+  }
+  // The foul line low in the band: the band may stop above the real one, and
+  // something up the lane taken for it (2026-12-08, IMG_2435 and IMG_2436,
+  // filmed from further back: the foul line at 79 to 85% of the picture's
+  // height, the band to 72%, and a bright reflection on the lane taken for
+  // it). The same part is read again in a band reaching `FOUL_ROOM` lower,
+  // and taken when its foul line is clearly further down the picture.
+  if (lanes && band && band.bottom < 1 && foulInBand(lanes, first.height) >= FOUL_LOW) {
+    const lower = { top: band.top, bottom: Math.min(1, band.bottom + FOUL_ROOM) };
+    const other = await read({ ...part, fps: READ_FPS, band: lower }, () => {});
+    const otherLanes = other.gray.length ? await look(other) : null;
+    const was = band.top + foulInBand(lanes, first.height) * (band.bottom - band.top);
+    const now = otherLanes ? lower.top + foulInBand(otherLanes, other.height) * (lower.bottom - lower.top) : null;
+    const taken = now !== null && now - was >= FOUL_MOVE;
+    notes?.add(key, `foul line low in the band (at ${(100 * was).toFixed(0)}% of the picture): read to ${(100 * lower.bottom).toFixed(0)}%, ${now === null ? "no lane there" : `foul line at ${(100 * now).toFixed(0)}%`}, ${taken ? "taken" : "kept the band"}`);
+    if (taken) {
+      first.gray = [];
+      [band, first, lanes] = [lower, other, otherLanes];
+      frameBytes = bytesOf(band);
+    } else other.gray = [];
   }
   const judged = (on: VideoFrames, by: FrameLane[]) => looks.map((run) => runFeet(runInFrame(run, band, on), by, on.times));
   let runs = lanes ? judged(first, lanes) : [];
@@ -248,5 +276,18 @@ export async function readShot(
       `(foul line ${window.foul !== null ? `${window.foul.toFixed(3)} s` : "not found"}, end ${window.end.toFixed(3)} s by ${window.by}: ${why}), ` +
       `${frames.gray.length} frames at ${fps.toFixed(0)} a second`
   );
-  return { frames, window };
+  return { frames, window, band };
+}
+
+/** The foul line in the lower part of the band, from this share of its height down, may be the band's cut rather than the line (`readShot`). */
+export const FOUL_LOW = 0.8;
+/** The band read again for it reaches this much further down the picture, a share of its height. */
+export const FOUL_ROOM = 0.2;
+/** And is taken when its foul line lies at least this much further down the picture, a share of its height: the same line found again moves less. */
+export const FOUL_MOVE = 0.03;
+
+/** Where the foul line crosses the lane's middle, as a share of the frame's height: the median over the lanes found. */
+export function foulInBand(lanes: readonly FrameLane[], height: number): number {
+  const rows = lanes.map((l) => apply(l.H, { x: CENTER_U, y: 0 }).y / height).filter(Number.isFinite).sort((a, b) => a - b);
+  return rows.length ? rows[rows.length >> 1] : 0;
 }

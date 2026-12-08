@@ -242,7 +242,18 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
     };
     const onPause = () => setPlaying(false);
     const onSeeked = () => void show(shownTime(times, v.currentTime), v.paused);
+    // Back from the background (another app, the phone locked): an iPhone
+    // may hand the video back on another frame than the one its clock says,
+    // or with the canvas's copy dropped, and no frame or seek event comes to
+    // redraw them, so the ring was left far off the ball. The frame the clock
+    // is on is sought again, which shows it and its overlay afresh.
+    const onVisible = () => {
+      if (document.visibilityState !== "visible" || !v.paused) return;
+      v.currentTime = seekTime(times, shownTime(times, v.currentTime));
+    };
     if (v.requestVideoFrameCallback) handle = v.requestVideoFrameCallback(onFrame);
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("pageshow", onVisible);
     v.addEventListener("play", onPlay);
     v.addEventListener("pause", onPause);
     v.addEventListener("seeked", onSeeked);
@@ -250,6 +261,8 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
       if (handle) v.cancelVideoFrameCallback?.(handle);
       cancelAnimationFrame(raf);
       clearTimeout(again.current);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("pageshow", onVisible);
       v.removeEventListener("play", onPlay);
       v.removeEventListener("pause", onPause);
       v.removeEventListener("seeked", onSeeked);

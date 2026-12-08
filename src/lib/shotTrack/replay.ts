@@ -496,6 +496,79 @@ export function replayView(replay: Pick<Replay, "lanes" | "picture">, H0: Mat3 |
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 
+/** The ball's run is fitted over the sightings this long either side of each, seconds (`steadyDiscs`). */
+export const DISC_REACH_S = 0.1;
+/** A sighting further than this share of its radius from where the run puts it is drawn where the run puts it. */
+export const DISC_OFF = 0.25;
+
+/**
+ * The ball's ring on each frame it was seen on, held to its run down the
+ * lane (2026-12-08, the owner on IMG_2436: the ring "wants to jump" off the
+ * ball, up and to the right, on a straight ball). A sighting is the
+ * detector's circle on that frame alone, and now and then it takes part of
+ * the reflection, the bowler or the lane's shine with the ball. The ball
+ * itself only rolls: where it is on the lane (u across, v down) changes
+ * smoothly with time. So each sighting's place on the lane is set against a
+ * curve of the second degree in time through its neighbours' within
+ * `DISC_REACH_S` (itself left out, the others weighed down where they sit
+ * off the curve), and where its circle lies more than `DISC_OFF` of its
+ * radius from where the curve puts the ball, in that frame's own picture
+ * (`H`, the tracer's mapping, so a camera that moves carries the ring with
+ * it), the circle is moved there, its size kept. A sighting with too few
+ * neighbours keeps its own place. Pure; the readings do not use it.
+ */
+export function steadyDiscs<S extends { frame: number; t: number; u: number; v: number; cx: number; cy: number; r: number; airborne: boolean }>(
+  sightings: readonly S[],
+  H: (frame: number) => Mat3 | null
+): S[] {
+  const on = sightings.filter((s) => !s.airborne).sort((a, b) => a.t - b.t);
+  return sightings.map((s) => {
+    if (s.airborne) return s;
+    const near = on.filter((o) => o !== s && Math.abs(o.t - s.t) <= DISC_REACH_S + 1e-9);
+    if (near.filter((o) => o.t < s.t).length < 2 || near.filter((o) => o.t > s.t).length < 2) return s;
+    const h = H(s.frame);
+    if (!h) return s;
+    const u = robustQuadAt(near.map((o) => ({ x: o.t - s.t, y: o.u })), 0.3);
+    const v = robustQuadAt(near.map((o) => ({ x: o.t - s.t, y: o.v })), 0.5);
+    if (u === null || v === null) return s;
+    const was = apply(h, { x: s.u, y: s.v });
+    const now = apply(h, { x: u, y: v });
+    const dx = now.x - was.x;
+    const dy = now.y - was.y;
+    if (!(Number.isFinite(dx) && Number.isFinite(dy)) || Math.hypot(dx, dy) <= DISC_OFF * s.r) return s;
+    return { ...s, cx: s.cx + dx, cy: s.cy + dy };
+  });
+}
+
+/** A curve of the second degree (a line with fewer than 5 points) through `pts`, at x = 0, far points weighed down (`floor` the least spread, in y's units); null with fewer than 3. */
+function robustQuadAt(pts: { x: number; y: number }[], floor: number): number | null {
+  if (pts.length < 3) return null;
+  const deg = pts.length >= 5 ? 2 : 1;
+  let w = pts.map(() => 1);
+  let c: number[] = [];
+  for (let it = 0; it < 4; it++) {
+    const m = deg + 1;
+    const A = Array.from({ length: m }, () => new Array<number>(m).fill(0));
+    const b = new Array<number>(m).fill(0);
+    pts.forEach((p, i) => {
+      const row = [1, p.x, p.x * p.x].slice(0, m);
+      for (let r = 0; r < m; r++) {
+        b[r] += w[i] * row[r] * p.y;
+        for (let k = 0; k < m; k++) A[r][k] += w[i] * row[r] * row[k];
+      }
+    });
+    for (let r = 0; r < m; r++) A[r][r] += 1e-9;
+    const x = solveLinear(A, b);
+    if (!x) return null;
+    c = x;
+    const res = pts.map((p) => p.y - (c[0] + c[1] * p.x + (deg === 2 ? c[2] * p.x * p.x : 0)));
+    const abs = res.map(Math.abs).sort((a, b2) => a - b2);
+    const sigma = Math.max(floor, 1.4826 * abs[abs.length >> 1]);
+    w = res.map((r) => (Math.abs(r) <= 2 * sigma ? 1 : ((2 * sigma) / Math.abs(r)) ** 2));
+  }
+  return c[0];
+}
+
 /**
  * What a replay draws, from a trace and the frames it was given: each
  * frame's time and lane mapping, the ball on each frame (a sighting, the
@@ -524,7 +597,11 @@ export function replayOf(output: TraceOutput, times: readonly number[], picture:
   };
   for (const d of debug.release?.track ?? []) put(d.frame, d, false);
   for (const d of debug.toPins ?? []) put(d.frame, d, false);
-  for (const s of r.sightings) put(s.frame, s, true);
+  const H = (frame: number) => {
+    const g = geometry[frame - first];
+    return g && g.ok !== false && g.H ? g.H : null;
+  };
+  for (const s of steadyDiscs(r.sightings, H)) put(s.frame, s, true);
   const track = ballTrack(output, times);
   if (track.length < 2) return null;
   const marks = replayMarks(r, track);

@@ -154,6 +154,55 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## A backup ball, a foul line low in the picture, the ring on the ball (0.120.0, 2026-12-08)
+
+**The reports** (iPhone, 0.119.x). IMG_2438, a left-hander's backup ball: the
+laydown read 22.2 where the touchdown and the ball's line put it at 20 or 21,
+and no breakpoint was shown. IMG_2435 and IMG_2436: the foul line was not
+on the foul line, so the laydown and the arrows marker were off. IMG_2436,
+and the others: the yellow ring jumps off the ball on some frames, and after
+the app is left paused and come back to, it sits far off the ball.
+
+**The backup breakpoint** (`pathFit.ts`, `bendSign`). The breakpoint was the
+handed board's minimum, the far point of a hook toward the pocket. A backup
+ball bends the other way, so its far point is the maximum. `bendSign` reads
+which way the fitted path bends (its bend over the lane, `k L^2`, in handed
+boards; two boards or more the other way counts) and the breakpoint loop and
+the hook gate take the extreme on that side. IMG_2438: breakpoint 29.6 at
+45.9 ft, where the sightings run out to about board 29.8 before coming back.
+
+**The laydown on the rolling line** (`LAYDOWN_LINE_TOL`). The laydown follows
+the release back to the foul line. On 16 clips that and the line through the
+first 10 ft of sightings, run back to the foul line, agree within 0.05 to 0.88
+boards; on IMG_2438 they are 2.4 apart (22.4 against 20.0): the follow back
+off the release frames does not land where the ball then rolls from, and the
+touchdown agrees with the line. Past 1.5 boards the line is taken.
+
+**The foul line low in the picture** (`readShot.ts`, `foulInBand`). A portrait
+video is read in a band (`laneBands`), first 30 to 72% of the picture. On
+IMG_2435 and IMG_2436 the foul line is at 85% and 79%, out of the band, and a
+bright reflection band up the lane was taken for it. When the found lanes put
+the foul line at 80% of the band or lower (`FOUL_LOW`), the same part is read
+again with the band 20% deeper (`FOUL_ROOM`), and taken when the foul line
+moves 3% of the picture or more (`FOUL_MOVE`). Both now put it on the gutter
+ends. 6447176557853835635 takes it too (67% to 88%): its foul line was up the
+lane and is now at the bowler's feet; laydown 10.50, arrows 9.35e, breakpoint
+8.12e at 34.75e, pins 17.26 to 16.51, the entry speed lost.
+
+**The ring** (`replay.ts`, `steadyDiscs`). The ring is the tracer's own circle
+on each frame, not a prediction. On a few frames a hand, a reflection or the
+ball's shadow pulls it 0.3 to 0.7 of a radius off. Each sighting is checked
+against a robust quadratic in time through its neighbours within 0.1 s (two
+or more each side, itself left out); past a quarter radius off, the circle is
+moved to where the motion puts it, its size kept. IMG_2436: 11 of 167 moved,
+each back on the ball. The readings do not use it.
+
+**Back from the background** (`ShotReplay.tsx`). After the app is put away
+with the replay paused, the video can come back showing another frame than
+the one `currentTime` names (the decoder is released and rebuilt), so the
+ring, drawn for `currentTime`, was off the ball. On `visibilitychange` to visible and on `pageshow`, a paused replay seeks
+its frame again.
+
 ## The ball followed to the pins counts as seen (0.119.4, 2026-12-04)
 
 **The report** (IMG_9366, iPhone, 0.119.3; HEVC HLG, handheld, a spare with
