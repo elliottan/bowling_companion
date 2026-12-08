@@ -16,6 +16,10 @@ async function backupFileWith(alley: string): Promise<File> {
 /** Past the copy step, once the copy it opens with has been saved. */
 // Reading the backup and comparing it with the local data runs on fake IndexedDB; on a loaded CI runner it has taken past the 1 s default.
 const GATE_MS = 5000;
+// A test waits on the copy step and then on the gate, each up to GATE_MS, after
+// writing to the database. The 5 s default would cut it off before either wait
+// could run out, so a slow run failed as a timeout, not as a missing gate.
+const TEST_MS = 3 * GATE_MS;
 
 async function continuePastCopy() {
   const next = await screen.findByRole("button", { name: "Continue" }, { timeout: GATE_MS });
@@ -23,7 +27,7 @@ async function continuePastCopy() {
   fireEvent.click(next);
 }
 
-describe("BackupRestoreView", () => {
+describe("BackupRestoreView", { timeout: TEST_MS }, () => {
   beforeEach(async () => {
     URL.createObjectURL = () => "blob:stub";
     URL.revokeObjectURL = () => {};
@@ -95,7 +99,7 @@ describe("BackupRestoreView", () => {
     // Two on the device against one in the file: the shortfall is said out loud.
     // The copy step leaves and the gate comes in over two transitions: under a
     // loaded CI run that took longer than the default second.
-    expect(await screen.findByText(/You would lose/, {}, { timeout: 5000 })).toHaveTextContent("1 session");
+    expect(await screen.findByText(/You would lose/, {}, { timeout: GATE_MS })).toHaveTextContent("1 session");
   });
 
   it("takes no for an answer and writes nothing", async () => {
