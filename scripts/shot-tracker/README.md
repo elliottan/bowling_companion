@@ -154,6 +154,31 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## The replay's ring through a run of reflections (0.120.2, 2026-12-09)
+
+On IMG_2438 (the owner's lefty clip) the detector took part of the ball's
+reflection on frames 36, 37, 40 and 41: rings too low in the picture, the
+ball 1.5 to 2 ft short of where its speed puts it. `steadyDiscs` fitted each
+sighting's place down the lane over a tenth of a second either side, where
+those four were most of the neighbours, so they outvoted the good frames 35
+and 38 and pulled their rings down off the ball, up to a radius.
+
+- The run down the lane (v) is now fitted over `DISC_REACH_V_S` (half a
+  second) either side, with a Tukey weight (`robustQuadAt`'s "drop": points
+  past three spreads count for nothing). v changes slowly with time, so the
+  longer stretch fits it, and a run of four bad frames is outvoted there.
+- The run across (u) keeps `DISC_REACH_S` (a tenth), since a hook turns it
+  quickly, and is used only to place the fitted point in the picture: a ring
+  is moved only up or down the picture. A reflection or the shine above the
+  ball is off vertically, not across; moving rings sideways too put frame 38
+  off the ball, and every u fit tried (Tukey over 0.2 s, joint inliers, the
+  sighting's own u) left some good ring worse.
+- On IMG_2438 frames 18, 36, 37, 40, 41, 45, 74 and 75 are moved onto the
+  ball (0.3 to 0.9 r), 44 slightly worse (0.3 r). IMG_2436's moved rings
+  (14 of 167) checked by eye: all on or nearer the ball.
+- IMG_2435, IMG_2436 and IMG_2438 joined the regression set (release
+  `shot-clips-v2`).
+
 ## The ring a ball's size at the release, the foul line under a shoe (0.120.1, 2026-12-08)
 
 **The reports** (the 0.120.0 review page, IMG_2438). The laydown ring "is
@@ -2778,14 +2803,14 @@ npx tsx scripts/shot-tracker/regress.ts --gray phone      # the HDR videos as a 
 ```
 
 The six repo clips need nothing else. The rest are the release asset
-`shot-clips-v1.zip` (tag `shot-clips-v1`, published 2026-11-24, 92,368,962 bytes), unzipped into `SHOT_CLIPS_DIR`; each
+`shot-clips-v2.zip` (tag `shot-clips-v2`, published 2026-12-09, 119,857,294 bytes: the ten of v1 and the owner's IMG_2435, IMG_2436 and IMG_2438), unzipped into `SHOT_CLIPS_DIR`; each
 is checked against its sha256 in the manifest. Without a clip the run skips it
 with a warning, or fails when `SHOT_CLIPS_REQUIRED=1` (CI sets it when the
 release exists). After an intended change, run `--update`, read the diff, and
 commit `expected.json` with the change.
 
 To add a clip: put it in a new zip with every video of the old one (top level,
-`zip -0`), upload it as release `shot-clips-v2` with the asset
-`shot-clips-v2.zip`, add the clip to `expected.json` (`"from": "release"`, its
+`zip -0`), upload it as the next release (`shot-clips-v3` with the asset
+`shot-clips-v3.zip`), add the clip to `expected.json` (`"from": "release"`, its
 `sha256` and `bytes`; `--update` fills the readings) and set `release.tag` and
 `release.asset` there and `SHOT_RELEASE` in the workflow to the new tag.
