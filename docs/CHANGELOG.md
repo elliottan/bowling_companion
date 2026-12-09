@@ -9,6 +9,17 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.120.2: The replay's ring stays on the ball through a run of frames that took its reflection (2026-12-09)
+
+- Fixed: in a shot's replay the yellow ring could sit below the ball for a
+  few frames in a row, on the ball's reflection in the lane, and pull the
+  ring on the good frames between them off the ball too. Each ring is now
+  checked against how far down the lane the ball's speed puts it over half a
+  second either side, with the frames far off that left out, and moved only
+  up or down the picture, never sideways.
+- The owner's clips IMG_2435, IMG_2436 and IMG_2438 join the tracer's
+  regression check (release `shot-clips-v2`).
+
 ## 0.120.1: The shot tracer's ring stays a ball's size at the release, and its foul line stays put under the bowler's shoe (2026-12-08)
 
 - Fixed: on the laydown frame the yellow ring could be far bigger than the

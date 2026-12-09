@@ -1,7 +1,7 @@
 {
   "release": {
-    "tag": "shot-clips-v1",
-    "asset": "shot-clips-v1.zip"
+    "tag": "shot-clips-v2",
+    "asset": "shot-clips-v2.zip"
   },
   "tolerance": {
     "laydown": 0.5,
@@ -555,6 +555,105 @@
         },
         "entrySpeed": null
       }
+    },
+    {
+      "file": "IMG_2435.mov",
+      "from": "release",
+      "sha256": "0da388749cf86b236b53ea324f567fc53911d081e74ffb0f4b7acdc10368c2ea",
+      "bytes": 10020482,
+      "readings": {
+        "laydown": {
+          "value": 23.6118,
+          "state": "estimated"
+        },
+        "arrows": {
+          "value": 21.5603,
+          "state": "measured"
+        },
+        "breakpoint": {
+          "value": 17.4233,
+          "state": "measured"
+        },
+        "breakpointFeet": {
+          "value": 44.3972,
+          "state": "measured"
+        },
+        "pins": {
+          "value": 33.6033,
+          "state": "measured"
+        },
+        "launchSpeed": {
+          "value": 15.2422,
+          "state": "estimated"
+        },
+        "entrySpeed": {
+          "value": 12.1299,
+          "state": "measured"
+        }
+      },
+      "hand": "left"
+    },
+    {
+      "file": "IMG_2436.mov",
+      "from": "release",
+      "sha256": "262f2da32bb7b3484c7424a7bfd3a9e3914a2c35b5528e8463c2045bcab8cda7",
+      "bytes": 8171373,
+      "readings": {
+        "laydown": {
+          "value": 18.4824,
+          "state": "measured"
+        },
+        "arrows": {
+          "value": 13.8577,
+          "state": "measured"
+        },
+        "breakpoint": null,
+        "breakpointFeet": null,
+        "pins": null,
+        "launchSpeed": {
+          "value": 11.801,
+          "state": "measured"
+        },
+        "entrySpeed": null
+      },
+      "hand": "left"
+    },
+    {
+      "file": "IMG_2438.mov",
+      "from": "release",
+      "sha256": "61318db274dd7ff7e6aa0769f84e2524af3ed719bbbc0d4183810e8658ff716c",
+      "bytes": 9296021,
+      "readings": {
+        "laydown": {
+          "value": 20.3637,
+          "state": "measured"
+        },
+        "arrows": {
+          "value": 24.0838,
+          "state": "measured"
+        },
+        "breakpoint": {
+          "value": 29.8759,
+          "state": "measured"
+        },
+        "breakpointFeet": {
+          "value": 45.1767,
+          "state": "measured"
+        },
+        "pins": {
+          "value": 17.5946,
+          "state": "measured"
+        },
+        "launchSpeed": {
+          "value": 15.1543,
+          "state": "measured"
+        },
+        "entrySpeed": {
+          "value": 11.706,
+          "state": "measured"
+        }
+      },
+      "hand": "left"
     }
   ]
 }

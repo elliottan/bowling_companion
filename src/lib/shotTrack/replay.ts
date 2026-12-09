@@ -496,8 +496,22 @@ export function replayView(replay: Pick<Replay, "lanes" | "picture">, H0: Mat3 |
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 
-/** The ball's run is fitted over the sightings this long either side of each, seconds (`steadyDiscs`). */
+/** The ball's run across the lane is fitted over the sightings this long either side of each, seconds (`steadyDiscs`). */
 export const DISC_REACH_S = 0.1;
+/**
+ * Its run down the lane over this long either side, seconds. How far the
+ * ball has rolled changes only slowly with time (it loses a few percent of
+ * its speed over the lane), so a longer stretch can be fitted, and there a
+ * run of bad sightings is outvoted. On IMG_2438 (the owner, 2026-12-09) the
+ * detector took part of the reflection under the ball on frames 36, 37, 40
+ * and 41, 1.5 to 2 ft short of where its speed puts it; within a tenth of a
+ * second they were most of the neighbours, and they pulled the good rings
+ * on frames 35 and 38 down off the ball, up to a radius. Fitted over half a
+ * second, with the sightings far off the curve left out altogether
+ * (`robustQuadAt`'s "drop"), the good ones stay put and the bad ones go
+ * where the ball is.
+ */
+export const DISC_REACH_V_S = 0.5;
 /** A sighting further than this share of its radius from where the run puts it is drawn where the run puts it. */
 export const DISC_OFF = 0.25;
 
@@ -509,10 +523,11 @@ export const DISC_OFF = 0.25;
  * the reflection, the bowler or the lane's shine with the ball. The ball
  * itself only rolls: where it is on the lane (u across, v down) changes
  * smoothly with time. So each sighting's place on the lane is set against a
- * curve of the second degree in time through its neighbours' within
- * `DISC_REACH_S` (itself left out, the others weighed down where they sit
- * off the curve), and where its circle lies more than `DISC_OFF` of its
- * radius from where the curve puts the ball, in that frame's own picture
+ * curve of the second degree in time through its neighbours' (itself left
+ * out, the others weighed down where they sit off the curve): within
+ * `DISC_REACH_S` across the lane, where a hook turns it quickly, and within
+ * `DISC_REACH_V_S` down it, and where its circle lies more than `DISC_OFF` of its
+ * radius up or down the picture from where the curve puts the ball, in that frame's own picture
  * (`H`, the tracer's mapping, so a camera that moves carries the ring with
  * it), the circle is moved there, its size kept. A sighting with too few
  * neighbours keeps its own place. Pure; the readings do not use it.
@@ -529,19 +544,34 @@ export function steadyDiscs<S extends { frame: number; t: number; u: number; v: 
     const h = H(s.frame);
     if (!h) return s;
     const u = robustQuadAt(near.map((o) => ({ x: o.t - s.t, y: o.u })), 0.3);
-    const v = robustQuadAt(near.map((o) => ({ x: o.t - s.t, y: o.v })), 0.5);
+    const v = robustQuadAt(
+      on.filter((o) => o !== s && Math.abs(o.t - s.t) <= DISC_REACH_V_S + 1e-9).map((o) => ({ x: o.t - s.t, y: o.v })),
+      0.3,
+      "drop"
+    );
     if (u === null || v === null) return s;
     const was = apply(h, { x: s.u, y: s.v });
     const now = apply(h, { x: u, y: v });
-    const dx = now.x - was.x;
+    // Only up or down the picture: a ring that took the reflection under the
+    // ball, or the lane's shine above it, is off that way and not across, and
+    // the run across is fitted over too short a stretch to outvote a few bad
+    // frames in a row, so moving it sideways too pushed good rings off the
+    // ball (IMG_2438 frame 38).
     const dy = now.y - was.y;
-    if (!(Number.isFinite(dx) && Number.isFinite(dy)) || Math.hypot(dx, dy) <= DISC_OFF * s.r) return s;
-    return { ...s, cx: s.cx + dx, cy: s.cy + dy };
+    if (!Number.isFinite(dy) || Math.abs(dy) <= DISC_OFF * s.r) return s;
+    return { ...s, cy: s.cy + dy };
   });
 }
 
-/** A curve of the second degree (a line with fewer than 5 points) through `pts`, at x = 0, far points weighed down (`floor` the least spread, in y's units); null with fewer than 3. */
-function robustQuadAt(pts: { x: number; y: number }[], floor: number): number | null {
+/**
+ * A curve of the second degree (a line with fewer than 5 points) through
+ * `pts`, at x = 0, far points weighed down (`floor` the least spread, in y's
+ * units): past twice the spread by the square of how far ("weigh", Huber's),
+ * or, with "drop", smoothly less out to three times it and not at all beyond
+ * (Tukey's), so that a run of bad points cannot pull the curve. Null with
+ * fewer than 3, or too few left to fix the curve.
+ */
+function robustQuadAt(pts: { x: number; y: number }[], floor: number, far: "weigh" | "drop" = "weigh"): number | null {
   if (pts.length < 3) return null;
   const deg = pts.length >= 5 ? 2 : 1;
   let w = pts.map(() => 1);
@@ -564,7 +594,10 @@ function robustQuadAt(pts: { x: number; y: number }[], floor: number): number | 
     const res = pts.map((p) => p.y - (c[0] + c[1] * p.x + (deg === 2 ? c[2] * p.x * p.x : 0)));
     const abs = res.map(Math.abs).sort((a, b2) => a - b2);
     const sigma = Math.max(floor, 1.4826 * abs[abs.length >> 1]);
-    w = res.map((r) => (Math.abs(r) <= 2 * sigma ? 1 : ((2 * sigma) / Math.abs(r)) ** 2));
+    w = res.map((r) =>
+      far === "drop" ? (Math.abs(r) < 3 * sigma ? (1 - (r / (3 * sigma)) ** 2) ** 2 : 0) : Math.abs(r) <= 2 * sigma ? 1 : ((2 * sigma) / Math.abs(r)) ** 2
+    );
+    if (w.filter((x) => x > 0).length < deg + 2) return null;
   }
   return c[0];
 }

@@ -372,11 +372,11 @@ describe("steadyDiscs", () => {
     out.forEach((s, i) => expect(s).toBe(run[i]));
   });
 
-  it("puts a ring that strayed off the run back where the run has the ball on that frame, its size kept", () => {
+  it("puts a ring that strayed off the run back where the run has the ball on that frame, up or down only, its size kept", () => {
     // Frame 15 took part of the reflection with the ball: a board and a half right, half a foot short.
     const bad = run.map((s) => (s.frame === 15 ? { ...s, u: s.u + 1.5, v: s.v - 0.5, cx: s.cx + 15, cy: s.cy + 5 } : s));
     const out = steadyDiscs(bad, () => H);
-    expect(out[15].cx).toBeCloseTo(run[15].cx, 6);
+    expect(out[15].cx).toBe(bad[15].cx);
     expect(out[15].cy).toBeCloseTo(run[15].cy, 6);
     expect(out[15].r).toBe(12);
     // Its neighbours, on the run, are not pulled toward it.
@@ -384,20 +384,29 @@ describe("steadyDiscs", () => {
     expect(out[16]).toBe(bad[16]);
     // In the air, at either end with too few neighbours, or with no mapping, a sighting keeps its own.
     expect(steadyDiscs([{ ...bad[15], airborne: true }], () => H)[0].cx).toBe(bad[15].cx);
-    const ends = bad.map((s) => (s.frame === 0 ? { ...s, cx: s.cx + 30, u: s.u + 3 } : s));
-    expect(steadyDiscs(ends, () => H)[0].cx).toBe(ends[0].cx);
-    expect(steadyDiscs(bad, () => null)[15].cx).toBe(bad[15].cx);
+    const ends = bad.map((s) => (s.frame === 0 ? { ...s, cy: s.cy + 30, v: s.v - 3 } : s));
+    expect(steadyDiscs(ends, () => H)[0].cy).toBe(ends[0].cy);
+    expect(steadyDiscs(bad, () => null)[15].cy).toBe(bad[15].cy);
+  });
+
+  it("is not pulled off the ball by a run of bad rings around a good one (IMG_2438)", () => {
+    // Frames 13, 14, 16 and 17 took the reflection, a foot and a half short; 15 is right.
+    const off = new Set([13, 14, 16, 17]);
+    const bad = run.map((s) => (off.has(s.frame) ? { ...s, v: s.v - 1.5, cy: s.cy + 15 } : s));
+    const out = steadyDiscs(bad, () => H);
+    expect(out[15]).toBe(bad[15]);
+    for (const f of off) expect(out[f].cy).toBeCloseTo(run[f].cy, 6);
   });
 
   it("follows the picture's own mapping, so a camera that moves carries the ring with it", () => {
-    const shifted = (f: number): Mat3 => [10, 0, f, 0, -10, 600, 0, 0, 1];
+    const shiftedY = (f: number): Mat3 => [10, 0, 0, 0, -10, 600 + f, 0, 0, 1];
     const moving = run.map((s) => {
-      const p = apply(shifted(s.frame), { x: s.u, y: s.v });
+      const p = apply(shiftedY(s.frame), { x: s.u, y: s.v });
       return { ...s, cx: p.x, cy: p.y - 12 };
     });
-    const bad = moving.map((s) => (s.frame === 10 ? { ...s, u: s.u - 2, cx: s.cx - 20 } : s));
-    const out = steadyDiscs(bad, shifted);
-    expect(out[10].cx).toBeCloseTo(moving[10].cx, 6);
+    const bad = moving.map((s) => (s.frame === 10 ? { ...s, v: s.v - 2, cy: s.cy + 20 } : s));
+    const out = steadyDiscs(bad, shiftedY);
+    expect(out[10].cy).toBeCloseTo(moving[10].cy, 6);
   });
 });
 
