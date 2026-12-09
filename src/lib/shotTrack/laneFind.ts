@@ -1701,6 +1701,18 @@ interface Measured {
 /** Ends kept per frame for `findLane` to choose among, not counting the lines at the frame's own slope (`acrossLead`). */
 const MAX_ENDS = 16;
 
+/**
+ * How far a pin row seen on one rack alone (bases across under a quarter of
+ * the picture) may lean from the house's level lines (`fan.roll`) before its
+ * ends go behind the rest (slope). A row straight across the lane leans with
+ * the camera's roll, give or take the little the lane's own direction adds:
+ * the frames' foul lines lie within 0.03 of their pin rows on every sample
+ * clip. On IMG_2436 most frames took a line through one rack's bases that
+ * leaned 0.12 to 0.16 against a roll near 0: the lane's far end tilted up to
+ * the right, the ball was lost at 48 ft and the pins went unread.
+ */
+export const MAX_ROW_SKEW = 0.05;
+
 /** Edges, and the candidate pin rows and foul lines, on one frame for the lane picked there. */
 function measure(f: GrayFrame, r: FrameLanes, pick: LanePick): Measured | null {
   const { vp } = refineVanishingPoint(f, r);
@@ -1724,6 +1736,7 @@ function measure(f: GrayFrame, r: FrameLanes, pick: LanePick): Measured | null {
   const ends: Ends[] = [];
   let counted = 0;
   const pins: PinRow[] = [];
+  const aside = new Set<Ends>();
   let slope0 = r.fan.roll;
   for (const p of pinRows(f, pick.far, (wFar * 15) / 41.5)) {
     const y = rowAt(p.line, mid(pick.far));
@@ -1735,16 +1748,23 @@ function measure(f: GrayFrame, r: FrameLanes, pick: LanePick): Measured | null {
     const wide = Math.max(...xs) - Math.min(...xs) > 0.25 * f.width;
     const slope = wide ? -p.line[0] / p.line[1] : r.fan.roll;
     if (pins.length === 1) slope0 = slope;
+    // One rack's row leaning far off the house's level has joined bases of
+    // different rows: its ends go behind the rest (`MAX_ROW_SKEW`).
+    const askew = !wide && Math.abs(-p.line[0] / p.line[1] - slope) > MAX_ROW_SKEW;
     for (const fl of findFoulLines(f, left, right, pick.near, span, slope)) {
       const d = cameraFeet(vp, p.line, fl.line, mid, pick.far, pick.near);
       if (d === null) continue;
-      ends.push({ pin: p, foul: fl, camera: d, tilt: wide ? -fl.line[0] / fl.line[1] - slope : NaN, pinSlope: wide ? slope : NaN });
+      const end: Ends = { pin: p, foul: fl, camera: d, tilt: wide ? -fl.line[0] / fl.line[1] - slope : NaN, pinSlope: wide ? slope : NaN };
+      ends.push(end);
+      if (askew) aside.add(end);
       if (!fl.across) counted++;
       if (counted >= MAX_ENDS) break;
     }
     if (counted >= MAX_ENDS) break;
   }
   if (!ends.length && !pins.length) return null;
+  // Stable: each end keeps its place among the others.
+  ends.sort((a, b) => Number(aside.has(a)) - Number(aside.has(b)));
   return { f, pick, vp, sl, sr, ends, pins, slope: slope0 };
 }
 

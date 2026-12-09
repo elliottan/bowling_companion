@@ -9,6 +9,28 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.120.3: The replay's ring rolls with the ball, and the far end of the lane stays level (2026-12-09)
+
+- Fixed: in a shot's replay the yellow ring kept slipping off the ball and
+  back, most on a light ball over a shiny lane, and on some frames it was
+  gone. It was drawn where the tracer found the ball on each frame, and on
+  about half the frames that find took part of the ball's reflection with
+  it. On the lane the ring is now drawn where a ball of its real size rolls
+  on the traced line, at the speed it was seen, in that frame's picture,
+  and the tracer's finds only nudge it, by their typical offset over half a
+  second. It no longer goes missing between finds. The readings are not
+  changed by this.
+- Fixed: on a clip filmed from behind the lane to the left (IMG_2436, lane
+  7), the line across the lane at the pins leaned up to the right, so the
+  tracer placed the far end of the lane too high, lost the ball at 48 ft,
+  read no pins, and put the laydown, arrows and launch speed short (18.5,
+  13.9, 11.8 mph). The tracer had joined the bases of one rack's pins from
+  different rows into a slanted row. A row seen on one rack alone that leans
+  far off the house's level lines is now tried last. That clip now reads
+  20.0 at laydown, 16.6 at the arrows, 1.5 at the pins and 15.1 mph, as it
+  already did from the video's own gray levels. No other sample clip
+  changed.
+
 ## 0.120.2: The replay's ring stays on the ball through a run of frames that took its reflection (2026-12-09)
 
 - Fixed: in a shot's replay the yellow ring could sit below the ball for a

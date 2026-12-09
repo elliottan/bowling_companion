@@ -154,6 +154,55 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## The pin row on one rack (0.120.3, 2026-12-09)
+
+The owner's IMG_2436 (lane 7, filmed from behind lane 6 or so) read no pins
+and lost the ball at 48 ft with the default gray (`--gray full`, the app's),
+and laydown 18.48, arrows 13.86, 11.8 mph. With `--gray decoded` it read
+20.02, 16.48, pins 1.31 and 15.0 mph, and the lane was right. In `full`,
+most measured frames led with a pin row through one rack's bases (span
+under a quarter of the picture, so not "wide") whose slope was +0.11 to
++0.16 against a roll near 0: bases from different rows joined. A row that
+is not wide sets no slope, so nothing compared it, yet its line became the
+60 ft line, tilted up to the right.
+
+- `measure` puts the ends of such a row (leaning more than `MAX_ROW_SKEW`,
+  0.05, from `fan.roll`) behind every other end, keeping their order
+  otherwise. Across 12 clips the foul lines lie within 0.03 of their pin
+  rows; the house's roll itself wanders by a few hundredths between frames,
+  hence 0.05.
+- IMG_2436 now reads 19.99, 16.55, pins 1.53, 15.08 and 12.01 mph in
+  `full`, and alike in `decoded` and `phone`. The other 18 videos are
+  unchanged. A first try that also set aside wide rows whose foul line
+  leaned more than 0.05 from them changed nothing anywhere (a foul line is
+  searched at its row's slope, so the two hardly differ) and was dropped.
+
+## The replay's ring from the lane (0.120.3, 2026-12-09)
+
+The owner's IMG_2438 replay (screenshots at video frames 72, 102, 124 and
+128, matched to the video by the picture) kept the ring sliding below the
+ball and back, and had none at frame 128. Each ring was that frame's
+sighting (steadied, 0.120.2, only past a quarter radius), and past 15 ft
+about half the sightings were 15 to 20 px low (the reflection taken with a
+light ball), alternating with ones on the ball. The phone's read finds
+slightly different ones again.
+
+- On the lane (first sighting there to the last), `laneDiscs` draws the
+  ring from the lane: v from a curve in time through the sightings
+  (`DISC_REACH_V_S`, Tukey), u from the run (`uOnTrack`), the centre one
+  radius (`expectedRadiusPx`, the ball's 8.5 in) up from the point under the
+  ball, in the frame's own mapping (`replay.lanes`). The sightings' offset
+  from that ring, and their radius over its radius, are taken as the median
+  within `RES_REACH_S` (0.5 s) either side and added: a Tukey fit there
+  landed between the two groups, the median stays with the larger.
+- The first `LAND_BLEND_S` (0.17 s) on the lane goes over from the
+  sighting's own ring to the lane's: the ball still hops there (IMG_2438
+  frames 75 to 77).
+- Checked frame by frame (every video frame, read or skipped) on IMG_2438,
+  IMG_2436, IMG_2435, IMG_2938 and shot-05: on the ball throughout. On the
+  synthetic shot, whose detector is exact, the ring is within a fifth of a
+  ball of the real one: the fitted run, not the ball's every wander.
+
 ## The replay's ring through a run of reflections (0.120.2, 2026-12-09)
 
 On IMG_2438 (the owner's lefty clip) the detector took part of the ball's

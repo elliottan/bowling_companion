@@ -600,21 +600,27 @@
       "bytes": 8171373,
       "readings": {
         "laydown": {
-          "value": 18.4824,
+          "value": 19.9919,
           "state": "measured"
         },
         "arrows": {
-          "value": 13.8577,
+          "value": 16.5507,
           "state": "measured"
         },
         "breakpoint": null,
         "breakpointFeet": null,
-        "pins": null,
-        "launchSpeed": {
-          "value": 11.801,
+        "pins": {
+          "value": 1.5322,
           "state": "measured"
         },
-        "entrySpeed": null
+        "launchSpeed": {
+          "value": 15.0754,
+          "state": "measured"
+        },
+        "entrySpeed": {
+          "value": 12.0056,
+          "state": "measured"
+        }
       },
       "hand": "left"
     },
