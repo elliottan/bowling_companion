@@ -154,6 +154,32 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## The replay's ring from the lane (0.120.3, 2026-12-09)
+
+The owner's IMG_2438 replay (screenshots at video frames 72, 102, 124 and
+128, matched to the video by the picture) kept the ring sliding below the
+ball and back, and had none at frame 128. Each ring was that frame's
+sighting (steadied, 0.120.2, only past a quarter radius), and past 15 ft
+about half the sightings were 15 to 20 px low (the reflection taken with a
+light ball), alternating with ones on the ball. The phone's read finds
+slightly different ones again.
+
+- On the lane (first sighting there to the last), `laneDiscs` draws the
+  ring from the lane: v from a curve in time through the sightings
+  (`DISC_REACH_V_S`, Tukey), u from the run (`uOnTrack`), the centre one
+  radius (`expectedRadiusPx`, the ball's 8.5 in) up from the point under the
+  ball, in the frame's own mapping (`replay.lanes`). The sightings' offset
+  from that ring, and their radius over its radius, are taken as the median
+  within `RES_REACH_S` (0.5 s) either side and added: a Tukey fit there
+  landed between the two groups, the median stays with the larger.
+- The first `LAND_BLEND_S` (0.17 s) on the lane goes over from the
+  sighting's own ring to the lane's: the ball still hops there (IMG_2438
+  frames 75 to 77).
+- Checked frame by frame (every video frame, read or skipped) on IMG_2438,
+  IMG_2436, IMG_2435, IMG_2938 and shot-05: on the ball throughout. On the
+  synthetic shot, whose detector is exact, the ring is within a fifth of a
+  ball of the real one: the fitted run, not the ball's every wander.
+
 ## The replay's ring through a run of reflections (0.120.2, 2026-12-09)
 
 On IMG_2438 (the owner's lefty clip) the detector took part of the ball's

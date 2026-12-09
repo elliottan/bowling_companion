@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { apply, multiply, solveHomography } from "./homography";
-import { laneU } from "./laneModel";
+import { apply, downAt, multiply, solveHomography } from "./homography";
+import { BALL_DIAMETER_BOARDS, laneU } from "./laneModel";
 import { trace, type TraceDebug, type TraceOutput } from "./pipeline";
 import { PIN_V } from "./readingFrame";
 import {
@@ -24,6 +24,7 @@ import {
   seekTime,
   shownTime,
   steadyDiscs,
+  laneDiscs,
   steadyLanes,
   TAIL_S,
   timeAtV,
@@ -34,7 +35,7 @@ import {
   type ReplayPicture,
   type TrackPoint
 } from "./replay";
-import { timeAt } from "./synthetic";
+import { timeAt, truthAt } from "./synthetic";
 import { roughMarks, standardShot, syntheticSource } from "./syntheticSource";
 import type { BallSighting, Mat3, Metric, TrackResult } from "./types";
 
@@ -410,6 +411,52 @@ describe("steadyDiscs", () => {
   });
 });
 
+describe("laneDiscs", () => {
+  // A lane seen square on: u boards to x pixels, v feet to y pixels; a ball is BALL_DIAMETER_BOARDS boards across.
+  const H: Mat3 = [10, 0, 0, 0, -10, 600, 0, 0, 1];
+  const R = (BALL_DIAMETER_BOARDS / 2) * 10;
+  const times = Array.from({ length: 60 }, (_, i) => i / 30);
+  const at = (t: number) => ({ u: 20 + 3 * t, v: 2 + 20 * t - t * t });
+  const track = times.map((t) => ({ t, ...at(t) }));
+  const truth = (i: number) => {
+    const { u, v } = at(times[i]);
+    return { cx: 10 * u, cy: 600 - 10 * v - R, r: R };
+  };
+  const run = times.map((t, i) => ({ frame: i, t, ...at(t), ...truth(i), airborne: false }));
+
+  it("is a ball its real size on its run, which is where a clean sighting has it", () => {
+    for (const d of laneDiscs(run, times, () => H, track)) {
+      const want = truth(d.frame);
+      expect(d.cx).toBeCloseTo(want.cx, 4);
+      expect(d.cy).toBeCloseTo(want.cy, 4);
+      expect(d.r).toBeCloseTo(want.r, 4);
+    }
+  });
+
+  it("is not pulled off the ball by sightings that took the reflection, two in five (IMG_2438)", () => {
+    const bad = run.map((s) => (s.frame % 5 === 1 || s.frame % 5 === 3 ? { ...s, v: s.v - 1.5, cy: s.cy + 15, r: s.r * 1.1 } : s));
+    const out = laneDiscs(bad, times, () => H, track);
+    expect(out.length).toBe(times.length);
+    for (const d of out) {
+      const want = truth(d.frame);
+      expect(Math.hypot(d.cx - want.cx, d.cy - want.cy)).toBeLessThan(0.05 * R);
+      expect(Math.abs(d.r - R)).toBeLessThan(0.02 * R);
+    }
+  });
+
+  it("has a ring on a frame with no sighting, and follows the sightings where the lane's mapping is a little off", () => {
+    const some = run.filter((s) => s.frame % 3 !== 0).map((s) => ({ ...s, cx: s.cx + 4, cy: s.cy - 3 }));
+    const out = laneDiscs(some, times, () => H, track);
+    const f30 = out.find((d) => d.frame === 30)!;
+    expect(f30.cx).toBeCloseTo(truth(30).cx + 4, 6);
+    expect(f30.cy).toBeCloseTo(truth(30).cy - 3, 6);
+    // Too few sightings on the lane, no run, or no mapping: none.
+    expect(laneDiscs(run.slice(0, 4), times, () => H, track)).toEqual([]);
+    expect(laneDiscs(run, times, () => H, [])).toEqual([]);
+    expect(laneDiscs(run, times, () => null, track)).toEqual([]);
+  });
+});
+
 describe("laneAt", () => {
   const A: Mat3 = [1, 0, 0, 0, 1, 0, 0, 0, 1];
   const B: Mat3 = [2, 0, 4, 0, 2, 0, 0, 0, 1];
@@ -613,10 +660,23 @@ describe("the replay of a traced synthetic shot", () => {
   const first = src.frame(0);
   const replay = replayOf(traced, times, { width: first.width, height: first.height, videoWidth: first.width, videoHeight: first.height, rows: { y: 0, h: first.height } })!;
 
-  it("has the ball where the tracer saw it and on its run where it really was", () => {
+  it("has the ring on the ball and the ball on its run where it really was", () => {
     const r = traced.result as TrackResult;
-    for (const s of r.sightings.filter((x) => !x.airborne)) {
-      expect(discAt(replay, s.t)).toEqual({ cx: s.cx, cy: s.cy, r: s.r });
+    // How far a ring's point under the ball is from the real one, pixels.
+    const miss = (frame: number, c: { cx: number; cy: number; r: number }) => {
+      const truth = truthAt(spec, frame);
+      const real = apply(truth.H, { x: truth.ball!.u, y: truth.ball!.v });
+      const down = downAt(truth.H, real);
+      return Math.hypot(c.cx + c.r * down.x - real.x, c.cy + c.r * down.y - real.y);
+    };
+    const on = r.sightings.filter((x) => !x.airborne && truthAt(spec, x.frame).ball);
+    const rings = on.map((s) => miss(s.frame, discAt(replay, s.t)!));
+    const seen = on.map((s) => miss(s.frame, s));
+    // On the lane the ring is the lane's (`laneDiscs`), smoother than the detector's own circles and as near the ball.
+    // On the lane the ring is the lane's (`laneDiscs`): a ball its real size on the fitted run, so within a fifth of a ball of the real one
+    // here, where the detector, on a clean picture, is within a fraction of a pixel (it is on a real one that it scatters).
+    on.forEach((s, i) => expect(rings[i]).toBeLessThan(truthAt(spec, s.frame).ball!.height > 0 ? seen[i] + 0.5 : 0.25 * s.r));
+    for (const s of on) {
       const head = headAt(replay.track, s.t)!;
       expect(Math.abs(head.v - s.v)).toBeLessThan(0.01);
     }

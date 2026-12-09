@@ -1,6 +1,6 @@
 import type { FramePrints } from "./frameSync";
-import { apply, normalize, solveHomography, solveLinear } from "./homography";
-import { LEFT_U, RIGHT_U, laneU } from "./laneModel";
+import { apply, downAt, normalize, solveHomography, solveLinear } from "./homography";
+import { LEFT_U, RIGHT_U, expectedRadiusPx, laneU } from "./laneModel";
 import { pathU, timeAtFeet } from "./pathFit";
 import type { TraceOutput } from "./pipeline";
 import { followedPins, PIN_V, speedStretch, type ShotKey } from "./readingFrame";
@@ -563,6 +563,80 @@ export function steadyDiscs<S extends { frame: number; t: number; u: number; v: 
   });
 }
 
+/** The sightings' typical offset from the lane's ring is taken over this long either side, seconds (`laneDiscs`). */
+export const RES_REACH_S = 0.5;
+/** Over this long from the first sighting on the lane, the ring goes over from the sighting's own to the lane's, seconds (`replayOf`): the ball can still hop there. */
+export const LAND_BLEND_S = 0.17;
+
+/**
+ * The ring on each frame from the lane rather than from that frame's
+ * sighting, from the first sighting on the lane to the last.
+ *
+ * A sighting is the detector's circle on that one frame, and on a light ball
+ * on a shiny lane it often takes part of the reflection with the ball, or
+ * loses an edge to the lane's shine: on IMG_2438 (the owner, 2026-12-09)
+ * about half the frames past 15 ft were 15 to 20 px low, alternating with
+ * frames right on the ball, so a ring drawn from them kept dropping off the
+ * ball and coming back, and on a frame with none near it there was no ring.
+ * The ball itself only rolls: how far down the lane it is changes smoothly
+ * with time, and across the lane it is on the fitted path. So the ring is
+ * placed where a ball of its real size (`expectedRadiusPx`) sits on the lane
+ * there, in the frame's own picture (`H`, the replay's mapping for that
+ * frame): v from a curve in time through the sightings' within
+ * `DISC_REACH_V_S` (far ones left out), u the run's (`uOnTrack`), the
+ * centre one radius up from the point under the ball. What the lane's
+ * mapping gets a little wrong, the sightings correct: the ring is moved by
+ * their middle offset from the lane's ring within `RES_REACH_S` (and sized by
+ * their middle share of its radius), the middle so that a run of bad ones
+ * cannot pull it.
+ */
+export function laneDiscs(
+  sightings: readonly { frame: number; t: number; u: number; v: number; cx: number; cy: number; r: number; airborne: boolean }[],
+  times: readonly number[],
+  H: (frame: number) => Mat3 | null,
+  track: readonly TrackPoint[]
+): { frame: number; cx: number; cy: number; r: number }[] {
+  const on = sightings.filter((s) => !s.airborne).sort((a, b) => a.t - b.t);
+  if (on.length < 5 || track.length < 2) return [];
+  const atLane = (t: number, h: Mat3) => {
+    const v = robustQuadAt(on.filter((o) => Math.abs(o.t - t) <= DISC_REACH_V_S + 1e-9).map((o) => ({ x: o.t - t, y: o.v })), 0.3, "drop");
+    if (v === null) return null;
+    const u = uOnTrack(track, v);
+    const under = apply(h, { x: u, y: v });
+    const r = expectedRadiusPx(h, u, v);
+    if (!(r > 0) || !Number.isFinite(under.x) || !Number.isFinite(under.y)) return null;
+    const d = downAt(h, under);
+    return { x: under.x - r * d.x, y: under.y - r * d.y, r };
+  };
+  const off: { t: number; ex: number; ey: number; q: number }[] = [];
+  for (const s of on) {
+    const h = H(s.frame);
+    const m = h && atLane(s.t, h);
+    if (m) off.push({ t: s.t, ex: s.cx - m.x, ey: s.cy - m.y, q: s.r / m.r });
+  }
+  const out: { frame: number; cx: number; cy: number; r: number }[] = [];
+  const t0 = on[0].t;
+  const t1 = on[on.length - 1].t;
+  for (let i = 0; i < times.length; i++) {
+    const t = times[i];
+    if (t < t0 - 1e-9 || t > t1 + 1e-9) continue;
+    const h = H(i);
+    const m = h && atLane(t, h);
+    if (!m) continue;
+    const near = off.filter((e) => Math.abs(e.t - t) <= RES_REACH_S + 1e-9);
+    if (near.length < 3) continue;
+    const mid = (k: "ex" | "ey" | "q") => median(near.map((e) => e[k]));
+    out.push({ frame: i, cx: m.x + mid("ex"), cy: m.y + mid("ey"), r: m.r * mid("q") });
+  }
+  return out;
+}
+
+function median(xs: number[]): number {
+  const a = [...xs].sort((x, y) => x - y);
+  const h = a.length >> 1;
+  return a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2;
+}
+
 /**
  * A curve of the second degree (a line with fewer than 5 points) through
  * `pts`, at x = 0, far points weighed down (`floor` the least spread, in y's
@@ -634,8 +708,20 @@ export function replayOf(output: TraceOutput, times: readonly number[], picture:
     const g = geometry[frame - first];
     return g && g.ok !== false && g.H ? g.H : null;
   };
-  for (const s of steadyDiscs(r.sightings, H)) put(s.frame, s, true);
   const track = ballTrack(output, times);
+  // Each sighting's own ring (steadied), then on the lane the lane's ring
+  // over it (`laneDiscs`), gone over to from the sighting's own across
+  // `LAND_BLEND_S` from the first one on the lane, where the ball can hop.
+  const steady = steadyDiscs(r.sightings, H);
+  for (const s of steady) put(s.frame, s, true);
+  const own = new Map(steady.filter((s) => !s.airborne).map((s) => [s.frame, s]));
+  const onLane = laneDiscs(r.sightings, times, (frame) => lanes[frame] ?? null, track);
+  const landed = onLane.length ? times[onLane[0].frame] : 0;
+  for (const d of onLane) {
+    const w = Math.min(1, (times[d.frame] - landed) / LAND_BLEND_S);
+    const o = own.get(d.frame);
+    put(d.frame, o && w < 1 ? { cx: o.cx + w * (d.cx - o.cx), cy: o.cy + w * (d.cy - o.cy), r: o.r + w * (d.r - o.r) } : d, true);
+  }
   if (track.length < 2) return null;
   const marks = replayMarks(r, track);
   // Each end on a frame, so the replay opens and rests on a frame the overlay is drawn for.

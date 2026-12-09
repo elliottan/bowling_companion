@@ -9,6 +9,18 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.120.3: The replay's ring rolls with the ball instead of hopping on and off it (2026-12-09)
+
+- Fixed: in a shot's replay the yellow ring kept slipping off the ball and
+  back, most on a light ball over a shiny lane, and on some frames it was
+  gone. It was drawn where the tracer found the ball on each frame, and on
+  about half the frames that find took part of the ball's reflection with
+  it. On the lane the ring is now drawn where a ball of its real size rolls
+  on the traced line, at the speed it was seen, in that frame's picture,
+  and the tracer's finds only nudge it, by their typical offset over half a
+  second. It no longer goes missing between finds. The readings are not
+  changed by this.
+
 ## 0.120.2: The replay's ring stays on the ball through a run of frames that took its reflection (2026-12-09)
 
 - Fixed: in a shot's replay the yellow ring could sit below the ball for a
