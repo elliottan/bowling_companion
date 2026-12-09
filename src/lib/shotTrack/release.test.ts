@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeFrame } from "./image";
-import { atFoulLineTime, CHAIN_GAP_FRAMES, chainCandidates, findDisc, fitOutline, FOLLOW_GROWTH, followedDisc, followForward, MATCH_MIN, onTheRun, overFoulLine, REFACE_RUN, REFACE_STEP } from "./release";
+import { atFoulLineTime, CHAIN_GAP_FRAMES, chainCandidates, findDisc, fitOutline, FOLLOW_GROWTH, FOLLOW_STRAY, followBack, followedDisc, followPrediction, followForward, MATCH_MIN, onTheRun, overFoulLine, REFACE_RUN, REFACE_STEP } from "./release";
 import type { GrayFrame, Mat3 } from "./types";
 
 // A lane seen square on: x = 100 + 10 u, y = 400 - 5 v (the foul line is row 400).
@@ -270,5 +270,36 @@ describe("a followed-back ball keeps a ball's size", () => {
     const d = followedDisc(f, rough, 20);
     expect(d.r).toBeLessThanOrEqual(20 * FOLLOW_GROWTH);
     expect(d).toEqual(rough);
+  });
+
+  it("predicts the next frame back from the motion so far, its growth capped", () => {
+    expect(followPrediction([{ cx: 10, cy: 10, r: 20 }])).toBeNull();
+    expect(followPrediction([{ cx: 10, cy: 10, r: 20 }, { cx: 16, cy: 12, r: 21 }])).toEqual({ cx: 22, cy: 14, r: 21 * 1.05 });
+    // Along the curve through three: steps of 5 then 7 go on with 9.
+    const three = followPrediction([{ cx: 0, cy: 0, r: 16 }, { cx: 5, cy: 2, r: 18 }, { cx: 12, cy: 4, r: 25 }])!;
+    expect(three.cx).toBeCloseTo(21, 9);
+    expect(three.cy).toBeCloseTo(6, 9);
+    expect(three.r).toBeCloseTo(25 * FOLLOW_GROWTH, 9);
+  });
+
+  it("puts a ball under the hand where its motion puts it, not on its smear (IMG_2438 frames 69 to 71)", () => {
+    // Followed back from the right, 6 pixels a frame: the motion puts it at 100.
+    const track = [{ cx: 118, cy: 100, r: 20 }, { cx: 112, cy: 100, r: 20 }, { cx: 106, cy: 100, r: 20 }];
+    const blurred = followBack(smeared(20, 14), track)!;
+    expect(blurred.cx).toBeCloseTo(100, 9);
+    expect(blurred.cy).toBeCloseTo(100, 9);
+    expect(blurred.r).toBeCloseTo(20, 9);
+    expect(blurred.contrast).toBeGreaterThan(0);
+    // A clear ball near the motion is taken as found.
+    const clear = followBack(smeared(20, 0), [{ cx: 116, cy: 100, r: 20 }, { cx: 111, cy: 100, r: 20 }, { cx: 106, cy: 100, r: 20 }])!;
+    expect(Math.hypot(clear.cx - 100.5, clear.cy - 100)).toBeLessThan(FOLLOW_STRAY * 20);
+    expect(Math.abs(clear.cx - 100)).toBeLessThan(1);
+  });
+
+  it("does not judge by motion that is still bending fast (the ball coming down onto the lane)", () => {
+    // Steps of 2 then 8: carried on, the curve would put it at 116; too bent to go by.
+    const kinked = [{ cx: 90, cy: 100, r: 20 }, { cx: 92, cy: 100, r: 20 }, { cx: 100, cy: 100, r: 20 }];
+    const d = followBack(smeared(20, 0), kinked)!;
+    expect(Math.abs(d.cx - 100)).toBeLessThan(1);
   });
 });

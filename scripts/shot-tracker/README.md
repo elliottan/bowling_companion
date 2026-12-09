@@ -168,8 +168,25 @@ the whole blur: frame 71 went from 45.6 to 58.0 pixels in one frame, 23
 pixels off the ball. A ball comes nearer the camera by a few percent a
 frame, so `followedDisc` keeps the fit only while it changes the radius by
 less than `FOLLOW_GROWTH` (1.1) on the last one, and takes the darkness
-match (`findDisc`) otherwise. Frame 69: radius 57.8 to 49.3, on the owner's
-circle. Every other clip the same.
+match (`findDisc`) otherwise. Frame 69: radius 57.8 to 49.3. Every other
+clip the same.
+
+The owner, 2026-12-09, drawing the ball's edges on that picture: still off.
+The darkness match centres on the smear too, 12 to 16 pixels right of the
+ball on frames 69 to 71, where frames 72 to 74 (clear of the hand) move it
+7 pixels a frame. `followBack` now predicts each frame from the last three
+followed, along the curve through them (`followPrediction`; the swing bends
+the path, and a straight line from two frames failed the unit test of a
+ball turning at the bottom of its swing), and where the disc found strays
+from that by more than `FOLLOW_STRAY` (0.15) of a radius, puts the ball at
+the prediction. Only where those three frames bend by less than that
+themselves (`smoothly`): the synthetic 6 degree tilt case (`planeTrack`)
+follows a ball coming down onto the lane, steps of 8 then 25 pixels, where
+the curve carried on put it 57 pixels off and the laydown 0.6 boards out. Searching again near the prediction does not do: the match
+slides to the edge of its window, toward the smear. IMG_2438 (phone read,
+30 a second) frame 70: 691 to 678 pixels across, on the drawn edges; the
+laydown 21.46 to 21.37. 6447 laydown 10.50 to 10.59, IMG_2938 8.49 to 8.47;
+the rest the same.
 
 **The foul line.** The bowler's shoe stood over the foul line's far end on
 IMG_2438's first 90 frames, and the finder took the line a little off it

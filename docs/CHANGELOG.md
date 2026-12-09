@@ -16,7 +16,9 @@ had all shipped.
   sideways with its speed, and the ring was fitted round the whole blur. As
   the ball is followed back from the lane to the hand, its ring may now
   change size only as fast as a ball coming nearer the camera can, a tenth
-  a frame.
+  a frame, and its centre may stray from where the ball's motion on the
+  frames after it puts it by only a seventh of the ball: further, and the
+  ring goes where that motion puts it.
 - Fixed: while the bowler's slide foot stood over the end of the foul line,
   the tracer could take the foul line feet from where it is, and the laydown
   and arrows boards read on those frames were off by one to two boards. A
