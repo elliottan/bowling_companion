@@ -65,6 +65,19 @@ export function laneDisagreement(A: Mat3, B: Mat3): { boards: number; feet: numb
 /** A found lane further than this from the anchor's, carried to its frame, is another lane, boards (lanes are 40 or more apart; the registration over a whole clip can be a few out). */
 export const SAME_LANE_BOARDS = 12;
 
+/**
+ * A found lane further than this from the anchor's along the lane, carried to
+ * its frame, has the lane's length wrong, feet, and is dropped. On IMG_2438
+ * the bowler's shoe stood over the foul line's far end on the first 90
+ * frames, and the finder took the foul line a little off it there, frame
+ * after frame: 6 to 7 ft from the anchor at the pin row, though within a
+ * board across. Agreeing with each other, they passed the check against
+ * their neighbours and set the lane, and with it the laydown and arrows,
+ * until the bowler stepped away (the owner, 2026-12-08: "Also foul line").
+ * The good lanes there sit within 1.3 ft. IMG_2435 had the same, 5 to 13 ft.
+ */
+export const SAME_LENGTH_FEET = 3;
+
 /** Each found lane is checked against this many of the found lanes nearest it in time. */
 const NEIGHBORS = 8;
 
@@ -159,9 +172,12 @@ export function laneTrack(
         if (l === anchor) return true;
         const S = l.frame === anchor.frame ? I : carry(l.frame, anchor.frame);
         if (!S) return false;
-        const same = laneDisagreement(anchor.H, normalize(multiply(S, l.H))).boards <= SAME_LANE_BOARDS;
-        if (!same) elsewhere.push(l);
-        return same;
+        const d = laneDisagreement(anchor.H, normalize(multiply(S, l.H)));
+        if (d.boards > SAME_LANE_BOARDS) {
+          elsewhere.push(l);
+          return false;
+        }
+        return d.feet <= SAME_LENGTH_FEET;
       })
     : finite;
   const nearest = (l: FrameLane) => all.filter((o) => o !== l).sort((x, y) => Math.abs(x.frame - l.frame) - Math.abs(y.frame - l.frame)).slice(0, NEIGHBORS);

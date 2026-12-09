@@ -171,6 +171,95 @@ export function fitOutline(f: GrayFrame, d: { cx: number; cy: number; r: number;
   return { cx, cy, r, contrast: d.contrast };
 }
 
+/**
+ * Most a followed-back ball's radius changes from one frame to the next. Going
+ * back in time it comes nearer the camera and grows, a few percent a frame
+ * (IMG_2438: 43.4, 44.2, 45.6). A ball in the air under the hand smears
+ * sideways with its speed, and the outline fit took the whole smear (IMG_2438
+ * frame 71, the owner 2026-12-08: "completely off"): 45.6 to 58.0 in a frame,
+ * 23 pixels off the ball.
+ */
+export const FOLLOW_GROWTH = 1.1;
+
+/** The outline-fitted disc, or the darkness match when the fit changes the size more than a ball can in a frame (`FOLLOW_GROWTH`). */
+export function followedDisc(
+  f: GrayFrame,
+  rough: { cx: number; cy: number; r: number; contrast: number },
+  lastR: number
+): { cx: number; cy: number; r: number; contrast: number } {
+  const d = fitOutline(f, rough);
+  return d.r > lastR * FOLLOW_GROWTH || d.r < lastR / FOLLOW_GROWTH ? rough : d;
+}
+
+/**
+ * Most a followed-back ball's centre may stray from where its motion on the
+ * frames already followed puts it, as a share of its radius. Under the hand
+ * the ball smears sideways, and the darkness match centres on the smear, not
+ * the ball: on IMG_2438 frames 69 to 71 the ring sat 12 to 16 pixels right of
+ * the ball (the owner, 2026-12-09, drawing its edges), where frames 72 to 74
+ * moved it 7 pixels a frame, smoothly, and carried back put it on the edges
+ * drawn. A ball's motion changes little from
+ * one frame to the next; the tracer's own steps there, 6 pixels a frame, vary
+ * by under 1.
+ */
+export const FOLLOW_STRAY = 0.15;
+
+/**
+ * Where the ball should be on the frame before the track's last, by its
+ * motion: carried on from its last three frames along the curve through them
+ * (the swing bends its path; at the bottom of it the ball turns from falling
+ * to rising in a few frames), or its last two in a straight line, and its
+ * radius growing as it did over them, at most `FOLLOW_GROWTH` a frame. Null
+ * with one frame.
+ */
+export function followPrediction(track: { cx: number; cy: number; r: number }[]): { cx: number; cy: number; r: number } | null {
+  const n = track.length;
+  if (n < 2) return null;
+  const a = track[n - 1];
+  const b = track[n - 2];
+  const g = (x: number) => Math.max(1 / FOLLOW_GROWTH, Math.min(FOLLOW_GROWTH, x));
+  if (n < 3) return { cx: 2 * a.cx - b.cx, cy: 2 * a.cy - b.cy, r: a.r * g(a.r / b.r) };
+  const c = track[n - 3];
+  return { cx: 3 * a.cx - 3 * b.cx + c.cx, cy: 3 * a.cy - 3 * b.cy + c.cy, r: a.r * g(Math.sqrt(a.r / c.r)) };
+}
+
+/**
+ * Whether the track's last three frames move smoothly enough to judge the
+ * next by: their path bends (its second difference) by no more than `stray`
+ * pixels. Where it bends more the motion is changing too fast to carry on: a
+ * ball coming down onto the lane at its touchdown, or turning at the bottom
+ * of the swing. Two frames give no bend to go by.
+ */
+function smoothly(track: { cx: number; cy: number }[], stray: number): boolean {
+  const n = track.length;
+  if (n < 3) return false;
+  const [a, b, c] = [track[n - 1], track[n - 2], track[n - 3]];
+  return Math.hypot(a.cx - 2 * b.cx + c.cx, a.cy - 2 * b.cy + c.cy) <= stray;
+}
+
+/**
+ * The ball on the frame before the track's last, followed back by its
+ * darkness, and held to its motion: where the frames followed so far move
+ * smoothly (`smoothly`) and the disc found strays from `followPrediction` by
+ * more than `FOLLOW_STRAY` of a radius, the ball is
+ * put where its motion puts it. Searching again near that point does not
+ * do: the smear is darker than the ball's own edge, and the match slides to
+ * the edge of whatever window it is given. `contrast` is the wide search's,
+ * which says whether the ball is still there at all. Null when it is not
+ * found.
+ */
+export function followBack(f: GrayFrame, track: { cx: number; cy: number; r: number }[]): { cx: number; cy: number; r: number; contrast: number } | null {
+  const last = track[track.length - 1];
+  const rough = findDisc(f, { x: last.cx, y: last.cy }, [last.r, last.r * 1.04, last.r * 1.08], Math.max(4, 0.9 * last.r));
+  if (!rough) return null;
+  const d = followedDisc(f, rough, last.r);
+  const stray = FOLLOW_STRAY * last.r;
+  if (!smoothly(track, stray)) return d;
+  const p = followPrediction(track)!;
+  if (Math.hypot(d.cx - p.cx, d.cy - p.cy) <= stray) return d;
+  return { ...p, contrast: rough.contrast };
+}
+
 /** Least-squares circle through points (Kasa), or null when they do not fix one. */
 function circleThrough(pts: { x: number; y: number }[]): { cx: number; cy: number; r: number } | null {
   const n = pts.length;
@@ -238,11 +327,9 @@ export function overFoulLine(
   };
   for (let i = first - 1; i >= Math.max(0, first - maxBack); i--) {
     const f = frame(i);
-    const last = track[track.length - 1];
     if (!f || !H(i)) break;
-    const rough = findDisc(f, { x: last.cx, y: last.cy }, [last.r, last.r * 1.04, last.r * 1.08], Math.max(4, 0.9 * last.r));
-    if (!rough || rough.contrast < d0.contrast / 3) break;
-    const d = fitOutline(f, rough);
+    const d = followBack(f, track);
+    if (!d || d.contrast < d0.contrast / 3) break;
     const now = below(i, d)!;
     track.push({ frame: i, ...d });
     gaps.push(now.gap);
@@ -301,11 +388,10 @@ export function atFoulLineTime(
   const lo = Math.floor(at);
   for (let i = first - 1; i >= lo; i--) {
     const f = frame(i);
-    const last = track[track.length - 1];
     if (!f || !H(i)) return null;
-    const rough = findDisc(f, { x: last.cx, y: last.cy }, [last.r, last.r * 1.04, last.r * 1.08], Math.max(4, 0.9 * last.r));
-    if (!rough || rough.contrast < rough0.contrast / 3) return null;
-    track.push({ frame: i, ...fitOutline(f, rough) });
+    const d = followBack(f, track);
+    if (!d || d.contrast < rough0.contrast / 3) return null;
+    track.push({ frame: i, ...d });
   }
   const a = track[track.length - 1];
   const b = track.length >= 2 ? track[track.length - 2] : a;
