@@ -3,7 +3,7 @@ import { associate, MAX_SPEED_FTS, MIN_SPEED_FTS } from "./associate";
 import { laneRoi, medianBackground, steady, type Background, type Roi } from "./background";
 import { gridFrames, readStep } from "./framePick";
 import { ARC_MIN, ARC_REACH, arcFit, arcReach, carryFace, findCandidates, FREE_RADIUS_TOLERANCE, refineCircle, type Candidate, type CircleFit } from "./ballDetect";
-import { calibrationReport, type CalibrationReport } from "./calibrationCheck";
+import { calibrationReport, pinRowShift, type CalibrationReport } from "./calibrationCheck";
 import { fitCalibration, focalFromPlane, type CalibrationFit, type CalMark } from "./calibrate";
 import { snapEdge, snapMarks, type MarkSnap } from "./edgeSnap";
 import { apply, downAt, invert, multiply, normalize } from "./homography";
@@ -105,7 +105,7 @@ export interface TraceDebug {
   /** The ball followed by its darkness from its last sighting to the last frame before it touches a pin. */
   toPins?: ReleaseFrame[];
   /** Where the board at the pins was read from the follow: the frame it is read on, lane u, and the frames it was read from (that frame alone when the ball was followed onto it, else those the line ran through). */
-  pinsRead?: { frame: number; u: number; frames: number[] };
+  pinsRead?: { frame: number; u: number; frames: number[]; shift?: number };
   /** The ball followed by its darkness over the near lane, when the empty lane did not show it (`followNear`). */
   nearFollow?: Candidate[];
   /** Seen over the near lane only (`NEAR_FROM_FT`, `NEAR_SPAN_FT`): the far readings are left missing. */
@@ -1069,6 +1069,14 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
     before.map((g) => ({ frame: source.frame(g.index), H: g.H })),
     calibFrame, H0
   );
+  // The board at the pins read against the pins themselves (`pinRowShift`):
+  // where the lane is off across the pin deck, the ball read through it is
+  // off by as much.
+  if (pinsU !== undefined) {
+    const shift = pinRowShift(debug.calibration.pins, pinsU);
+    pinsU -= shift;
+    if (debug.pinsRead) debug.pinsRead = { ...debug.pinsRead, u: pinsU, shift };
+  }
 
   // The speeds are the rolling ball's: a place followed has its distance from them.
   const timed = seen.filter((s) => !s.followed);

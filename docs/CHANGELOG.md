@@ -9,6 +9,26 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.120.4: The board at the pins is read against the pins, and the replay picks up where it was after you switch apps (2026-12-10)
+
+- Fixed: the shot tracer's board at the pins could be most of a board off
+  when the lane it fitted did not line up with the pins in the picture. A
+  left-handed pocket hit read 16.5 where an earlier build read 17.3. The
+  tracer already checked where the lane put the pins against where they
+  stand, and found the head pin 0.7 boards off, but never used that. The
+  board at the pins is now corrected by how far off the pins are at the
+  ball's spot, so that shot reads 17.1. On two sample clips with a
+  hand-measured lane it lands within 0.2 boards of the hand reading (it
+  was up to 0.7 off).
+- Fixed: after leaving the app and coming back to a shot's replay on an
+  iPhone, dragging the slider moved the ring but not the video, and playing
+  then ran the two out of step, each from where it had been. The phone lets
+  go of the video's decoder in the background, and a seek afterwards moved
+  only its clock. The replay now pauses when the app goes to the
+  background, and on return loads the video afresh and opens it, paused, on
+  the frame it was on, so the slider, the picture and the ring move
+  together again.
+
 ## 0.120.3: The replay's ring rolls with the ball, and the far end of the lane stays level (2026-12-09)
 
 - Fixed: in a shot's replay the yellow ring kept slipping off the ball and

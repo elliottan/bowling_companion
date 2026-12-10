@@ -152,3 +152,40 @@ export function calibrationReport(pinViews: PinView[], arrowFrame: GrayFrame | n
   const arrowError = worst(arrows);
   return { pins, arrows, pinError, arrowError, warn: (pinError ?? 0) > 1 || (arrowError ?? 0) > 1 };
 }
+
+/** A pin counts toward `pinRowShift` once found on this many frames: one frame alone can be a shoulder beside it (`checkPinsOver`). */
+export const SHIFT_PIN_FRAMES = 5;
+/** Past this many boards the pins disagree with the lane by more than a lane that is roughly right can; the check is more likely wrong than the lane, and nothing is moved. */
+export const MAX_PIN_SHIFT = 2;
+
+/**
+ * How far off the lane is across the pin deck at lane `u`, boards (found
+ * minus expected, as `LandmarkError`): the pins' own errors, joined by
+ * straight lines between them and held level past the outer ones, from
+ * those found on `SHIFT_PIN_FRAMES` frames or more. 0 when none was, or
+ * when one is off by more than `MAX_PIN_SHIFT`.
+ *
+ * The board at the pins is read through the same lane as the pins are
+ * checked against, at the same distance, so where the lane puts the head pin
+ * 0.74 boards low (6447, a phone panning from behind, the lane fitted to a
+ * far end it could not see well) it puts the ball there 0.74 low too. The
+ * pins in the picture are the nearest thing to a ruler at the far end; the
+ * ball is read against them as a bowler would read it.
+ */
+export function pinRowShift(pins: LandmarkError[], u: number): number {
+  const at = new Map(Object.entries(PIN_POSITIONS).map(([n, p]) => [`pin ${n}`, p.board]));
+  const used = pins
+    .filter((p) => (p.frames ?? 1) >= SHIFT_PIN_FRAMES && at.has(p.name) && Number.isFinite(p.error))
+    .map((p) => ({ board: at.get(p.name)!, error: p.error }))
+    .sort((a, b) => a.board - b.board);
+  if (!used.length || used.some((p) => Math.abs(p.error) > MAX_PIN_SHIFT)) return 0;
+  if (u <= used[0].board) return used[0].error;
+  const last = used[used.length - 1];
+  if (u >= last.board) return last.error;
+  for (let i = 1; i < used.length; i++) {
+    const a = used[i - 1];
+    const b = used[i];
+    if (u <= b.board) return a.error + ((u - a.board) / (b.board - a.board)) * (b.error - a.error);
+  }
+  return last.error;
+}

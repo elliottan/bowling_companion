@@ -328,21 +328,45 @@ describe("ShotReplay", () => {
     expect(ball()!.x).toBeCloseTo(150.25, 6);
   });
 
-  it("back from the background, paused, seeks its frame again so the picture and its ring are drawn afresh", () => {
+  it("back from the background, loads the video afresh and opens it paused on the frame it was on", () => {
+    const loads = vi.fn(function (this: HTMLMediaElement) {
+      // As a browser does: the video is loaded again from its source, and says so.
+      this.dispatchEvent(new Event("loadedmetadata"));
+    });
+    Object.defineProperty(HTMLMediaElement.prototype, "load", { configurable: true, value: loads });
+    let state: DocumentVisibilityState = "visible";
+    vi.spyOn(document, "visibilityState", "get").mockImplementation(() => state);
     renderReplay();
+    play.mockClear();
+    act(() => {
+      fireEvent.loadedMetadata(video());
+    });
+    expect(play).toHaveBeenCalledTimes(1);
     fireEvent.change(screen.getByRole("slider", { name: "Where in the shot" }), { target: { value: "1.4" } });
+    play.mockClear();
+    loads.mockClear();
+    act(() => {
+      state = "hidden";
+      document.dispatchEvent(new Event("visibilitychange"));
+    });
+    expect(video().paused).toBe(true);
+    expect(loads).not.toHaveBeenCalled();
     act(() => {
       // The phone hands the video back a little off the frame it was paused on, and says nothing.
       media.time.set(video(), 1.47);
+      state = "visible";
+      document.dispatchEvent(new Event("visibilitychange"));
     });
-    const seeks: number[] = [];
-    video().addEventListener("seeked", () => seeks.push(video().currentTime));
+    expect(loads).toHaveBeenCalledTimes(1);
+    expect(play).not.toHaveBeenCalled();
+    expect(video().paused).toBe(true);
+    expect(video().currentTime).toBeCloseTo(1 + SEEK_PAST_S, 9);
+    expect(ball()!.x).toBeCloseTo(150.25, 6);
+    // A second return, never having gone, loads nothing.
     act(() => {
       document.dispatchEvent(new Event("visibilitychange"));
     });
-    expect(seeks).toHaveLength(1);
-    expect(video().currentTime).toBeCloseTo(1 + SEEK_PAST_S, 9);
-    expect(ball()!.x).toBeCloseTo(150.25, 6);
+    expect(loads).toHaveBeenCalledTimes(1);
   });
 
   it("where no canvas can be had, the video shows itself with the whole overlay over it", () => {
