@@ -154,6 +154,48 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## The board at the pins read against the pins (0.120.4, 2026-12-10)
+
+**The report** (the owner, 6447176557853835635, left-handed, a pocket hit):
+the replay said Pins 16.5 where an earlier build said 17.3, and the ball went
+in the pocket, about 17.5. The reading had drifted 17.26 to 16.86 over the
+0.119 releases inside the regression margin, then went to 16.51 when the
+foul line moved to the bowler's feet (0.120.0, `foulInBand`). Through all of
+it the lane check said `pins-off`: the lane put the head pin 0.74 boards low
+(22 frames), the 7 pin 0.20 low (72). The far end of the lane is fitted
+from a camera panning from far back, and what moves the foul line moves the
+far end with it.
+
+**The change** (`calibrationCheck.ts`, `pinRowShift`): the board at the pins
+is read through the same lane, at the same distance, as the pins are checked
+against, so the ball is off by what the pins are off by. The pins' errors
+(`checkPinsOver`, each found on `SHIFT_PIN_FRAMES` (5) frames or more) are
+joined by straight lines across the deck, held level past the outer ones,
+and the board at the pins is moved by the error where the ball is. A pin off
+by more than `MAX_PIN_SHIFT` (2 boards) moves nothing: the check is then
+more likely wrong than the lane. Only the pins reading moves.
+
+**Checked against the hand calibrations**: shot-02 and shot-03 are the two
+repo clips whose found lanes miss the head pin (0.64 and 0.78 boards); their
+pins traced on the hand calibration are 15.2 and 13.7 (`auto.ts`).
+
+| input | before | after | known |
+|---|---|---|---|
+| 6447 (left) | 16.51 | 17.14 | the pocket, about 17.5 (owner) |
+| shot-02 | 15.86 | 15.23 | 15.2 (hand calibration) |
+| shot-03 | 14.09 | 13.54 | 13.7 (hand calibration) |
+| shot-01 | 17.51 | 17.40 | 17.5 (hand calibration) |
+| IMG_2986 | 16.26 | 16.32 | 16.2 (owner) |
+| shot-06 | 18.99 | 18.96 | 18.2 (hand calibration) |
+| 1856 | 17.35 | 17.25 | |
+| 8133 | 14.00 | 13.92 | |
+| IMG_2938 | 37.45 | 37.78 | |
+
+IMG_0047, IMG_9960 and IMG_5853 read as before (their pins come off the
+fitted path, not a read at the pins). IMG_2435, IMG_2436 and IMG_2438 are
+not in the published clips (`shot-clips-v2` was never released) and were
+not read again.
+
 ## The pin row on one rack (0.120.3, 2026-12-09)
 
 The owner's IMG_2436 (lane 7, filmed from behind lane 6 or so) read no pins
