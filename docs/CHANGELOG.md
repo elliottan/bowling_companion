@@ -9,6 +9,17 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.120.4: The replay picks up where it was after you switch apps (2026-12-10)
+
+- Fixed: after leaving the app and coming back to a shot's replay on an
+  iPhone, dragging the slider moved the ring but not the video, and playing
+  then ran the two out of step, each from where it had been. The phone lets
+  go of the video's decoder in the background, and a seek afterwards moved
+  only its clock. The replay now pauses when the app goes to the
+  background, and on return loads the video afresh and opens it, paused, on
+  the frame it was on, so the slider, the picture and the ring move
+  together again.
+
 ## 0.120.3: The replay's ring rolls with the ball, and the far end of the lane stays level (2026-12-09)
 
 - Fixed: in a shot's replay the yellow ring kept slipping off the ball and

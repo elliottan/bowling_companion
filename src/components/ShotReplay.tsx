@@ -113,6 +113,8 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
   // Whether the replay goes round again by itself: until the bowler pauses it, and never with reduced motion.
   const looping = useRef(!reduce);
   const again = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // The time to open on when the video is loaded afresh on coming back from the background, paused there, instead of the start.
+  const resumeAt = useRef<number | null>(null);
   const { start, end, times, prints, picture } = replay;
 
   // The file chosen, played from memory: nothing leaves the phone.
@@ -171,7 +173,7 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
     if (!v) return;
     let handle = 0;
     let raf = 0;
-    const sync = new FrameSync(times, prints);
+    let sync = new FrameSync(times, prints);
     const printer = prints && typeof document !== "undefined" ? new PrintCanvas({ w: prints.w, h: prints.h }, picture.videoWidth, canvasOf) : null;
     const pacer = new Pacer();
     let readable = !!printer;
@@ -243,16 +245,37 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
     const onPause = () => setPlaying(false);
     const onSeeked = () => void show(shownTime(times, v.currentTime), v.paused);
     // Back from the background (another app, the phone locked): an iPhone
-    // may hand the video back on another frame than the one its clock says,
-    // or with the canvas's copy dropped, and no frame or seek event comes to
-    // redraw them, so the ring was left far off the ball. The frame the clock
-    // is on is sought again, which shows it and its overlay afresh.
-    const onVisible = () => {
-      if (document.visibilityState !== "visible" || !v.paused) return;
-      v.currentTime = seekTime(times, shownTime(times, v.currentTime));
+    // may hand the video back with its decoder let go, where a seek moves
+    // its clock but never its picture, and the picture it plays on from is
+    // not the clock's, so the ring went one way and the ball the other, and
+    // stayed so. Seeking again was not enough. So the replay pauses
+    // as the page goes, and on its return loads the video afresh, which
+    // rebuilds its decoder, and opens it paused on the frame it was on
+    // (`loaded`). What the frames' prints had learned of the clock is for
+    // the old decoder, and goes with it.
+    let away = false;
+    const onHidden = (e: Event) => {
+      if (away || (e.type !== "pagehide" && document.visibilityState !== "hidden")) return;
+      away = true;
+      looping.current = false;
+      clearTimeout(again.current);
+      v.pause();
+    };
+    const onVisible = (e: Event) => {
+      if (document.visibilityState !== "visible") return;
+      if (!away && !(e as PageTransitionEvent).persisted) return;
+      away = false;
+      looping.current = false;
+      clearTimeout(again.current);
+      sync = new FrameSync(times, prints);
+      resumeAt.current = shownTime(times, v.currentTime);
+      v.pause();
+      v.load();
     };
     if (v.requestVideoFrameCallback) handle = v.requestVideoFrameCallback(onFrame);
+    document.addEventListener("visibilitychange", onHidden);
     document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("pagehide", onHidden);
     window.addEventListener("pageshow", onVisible);
     v.addEventListener("play", onPlay);
     v.addEventListener("pause", onPause);
@@ -261,7 +284,9 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
       if (handle) v.cancelVideoFrameCallback?.(handle);
       cancelAnimationFrame(raf);
       clearTimeout(again.current);
+      document.removeEventListener("visibilitychange", onHidden);
       document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("pagehide", onHidden);
       window.removeEventListener("pageshow", onVisible);
       v.removeEventListener("play", onPlay);
       v.removeEventListener("pause", onPause);
@@ -279,11 +304,13 @@ export function ShotReplay({ src, replay, H0, onUnplayable }: { src: Blob; repla
     if (!v) return;
     if (v.videoWidth > 0 && v.videoHeight > 0) setShown({ w: v.videoWidth, h: v.videoHeight });
     v.playbackRate = Number(rate);
-    // With reduced motion the replay waits on its last frame, every marker drawn.
-    const at = seekTime(times, reduce ? end : start);
+    const back = resumeAt.current;
+    resumeAt.current = null;
+    // With reduced motion the replay waits on its last frame, every marker drawn; loaded again from the background, on the frame it was on.
+    const at = seekTime(times, back ?? (reduce ? end : start));
     v.currentTime = at;
     setNow(shownTime(times, at));
-    if (!reduce) void v.play().catch(() => {});
+    if (back === null && !reduce) void v.play().catch(() => {});
   }
 
   function toggle() {
