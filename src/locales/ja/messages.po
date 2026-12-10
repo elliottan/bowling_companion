@@ -1007,10 +1007,10 @@ msgstr "右投げ用のアプローチのボード図。アウトサイド、ミ
 msgid "Arrows"
 msgstr "スパット"
 
-#. A label on the shot replay at the aiming arrows, 15 feet down the lane: the board crossed there, as in Arrows 14.2
+#. A label on the shot replay: the board the ball crosses 15 feet down the lane, where the aiming arrows are, as in Arrows 14.2 at 15 ft
 #: src/components/ShotReplay.tsx
-msgid "Arrows {board}"
-msgstr "スパット {board}"
+msgid "Arrows {board} at {feet} ft"
+msgstr "スパット {feet} ftで{board}枚目"
 
 #: src/components/HomeProfile.tsx
 #: src/views/ArsenalView.tsx

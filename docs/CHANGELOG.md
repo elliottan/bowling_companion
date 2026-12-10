@@ -9,6 +9,14 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.120.5: The replay's arrows label says where it was read (2026-12-10)
+
+- Changed: on a shot's replay the arrows label now reads, for example,
+  "Arrows 21.6 at 15 ft". The board is read 15 ft down the lane on every
+  shot, so shots compare, but the arrows themselves stand from 12 to 16 ft
+  (the center one furthest), so the marker could look short of the arrow the
+  ball rolled over.
+
 ## 0.120.4: The board at the pins is read against the pins, and the replay picks up where it was after you switch apps (2026-12-10)
 
 - Fixed: the shot tracer's board at the pins could be most of a board off
