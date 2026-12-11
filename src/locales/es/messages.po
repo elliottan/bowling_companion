@@ -1248,10 +1248,6 @@ msgstr "Tablas"
 msgid "Borrow a saved spare line for this shot"
 msgstr "Tomar prestada una línea de spare guardada para este tiro"
 
-#: src/components/SessionForm.tsx
-msgid "Both lanes on one pattern"
-msgstr "Ambas pistas con un mismo patrón"
-
 #: src/views/GamePlanView.tsx
 msgid "Bowl a session to see your report"
 msgstr "Juega una sesión para ver tu reporte"
@@ -3702,10 +3698,6 @@ msgstr "O suelta aquí un archivo de respaldo."
 msgid "Original pattern sheet"
 msgstr "Hoja original del patrón"
 
-#: src/components/SessionForm.tsx
-msgid "Other lane has a different pattern"
-msgstr "La otra pista tiene otro patrón"
-
 #. Bowling term: toward the lower board numbers, nearer the gutter for a right-hander. A nudge button.
 #: src/components/LaneVisualizer.tsx
 #: src/components/LineInput.tsx
@@ -4427,10 +4419,6 @@ msgstr "Buscar en el catálogo"
 msgid "Second lane"
 msgstr "Segunda pista"
 
-#: src/components/SessionForm.tsx
-msgid "Second lane's pattern"
-msgstr "Patrón de la segunda pista"
-
 #: src/components/ui/useProAction.tsx
 msgid "See Headpin Pro"
 msgstr "Ver Headpin Pro"
@@ -5103,10 +5091,6 @@ msgstr "El catálogo aún no se ha cargado. Necesita una conexión una vez y lue
 #: src/components/ReadingFrameSheet.tsx
 msgid "The cross is where the board is read, and the line is that board."
 msgstr "La cruz es donde se lee la tabla y la línea es esa tabla."
-
-#: src/components/SessionForm.tsx
-msgid "The higher-numbered lane of game 1's pair. Change either lane later from the game's lanes."
-msgstr "La pista de número más alto del par del juego 1. Puedes cambiar cualquiera de las dos después desde las pistas del juego."
 
 #: src/components/ShareCardDialog.tsx
 msgid "The image could not be created."

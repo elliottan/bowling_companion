@@ -19,9 +19,6 @@ import { patternLabel } from "../lib/oilPattern";
 export interface NewSessionFormValues extends CreateSessionInput {
   lanes: string[];
   start_lane?: string;
-  /** Starting a session only: the pattern game 1's second lane is on, where
-   *  the pair is split between two (ADR-278). */
-  second_lane_pattern_id?: number;
 }
 
 export interface SessionFormInitial {
@@ -74,12 +71,7 @@ export function SessionForm({
   // Typed, like the alley: a name that matches a pattern is that pattern, and
   // one that matches none becomes a new pattern when the session is saved.
   const [patternText, setPatternText] = useState("");
-  // The other lane of the pair on a different pattern (ADR-278). Offered when
-  // a session is started, as a quiet link, since most nights have one pattern.
-  const [splitPair, setSplitPair] = useState(false);
-  const [secondPatternText, setSecondPatternText] = useState("");
   const [showPatternManager, setShowPatternManager] = useState(false);
-  const isCreate = initial == null;
 
   // The picker offers active patterns only, but a session being edited may
   // point at an archived one, keep it selectable so saving can't clear it.
@@ -114,10 +106,6 @@ export function SessionForm({
   }, [canSubmit, onCanSubmitChange]);
 
   const matchedPattern = useMemo(() => findPatternByName(oilPatterns, patternText), [oilPatterns, patternText]);
-  const matchedSecondPattern = useMemo(
-    () => findPatternByName(oilPatterns, secondPatternText),
-    [oilPatterns, secondPatternText]
-  );
 
   const patternSuggestions = useMemo(
     () =>
@@ -157,8 +145,6 @@ export function SessionForm({
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const oilPatternId = await resolvePattern(patternText, matchedPattern);
-    const secondId =
-      isCreate && splitPair ? await resolvePattern(secondPatternText, matchedSecondPattern) : undefined;
     await onSubmit({
       alley_name: alleyName.trim(),
       description: description.trim() || undefined,
@@ -168,8 +154,7 @@ export function SessionForm({
       oil_pattern_id: oilPatternId,
       // No field for it: nothing showed a session's notes, so the form stopped
       // asking. A session that already has some keeps them.
-      general_notes: initial?.general_notes,
-      second_lane_pattern_id: secondId !== oilPatternId ? secondId : undefined
+      general_notes: initial?.general_notes
     });
   }
 
@@ -242,50 +227,7 @@ export function SessionForm({
                 {t`A new pattern. Saving adds it to your oil patterns, where you can give it a load table.`}
               </p>
             )}
-            {isCreate && !splitPair && (
-              <button
-                type="button"
-                onClick={() => setSplitPair(true)}
-                className="relative -mb-2 block min-h-11 py-2.5 text-left text-sm font-semibold text-accent active:opacity-60"
-              >
-                {t`Other lane has a different pattern`}
-              </button>
-            )}
           </div>
-
-          {isCreate && splitPair && (
-            <div className="space-y-1.5">
-              <label htmlFor="second-lane-pattern" className={`${FIELD_LABEL} mb-0`}>
-                {t`Second lane's pattern`}
-              </label>
-              <div className="relative">
-                <SuggestInput
-                  id="second-lane-pattern"
-                  value={secondPatternText}
-                  onChange={setSecondPatternText}
-                  suggestions={patternSuggestions}
-                  placeholder="Kegel Badger"
-                  className={patternClass}
-                />
-                <button
-                  type="button"
-                  aria-label={t`Both lanes on one pattern`}
-                  onClick={() => {
-                    setSecondPatternText("");
-                    setSplitPair(false);
-                  }}
-                  className="absolute inset-y-0 right-1 my-auto flex h-8 w-8 items-center justify-center rounded-full text-ink-tertiary hover:bg-surface-muted hover:text-ink-secondary"
-                >
-                  <X size={16} aria-hidden="true" />
-                </button>
-              </div>
-              <p className="text-xs text-ink-secondary">
-                {secondPatternText.trim() !== "" && !matchedSecondPattern
-                  ? t`A new pattern. Saving adds it to your oil patterns, where you can give it a load table.`
-                  : t`The higher-numbered lane of game 1's pair. Change either lane later from the game's lanes.`}
-              </p>
-            </div>
-          )}
 
         </div>
 

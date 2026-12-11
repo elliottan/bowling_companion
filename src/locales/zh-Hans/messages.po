@@ -1248,10 +1248,6 @@ msgstr "板数"
 msgid "Borrow a saved spare line for this shot"
 msgstr "为这一球借用已保存的补中路线"
 
-#: src/components/SessionForm.tsx
-msgid "Both lanes on one pattern"
-msgstr "两条球道同一油型"
-
 #: src/views/GamePlanView.tsx
 msgid "Bowl a session to see your report"
 msgstr "打完一个场次就能看到报告"
@@ -3702,10 +3698,6 @@ msgstr "或将备份文件拖放到这里。"
 msgid "Original pattern sheet"
 msgstr "原始油型表"
 
-#: src/components/SessionForm.tsx
-msgid "Other lane has a different pattern"
-msgstr "另一条球道是不同油型"
-
 #. Bowling term: toward the lower board numbers, nearer the gutter for a right-hander. A nudge button.
 #: src/components/LaneVisualizer.tsx
 #: src/components/LineInput.tsx
@@ -4427,10 +4419,6 @@ msgstr "搜索目录"
 msgid "Second lane"
 msgstr "第二条球道"
 
-#: src/components/SessionForm.tsx
-msgid "Second lane's pattern"
-msgstr "第二条球道的油型"
-
 #: src/components/ui/useProAction.tsx
 msgid "See Headpin Pro"
 msgstr "查看 Headpin Pro"
@@ -5103,10 +5091,6 @@ msgstr "目录尚未加载。只需联网一次，之后即可离线使用。"
 #: src/components/ReadingFrameSheet.tsx
 msgid "The cross is where the board is read, and the line is that board."
 msgstr "十字是读取球板的位置，线就是那块板。"
-
-#: src/components/SessionForm.tsx
-msgid "The higher-numbered lane of game 1's pair. Change either lane later from the game's lanes."
-msgstr "第 1 局双球道中号码较大的那条。之后可在这一局的球道设置里更改任一条。"
 
 #: src/components/ShareCardDialog.tsx
 msgid "The image could not be created."

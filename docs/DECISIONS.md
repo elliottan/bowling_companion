@@ -11531,3 +11531,23 @@ seeding offered lines learnt on the other pattern.
 two positive ids or nulls. A build before this one ignores it and treats the
 whole game as on the session's pattern. Slots are positions, not lane numbers:
 reordering a pair does not move the patterns with the numbers.
+
+## ADR-279: A lane's pattern is set only in the game's lanes
+
+**Status.** Accepted, 2026-12-11, at the owner's request ("Remove the 2nd
+pattern selection actually. Lets keep it within the lane setting menu").
+Amends ADR-278 on where a lane's pattern is entered; the rest of it stands.
+
+**Context.** ADR-278 offered a second-lane pattern on the Start session form,
+behind a link, for game 1. The form names no lanes, so the field had to explain
+which lane it meant ("the higher-numbered lane of game 1's pair"), and it was a
+second place to set what the lane editor already sets.
+
+**Decision.** The Start session form names one pattern, the session's, as it
+did before ADR-278. A lane's own pattern is set in the game's lane editor
+only, which the app opens on a new game with no lanes, so a split pair is
+still set before the first ball.
+
+**Consequences.** One place to set a lane's pattern, next to the lane it is
+for. Nothing stored changes.
+

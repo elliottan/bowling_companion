@@ -9,6 +9,11 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.121.1: A lane's pattern is set in the game's lanes only (2026-12-11)
+
+- Changed: Start session no longer offers a second lane's pattern. Set a
+  lane's own pattern in the game's lanes, which open on a new game.
+
 ## 0.121.0: A lane can be on its own oil pattern (2026-12-11)
 
 - New: each lane of a game can be on a different oil pattern from the
