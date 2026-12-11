@@ -246,7 +246,7 @@ export function SessionForm({
               <button
                 type="button"
                 onClick={() => setSplitPair(true)}
-                className="relative -mb-2 h-11 text-left text-sm font-semibold text-accent active:opacity-60"
+                className="relative -mb-2 block min-h-11 py-2.5 text-left text-sm font-semibold text-accent active:opacity-60"
               >
                 {t`Other lane has a different pattern`}
               </button>
