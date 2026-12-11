@@ -165,7 +165,7 @@ async function healDuplicateLinks(): Promise<void> {
     if (seen == null || row.id! < seen) oldestByCatalogId.set(row.catalog_id!, row.id!);
   }
   for (const [catalogId, keepId] of oldestByCatalogId) {
-    await db.transaction("rw", db.oil_patterns, db.sessions, () =>
+    await db.transaction("rw", db.oil_patterns, db.sessions, db.games, () =>
       collapseCatalogDuplicates(keepId, catalogId)
     );
   }

@@ -2,6 +2,12 @@ import { db } from "../db/bowlingDb";
 import { calculateGameScore } from "../lib/scoring";
 import { localDateKey } from "../lib/dates";
 import { nextGameStartLane } from "../lib/lanes";
+import {
+  gamePatternIds,
+  normalizeLanePatternIds,
+  overridePatternIds,
+  withSlotPattern
+} from "../lib/lanePatterns";
 import { considerRatingPrompt } from "./ratingPrompt";
 import { reportGameFinished } from "./usageReporter";
 import { buildLiveActivityState, currentAppearance, type LiveActivityState } from "../lib/liveActivity";
@@ -24,6 +30,7 @@ import type {
   Handedness,
   HydratedSession,
   LayoutSystem,
+  OilPattern,
   Session,
   SessionSummary
 } from "../types/bowling";
@@ -342,11 +349,36 @@ export interface UpdateSessionInput {
  * Resolve `oil_pattern_id` into the display fields (ADR-037). The DB never
  * stores a copy of the name, so renaming a pattern is correct by construction.
  */
-async function hydrateSession(session: Session): Promise<HydratedSession> {
-  if (session.oil_pattern_id == null) return session;
-  const pattern = await db.oil_patterns.get(session.oil_pattern_id);
-  if (!pattern) return session;
-  return { ...session, oil_pattern: pattern.name, oil_pattern_url: pattern.url };
+async function hydrateSession(session: Session, games: Game[]): Promise<HydratedSession> {
+  const overrideIds = overridePatternIds(games);
+  const ids = [...new Set([...(session.oil_pattern_id == null ? [] : [session.oil_pattern_id]), ...overrideIds])];
+  if (ids.length === 0) return session;
+  const patterns = await db.oil_patterns.bulkGet(ids);
+  return withPatternNames(
+    session,
+    overrideIds,
+    new Map(patterns.flatMap((p) => (p?.id == null ? [] : [[p.id, p] as const])))
+  );
+}
+
+/** The session with its pattern's name and link, and the names of the patterns
+ *  its lanes override it with (ADR-037, ADR-278). */
+function withPatternNames(
+  session: Session,
+  overrideIds: number[],
+  patternById: Map<number, OilPattern>
+): HydratedSession {
+  const pattern = session.oil_pattern_id == null ? undefined : patternById.get(session.oil_pattern_id);
+  const names: Record<number, string> = {};
+  for (const id of overrideIds) {
+    const p = patternById.get(id);
+    if (p) names[id] = p.name;
+  }
+  return {
+    ...session,
+    ...(pattern ? { oil_pattern: pattern.name, oil_pattern_url: pattern.url } : {}),
+    ...(Object.keys(names).length > 0 ? { lane_pattern_names: names } : {})
+  };
 }
 
 /** Edit a session's alley, date, description, oil pattern, and notes. */
@@ -354,12 +386,24 @@ export async function updateSession(
   sessionId: number,
   input: UpdateSessionInput
 ): Promise<void> {
-  await db.sessions.update(sessionId, {
-    alley_name: input.alley_name,
-    date: input.date,
-    description: input.description?.trim() || undefined,
-    oil_pattern_id: input.oil_pattern_id,
-    general_notes: input.general_notes?.trim() || undefined
+  await db.transaction("rw", db.sessions, db.games, async () => {
+    await db.sessions.update(sessionId, {
+      alley_name: input.alley_name,
+      date: input.date,
+      description: input.description?.trim() || undefined,
+      oil_pattern_id: input.oil_pattern_id,
+      general_notes: input.general_notes?.trim() || undefined
+    });
+    // A lane overridden with what is now the session's own pattern is simply on
+    // the session's pattern (ADR-278), and is stored as no override.
+    const games = await db.games.where("session_id").equals(sessionId).toArray();
+    for (const game of games) {
+      if (!game.lane_pattern_ids || game.id == null) continue;
+      const next = normalizeLanePatternIds(input.oil_pattern_id, game.lane_pattern_ids);
+      if (JSON.stringify(next) !== JSON.stringify(game.lane_pattern_ids)) {
+        await db.games.update(game.id, { lane_pattern_ids: next });
+      }
+    }
   });
 }
 
@@ -407,7 +451,7 @@ export async function getSessionDetails(
   );
 
   return {
-    session: await hydrateSession(session),
+    session: await hydrateSession(session, games),
     games: gamesWithFrames
   };
 }
@@ -415,6 +459,7 @@ export async function getSessionDetails(
 export interface LaneConfig {
   lanes?: string[];
   start_lane?: string;
+  lane_pattern_ids?: Array<number | null>;
 }
 
 export async function addNextGameToSession(
@@ -437,13 +482,17 @@ export async function addNextGameToSession(
     const lanes = override?.lanes ?? previous?.lanes;
     const start_lane =
       override?.start_lane ?? (previous ? nextGameStartLane(previous) : undefined);
+    // Each lane keeps the pattern it was on, slot for slot (ADR-278): a split
+    // pattern goes on until it is changed.
+    const lane_pattern_ids = normalizeLanePatternIds(session.oil_pattern_id, previous?.lane_pattern_ids);
 
     const id = await db.games.add({
       session_id: sessionId,
       game_number: nextGameNumber,
       lanes,
       start_lane,
-      lane_number: lanes?.[0]
+      lane_number: lanes?.[0],
+      ...(lane_pattern_ids ? { lane_pattern_ids } : {})
     });
     return Number(id);
   });
@@ -456,7 +505,28 @@ export async function updateGameLanes(
   await db.games.update(gameId, {
     lanes: config.lanes,
     start_lane: config.start_lane,
-    lane_number: config.lanes?.[0]
+    lane_number: config.lanes?.[0],
+    // Given only when the slots move with the lanes (a pair reordered).
+    ...("lane_pattern_ids" in config ? { lane_pattern_ids: config.lane_pattern_ids } : {})
+  });
+}
+
+/**
+ * Put one lane of a game on a pattern, or back on the session's with
+ * `undefined` (ADR-278). A pattern that is the session's own is stored as no
+ * override at all, so the lane follows the session if that changes.
+ */
+export async function setGameLanePattern(
+  gameId: number,
+  slot: 0 | 1,
+  patternId: number | undefined
+): Promise<void> {
+  await db.transaction("rw", db.sessions, db.games, async () => {
+    const game = await db.games.get(gameId);
+    if (!game) throw new Error(`Cannot set a lane's pattern. Game ${gameId} was not found.`);
+    const session = await db.sessions.get(game.session_id);
+    const next = withSlotPattern(session?.oil_pattern_id, game.lane_pattern_ids, slot, patternId);
+    await db.games.update(gameId, { lane_pattern_ids: next });
   });
 }
 
@@ -786,7 +856,8 @@ export async function getCompletedGameCount(): Promise<number> {
  * every ball, and cost most of a second at ten years of data.
  */
 export async function getEarlierSessionFrames(
-  current: Pick<Session, "id" | "date" | "alley_name" | "oil_pattern_id">
+  current: Pick<Session, "id" | "date" | "alley_name" | "oil_pattern_id">,
+  patternId: number | undefined = current.oil_pattern_id
 ): Promise<Frame[]> {
   // The matching itself is `earlierSessionCandidates`'s, so this cannot drift
   // from it: this only decides what to read before handing it over.
@@ -794,7 +865,12 @@ export async function getEarlierSessionFrames(
   const sessionIds = sessions.flatMap((s) => (s.id == null ? [] : [s.id]));
   if (sessionIds.length === 0) return [];
 
-  const games = await db.games.where("session_id").anyOf(sessionIds).toArray();
+  // Only the games with a lane on the pattern are worth their frames
+  // (ADR-278): at a house bowled on two patterns, the other one's are not.
+  const patternOf = new Map(sessions.map((s) => [s.id, s.oil_pattern_id] as const));
+  const games = (await db.games.where("session_id").anyOf(sessionIds).toArray()).filter((g) =>
+    gamePatternIds(patternOf.get(g.session_id), g).includes(patternId)
+  );
   const gameIds = games.flatMap((g) => (g.id == null ? [] : [g.id]));
   const frames = gameIds.length === 0 ? [] : await db.frames.where("game_id").anyOf(gameIds).toArray();
 
@@ -813,7 +889,8 @@ export async function getEarlierSessionFrames(
         .filter((g) => g.session_id === session.id)
         .map((g) => ({ ...g, frames: (g.id != null && framesByGame.get(g.id)) || [] }))
     })),
-    current
+    current,
+    patternId
   );
 }
 
@@ -841,21 +918,20 @@ export async function countSessionsOnPattern(patternId: number): Promise<number>
 /**
  * How many games were bowled on each pattern, by its id. Games, not sessions:
  * a night of six games on a pattern says more about knowing it than a single
- * game does. Every game row counts, finished or not. Read off the indexed
- * columns alone, without a frame.
+ * game does. Every game row counts, finished or not. Read off the session and
+ * game rows alone, without a frame: a lane's pattern lives on its game.
  */
 export async function getGamesPerPattern(): Promise<Map<number, number>> {
-  const sessions = await db.sessions.where("oil_pattern_id").above(0).toArray();
-  const patternOf = new Map<number, number>();
-  for (const s of sessions) {
-    if (s.id != null && s.oil_pattern_id != null) patternOf.set(s.id, s.oil_pattern_id);
-  }
+  const [sessions, games] = await Promise.all([db.sessions.toArray(), db.games.toArray()]);
+  const patternOf = new Map<number, number | undefined>();
+  for (const s of sessions) if (s.id != null) patternOf.set(s.id, s.oil_pattern_id);
   const counts = new Map<number, number>();
-  if (patternOf.size === 0) return counts;
-  const games = await db.games.where("session_id").anyOf([...patternOf.keys()]).toArray();
+  // A game whose lanes were on two patterns has been bowled on both (ADR-278).
   for (const g of games) {
-    const pattern = patternOf.get(g.session_id);
-    if (pattern != null) counts.set(pattern, (counts.get(pattern) ?? 0) + 1);
+    if (!patternOf.has(g.session_id)) continue;
+    for (const pattern of gamePatternIds(patternOf.get(g.session_id), g)) {
+      if (pattern != null) counts.set(pattern, (counts.get(pattern) ?? 0) + 1);
+    }
   }
   return counts;
 }
@@ -912,16 +988,13 @@ async function loadSessions(frames: "all" | "unscored"): Promise<SessionSummary[
 
   return [...sessions]
     .sort((a, b) => b.date.localeCompare(a.date))
-    .flatMap((session) => {
+    .flatMap((session): SessionSummary[] => {
       if (session.id == null) return [{ session, games: [] }];
-      const pattern =
-        session.oil_pattern_id == null ? undefined : patternById.get(session.oil_pattern_id);
+      const sessionGames = gamesBySession.get(session.id) ?? [];
       return [
         {
-          session: pattern
-            ? { ...session, oil_pattern: pattern.name, oil_pattern_url: pattern.url }
-            : session,
-          games: gamesBySession.get(session.id) ?? []
+          session: withPatternNames(session, overridePatternIds(sessionGames), patternById),
+          games: sessionGames
         }
       ];
     });

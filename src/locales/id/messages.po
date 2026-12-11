@@ -413,6 +413,10 @@ msgstr "{label}, fungsinya"
 msgid "{label}. {action}"
 msgstr "{label}. {action}"
 
+#: src/views/ActiveSessionView.tsx
+msgid "{lane}: {pattern}"
+msgstr "{lane}: {pattern}"
+
 #. Bowling term: a spare line for a leave of several pins, named by their numbers, e.g. 2-4-5-8 spare
 #: src/lib/shareCard.ts
 msgid "{leaveName} spare"
@@ -1112,6 +1116,10 @@ msgctxt "navigation"
 msgid "Back"
 msgstr "Kembali"
 
+#: src/views/ActiveSessionView.tsx
+msgid "Back to the session's pattern"
+msgstr "Kembali ke pola sesi"
+
 #: src/components/FirstRun.tsx
 msgid "Backed up {when}"
 msgstr "Dicadangkan {when}"
@@ -1239,6 +1247,10 @@ msgstr "Papan"
 #: src/components/ShotDetailBar.tsx
 msgid "Borrow a saved spare line for this shot"
 msgstr "Pinjam jalur spare tersimpan untuk lemparan ini"
+
+#: src/components/SessionForm.tsx
+msgid "Both lanes on one pattern"
+msgstr "Kedua lintasan satu pola"
 
 #: src/views/GamePlanView.tsx
 msgid "Bowl a session to see your report"
@@ -3392,6 +3404,7 @@ msgid "No oil patterns yet"
 msgstr "Belum ada pola minyak"
 
 #: src/lib/lineReport.ts
+#: src/views/ActiveSessionView.tsx
 msgid "no pattern"
 msgstr "tanpa pola"
 
@@ -3551,11 +3564,24 @@ msgstr "Minyak di lintasan"
 msgid "Oil on the lane, ending at {feet} ft"
 msgstr "Minyak di lintasan, berakhir di {feet} ft"
 
+#: src/views/ActiveSessionView.tsx
+msgid "Oil on this game's lanes: {patterns}. Edit"
+msgstr "Minyak di lintasan game ini: {patterns}. Edit"
+
 #: src/components/LaneVisualizer.tsx
 #: src/components/SessionFilterBar.tsx
 #: src/components/SessionForm.tsx
+#: src/views/ActiveSessionView.tsx
 msgid "Oil pattern"
 msgstr "Pola minyak"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil pattern for this game"
+msgstr "Pola minyak untuk game ini"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil pattern on lane {lane}"
+msgstr "Pola minyak di lintasan {lane}"
 
 #: src/components/OilPatternManager.tsx
 #: src/components/SessionForm.tsx
@@ -3564,6 +3590,10 @@ msgstr "Pola minyak"
 #: src/views/SearchView.tsx
 msgid "Oil patterns"
 msgstr "Pola minyak"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil: {patterns}"
+msgstr "Minyak: {patterns}"
 
 #. A setting's value in a Settings row: switched on
 #: src/views/SettingsView.tsx
@@ -3672,6 +3702,10 @@ msgstr "Atau letakkan file cadangan di sini."
 msgid "Original pattern sheet"
 msgstr "Lembar pola asli"
 
+#: src/components/SessionForm.tsx
+msgid "Other lane has a different pattern"
+msgstr "Lintasan lain punya pola berbeda"
+
 #. Bowling term: toward the lower board numbers, nearer the gutter for a right-hander. A nudge button.
 #: src/components/LaneVisualizer.tsx
 #: src/components/LineInput.tsx
@@ -3755,6 +3789,10 @@ msgstr "Pilih yang lain"
 #: src/components/BallCompareView.tsx
 msgid "Pick balls in the catalog to compare them here."
 msgstr "Pilih bola di katalog untuk dibandingkan di sini."
+
+#: src/views/ActiveSessionView.tsx
+msgid "Pick one only where a lane is on a different pattern from the session's. The next game starts with the same."
+msgstr "Pilih hanya jika sebuah lintasan memakai pola yang berbeda dari pola sesi. Game berikutnya dimulai dengan yang sama."
 
 #. Step 3 of moving games from the web to the app. Files is the phone's Files app
 #: src/lib/moveGames.ts
@@ -4389,6 +4427,10 @@ msgstr "Cari di katalog"
 msgid "Second lane"
 msgstr "Lintasan kedua"
 
+#: src/components/SessionForm.tsx
+msgid "Second lane's pattern"
+msgstr "Pola lintasan kedua"
+
 #: src/components/ui/useProAction.tsx
 msgid "See Headpin Pro"
 msgstr "Lihat Headpin Pro"
@@ -4442,6 +4484,14 @@ msgstr "Bagian lembar sesi"
 #: src/views/ActiveSessionView.tsx
 msgid "Session stats"
 msgstr "Statistik sesi"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Session's: {pattern}"
+msgstr "Pola sesi: {pattern}"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Session's: none"
+msgstr "Pola sesi: tidak ada"
 
 #: src/components/OilPatternManager.tsx
 msgid "Sessions already bowled on it keep the pattern. If any still use it, it is archived instead of deleted."
@@ -5054,6 +5104,10 @@ msgstr "Katalog belum dimuat. Katalog butuh koneksi satu kali, setelah itu bisa 
 msgid "The cross is where the board is read, and the line is that board."
 msgstr "Tanda silang adalah tempat papan dibaca, dan garis adalah papan itu."
 
+#: src/components/SessionForm.tsx
+msgid "The higher-numbered lane of game 1's pair. Change either lane later from the game's lanes."
+msgstr "Lintasan bernomor lebih besar dari pasangan game 1. Ubah lintasan mana pun nanti dari lintasan game."
+
 #: src/components/ShareCardDialog.tsx
 msgid "The image could not be created."
 msgstr "Gambar tidak bisa dibuat."
@@ -5313,6 +5367,10 @@ msgstr "Tidak dapat memulihkan pola."
 #: src/components/OilPatternFormDialog.tsx
 msgid "Unable to save pattern."
 msgstr "Tidak dapat menyimpan pola."
+
+#: src/views/ActiveSessionView.tsx
+msgid "Unable to save the lane's pattern."
+msgstr "Tidak dapat menyimpan pola lintasan."
 
 #: src/App.tsx
 msgid "Unable to start session."

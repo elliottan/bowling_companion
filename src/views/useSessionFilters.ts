@@ -162,9 +162,12 @@ export function useSessionFilters(
     return filterSessionsBy(history, {
       alleyName: alley || undefined,
       oilPattern: pattern || undefined,
-      event: event || undefined
+      event: event || undefined,
+      // A list of nights keeps a game bowled partly on the pattern whole; the
+      // stats read only its frames that were (ADR-278).
+      wholeGames: frames === "unscored"
     });
-  }, [history, alley, pattern, event]);
+  }, [history, alley, pattern, event, frames]);
 
   const filtered = useMemo(() => {
     if (gameNumber == null) return filteredExceptGame;

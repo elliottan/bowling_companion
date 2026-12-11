@@ -1,3 +1,4 @@
+import { sessionPatternNames } from "./lanePatterns";
 import type { Game, SessionSummary } from "../types/bowling";
 
 /**
@@ -80,7 +81,12 @@ export function sessionsMatching(
     if (!skip.has("alley") && selection.alley && !sameText(s.session.alley_name, selection.alley)) {
       return false;
     }
-    if (!skip.has("pattern") && selection.pattern && !sameText(s.session.oil_pattern, selection.pattern)) {
+    // Any lane on the pattern puts the night on it (ADR-278).
+    if (
+      !skip.has("pattern") &&
+      selection.pattern &&
+      !sessionPatternNames(s.session, s.games).some((name) => sameText(name, selection.pattern))
+    ) {
       return false;
     }
     if (!skip.has("event") && selection.event && !sameText(s.session.description, selection.event)) {
@@ -113,13 +119,16 @@ function byCountThenName(counts: Map<string, number>): string[] {
 
 function countSessions(
   sessions: SessionSummary[],
-  valueOf: (s: SessionSummary) => string | null | undefined
+  valueOf: (s: SessionSummary) => string | null | undefined | ReadonlyArray<string | undefined>
 ): Map<string, number> {
   const counts = new Map<string, number>();
   for (const s of sessions) {
-    const value = valueOf(s)?.trim();
-    if (!value) continue;
-    counts.set(value, (counts.get(value) ?? 0) + 1);
+    const raw = valueOf(s);
+    const values = Array.isArray(raw) ? raw : [raw as string | null | undefined];
+    for (const value of new Set(values.map((v) => v?.trim()))) {
+      if (!value) continue;
+      counts.set(value, (counts.get(value) ?? 0) + 1);
+    }
   }
   return counts;
 }
@@ -155,7 +164,7 @@ export function buildFilterOptions(
 
   return {
     alleys: byCountThenName(countSessions(forAlley, (s) => s.session.alley_name)),
-    patterns: byCountThenName(countSessions(forPattern, (s) => s.session.oil_pattern)),
+    patterns: byCountThenName(countSessions(forPattern, (s) => sessionPatternNames(s.session, s.games))),
     events: byCountThenName(countSessions(forEvent, (s) => s.session.description)),
     gameNumbers: [...gameCounts.keys()].sort((a, b) => a - b),
     lanes: [...laneCounts].sort(byLaneOrder)

@@ -1,6 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { isBabySplit, isSplit, isWashout, resolvePocketHit } from "./pins";
 import { freshRackShotIndices, laneForFrame } from "./lanes";
+import { framePatternName, gamePatternIds } from "./lanePatterns";
 import type {
   Ball,
   Frame,
@@ -87,7 +88,12 @@ export interface BowlingStats {
  */
 export function finishedGamesOnly(sessions: SessionSummary[]): SessionSummary[] {
   return sessions
-    .map((s) => ({ ...s, games: s.games.filter((g) => typeof g.final_score === "number") }))
+    .map((s) => ({
+      ...s,
+      // A finished game cut down to its frames on one pattern has no score of
+      // its own any more, and is still a finished game's frames (ADR-278).
+      games: s.games.filter((g) => typeof g.final_score === "number" || g.frames_on_pattern === true)
+    }))
     .filter((s) => s.games.length > 0);
 }
 
@@ -897,6 +903,10 @@ export interface FilterOptions {
    *  already used rather than being typed again. */
   event?: string;
   laneNumber?: string;
+  /** With `oilPattern`, keep a game bowled partly on the pattern whole, as a
+   *  list of nights does. Without it, such a game keeps only the frames that
+   *  were on the pattern and no score (ADR-278), which is what a stat wants. */
+  wholeGames?: boolean;
   /** Keep only this position in the night: every third game, say. Filtering the
    *  games here rather than teaching each calculator about it is what lets the
    *  whole Stats screen slice by game with no calculator changes. */
@@ -915,9 +925,9 @@ export function filterSessionsBy(
     }
 
     if (filter.oilPattern) {
-      const pat = filter.oilPattern.toLowerCase();
-      const op = s.session.oil_pattern?.toLowerCase() ?? "";
-      if (!op.includes(pat)) return acc;
+      const games = gamesOnPattern(s, filter.oilPattern, filter.wholeGames === true);
+      if (games.length === 0) return acc;
+      s = { session: s.session, games };
     }
 
     if (filter.alleyName) {
@@ -942,6 +952,38 @@ export function filterSessionsBy(
     acc.push(s);
     return acc;
   }, []);
+}
+
+/**
+ * A session's games on a pattern, matched by name as the filter always has
+ * been (any part of it, any case). A lane may be on a different pattern from
+ * its session (ADR-278), so this is a question about each lane:
+ *
+ * - a game with every lane on the pattern is kept as it is;
+ * - a game with no lane on it is dropped;
+ * - a game with one lane on it keeps only that lane's frames and loses its
+ *   score, since 200 is not a score on either pattern. `frames_on_pattern`
+ *   says it was finished, so the stats still count its balls. `whole` keeps
+ *   it as it is instead, for a list of nights.
+ */
+function gamesOnPattern(s: SessionSummary, pattern: string, whole: boolean): SessionSummary["games"] {
+  const wanted = pattern.toLowerCase();
+  const matches = (name: string | undefined) => (name?.toLowerCase() ?? "").includes(wanted);
+  const nameOf = (id: number | undefined) =>
+    id === s.session.oil_pattern_id ? s.session.oil_pattern : id == null ? undefined : s.session.lane_pattern_names?.[id];
+  return s.games.flatMap((g) => {
+    const hits = gamePatternIds(s.session.oil_pattern_id, g).map((id) => matches(nameOf(id)));
+    if (!hits.some(Boolean)) return [];
+    if (whole || hits.every(Boolean)) return [g];
+    return [
+      {
+        ...g,
+        final_score: undefined,
+        frames_on_pattern: typeof g.final_score === "number",
+        frames: g.frames.filter((f) => matches(framePatternName(s.session, g, f.frame_number)))
+      }
+    ];
+  });
 }
 
 // ---------------------------------------------------------------------------

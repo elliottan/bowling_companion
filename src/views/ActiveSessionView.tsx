@@ -9,7 +9,11 @@ import { ShareCardDialog } from "../components/ShareCardDialog";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { ErrorBanner } from "../components/ErrorBanner";
 import { OilPatternContext } from "../lib/oilPatternContext";
-import { getOilPattern } from "../services/ballRepository";
+import { getOilPattern, getOilPatterns } from "../services/ballRepository";
+import { ChoiceInput } from "../components/ui/SuggestInput";
+import { patternLabel } from "../lib/oilPattern";
+import { framePatternId, gameSlotCount, hasLaneOverride, slotPatternId } from "../lib/lanePatterns";
+import type { LaneSeedContext } from "../components/ActiveGameScorer";
 import { SessionFormDialog } from "../components/SessionFormDialog";
 import { SessionHeaderText } from "../components/SessionHeaderText";
 import { laneSummary } from "../lib/sessionLabels";
@@ -52,6 +56,7 @@ import {
   deleteFrame,
   saveFrame,
   setBackupNudgeSnoozedUntil,
+  setGameLanePattern,
   setSetting,
   updateGameLanes,
   updateSession
@@ -60,6 +65,7 @@ import type { Frame, Game, OilPattern, SessionSummary } from "../types/bowling";
 
 /** A stable empty list, so the scorer's seeding is not re-run for nothing. */
 const NO_FRAMES: Frame[] = [];
+const NO_PATTERNS: ReadonlyMap<number, OilPattern> = new Map();
 import { GROUP_HEADING } from "../components/ui/typography";
 import type { UndoResult } from "../lib/frameController";
 import { alleyLabel } from "../lib/sessionLabels";
@@ -98,6 +104,11 @@ interface ActiveSessionViewProps {
 
 const isPositiveInt = (s: string) => /^\d+$/.test(s.trim());
 
+/** The lane a slot of a game is: the first or second of its pair. */
+function laneForSlot(game: Game, slot: 0 | 1): string | undefined {
+  return (game.lanes ?? (game.lane_number ? [game.lane_number] : []))[slot];
+}
+
 // The game a ball recorded on this screen just finished, the only game the
 // share offer is ever made for. Module-level so a tab switch, which remounts
 // this view, does not lose a still-unanswered offer.
@@ -119,9 +130,10 @@ export function ActiveSessionView({
   mode = "tab"
 }: ActiveSessionViewProps) {
   const [sessionDetails, setSessionDetails] = useState<SessionSummary | null>(null);
-  // The session's pattern in full, load table and all: the hydrated session only
-  // carries the name and the link (ADR-037), and the lane needs the passes.
-  const [oilPattern, setOilPattern] = useState<OilPattern | null>(null);
+  // The session's pattern, and the patterns of the active game's lanes, in
+  // full, load table and all, by id: the hydrated session only carries the
+  // names and the link (ADR-037), and the lane needs the passes.
+  const [patternsById, setPatternsById] = useState<ReadonlyMap<number, OilPattern>>(NO_PATTERNS);
   const [activeGameId, setActiveGameId] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isAddingGame, setIsAddingGame] = useState(false);
@@ -344,26 +356,79 @@ export function ActiveSessionView({
     setActiveGameId(selected?.id ?? null);
   }
 
-  // Earlier nights at this house on this pattern, for a leave this session has
-  // not faced yet: the line it was last made with there opens it (ADR-140).
+  // The pattern each lane of the active game is on: its own, or the session's
+  // (ADR-278). Slot 1 only means anything on a pair.
+  const sessionPatternId = sessionDetails?.session.oil_pattern_id;
+  const slotPatterns = [
+    slotPatternId(sessionPatternId, activeGame ?? undefined, 0),
+    slotPatternId(sessionPatternId, activeGame ?? undefined, 1)
+  ] as const;
+  const [slot0PatternId, slot1PatternId] = slotPatterns;
+
+  // Earlier nights at this house on each lane's pattern, for a leave this
+  // session has not faced yet: the line it was last made with there opens it
+  // (ADR-140, ADR-278).
   const seedSession = sessionDetails?.session;
-  const earlierFrames = useLiveQuery(
-    async () =>
-      seedSession ? getEarlierSessionFrames(seedSession) : NO_FRAMES,
-    [seedSession?.id, seedSession?.date, seedSession?.alley_name, seedSession?.oil_pattern_id]
+  const earlierBySlot = useLiveQuery(
+    async () => {
+      if (!seedSession) return undefined;
+      const first = await getEarlierSessionFrames(seedSession, slot0PatternId);
+      const second =
+        slot1PatternId === slot0PatternId ? first : await getEarlierSessionFrames(seedSession, slot1PatternId);
+      return [first, second] as const;
+    },
+    [seedSession?.id, seedSession?.date, seedSession?.alley_name, slot0PatternId, slot1PatternId]
   );
 
-  // Follows the session's pattern id, so editing the session to a different
-  // pattern re-draws the lane without a reload.
-  const oilPatternId = sessionDetails?.session.oil_pattern_id;
+  // What each lane's shots are seeded from: only what was bowled on its
+  // pattern. With no lane overridden both are this session's whole history.
+  const laneSeeds = useMemo<LaneSeedContext[] | undefined>(() => {
+    if (!sessionDetails || !activeGame) return undefined;
+    const all = sessionDetails.games as Array<Game & { frames: Frame[] }>;
+    const onPattern = (g: Game & { frames: Frame[] }, id: number | undefined) =>
+      g.frames.filter((f) => framePatternId(sessionPatternId, g, f.frame_number) === id);
+    const build = (slot: 0 | 1): LaneSeedContext => {
+      const id = slot === 0 ? slot0PatternId : slot1PatternId;
+      return {
+        sessionFrames: all.filter((g) => g.id !== activeGame.id).flatMap((g) => onPattern(g, id)),
+        earlierSessionFrames: earlierBySlot?.[slot] ?? NO_FRAMES,
+        previousGames: all
+          .filter((g) => g.game_number < activeGame.game_number)
+          .map((g) => ({ game: g, frames: onPattern(g, id) }))
+      };
+    };
+    const first = build(0);
+    return [first, slot1PatternId === slot0PatternId ? first : build(1)];
+  }, [sessionDetails, activeGame, sessionPatternId, slot0PatternId, slot1PatternId, earlierBySlot]);
+
+  // Follows the ids, so editing the session or a lane to a different pattern
+  // re-draws the lane without a reload.
   useEffect(() => {
     let isMounted = true;
-    const read = oilPatternId == null ? Promise.resolve(undefined) : getOilPattern(oilPatternId);
-    read
-      .then((p) => { if (isMounted) setOilPattern(p ?? null); })
-      .catch(() => { if (isMounted) setOilPattern(null); });
+    const ids = [...new Set([sessionPatternId, slot0PatternId, slot1PatternId])].filter(
+      (id): id is number => id != null
+    );
+    Promise.all(ids.map((id) => getOilPattern(id)))
+      .then((rows) => {
+        if (!isMounted) return;
+        const map = new Map<number, OilPattern>();
+        rows.forEach((p) => { if (p?.id != null) map.set(p.id, p); });
+        setPatternsById(map);
+      })
+      .catch(() => { if (isMounted) setPatternsById(NO_PATTERNS); });
     return () => { isMounted = false; };
-  }, [oilPatternId]);
+  }, [sessionPatternId, slot0PatternId, slot1PatternId]);
+  const oilPattern = sessionPatternId == null ? null : patternsById.get(sessionPatternId) ?? null;
+  const lanePatterns = useMemo(
+    () => [slot0PatternId, slot1PatternId].map((id) => (id == null ? null : patternsById.get(id) ?? null)),
+    [slot0PatternId, slot1PatternId, patternsById]
+  );
+
+  // The patterns a lane can be put on, read only while the lane editor is up.
+  const pickablePatterns = useLiveQuery(
+    async () => (showLaneEditor ? getOilPatterns() : []),
+    [showLaneEditor]
+  );
 
   useEffect(() => {
     let isMounted = true;
@@ -578,6 +643,52 @@ export function ActiveSessionView({
 
   const lanes = laneSummary(games);
 
+  // The lane editor's pattern rows: one per lane of a pair, labelled with the
+  // lane, or one for the game when it is on a single lane or none yet.
+  const editorLanes = [laneA.trim(), laneB.trim()].filter(Boolean);
+  const laneSlots: Array<{ slot: 0 | 1; label?: string }> =
+    gameSlotCount(activeGame) === 2 && editorLanes.length === 2
+      ? [
+          { slot: 0, label: editorLanes[0] },
+          { slot: 1, label: editorLanes[1] }
+        ]
+      : [{ slot: 0 }];
+  const sessionPatternName = sessionDetails.session.oil_pattern;
+  const patternNameById = (id: number) =>
+    patternsById.get(id)?.name ??
+    sessionDetails.session.lane_pattern_names?.[id] ??
+    (pickablePatterns ?? []).find((p) => p.id === id)?.name;
+  const laneOptions = (pickablePatterns ?? []).map((p) => ({ value: p.name, label: patternLabel(p) }));
+
+  // The header names the lanes' patterns only when one is not the session's,
+  // so a night on one pattern reads as it always has.
+  const lanePatternLine = hasLaneOverride(sessionPatternId, activeGame)
+    ? (gameSlotCount(activeGame) === 2
+        ? ([0, 1] as const).map((slot) => {
+            const lane = laneForSlot(activeGame, slot);
+            const name = lanePatternName(slot) ?? t`no pattern`;
+            return lane ? t`${{ lane }}: ${{ pattern: name }}` : name;
+          })
+        : [lanePatternName(0) ?? t`no pattern`]
+      ).join(" \u00b7 ")
+    : null;
+
+  function lanePatternName(slot: 0 | 1): string | undefined {
+    const id = slot === 0 ? slot0PatternId : slot1PatternId;
+    return id == null ? undefined : patternNameById(id);
+  }
+
+  async function saveLanePattern(slot: 0 | 1, name: string) {
+    if (!activeGame?.id) return;
+    const picked = name ? (pickablePatterns ?? []).find((p) => p.name === name) : undefined;
+    try {
+      await setGameLanePattern(activeGame.id, slot, picked?.id);
+      await refreshSession(activeGame.id);
+    } catch (err) {
+      setLaneError(err instanceof Error ? err.message : t`Unable to save the lane's pattern.`);
+    }
+  }
+
   // The session's bar: what it is, then its stats, its share and its score.
   // Tapping what it is edits it, with no glyph to say so, as a contact's name
   // does; with the sheet up the same tap puts the sheet away instead, since the
@@ -691,6 +802,16 @@ export function ActiveSessionView({
             {lanes}
           </button>
         )}
+        {lanePatternLine && (
+          <button
+            type="button"
+            onClick={() => setShowLaneEditor(true)}
+            aria-label={t`Oil on this game's lanes: ${{ patterns: lanePatternLine }}. Edit`}
+            className="block max-w-full truncate rounded-md text-left text-xs text-ink-secondary active:bg-surface-muted"
+          >
+            {t`Oil: ${{ patterns: lanePatternLine }}`}
+          </button>
+        )}
 
         {/* py-1, not pb-1: overflow-x-auto forces overflow-y to auto, which
             clips at the padding box. The Chip tap region overhangs its box 4px
@@ -795,16 +916,8 @@ export function ActiveSessionView({
       <ActiveGameScorer
         gameKey={activeGame.id}
         initialFrames={(activeGame as Game & { frames: Frame[] }).frames}
-        earlierSessionFrames={earlierFrames ?? NO_FRAMES}
-        sessionFrames={games
-          .filter((g) => g.id !== activeGame.id)
-          .flatMap((g) => (g as Game & { frames: Frame[] }).frames)}
-        previousGames={games
-          .filter((g) => g.game_number < activeGame.game_number)
-          .map((g) => ({
-            game: g,
-            frames: (g as Game & { frames: Frame[] }).frames
-          }))}
+        laneSeeds={laneSeeds}
+        lanePatterns={lanePatterns}
         mode="session"
         game={activeGame}
         focusFrame={focusFrame}
@@ -980,6 +1093,41 @@ export function ActiveSessionView({
             )}
 
             {laneError && <ErrorBanner className="mt-2">{laneError}</ErrorBanner>}
+
+            {/* A lane on a different pattern from the session's (ADR-278).
+                Blank is the session's, so the usual night is left alone. */}
+            <span className={`mt-4 block ${GROUP_HEADING}`}>{t`Oil pattern`}</span>
+            <div className="mt-1.5 space-y-2">
+              {laneSlots.map(({ slot, label }) => {
+                const override = activeGame.lane_pattern_ids?.[slot] ?? undefined;
+                const chosen = override == null ? undefined : patternNameById(override);
+                return (
+                  <div key={slot} className="flex items-center gap-2">
+                    {label && (
+                      <span className="w-16 shrink-0 text-sm text-ink-secondary">{label}</span>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <ChoiceInput
+                        id={`lane-pattern-${slot}`}
+                        value={chosen ?? ""}
+                        onChange={(name) => void saveLanePattern(slot, name)}
+                        options={laneOptions}
+                        placeholder={
+                          sessionPatternName
+                            ? t`Session's: ${{ pattern: sessionPatternName }}`
+                            : t`Session's: none`
+                        }
+                        ariaLabel={label ? t`Oil pattern on lane ${{ lane: label }}` : t`Oil pattern for this game`}
+                        clearLabel={t`Back to the session's pattern`}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="mt-1.5 text-xs text-ink-secondary">
+              {t`Pick one only where a lane is on a different pattern from the session's. The next game starts with the same.`}
+            </p>
         </FormSheet>
       )}
     </div>

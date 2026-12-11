@@ -5,6 +5,7 @@ import {
   lineHasValue,
   sameBallSeedLine
 } from "./lanes";
+import { framePatternId } from "./lanePatterns";
 import { isPocketLeave } from "./pins";
 import { hasLine, hasMove } from "./spareLines";
 import type {
@@ -127,39 +128,51 @@ function latestSpareIntended(
  * pattern at the same house, or the same pattern somewhere else, is not one.
  * A session with no pattern matches only others with none. With no alley named
  * there is no house to match, and nothing comes back.
+ *
+ * The pattern is the frame's own (ADR-278): the lane it was bowled on may have
+ * been on a different pattern from its session's. `patternId` is the pattern
+ * asked about, which is the current session's unless a lane overrides it.
  */
 export function earlierSessionFrames(
   history: Array<{
     session: Pick<Session, "id" | "date" | "alley_name" | "oil_pattern_id">;
     games: Array<Game & { frames?: Frame[] }>;
   }>,
-  current: Pick<Session, "id" | "date" | "alley_name" | "oil_pattern_id">
+  current: Pick<Session, "id" | "date" | "alley_name" | "oil_pattern_id">,
+  patternId: number | undefined = current.oil_pattern_id
 ): Frame[] {
   const wanted = new Set(earlierSessionCandidates(history.map((h) => h.session), current));
   return history
     .filter(({ session }) => wanted.has(session))
     .sort((a, b) => a.session.date.localeCompare(b.session.date) || (a.session.id ?? 0) - (b.session.id ?? 0))
-    .flatMap(({ games }) =>
-      [...games].sort((a, b) => a.game_number - b.game_number).flatMap((g) => g.frames ?? [])
+    .flatMap(({ session, games }) =>
+      [...games]
+        .sort((a, b) => a.game_number - b.game_number)
+        .flatMap((g) =>
+          (g.frames ?? []).filter(
+            (f) => framePatternId(session.oil_pattern_id, g, f.frame_number) === patternId
+          )
+        )
     );
 }
 
 /**
  * The sessions whose frames `earlierSessionFrames` draws on: before this one,
- * at the same alley (trimmed, any case), on the same pattern. Exposed so the
- * repository can read only their frames rather than the whole history.
+ * at the same alley (trimmed, any case). Any pattern: a lane of any of them may
+ * have been on the one asked about (ADR-278), and the frames are matched by
+ * pattern one at a time. Exposed so the repository can read only their frames
+ * rather than the whole history.
  */
 export function earlierSessionCandidates<
-  S extends Pick<Session, "id" | "date" | "alley_name" | "oil_pattern_id">
->(sessions: S[], current: Pick<Session, "id" | "date" | "alley_name" | "oil_pattern_id">): S[] {
+  S extends Pick<Session, "id" | "date" | "alley_name">
+>(sessions: S[], current: Pick<Session, "id" | "date" | "alley_name">): S[] {
   const alley = current.alley_name.trim().toLowerCase();
   if (!alley) return [];
   return sessions.filter(
     (s) =>
       s.id !== current.id &&
       s.date <= current.date &&
-      s.alley_name.trim().toLowerCase() === alley &&
-      s.oil_pattern_id === current.oil_pattern_id
+      s.alley_name.trim().toLowerCase() === alley
   );
 }
 

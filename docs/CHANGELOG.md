@@ -9,6 +9,24 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.121.0: A lane can be on its own oil pattern (2026-12-11)
+
+- New: each lane of a game can be on a different oil pattern from the
+  session's. Set it in the game's lanes, one row per lane; blank is the
+  session's pattern. The next game starts with the same lanes on the same
+  patterns, and the session's header names them when they differ.
+- New: starting a session, "Other lane has a different pattern" puts game 1's
+  second lane on its own pattern.
+- The lane view draws the oil of the lane the frame is on, and the line a
+  shot opens with comes only from shots bowled on that lane's pattern, at
+  this house on earlier nights too.
+- Stats filtered by a pattern count only the frames bowled on it. A game
+  split between two patterns adds its balls to the rates but not its score to
+  the averages. History finds a night under any pattern one of its lanes was
+  on.
+- A pattern a lane was on is archived rather than deleted, like one a session
+  was on.
+
 ## 0.120.4: The board at the pins is read against the pins, and the replay picks up where it was after you switch apps (2026-12-10)
 
 - Fixed: the shot tracer's board at the pins could be most of a board off

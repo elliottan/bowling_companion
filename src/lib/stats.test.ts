@@ -1437,3 +1437,62 @@ describe("spare rate across the 10th frame's bonus balls (ADR-092)", () => {
     expect(stats.sparePct).toBe(50);
   });
 });
+
+describe("filterSessionsBy oil pattern, lane by lane (ADR-278)", () => {
+  const ten = (n: number) =>
+    Array.from({ length: n }, (_, i) => frame(i + 1, NONE));
+  // Lanes 1 and 2, frame 1 on 1: lane 2 on Badger, so the even frames are.
+  const split = {
+    id: 1,
+    session_id: 1,
+    game_number: 1,
+    lanes: ["1", "2"],
+    start_lane: "1",
+    lane_pattern_ids: [null, 5],
+    final_score: 200,
+    frames: ten(9)
+  };
+  const whole = { id: 2, session_id: 1, game_number: 2, lanes: ["1", "2"], start_lane: "2", final_score: 180, frames: ten(9) };
+  const sessions: SessionSummary[] = [
+    {
+      session: {
+        id: 1,
+        date: "2026-06-07",
+        alley_name: "Sea Bowl",
+        oil_pattern_id: 4,
+        oil_pattern: "Chromium",
+        lane_pattern_names: { 5: "Badger" }
+      },
+      games: [split, whole]
+    }
+  ];
+
+  it("keeps a game wholly on the pattern, and only a split game's frames on it", () => {
+    const [chromium] = filterSessionsBy(sessions, { oilPattern: "chromium" });
+    expect(chromium.games.map((g) => g.final_score)).toEqual([undefined, 180]);
+    expect(chromium.games[0].frames.map((f) => f.frame_number)).toEqual([1, 3, 5, 7, 9]);
+    expect(chromium.games[0].frames_on_pattern).toBe(true);
+    expect(chromium.games[1].frames).toHaveLength(9);
+  });
+
+  it("finds a night by a pattern only one lane was on", () => {
+    const [badger] = filterSessionsBy(sessions, { oilPattern: "badger" });
+    expect(badger.games).toHaveLength(1);
+    expect(badger.games[0].frames.map((f) => f.frame_number)).toEqual([2, 4, 6, 8]);
+    expect(filterSessionsBy(sessions, { oilPattern: "shark" })).toEqual([]);
+  });
+
+  it("keeps a split game whole for a list of nights", () => {
+    const [badger] = filterSessionsBy(sessions, { oilPattern: "badger", wholeGames: true });
+    expect(badger.games).toEqual([split]);
+  });
+
+  it("counts a split game's balls in the rates and not its score in the average", () => {
+    const finished = finishedGamesOnly(filterSessionsBy(sessions, { oilPattern: "chromium" }));
+    const stats = calculateStats(finished);
+    expect(stats.completedGames).toBe(1);
+    expect(stats.averageScore).toBe(180);
+    expect(stats.totalGames).toBe(2);
+  });
+});
+
