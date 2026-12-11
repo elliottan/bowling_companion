@@ -1248,10 +1248,6 @@ msgstr "Papan"
 msgid "Borrow a saved spare line for this shot"
 msgstr "Pinjam jalur spare tersimpan untuk lemparan ini"
 
-#: src/components/SessionForm.tsx
-msgid "Both lanes on one pattern"
-msgstr "Kedua lintasan satu pola"
-
 #: src/views/GamePlanView.tsx
 msgid "Bowl a session to see your report"
 msgstr "Mainkan satu sesi untuk melihat laporanmu"
@@ -3702,10 +3698,6 @@ msgstr "Atau letakkan file cadangan di sini."
 msgid "Original pattern sheet"
 msgstr "Lembar pola asli"
 
-#: src/components/SessionForm.tsx
-msgid "Other lane has a different pattern"
-msgstr "Lintasan lain punya pola berbeda"
-
 #. Bowling term: toward the lower board numbers, nearer the gutter for a right-hander. A nudge button.
 #: src/components/LaneVisualizer.tsx
 #: src/components/LineInput.tsx
@@ -4427,10 +4419,6 @@ msgstr "Cari di katalog"
 msgid "Second lane"
 msgstr "Lintasan kedua"
 
-#: src/components/SessionForm.tsx
-msgid "Second lane's pattern"
-msgstr "Pola lintasan kedua"
-
 #: src/components/ui/useProAction.tsx
 msgid "See Headpin Pro"
 msgstr "Lihat Headpin Pro"
@@ -5103,10 +5091,6 @@ msgstr "Katalog belum dimuat. Katalog butuh koneksi satu kali, setelah itu bisa 
 #: src/components/ReadingFrameSheet.tsx
 msgid "The cross is where the board is read, and the line is that board."
 msgstr "Tanda silang adalah tempat papan dibaca, dan garis adalah papan itu."
-
-#: src/components/SessionForm.tsx
-msgid "The higher-numbered lane of game 1's pair. Change either lane later from the game's lanes."
-msgstr "Lintasan bernomor lebih besar dari pasangan game 1. Ubah lintasan mana pun nanti dari lintasan game."
 
 #: src/components/ShareCardDialog.tsx
 msgid "The image could not be created."

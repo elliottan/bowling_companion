@@ -1248,10 +1248,6 @@ msgstr "보드"
 msgid "Borrow a saved spare line for this shot"
 msgstr "이 샷에 저장된 스페어 라인 가져오기"
 
-#: src/components/SessionForm.tsx
-msgid "Both lanes on one pattern"
-msgstr "두 레인 모두 같은 패턴"
-
 #: src/views/GamePlanView.tsx
 msgid "Bowl a session to see your report"
 msgstr "세션을 기록하면 리포트를 볼 수 있어요"
@@ -3702,10 +3698,6 @@ msgstr "또는 백업 파일을 여기에 놓으세요."
 msgid "Original pattern sheet"
 msgstr "원본 패턴 시트"
 
-#: src/components/SessionForm.tsx
-msgid "Other lane has a different pattern"
-msgstr "다른 레인은 패턴이 달라요"
-
 #. Bowling term: toward the lower board numbers, nearer the gutter for a right-hander. A nudge button.
 #: src/components/LaneVisualizer.tsx
 #: src/components/LineInput.tsx
@@ -4427,10 +4419,6 @@ msgstr "카탈로그 검색"
 msgid "Second lane"
 msgstr "두 번째 레인"
 
-#: src/components/SessionForm.tsx
-msgid "Second lane's pattern"
-msgstr "두 번째 레인 패턴"
-
 #: src/components/ui/useProAction.tsx
 msgid "See Headpin Pro"
 msgstr "Headpin Pro 보기"
@@ -5103,10 +5091,6 @@ msgstr "카탈로그를 아직 불러오지 못했어요. 한 번만 연결하�
 #: src/components/ReadingFrameSheet.tsx
 msgid "The cross is where the board is read, and the line is that board."
 msgstr "십자는 보드를 읽는 위치, 선은 그 보드예요."
-
-#: src/components/SessionForm.tsx
-msgid "The higher-numbered lane of game 1's pair. Change either lane later from the game's lanes."
-msgstr "게임 1 페어 중 번호가 큰 레인이에요. 두 레인 모두 나중에 게임의 레인 설정에서 바꿀 수 있어요."
 
 #: src/components/ShareCardDialog.tsx
 msgid "The image could not be created."

@@ -484,11 +484,7 @@ function App() {
         game_number: 1,
         lanes: values.lanes,
         start_lane: values.start_lane,
-        lane_number: values.lanes[0],
-        // The pair split between two patterns from the start (ADR-278).
-        ...(values.second_lane_pattern_id != null
-          ? { lane_pattern_ids: [null, values.second_lane_pattern_id] }
-          : {})
+        lane_number: values.lanes[0]
       });
       if (!askLanes) markLanesPrompted(gameId);
       void reportSessionStarted();
