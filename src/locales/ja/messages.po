@@ -413,6 +413,10 @@ msgstr "{label}、その働き"
 msgid "{label}. {action}"
 msgstr "{label}。{action}"
 
+#: src/views/ActiveSessionView.tsx
+msgid "{lane}: {pattern}"
+msgstr "{lane}: {pattern}"
+
 #. Bowling term: a spare line for a leave of several pins, named by their numbers, e.g. 2-4-5-8 spare
 #: src/lib/shareCard.ts
 msgid "{leaveName} spare"
@@ -1112,6 +1116,10 @@ msgctxt "navigation"
 msgid "Back"
 msgstr "戻る"
 
+#: src/views/ActiveSessionView.tsx
+msgid "Back to the session's pattern"
+msgstr "セッションのパターンに戻す"
+
 #: src/components/FirstRun.tsx
 msgid "Backed up {when}"
 msgstr "{when}にバックアップ済み"
@@ -1239,6 +1247,10 @@ msgstr "枚数"
 #: src/components/ShotDetailBar.tsx
 msgid "Borrow a saved spare line for this shot"
 msgstr "このショットに保存済みのスペアラインを借りる"
+
+#: src/components/SessionForm.tsx
+msgid "Both lanes on one pattern"
+msgstr "両レーンとも同じパターン"
 
 #: src/views/GamePlanView.tsx
 msgid "Bowl a session to see your report"
@@ -3392,6 +3404,7 @@ msgid "No oil patterns yet"
 msgstr "オイルパターンがまだありません"
 
 #: src/lib/lineReport.ts
+#: src/views/ActiveSessionView.tsx
 msgid "no pattern"
 msgstr "パターンなし"
 
@@ -3551,11 +3564,24 @@ msgstr "レーン上のオイル"
 msgid "Oil on the lane, ending at {feet} ft"
 msgstr "レーン上のオイル、{feet} ftで終了"
 
+#: src/views/ActiveSessionView.tsx
+msgid "Oil on this game's lanes: {patterns}. Edit"
+msgstr "このゲームのレーンのオイル: {patterns}。編集"
+
 #: src/components/LaneVisualizer.tsx
 #: src/components/SessionFilterBar.tsx
 #: src/components/SessionForm.tsx
+#: src/views/ActiveSessionView.tsx
 msgid "Oil pattern"
 msgstr "オイルパターン"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil pattern for this game"
+msgstr "このゲームのオイルパターン"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil pattern on lane {lane}"
+msgstr "レーン{lane}のオイルパターン"
 
 #: src/components/OilPatternManager.tsx
 #: src/components/SessionForm.tsx
@@ -3564,6 +3590,10 @@ msgstr "オイルパターン"
 #: src/views/SearchView.tsx
 msgid "Oil patterns"
 msgstr "オイルパターン"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil: {patterns}"
+msgstr "オイル: {patterns}"
 
 #. A setting's value in a Settings row: switched on
 #: src/views/SettingsView.tsx
@@ -3672,6 +3702,10 @@ msgstr "または、バックアップファイルをここにドロップしま
 msgid "Original pattern sheet"
 msgstr "元のパターンシート"
 
+#: src/components/SessionForm.tsx
+msgid "Other lane has a different pattern"
+msgstr "もう一方のレーンは別のパターン"
+
 #. Bowling term: toward the lower board numbers, nearer the gutter for a right-hander. A nudge button.
 #: src/components/LaneVisualizer.tsx
 #: src/components/LineInput.tsx
@@ -3755,6 +3789,10 @@ msgstr "別のものを選ぶ"
 #: src/components/BallCompareView.tsx
 msgid "Pick balls in the catalog to compare them here."
 msgstr "カタログでボールを選ぶと、ここで比較できます。"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Pick one only where a lane is on a different pattern from the session's. The next game starts with the same."
+msgstr "セッションと違うパターンのレーンがある場合だけ選びます。次のゲームも同じ設定で始まります。"
 
 #. Step 3 of moving games from the web to the app. Files is the phone's Files app
 #: src/lib/moveGames.ts
@@ -4389,6 +4427,10 @@ msgstr "カタログを検索"
 msgid "Second lane"
 msgstr "2つ目のレーン"
 
+#: src/components/SessionForm.tsx
+msgid "Second lane's pattern"
+msgstr "2つ目のレーンのパターン"
+
 #: src/components/ui/useProAction.tsx
 msgid "See Headpin Pro"
 msgstr "Headpin Proを見る"
@@ -4442,6 +4484,14 @@ msgstr "セッションシートのセクション"
 #: src/views/ActiveSessionView.tsx
 msgid "Session stats"
 msgstr "セッション統計"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Session's: {pattern}"
+msgstr "セッション: {pattern}"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Session's: none"
+msgstr "セッション: なし"
 
 #: src/components/OilPatternManager.tsx
 msgid "Sessions already bowled on it keep the pattern. If any still use it, it is archived instead of deleted."
@@ -5054,6 +5104,10 @@ msgstr "カタログはまだ読み込まれていません。一度接続すれ
 msgid "The cross is where the board is read, and the line is that board."
 msgstr "十字はボードを読み取る位置、線はそのボードです。"
 
+#: src/components/SessionForm.tsx
+msgid "The higher-numbered lane of game 1's pair. Change either lane later from the game's lanes."
+msgstr "ゲーム1のペアのうち番号が大きいレーンです。どちらのレーンも後からゲームのレーン設定で変更できます。"
+
 #: src/components/ShareCardDialog.tsx
 msgid "The image could not be created."
 msgstr "画像を作成できませんでした。"
@@ -5313,6 +5367,10 @@ msgstr "パターンを復元できません。"
 #: src/components/OilPatternFormDialog.tsx
 msgid "Unable to save pattern."
 msgstr "パターンを保存できません。"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Unable to save the lane's pattern."
+msgstr "レーンのパターンを保存できません。"
 
 #: src/App.tsx
 msgid "Unable to start session."

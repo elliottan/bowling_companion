@@ -151,3 +151,24 @@ describe("sessionsMatching", () => {
     expect(sessionsMatching(HISTORY, select({ alley: "Beta Lanes" }), ["alley"])).toHaveLength(4);
   });
 });
+
+describe("a night with a lane on its own pattern (ADR-278)", () => {
+  const split: SessionSummary = {
+    session: {
+      id: 900,
+      date: "2026-06-02",
+      alley_name: "Gamma Lanes",
+      oil_pattern_id: 1,
+      oil_pattern: "Chameleon",
+      lane_pattern_names: { 2: "Badger" }
+    },
+    games: [{ ...game(1, ["9", "10"]), lane_pattern_ids: [null, 2] }]
+  };
+
+  it("is offered and found under either pattern", () => {
+    const history = [...HISTORY, split];
+    expect(buildFilterOptions(history, EMPTY_SELECTION).patterns).toContain("Badger");
+    expect(sessionsMatching(history, select({ pattern: "Badger" }))).toEqual([split]);
+    expect(sessionsMatching(history, select({ pattern: "Chameleon" }))).toContain(split);
+  });
+});

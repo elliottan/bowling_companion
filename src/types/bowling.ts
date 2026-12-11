@@ -226,6 +226,9 @@ export interface Session {
 export interface HydratedSession extends Session {
   oil_pattern?: string;
   oil_pattern_url?: string;
+  /** Names of the patterns its games' lanes override it with, by id
+   *  (ADR-278), resolved the same way as `oil_pattern`. */
+  lane_pattern_names?: Record<number, string>;
 }
 
 export interface Game {
@@ -235,6 +238,14 @@ export interface Game {
   lane_number?: string;       // legacy single-lane display (back-compat)
   lanes?: string[];           // 1 or 2 lanes for this game
   start_lane?: string;        // which of `lanes` frame 1 is bowled on
+  /**
+   * A lane on a different oil pattern from the session's (ADR-278), slot for
+   * slot beside `lanes`: index 0 is the first lane, 1 the second. A null or
+   * missing slot is on the session's pattern, and so is a game with none, which
+   * is every game saved before. Never a copy of the session's own id
+   * (`lib/lanePatterns.normalizeLanePatternIds`).
+   */
+  lane_pattern_ids?: Array<number | null>;
   final_score?: number;
   notes?: string;
 }
@@ -299,7 +310,9 @@ export interface Frame {
 
 export interface SessionSummary {
   session: HydratedSession;
-  games: Array<Game & { frames: Frame[] }>;
+  /** `frames_on_pattern` is never stored: a stats filter sets it on a finished
+   *  game it has cut down to the frames bowled on one pattern (ADR-278). */
+  games: Array<Game & { frames: Frame[]; frames_on_pattern?: boolean }>;
 }
 
 export interface BowlingBackup {

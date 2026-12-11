@@ -1,4 +1,5 @@
 import { db } from "../db/bowlingDb";
+import { normalizeLanePatternIds } from "../lib/lanePatterns";
 import type { Ball, LaneNote, LineSpec, OilPass, OilPattern, PinNumber, SpareLine } from "../types/bowling";
 
 // ---------------------------------------------------------------------------
@@ -215,10 +216,11 @@ function normalizeDistance(distance: number | undefined): number | undefined {
  * catalog may have seeded its own row beside it, so the link leaves a pair that
  * is one pattern twice over. The row being linked survives, because it carries
  * the bowler's name and the history written in it. The other one's sessions are
- * repointed at the survivor before it goes, so nothing loses its pattern.
+ * repointed at the survivor before it goes, so nothing loses its pattern, and
+ * so are the game lanes that override their session with it (ADR-278).
  *
- * Runs inside the caller's transaction, which must hold `oil_patterns` and
- * `sessions`.
+ * Runs inside the caller's transaction, which must hold `oil_patterns`,
+ * `sessions` and `games`.
  */
 export async function collapseCatalogDuplicates(keepId: number, catalogId: string): Promise<number> {
   const duplicates = (await db.oil_patterns.toArray()).filter(
@@ -226,9 +228,25 @@ export async function collapseCatalogDuplicates(keepId: number, catalogId: strin
   );
   for (const duplicate of duplicates) {
     await db.sessions.where("oil_pattern_id").equals(duplicate.id!).modify({ oil_pattern_id: keepId });
+    await repointLaneOverrides(duplicate.id!, keepId);
     await db.oil_patterns.delete(duplicate.id!);
   }
   return duplicates.length;
+}
+
+/**
+ * Move every game lane on pattern `fromId` to `toId`. A lane that lands on its
+ * own session's pattern stops overriding it.
+ */
+async function repointLaneOverrides(fromId: number, toId: number): Promise<void> {
+  const games = await db.games.filter((g) => (g.lane_pattern_ids ?? []).includes(fromId)).toArray();
+  for (const game of games) {
+    const session = await db.sessions.get(game.session_id);
+    const moved = game.lane_pattern_ids!.map((p) => (p === fromId ? toId : p));
+    await db.games.update(game.id!, {
+      lane_pattern_ids: normalizeLanePatternIds(session?.oil_pattern_id, moved)
+    });
+  }
 }
 
 export async function updateOilPattern(
@@ -240,7 +258,7 @@ export async function updateOilPattern(
   const normalizedUrl = normalizeOilPatternUrl(input.url);
   const normalizedPasses = normalizeOilPasses(input.passes);
 
-  await db.transaction("rw", db.oil_patterns, db.sessions, async () => {
+  await db.transaction("rw", db.oil_patterns, db.sessions, db.games, async () => {
     // A row about to become a catalog pattern takes the place of whatever else
     // already was it, so the name check runs against the list that will remain.
     if (input.catalog_id) await collapseCatalogDuplicates(id, input.catalog_id);
@@ -267,8 +285,13 @@ export type RemoveOilPatternResult = { outcome: "deleted" } | { outcome: "archiv
  * the history that points at them keeps resolving a name.
  */
 export async function removeOilPattern(id: number): Promise<RemoveOilPatternResult> {
-  return db.transaction("rw", db.oil_patterns, db.sessions, async () => {
-    const sessions = await db.sessions.where("oil_pattern_id").equals(id).count();
+  return db.transaction("rw", db.oil_patterns, db.sessions, db.games, async () => {
+    // A session counts when it is on the pattern, or when a lane of one of its
+    // games was (ADR-278): both are history that has to keep resolving.
+    const onIt = new Set(await db.sessions.where("oil_pattern_id").equals(id).primaryKeys());
+    const lanes = await db.games.filter((g) => (g.lane_pattern_ids ?? []).includes(id)).toArray();
+    for (const g of lanes) onIt.add(g.session_id);
+    const sessions = onIt.size;
     if (sessions === 0) {
       await db.oil_patterns.delete(id);
       return { outcome: "deleted" as const };

@@ -1055,4 +1055,25 @@ describe("earlierSessionFrames (ADR-140)", () => {
     const history = [night(1, "2026-08-01", "", 4, 1)];
     expect(earlierSessionFrames(history, { ...now, alley_name: " " })).toEqual([]);
   });
+  it("matches each frame by the pattern of the lane it was on (ADR-278)", () => {
+    // Lanes 7 and 8, frame 1 on 7: lane 8 on pattern 5, so frame 2 is on it.
+    const split: SessionSummary = {
+      session: { id: 1, date: "2026-08-01", alley_name: "Sea Bowl", oil_pattern_id: 4 },
+      games: [
+        {
+          id: 10,
+          session_id: 1,
+          game_number: 1,
+          lanes: ["7", "8"],
+          start_lane: "7",
+          lane_pattern_ids: [null, 5],
+          frames: [frame(1, [{ pins_standing: [] as PinNumber[] }]), frame(2, [{ pins_standing: [] as PinNumber[] }])]
+        }
+      ]
+    };
+    expect(tags(earlierSessionFrames([split], now))).toEqual([1]);
+    expect(tags(earlierSessionFrames([split], now, 5))).toEqual([2]);
+    // A night on another pattern still lends the frames of a lane on this one.
+    expect(tags(earlierSessionFrames([split], { ...now, oil_pattern_id: 5 }))).toEqual([2]);
+  });
 });

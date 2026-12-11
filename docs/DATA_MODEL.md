@@ -162,6 +162,20 @@ other row that holds it: sessions are repointed at the survivor, then it is
 deleted. The survivor is the row being linked, or on the boot-time heal the
 older of the pair, because that is the row the history was written against.
 
+## A lane's own pattern (ADR-278)
+
+`Session.oil_pattern_id` is the night's pattern and the default for every lane.
+`Game.lane_pattern_ids` overrides it per lane, slot for slot beside
+`Game.lanes`: a null or missing slot is on the session's pattern, and a game on
+the session's pattern stores no array at all. An override is never the
+session's own id (`lib/lanePatterns.normalizeLanePatternIds`), so changing the
+session's pattern moves every lane that was following it.
+
+A frame's pattern is derived from its lane (`framePatternId`), never stored.
+Seeding, the lane drawing, the stats filter and the facets all read it through
+`lib/lanePatterns`, and anything that asks "is this pattern in use" or repoints
+a pattern must look at `lane_pattern_ids` as well as sessions.
+
 ## A line's boards (ADR-111)
 
 Every board on a `LineSpec` (`stance`, `slide`, `laydown`, `target`,
