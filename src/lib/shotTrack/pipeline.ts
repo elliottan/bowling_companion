@@ -105,7 +105,14 @@ export interface TraceDebug {
   /** The ball followed by its darkness from its last sighting to the last frame before it touches a pin. */
   toPins?: ReleaseFrame[];
   /** Where the board at the pins was read from the follow: the frame it is read on, lane u, and the frames it was read from (that frame alone when the ball was followed onto it, else those the line ran through). */
-  pinsRead?: { frame: number; u: number; frames: number[]; shift?: number };
+  pinsRead?: { frame: number; u: number; frames: number[]; shift?: number; how?: PinsHow };
+  /**
+   * What the board at the pins had to go on, read or not: the ball's last
+   * sighting, the frame the rack was first seen to move (null: never), the
+   * last frame before the ball touches a pin (null: no touch foreseen), and
+   * the last frame the ball was followed onto. For the details line (`pinsNote`).
+   */
+  pinsPath?: { lastSeen: number; lastSeenFt: number; rack: number | null; touch: number | null; followedTo: number | null };
   /** The ball followed by its darkness over the near lane, when the empty lane did not show it (`followNear`). */
   nearFollow?: Candidate[];
   /** Seen over the near lane only (`NEAR_FROM_FT`, `NEAR_SPAN_FT`): the far readings are left missing. */
@@ -117,6 +124,9 @@ export interface TraceDebug {
   /** The frames the ball was followed on to the pins by its face, the rack not seen to move, taken as sightings (`followedSightings`). */
   followed?: number[];
 }
+
+/** How the board at the pins was read: the ball followed onto the frame before it touches a pin, seen up to it, or followed on with the rack never seen to move (an estimate). */
+export type PinsHow = "followed" | "seen" | "estimated";
 
 export interface TraceOutput {
   result: TrackResult | TrackError;
@@ -1003,7 +1013,7 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
       const near = [{ frame: lastSeen.frame, cx: lastSeen.cx }, ...track].slice(-4);
       const read = boardAtFrame(near.map((d) => ({ frame: d.frame, u: uAtColumn(geometry[d.frame - first].H, d.cx, PIN_V) })), lastBefore);
       pinsU = read.u;
-      debug.pinsRead = { frame: lastBefore, u: pinsU, frames: read.frames };
+      debug.pinsRead = { frame: lastBefore, u: pinsU, frames: read.frames, how: "followed" };
     }
   } else if (pinFrame !== null && lastSeen.v > 50 && lastBefore - lastSeen.frame >= 0 && lastBefore - lastSeen.frame < 2) {
     // Seen up to that frame: where the ball stands on the lane, a straight
@@ -1021,7 +1031,7 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
     const xs = near.map((d) => d.frame);
     const ys = near.map((d) => d.u);
     pinsU = lineAt(xs, ys, lastBefore);
-    debug.pinsRead = { frame: lastBefore, u: pinsU, frames: xs };
+    debug.pinsRead = { frame: lastBefore, u: pinsU, frames: xs, how: "seen" };
   } else if (pinFrame === null && lastSeen.v > PINS_FOLLOW_FROM_FT && Math.max(lastSeen.v, vAtT(lastSeen.t)) > 50) {
     // The rack never seen to move (shot-02: the bowler's arm swings across it
     // as the ball arrives). The ball is followed on until the arm covers it
@@ -1035,7 +1045,7 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
       const tail = track.slice(-3);
       pinsU = tail.reduce((a, d) => a + uAtColumn(geometry[d.frame - first].H, d.cx, PIN_V), 0) / tail.length;
       pinsEstimated = true;
-      debug.pinsRead = { frame: tail[tail.length - 1].frame, u: pinsU, frames: tail.map((d) => d.frame) };
+      debug.pinsRead = { frame: tail[tail.length - 1].frame, u: pinsU, frames: tail.map((d) => d.frame), how: "estimated" };
       // The ball followed is the ball, seen: its places join the sightings
       // the path is fitted to and drawn through (`followedSightings`), so a
       // ball lost to the change in front of the dark pit 8 ft short of the
@@ -1058,6 +1068,13 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
       }
     }
   }
+  debug.pinsPath = {
+    lastSeen: lastSeen.frame,
+    lastSeenFt: lastSeen.v,
+    rack: pinFrame,
+    touch: Number.isFinite(lastBefore) ? lastBefore : null,
+    followedTo: debug.toPins?.filter((d) => d.frame <= lastBefore).reduce<number | null>((m, d) => Math.max(m ?? d.frame, d.frame), null) ?? null
+  };
 
   // The calibration check (plan 6.5): the pins on every frame before the ball
   // nears them, each frame with its own lane (`checkPinsOver`), arrows on the

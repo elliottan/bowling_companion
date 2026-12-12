@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { laneVerdict } from "./laneVerdict";
-import { foundNote, grayStats, laneCheckNote, Notes, timesNote, verdictNote, windowNote } from "./notes";
+import { foundNote, grayStats, laneCheckNote, Notes, pinsNote, timesNote, verdictNote, windowNote } from "./notes";
 
 describe("the shot tracer's details", () => {
   it("keeps lines in the order first written, replaced by set and joined by add", () => {
@@ -43,5 +43,19 @@ describe("the shot tracer's details", () => {
     );
     expect(laneCheckNote(laneVerdict({ pinCheck: null }), { pinCheck: null })).toBe("sure, no pins checked");
     expect(laneCheckNote(laneVerdict({}), {})).toBe("sure");
+  });
+
+  it("says how the board at the pins was read, and what was seen when it was read off the sightings", () => {
+    const path = { lastSeen: 228, lastSeenFt: 55.04, rack: 234, touch: 233, followedTo: 233 };
+    expect(pinsNote({ pinsRead: { frame: 233, frames: [233], shift: 0.12, how: "followed" }, pinsPath: path })).toBe(
+      "followed to frame 233 (frames 233), moved -0.12 u by the pins check; last seen frame 228 at 55.0 ft; rack moved frame 234"
+    );
+    expect(pinsNote({ pinsPath: { ...path, rack: null, followedTo: null } })).toBe(
+      "off the last sightings, not followed; last seen frame 228 at 55.0 ft; rack not seen to move; touch after frame 233"
+    );
+    expect(pinsNote({ pinsPath: { ...path, followedTo: 230, touch: null } })).toBe(
+      "off the last sightings, followed to frame 230; last seen frame 228 at 55.0 ft; rack moved frame 234; no touch foreseen"
+    );
+    expect(pinsNote({})).toBeNull();
   });
 });

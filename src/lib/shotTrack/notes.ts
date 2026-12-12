@@ -100,3 +100,32 @@ export function laneCheckNote(v: LaneVerdict, e: LaneEvidence): string {
 export function timesNote(ms: { look: number; read: number; lane: number; trace: number }): string {
   return `look ${f1(ms.look / 1000)}, read ${f1(ms.read / 1000)}, lane ${f1(ms.lane / 1000)}, trace ${f1(ms.trace / 1000)} s`;
 }
+
+/** What the board at the pins was read from, from the trace's debug. */
+export interface PinsNoteInput {
+  pinsRead?: { frame: number; frames: number[]; shift?: number; how?: "followed" | "seen" | "estimated" };
+  pinsPath?: { lastSeen: number; lastSeenFt: number; rack: number | null; touch: number | null; followedTo: number | null };
+}
+
+/**
+ * How the board at the pins was read: on the frame before the ball touches
+ * a pin (followed onto it, seen up to it, or followed with the rack never
+ * seen to move), or, when none of those, off the line through the last
+ * sightings, which can stop feet short of the pins (2026-12-12, IMG_2986:
+ * 13.9 on the phone, 16.3 in Node, and nothing in the details to say which
+ * way the phone had read it).
+ */
+export function pinsNote(d: PinsNoteInput): string | null {
+  const p = d.pinsPath;
+  if (!p) return null;
+  const seen = `last seen frame ${p.lastSeen} at ${f1(p.lastSeenFt)} ft`;
+  const rack = p.rack === null ? "rack not seen to move" : `rack moved frame ${p.rack}`;
+  const r = d.pinsRead;
+  if (r) {
+    const shift = r.shift ? `, moved ${f2(-r.shift)} u by the pins check` : "";
+    return `${r.how ?? "read"} to frame ${r.frame} (frames ${r.frames.join(",")})${shift}; ${seen}; ${rack}`;
+  }
+  const followed = p.followedTo === null ? "not followed" : `followed to frame ${p.followedTo}`;
+  const touch = p.touch === null ? "no touch foreseen" : `touch after frame ${p.touch}`;
+  return `off the last sightings, ${followed}; ${seen}; ${rack}; ${touch}`;
+}
