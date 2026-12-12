@@ -9,6 +9,16 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.121.3: Laydown, touchdown and arrows on one line (2026-12-12)
+
+- Fixed: a traced shot's laydown, touchdown and arrows now lie on one
+  straight line, read off the ball's skid from the foul line to 20 ft. The
+  laydown was read off the ball in the air, which put it 0.1 to 1.1 boards
+  off the line the ball rolled on, always the same way; it now reads that
+  much lower on many shots.
+- The tracer's details now say how the board at the pins was read, so a
+  reading taken short of the pins can be told from the screen.
+
 ## 0.121.2: The replay's arrows label says where it was read (2026-12-12)
 
 - Changed: on a shot's replay the arrows label now reads, for example,

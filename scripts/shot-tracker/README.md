@@ -154,6 +154,51 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## Laydown, touchdown and arrows off one skid line (0.121.3, 2026-12-12)
+
+**The report** (the owner, IMG_2986 and others): the laydown, the touchdown
+and the arrows on the replay do not lie on a straight line, across many
+videos.
+
+**Why**: each was read on its own. The laydown was the ball followed back
+through the air to the foul line, the touchdown the fitted path where the
+ball lands, the arrows a line through the 10 ft around 15 ft. Run back to the
+foul line, the line through the touchdown and the arrows passed below the
+followed laydown on every one of 12 clips, by 0.13 (1856) to 1.13 (shot-05)
+boards, for both hands (handed boards). A gap on the same side on every clip
+is a bias, not noise: the ball in the air sits above the lane, and read
+through the lane's plane it is not over the board under it.
+
+**The change** (`pathFit.ts`, `metrics`, `SKID_LINE_TO_FT`): one robust
+straight line through the sightings from the first (within 6 ft of the foul
+line) to 20 ft, and the laydown (0 ft), the touchdown and the arrows (15 ft)
+read off it. The ball followed back is read only where there is no such
+line. On the regression clips the line moves the arrows 0.0 to 0.34 board,
+so the skid is straight over those feet; the laydown moves 0.0 to 1.1 boards
+lower:
+
+| clip | laydown before | after | arrows before | after |
+|---|---|---|---|---|
+| shot-03 | 13.59 | 12.99 | 9.64 | 9.73 |
+| shot-05 | 18.58 | 17.51 | 13.53 | 13.46 |
+| IMG_2986 | 18.64 | 18.10 | 12.12 | 12.14 |
+| img1996 (sdr) | 18.54 | 17.69 | 13.39 | 13.37 |
+| IMG_0047 | 13.80 | 13.57 | 10.50 | 10.16 |
+| IMG_5853 | 14.19 | 13.80 | 9.54 | 9.53 |
+
+The others move less than 0.35. IMG_2438 (a backup ball, the owner: 20 to
+21) was already read off the line (20.0), as its followed laydown was beyond
+`LAYDOWN_LINE_TOL`.
+
+**The pins line in the details**: the result's details gain a `pins:` line
+(`notes.ts`, `pinsNote`): how the board at the pins was read (followed onto
+the frame before the ball touches a pin, seen up to it, or estimated with the
+rack never seen to move), or, when none of those, that it was read off the
+last sightings, with where the ball was last seen and where the rack moved.
+IMG_2986 read 13.9 on the owner's phone and 16.3 here (16.0 with the phone's
+decode), followed onto frame 187 both ways; the phone's line says which way
+it went there.
+
 ## The board at the pins read against the pins (0.120.4, 2026-12-10)
 
 **The report** (the owner, 6447176557853835635, left-handed, a pocket hit):

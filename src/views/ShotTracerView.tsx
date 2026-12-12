@@ -15,7 +15,7 @@ import { apply } from "../lib/shotTrack/homography";
 import { BACK_ROW_FT, laneU, LEFT_U, RIGHT_U } from "../lib/shotTrack/laneModel";
 import type { FrameLane } from "../lib/shotTrack/laneTrack";
 import { laneVerdict, type LaneEvidence, type LaneVerdict } from "../lib/shotTrack/laneVerdict";
-import { foundNote, laneCheckNote, Notes, timesNote } from "../lib/shotTrack/notes";
+import { foundNote, laneCheckNote, Notes, pinsNote, timesNote } from "../lib/shotTrack/notes";
 import { Stalled, Watchdog, within } from "../lib/shotTrack/stall";
 import { glimpseIndices } from "../lib/shotTrack/lookFrame";
 import { bandRows, MARK_LINES, pathInPicture, type MarkLine } from "../lib/shotTrack/marking";
@@ -538,6 +538,8 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
       void finish({ kind: "done", result: { ok: false, failure: "unsupported-video", detail: `worker failed: ${why}` }, H: null, verdict: null });
       return;
     }
+    const pins = pinsNote(out.debug);
+    if (pins) notes.current.set("pins", pins);
     const lanesUsed = out.debug.lanes;
     const evidence = {
       kept: lanesUsed?.kept.length,

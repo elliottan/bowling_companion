@@ -39,7 +39,7 @@ import { lumaRange, toFullRange } from "../../src/lib/shotTrack/grayRange";
 import { findLanes, frameLanes } from "../../src/lib/shotTrack/laneFind";
 import { planeCrop, planeGray } from "../../src/lib/shotTrack/marking";
 import { nearestStamp, readVideoTrack, spanStamps, type VideoTrack } from "../../src/lib/shotTrack/mp4";
-import { laneCheckNote, Notes } from "../../src/lib/shotTrack/notes";
+import { laneCheckNote, Notes, pinsNote } from "../../src/lib/shotTrack/notes";
 import { laneVerdict, type LaneEvidence } from "../../src/lib/shotTrack/laneVerdict";
 import { trace } from "../../src/lib/shotTrack/pipeline";
 import { calibrationFrames, traceSteady } from "./steady";
@@ -373,6 +373,8 @@ if (process.argv[1]?.endsWith("app-read.ts")) {
     // The details block's lines on the bands: the runs as judged on the lane, and the window.
     for (const l of r.notes.split("\n").filter((x) => x.startsWith("band"))) console.log(`   ${l}`);
     if (out) console.log(`   lane check: ${out.laneCheck}`);
+    const pinsLine = out ? pinsNote(out.debug) : null;
+    if (pinsLine) console.log(`   pins: ${pinsLine}`);
     const hf = out?.debug.hand;
     if (hf) console.log(`   hand: ${out?.result.ok ? out.result.hand : "-"} (video says ${hf.by === "video" ? hf.hand : `nothing: ${hf.why}`}, confidence ${hf.confidence.toFixed(2)}; ${hf.cues.map((c) => `${c.name} ${c.boards.toFixed(1)} -> ${c.vote.toFixed(2)}`).join(", ")})`);
     const pick = (k: string) => (reading as Record<string, unknown> | null)?.[k];
