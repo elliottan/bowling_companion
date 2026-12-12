@@ -1011,10 +1011,10 @@ msgstr "오른손 볼러용 어프로치 보드 도식, 바깥쪽·중앙·안�
 msgid "Arrows"
 msgstr "스팟"
 
-#. A label on the shot replay at the aiming arrows, 15 feet down the lane: the board crossed there, as in Arrows 14.2
+#. A label on the shot replay: the board the ball crosses 15 feet down the lane, where the aiming arrows are, as in Arrows 14.2 at 15 ft
 #: src/components/ShotReplay.tsx
-msgid "Arrows {board}"
-msgstr "스팟 {board}"
+msgid "Arrows {board} at {feet} ft"
+msgstr "스팟 {feet} ft에서 {board}"
 
 #: src/components/HomeProfile.tsx
 #: src/views/ArsenalView.tsx

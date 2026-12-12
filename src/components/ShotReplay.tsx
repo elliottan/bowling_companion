@@ -58,8 +58,11 @@ function markLabel(m: ReplayMark): string {
       return t({ message: `Laydown ${board}`, comment: "A label on the shot replay at the foul line: the laydown board, as in Laydown 18.6" });
     case "touchdown":
       return t({ message: `Touchdown ${board}`, comment: "A label on the shot replay: the board where the ball first touches the lane, as in Touchdown 18" });
-    case "arrows":
-      return t({ message: `Arrows ${board}`, comment: "A label on the shot replay at the aiming arrows, 15 feet down the lane: the board crossed there, as in Arrows 14.2" });
+    case "arrows": {
+      // Read at one distance for every shot, so shots compare, not on the arrow the ball rolls over (the arrows stand 12 to 16 ft down the lane): the label says so.
+      const feet = formatNumber(15);
+      return t({ message: `Arrows ${board} at ${feet} ft`, comment: "A label on the shot replay: the board the ball crosses 15 feet down the lane, where the aiming arrows are, as in Arrows 14.2 at 15 ft" });
+    }
     case "breakpoint": {
       if (m.feet === null) return t({ message: `Breakpoint ${board}`, comment: "A label on the shot replay: the breakpoint's board, as in Breakpoint 7.5" });
       const feet = formatNumber(Math.round(m.feet));

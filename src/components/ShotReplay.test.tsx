@@ -227,6 +227,8 @@ describe("ShotReplay", () => {
     expect(shown("arrows")).toBe(false);
     expect(screen.getByTestId("replay-label-laydown")).toHaveTextContent("Laydown 20");
     expect(screen.getByTestId("replay-label-arrows")).toHaveClass("opacity-0");
+    // Read at one distance for every shot, and the label says which.
+    expect(screen.getByTestId("replay-label-arrows")).toHaveTextContent("Arrows 20 at 15 ft");
     // The ball's ring on the frame it was seen on, the lane half the size on the screen.
     expect(ball()!.x).toBeCloseTo(150.25, 6);
     expect(ball()!.r).toBeCloseTo(4.5, 6);
