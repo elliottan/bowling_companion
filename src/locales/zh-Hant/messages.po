@@ -1011,10 +1011,10 @@ msgstr "右手球友的助走道木板示意圖，分為外側、中間、內側
 msgid "Arrows"
 msgstr "箭頭"
 
-#. A label on the shot replay at the aiming arrows, 15 feet down the lane: the board crossed there, as in Arrows 14.2
+#. A label on the shot replay: the board the ball crosses 15 feet down the lane, where the aiming arrows are, as in Arrows 14.2 at 15 ft
 #: src/components/ShotReplay.tsx
-msgid "Arrows {board}"
-msgstr "箭頭 {board}"
+msgid "Arrows {board} at {feet} ft"
+msgstr "箭頭 {feet} ft 處第 {board} 板"
 
 #: src/components/HomeProfile.tsx
 #: src/views/ArsenalView.tsx
