@@ -413,6 +413,10 @@ msgstr "{label}，作用说明"
 msgid "{label}. {action}"
 msgstr "{label}。{action}"
 
+#: src/views/ActiveSessionView.tsx
+msgid "{lane}: {pattern}"
+msgstr "{lane}：{pattern}"
+
 #. Bowling term: a spare line for a leave of several pins, named by their numbers, e.g. 2-4-5-8 spare
 #: src/lib/shareCard.ts
 msgid "{leaveName} spare"
@@ -1111,6 +1115,10 @@ msgstr "返回"
 msgctxt "navigation"
 msgid "Back"
 msgstr "返回"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Back to the session's pattern"
+msgstr "改回场次的油型"
 
 #: src/components/FirstRun.tsx
 msgid "Backed up {when}"
@@ -3392,6 +3400,7 @@ msgid "No oil patterns yet"
 msgstr "暂无油型"
 
 #: src/lib/lineReport.ts
+#: src/views/ActiveSessionView.tsx
 msgid "no pattern"
 msgstr "无油型"
 
@@ -3551,11 +3560,24 @@ msgstr "球道上的油"
 msgid "Oil on the lane, ending at {feet} ft"
 msgstr "球道上的油，止于 {feet} ft"
 
+#: src/views/ActiveSessionView.tsx
+msgid "Oil on this game's lanes: {patterns}. Edit"
+msgstr "这一局球道的油型：{patterns}。编辑"
+
 #: src/components/LaneVisualizer.tsx
 #: src/components/SessionFilterBar.tsx
 #: src/components/SessionForm.tsx
+#: src/views/ActiveSessionView.tsx
 msgid "Oil pattern"
 msgstr "油型"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil pattern for this game"
+msgstr "这一局的油型"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil pattern on lane {lane}"
+msgstr "{lane} 号球道的油型"
 
 #: src/components/OilPatternManager.tsx
 #: src/components/SessionForm.tsx
@@ -3564,6 +3586,10 @@ msgstr "油型"
 #: src/views/SearchView.tsx
 msgid "Oil patterns"
 msgstr "油型"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil: {patterns}"
+msgstr "油型：{patterns}"
 
 #. A setting's value in a Settings row: switched on
 #: src/views/SettingsView.tsx
@@ -3755,6 +3781,10 @@ msgstr "换一个"
 #: src/components/BallCompareView.tsx
 msgid "Pick balls in the catalog to compare them here."
 msgstr "在目录中选球，即可在这里比较。"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Pick one only where a lane is on a different pattern from the session's. The next game starts with the same."
+msgstr "只有某条球道的油型和场次不同时才选。下一局会沿用同样设置。"
 
 #. Step 3 of moving games from the web to the app. Files is the phone's Files app
 #: src/lib/moveGames.ts
@@ -4442,6 +4472,14 @@ msgstr "场次计分表区段"
 #: src/views/ActiveSessionView.tsx
 msgid "Session stats"
 msgstr "场次统计"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Session's: {pattern}"
+msgstr "场次：{pattern}"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Session's: none"
+msgstr "场次：无"
 
 #: src/components/OilPatternManager.tsx
 msgid "Sessions already bowled on it keep the pattern. If any still use it, it is archived instead of deleted."
@@ -5313,6 +5351,10 @@ msgstr "无法恢复油型。"
 #: src/components/OilPatternFormDialog.tsx
 msgid "Unable to save pattern."
 msgstr "无法保存油型。"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Unable to save the lane's pattern."
+msgstr "无法保存球道的油型。"
 
 #: src/App.tsx
 msgid "Unable to start session."

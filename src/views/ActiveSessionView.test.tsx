@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ActiveSessionView } from "./ActiveSessionView";
 import { db } from "../db/bowlingDb";
 import { addGameToSession, createSession, saveFrame } from "../services/bowlingRepository";
+import { addOilPattern } from "../services/ballRepository";
 
 // Installed, so the backup ask (browser tab only) never takes the strip of
 // screen the share offer would use.
@@ -307,6 +308,32 @@ describe("ActiveSessionView", () => {
     // Let the refresh after that save land.
     await new Promise((r) => setTimeout(r, 50));
     expect((screen.getByLabelText("Second lane") as HTMLInputElement).value).toBe("10");
+  });
+
+  it("puts one lane of the pair on its own pattern from the lane editor (ADR-278)", async () => {
+    const chromium = await addOilPattern("Chromium");
+    const badger = await addOilPattern("Badger");
+    const sessionId = Number(await createSession({ date: "2026-05-27", alley_name: "Axe Lanes", oil_pattern_id: chromium }));
+    const gameId = Number(await addGameToSession(sessionId, { game_number: 1, lanes: ["7", "8"], start_lane: "7" }));
+
+    renderSession(sessionId);
+
+    fireEvent.click(await screen.findByRole("button", { name: /Edit game lanes/ }));
+    const lane8 = await screen.findByRole("combobox", { name: "Oil pattern on lane 8" });
+    expect(screen.getByRole("combobox", { name: "Oil pattern on lane 7" })).toHaveAttribute(
+      "placeholder",
+      "Session's: Chromium"
+    );
+    fireEvent.focus(lane8);
+    fireEvent.click(within(await screen.findByRole("option", { name: /Badger/ })).getByRole("button"));
+
+    await waitFor(async () => expect((await db.games.get(gameId))?.lane_pattern_ids).toEqual([null, badger]));
+    // The header names the lanes' patterns once they differ.
+    expect(await screen.findByText("Oil: 7: Chromium \u00b7 8: Badger")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Back to the session's pattern" }));
+    await waitFor(async () => expect((await db.games.get(gameId))?.lane_pattern_ids).toBeUndefined());
+    await waitFor(() => expect(screen.queryByText(/^Oil:/)).toBeNull());
   });
 
   it("does not offer to share a finished game that was only opened (B6)", async () => {

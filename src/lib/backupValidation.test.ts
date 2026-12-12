@@ -27,6 +27,22 @@ describe("validateBackup", () => {
     expect(validateBackup(validBackup).isValid).toBe(true);
   });
 
+  // A lane on a different pattern from its session (ADR-278).
+  it("accepts a game's lane patterns and refuses ones that name nothing", () => {
+    const withLanes = (lane_pattern_ids: unknown) => ({
+      ...validBackup,
+      tables: {
+        ...validBackup.tables,
+        games: [{ id: 1, session_id: 1, game_number: 1, lanes: ["4", "5"], lane_pattern_ids }]
+      }
+    });
+    expect(validateBackup(withLanes([null, 3])).isValid).toBe(true);
+    expect(validateBackup(withLanes([3])).isValid).toBe(true);
+    expect(validateBackup(withLanes(["3"])).isValid).toBe(false);
+    expect(validateBackup(withLanes([1, 2, 3])).isValid).toBe(false);
+    expect(validateBackup(withLanes(3)).isValid).toBe(false);
+  });
+
   // A session can be started without naming the alley (ADR-080), so a file
   // carrying an empty one is a file this app wrote.
   it("accepts a session with no alley name", () => {

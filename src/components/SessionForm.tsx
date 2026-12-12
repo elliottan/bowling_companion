@@ -131,11 +131,11 @@ export function SessionForm({
     setPatternText(now ? now.name : "");
   }
 
-  /** The pattern the typed name means, adding it when it is a new one. */
-  async function resolvePattern(): Promise<number | undefined> {
-    const name = patternText.trim();
+  /** The pattern a typed name means, adding it when it is a new one. */
+  async function resolvePattern(text: string, matched: OilPattern | undefined): Promise<number | undefined> {
+    const name = text.trim();
     if (!name) return undefined;
-    if (matchedPattern?.id != null) return matchedPattern.id;
+    if (matched?.id != null) return matched.id;
     // Archived patterns are not offered, but typing one's name still means it.
     const existing = findPatternByName(await getAllOilPatterns(), name);
     if (existing?.id != null) return existing.id;
@@ -144,7 +144,7 @@ export function SessionForm({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const oilPatternId = await resolvePattern();
+    const oilPatternId = await resolvePattern(patternText, matchedPattern);
     await onSubmit({
       alley_name: alleyName.trim(),
       description: description.trim() || undefined,

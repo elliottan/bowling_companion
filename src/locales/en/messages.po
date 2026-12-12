@@ -413,6 +413,10 @@ msgstr "{label}, what it does"
 msgid "{label}. {action}"
 msgstr "{label}. {action}"
 
+#: src/views/ActiveSessionView.tsx
+msgid "{lane}: {pattern}"
+msgstr "{lane}: {pattern}"
+
 #. Bowling term: a spare line for a leave of several pins, named by their numbers, e.g. 2-4-5-8 spare
 #: src/lib/shareCard.ts
 msgid "{leaveName} spare"
@@ -1111,6 +1115,10 @@ msgstr "Back"
 msgctxt "navigation"
 msgid "Back"
 msgstr "Back"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Back to the session's pattern"
+msgstr "Back to the session's pattern"
 
 #: src/components/FirstRun.tsx
 msgid "Backed up {when}"
@@ -3392,6 +3400,7 @@ msgid "No oil patterns yet"
 msgstr "No oil patterns yet"
 
 #: src/lib/lineReport.ts
+#: src/views/ActiveSessionView.tsx
 msgid "no pattern"
 msgstr "no pattern"
 
@@ -3551,11 +3560,24 @@ msgstr "Oil on the lane"
 msgid "Oil on the lane, ending at {feet} ft"
 msgstr "Oil on the lane, ending at {feet} ft"
 
+#: src/views/ActiveSessionView.tsx
+msgid "Oil on this game's lanes: {patterns}. Edit"
+msgstr "Oil on this game's lanes: {patterns}. Edit"
+
 #: src/components/LaneVisualizer.tsx
 #: src/components/SessionFilterBar.tsx
 #: src/components/SessionForm.tsx
+#: src/views/ActiveSessionView.tsx
 msgid "Oil pattern"
 msgstr "Oil pattern"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil pattern for this game"
+msgstr "Oil pattern for this game"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil pattern on lane {lane}"
+msgstr "Oil pattern on lane {lane}"
 
 #: src/components/OilPatternManager.tsx
 #: src/components/SessionForm.tsx
@@ -3564,6 +3586,10 @@ msgstr "Oil pattern"
 #: src/views/SearchView.tsx
 msgid "Oil patterns"
 msgstr "Oil patterns"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil: {patterns}"
+msgstr "Oil: {patterns}"
 
 #. A setting's value in a Settings row: switched on
 #: src/views/SettingsView.tsx
@@ -3755,6 +3781,10 @@ msgstr "Pick another"
 #: src/components/BallCompareView.tsx
 msgid "Pick balls in the catalog to compare them here."
 msgstr "Pick balls in the catalog to compare them here."
+
+#: src/views/ActiveSessionView.tsx
+msgid "Pick one only where a lane is on a different pattern from the session's. The next game starts with the same."
+msgstr "Pick one only where a lane is on a different pattern from the session's. The next game starts with the same."
 
 #. Step 3 of moving games from the web to the app. Files is the phone's Files app
 #: src/lib/moveGames.ts
@@ -4442,6 +4472,14 @@ msgstr "Session sheet section"
 #: src/views/ActiveSessionView.tsx
 msgid "Session stats"
 msgstr "Session stats"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Session's: {pattern}"
+msgstr "Session's: {pattern}"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Session's: none"
+msgstr "Session's: none"
 
 #: src/components/OilPatternManager.tsx
 msgid "Sessions already bowled on it keep the pattern. If any still use it, it is archived instead of deleted."
@@ -5313,6 +5351,10 @@ msgstr "Unable to restore pattern."
 #: src/components/OilPatternFormDialog.tsx
 msgid "Unable to save pattern."
 msgstr "Unable to save pattern."
+
+#: src/views/ActiveSessionView.tsx
+msgid "Unable to save the lane's pattern."
+msgstr "Unable to save the lane's pattern."
 
 #: src/App.tsx
 msgid "Unable to start session."

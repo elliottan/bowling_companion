@@ -115,7 +115,19 @@ function validateGame(value: unknown): value is Game {
     value.game_number <= 99 &&
     isOptionalString(value.lane_number) &&
     isOptionalString(value.notes) &&
+    isLanePatternIds(value.lane_pattern_ids) &&
     finalScoreOk
+  );
+}
+
+/** A game's lane overrides (ADR-278): absent, or one or two pattern ids, where
+ *  a null slot is on the session's pattern. */
+function isLanePatternIds(value: unknown): boolean {
+  if (value === undefined) return true;
+  return (
+    Array.isArray(value) &&
+    value.length <= 2 &&
+    value.every((id) => id === null || (typeof id === "number" && Number.isInteger(id) && id > 0))
   );
 }
 

@@ -413,6 +413,10 @@ msgstr "{label}, 설명"
 msgid "{label}. {action}"
 msgstr "{label}. {action}"
 
+#: src/views/ActiveSessionView.tsx
+msgid "{lane}: {pattern}"
+msgstr "{lane}: {pattern}"
+
 #. Bowling term: a spare line for a leave of several pins, named by their numbers, e.g. 2-4-5-8 spare
 #: src/lib/shareCard.ts
 msgid "{leaveName} spare"
@@ -1111,6 +1115,10 @@ msgstr "뒤로"
 msgctxt "navigation"
 msgid "Back"
 msgstr "뒤로"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Back to the session's pattern"
+msgstr "세션 패턴으로 돌아가기"
 
 #: src/components/FirstRun.tsx
 msgid "Backed up {when}"
@@ -3392,6 +3400,7 @@ msgid "No oil patterns yet"
 msgstr "아직 오일 패턴이 없어요"
 
 #: src/lib/lineReport.ts
+#: src/views/ActiveSessionView.tsx
 msgid "no pattern"
 msgstr "패턴 없음"
 
@@ -3551,11 +3560,24 @@ msgstr "레인 위의 오일"
 msgid "Oil on the lane, ending at {feet} ft"
 msgstr "레인 위의 오일, {feet} ft에서 끝남"
 
+#: src/views/ActiveSessionView.tsx
+msgid "Oil on this game's lanes: {patterns}. Edit"
+msgstr "이 게임 레인의 오일: {patterns}. 편집"
+
 #: src/components/LaneVisualizer.tsx
 #: src/components/SessionFilterBar.tsx
 #: src/components/SessionForm.tsx
+#: src/views/ActiveSessionView.tsx
 msgid "Oil pattern"
 msgstr "오일 패턴"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil pattern for this game"
+msgstr "이 게임의 오일 패턴"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil pattern on lane {lane}"
+msgstr "{lane}번 레인의 오일 패턴"
 
 #: src/components/OilPatternManager.tsx
 #: src/components/SessionForm.tsx
@@ -3564,6 +3586,10 @@ msgstr "오일 패턴"
 #: src/views/SearchView.tsx
 msgid "Oil patterns"
 msgstr "오일 패턴"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Oil: {patterns}"
+msgstr "오일: {patterns}"
 
 #. A setting's value in a Settings row: switched on
 #: src/views/SettingsView.tsx
@@ -3755,6 +3781,10 @@ msgstr "다른 것 선택"
 #: src/components/BallCompareView.tsx
 msgid "Pick balls in the catalog to compare them here."
 msgstr "카탈로그에서 볼을 골라 여기서 비교하세요."
+
+#: src/views/ActiveSessionView.tsx
+msgid "Pick one only where a lane is on a different pattern from the session's. The next game starts with the same."
+msgstr "세션과 다른 패턴인 레인이 있을 때만 골라요. 다음 게임도 같은 설정으로 시작해요."
 
 #. Step 3 of moving games from the web to the app. Files is the phone's Files app
 #: src/lib/moveGames.ts
@@ -4442,6 +4472,14 @@ msgstr "세션 시트 섹션"
 #: src/views/ActiveSessionView.tsx
 msgid "Session stats"
 msgstr "세션 통계"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Session's: {pattern}"
+msgstr "세션: {pattern}"
+
+#: src/views/ActiveSessionView.tsx
+msgid "Session's: none"
+msgstr "세션: 없음"
 
 #: src/components/OilPatternManager.tsx
 msgid "Sessions already bowled on it keep the pattern. If any still use it, it is archived instead of deleted."
@@ -5313,6 +5351,10 @@ msgstr "패턴을 복원할 수 없어요."
 #: src/components/OilPatternFormDialog.tsx
 msgid "Unable to save pattern."
 msgstr "패턴을 저장할 수 없어요."
+
+#: src/views/ActiveSessionView.tsx
+msgid "Unable to save the lane's pattern."
+msgstr "레인 패턴을 저장할 수 없어요."
 
 #: src/App.tsx
 msgid "Unable to start session."

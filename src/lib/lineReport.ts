@@ -3,6 +3,7 @@ import type { BriefingFilter } from "./briefing";
 import { freshRackShotIndices, laneForFrame } from "./lanes";
 import { resolvePocketHit } from "./pins";
 import { filterSessionsBy } from "./stats";
+import { framePatternName } from "./lanePatterns";
 import type { Ball, Handedness, PinNumber, SessionSummary } from "../types/bowling";
 
 /**
@@ -169,7 +170,8 @@ export function buildLineReport(
             sessionId: session.id,
             date: session.date,
             alley: session.alley_name,
-            pattern: session.oil_pattern,
+            // The lane's own pattern, which may not be the night's (ADR-278).
+            pattern: framePatternName(session, game, frame.frame_number),
             gameId: game.id,
             gameNumber: game.game_number,
             frameNumber: frame.frame_number,

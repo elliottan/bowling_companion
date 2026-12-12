@@ -18,6 +18,8 @@ import { useHandedness } from "../lib/handednessContext";
 import { isPocketHit } from "../lib/pins";
 import { freshRackShotIndices, isFreshRackShot, laneForFrame } from "../lib/lanes";
 import { ballKind, seedForShot, lineForBall } from "../lib/shotSeeding";
+import { lanePatternSlot } from "../lib/lanePatterns";
+import { OilPatternContext, useSessionOilPattern } from "../lib/oilPatternContext";
 import { getBalls, getSpareLinesAll } from "../services/ballRepository";
 import { getSetting, setSetting } from "../services/bowlingRepository";
 import type {
@@ -25,6 +27,7 @@ import type {
   Frame,
   Game,
   LineSpec,
+  OilPattern,
   PinNumber,
   ShotMetadata,
   SpareLine
@@ -60,8 +63,20 @@ const clock = () => Date.now();
  *  is a new session and asks again. */
 const unlockedGames = new Set<string | number>();
 
+/** What a lane's shots are seeded from when the two lanes of a game are on
+ *  different patterns (ADR-278): only what was bowled on that lane's pattern. */
+export interface LaneSeedContext {
+  sessionFrames: Frame[];
+  earlierSessionFrames: Frame[];
+  previousGames: Array<{
+    game: Pick<Game, "lanes" | "start_lane" | "lane_number">;
+    frames: Frame[];
+  }>;
+}
+
 /** A stable empty list, so a default never re-runs the seeding effect. */
 const NO_FRAMES: Frame[] = [];
+const NO_PREVIOUS_GAMES: LaneSeedContext["previousGames"] = [];
 
 export type ScorerMode = "standalone" | "session";
 
@@ -87,6 +102,13 @@ interface ActiveGameScorerProps {
   focusFrame?: { frameNumber: number; shotIndex: number; token: number };
   onFrameComplete?: (frame: Frame) => Promise<void> | void;
   onGameComplete?: (frames: Frame[]) => Promise<void> | void;
+  /** Per lane slot of `game` (0, then 1 for a pair), the seeding history on
+   *  that lane's pattern. Where given, it stands in for `sessionFrames`,
+   *  `earlierSessionFrames` and `previousGames` on that lane (ADR-278). */
+  laneSeeds?: readonly LaneSeedContext[];
+  /** Per lane slot, the pattern the lane draws (ADR-278). Absent, the lane
+   *  draws whatever the screen around it provides. */
+  lanePatterns?: ReadonlyArray<OilPattern | null>;
   /** Open the game-level lane editor (lane pair + starting lane). */
   onEditLanes?: () => void;
   /** Jump to the Arsenal screen to manage balls. */
@@ -142,9 +164,11 @@ function availableEnteringShot(frame: Frame, shotIndex: number): PinNumber[] | u
 export function ActiveGameScorer({
   gameKey = "local",
   initialFrames = [],
-  sessionFrames = [],
-  earlierSessionFrames = NO_FRAMES,
-  previousGames = [],
+  sessionFrames: flatSessionFrames = NO_FRAMES,
+  earlierSessionFrames: flatEarlierSessionFrames = NO_FRAMES,
+  previousGames: flatPreviousGames = NO_PREVIOUS_GAMES,
+  laneSeeds,
+  lanePatterns,
   mode = "standalone",
   game,
   focusFrame,
@@ -155,6 +179,13 @@ export function ActiveGameScorer({
   onUndoShot
 }: ActiveGameScorerProps) {
   const [gameState, setGameState] = useState(() => hydrateFrameController(initialFrames));
+  // The history a shot is seeded from is the one on its own lane's pattern,
+  // when the game's lanes are on two (ADR-278).
+  const seedSlot = lanePatternSlot(game, gameState.currentFrameNumber);
+  const laneSeed = laneSeeds?.[seedSlot];
+  const sessionFrames = laneSeed?.sessionFrames ?? flatSessionFrames;
+  const earlierSessionFrames = laneSeed?.earlierSessionFrames ?? flatEarlierSessionFrames;
+  const previousGames = laneSeed?.previousGames ?? flatPreviousGames;
   const [errorMessage, setErrorMessage] = useState("");
   // Live, not read once. The Arsenal is an overlay, so this screen stays
   // mounted while a ball is added and would otherwise never hear about it: a
@@ -211,6 +242,9 @@ export function ActiveGameScorer({
   // inference. Undefined means they have not touched it, so the rule stands.
   const [pocketOverride, setPocketOverride] = useState<boolean | undefined>(undefined);
   const handedness = useHandedness();
+  // The pattern the screen around the scorer provides, passed on unchanged
+  // when no lane has its own.
+  const outerPattern = useSessionOilPattern();
 
   const gameScore = useMemo(() => calculateGameScore(gameState.frames), [gameState.frames]);
   const lanesList = game?.lanes ?? (game?.lane_number ? [game.lane_number] : []);
@@ -784,6 +818,9 @@ export function ActiveGameScorer({
   })();
 
   return (
+    <OilPatternContext.Provider
+      value={lanePatterns ? lanePatterns[lanePatternSlot(game, shownFrameNumber)] ?? null : outerPattern}
+    >
     <section className="mx-auto w-full max-w-5xl px-3 py-3 sm:px-6">
       {mode === "standalone" && (
         <div className="mb-2 flex items-center justify-between gap-3">
@@ -1081,5 +1118,6 @@ export function ActiveGameScorer({
       />
 
     </section>
+    </OilPatternContext.Provider>
   );
 }

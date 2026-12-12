@@ -11472,3 +11472,82 @@ three days.
   a buy says Pro is not available from Google Play.
 - The web's "Get the app" still names only the iPhone app until the Play
   listing exists (PRO-LAUNCH).
+
+## ADR-278: A lane can be on a different oil pattern from its session
+
+**Status.** Accepted, 2026-12-11, by the owner's decisions in a design
+interview. Amends ADR-037 (where a pattern is referenced from), ADR-140 (what
+"the same pattern" means when seeding a leave) and ADR-248 (what counts as a
+game on a pattern).
+
+**Context.** A session named one pattern, and every game and both lanes of
+every pair were on it. Tournaments and some leagues do not work that way: the
+pattern can change from one game or block to the next, and a pair can be split
+between two patterns, so the oil changes every frame as the bowler crosses.
+Recorded as one pattern, the lane drew the wrong oil on half the frames, and
+seeding offered lines learnt on the other pattern.
+
+**Decision.**
+
+- **The session's pattern stays, and is the default.** A game may override it
+  per lane in `Game.lane_pattern_ids`, slot for slot beside `Game.lanes` (slot
+  0 the first lane, slot 1 the second). A null or missing slot is on the
+  session's pattern. Every existing game has none, so nothing migrates, and no
+  Dexie version is needed (the field is not indexed).
+- **An override is never a copy of the session's pattern**
+  (`lib/lanePatterns.normalizeLanePatternIds`). Choosing the session's own
+  clears it, and changing the session to a lane's pattern clears that lane's
+  override, so a lane that was only following the session keeps following it.
+- **A frame's pattern is derived, like its lane** (`framePatternId`): the lane
+  it was bowled on, then that lane's slot. Re-pointing a lane re-files every
+  frame on it.
+- **A new game copies the previous game's overrides by slot**, as it copies
+  the pair, so a split pattern carries on until it is changed.
+- **It is set in the game's lane editor**, one row per lane, blank meaning the
+  session's, and when a session is started, by an optional second-lane pattern
+  for game 1 behind a quiet link. The session's header names the lanes'
+  patterns only when one differs.
+- **The frame's own pattern is what everything reads.** The lane view draws it
+  (the scorer provides the shown frame's pattern to the visualizer), and a shot
+  is seeded only from frames bowled on it: this session's other games, its
+  earlier games on the same lane, and earlier nights at the house (ADR-140 now
+  matches by the frame's pattern, so a Badger lane on a Chromium night lends
+  its lines to the next Badger night).
+- **Stats are by frame.** Filtering by a pattern keeps a game whole only when
+  every lane was on it. A split game keeps only the frames on the pattern and
+  loses its score, since its total belongs to neither pattern, so it counts in
+  the rates and not in the averages. A list of nights keeps it whole
+  (`wholeGames`). A night is found under any pattern one of its lanes was on.
+- **The pattern list's order counts a split game for each pattern** it was
+  bowled on: that is a measure of how much a pattern has been bowled, not a
+  score.
+- **History pointing at a pattern includes lanes.** Removing a pattern a lane
+  was on archives it rather than deleting it, and collapsing a duplicate
+  repoints lanes as it repoints sessions.
+- **Recording a lane's pattern is free.** Drawing its oil and seeding from it
+  are gated exactly as the lane view already is (ADR-154).
+
+**Consequences.** A backup carries the field, and validation accepts one or
+two positive ids or nulls. A build before this one ignores it and treats the
+whole game as on the session's pattern. Slots are positions, not lane numbers:
+reordering a pair does not move the patterns with the numbers.
+
+## ADR-279: A lane's pattern is set only in the game's lanes
+
+**Status.** Accepted, 2026-12-11, at the owner's request ("Remove the 2nd
+pattern selection actually. Lets keep it within the lane setting menu").
+Amends ADR-278 on where a lane's pattern is entered; the rest of it stands.
+
+**Context.** ADR-278 offered a second-lane pattern on the Start session form,
+behind a link, for game 1. The form names no lanes, so the field had to explain
+which lane it meant ("the higher-numbered lane of game 1's pair"), and it was a
+second place to set what the lane editor already sets.
+
+**Decision.** The Start session form names one pattern, the session's, as it
+did before ADR-278. A lane's own pattern is set in the game's lane editor
+only, which the app opens on a new game with no lanes, so a split pair is
+still set before the first ball.
+
+**Consequences.** One place to set a lane's pattern, next to the lane it is
+for. Nothing stored changes.
+
