@@ -103,15 +103,16 @@ export function timesNote(ms: { look: number; read: number; lane: number; trace:
 
 /** What the board at the pins was read from, from the trace's debug. */
 export interface PinsNoteInput {
-  pinsRead?: { frame: number; frames: number[]; shift?: number; how?: "followed" | "seen" | "estimated" };
+  pinsRead?: { frame: number; frames: number[]; shift?: number; how?: "followed" | "extended" | "seen" | "estimated" };
   pinsPath?: { lastSeen: number; lastSeenFt: number; rack: number | null; touch: number | null; followedTo: number | null };
 }
 
 /**
  * How the board at the pins was read: on the frame before the ball touches
- * a pin (followed onto it, seen up to it, or followed with the rack never
- * seen to move), or, when none of those, off the line through the last
- * sightings, which can stop feet short of the pins (2026-12-12, IMG_2986:
+ * a pin (followed onto it, its line run on to it from a few frames short,
+ * seen up to it, or followed with the rack never seen to move), or, when
+ * none of those, off the line through the last sightings, which can stop
+ * feet short of the pins (2026-12-12, IMG_2986:
  * 13.9 on the phone, 16.3 in Node, and nothing in the details to say which
  * way the phone had read it).
  */

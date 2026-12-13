@@ -154,6 +154,33 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## The ball lost a few frames short of the pins (0.121.4, 2026-12-13)
+
+**The report** (the owner, IMG_2986 on their phone, 0.121.3): Pins 13.9;
+the owner: about 16.2. The details' new `pins:` line said why: "off the last
+sightings, followed to frame 179; last seen frame 176 at 59.5 ft; rack moved
+frame 183; touch after frame 182". The ball was followed by its face to three
+frames short of the last one before the touch. The read stood only when it
+was followed to within two, so the board fell back to the line through the
+last sightings, which stop short of the hook in the last feet and read low.
+
+**Reproduced** in Node by cutting the follow short (a temporary switch, not
+kept): followed onto frame 187 the clip reads 16.3; cut three short, 14.4
+off the sightings.
+
+**The change** (`pipeline.ts`, `followedPinsRead`): lost up to
+`FOLLOW_SHORT_FRAMES` (3) short, the board is read on the line through the
+ball's last places (`boardAtFrame`) when there are `FOLLOW_SHORT_PLACES` (3)
+of them. The details say `extended to frame` for such a read. Cut short in
+Node, by frames short and places to run the line through:
+
+| short | places | pins |
+|---|---|---|
+| 0 | on the frame | 16.32 |
+| 3 | 3 | 16.58 |
+| 4 | 2 | 16.94 (not read: too few places, too far) |
+| 5 | 1 | 14.91 (not read) |
+
 ## Laydown, touchdown and arrows off one skid line (0.121.3, 2026-12-12)
 
 **The report** (the owner, IMG_2986 and others): the laydown, the touchdown

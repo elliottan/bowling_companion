@@ -9,6 +9,14 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.121.4: Pins read when the ball is lost just short of them (2026-12-13)
+
+- Fixed: when the tracer loses the ball up to three frames before it reaches
+  the pins, the board at the pins is now read by carrying the ball's own line
+  on to the pins, instead of falling back to where it was last seen, which
+  read low (a shot near board 16 read 13.9). The details say "extended to
+  frame" for such a read.
+
 ## 0.121.3: Laydown, touchdown and arrows on one line (2026-12-12)
 
 - Fixed: a traced shot's laydown, touchdown and arrows now lie on one
