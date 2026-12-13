@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { arcFit, ARC_MIN, ARC_REACH, arcReach, carryFace, CARRY_MIN } from "./ballDetect";
 import { boxBlur, makeFrame } from "./image";
-import { boardAtFrame, lineAt } from "./pipeline";
+import { boardAtFrame, FOLLOW_SHORT_FRAMES, followedPinsRead, lineAt } from "./pipeline";
 import type { GrayFrame } from "./types";
 
 /** A dark ball with a bright highlight on a bright lane, `cover` pixels right of `coverX` hidden by a mid-gray leg. */
@@ -64,6 +64,30 @@ describe("boardAtFrame", () => {
     const read = boardAtFrame(short, 187);
     expect(read.u).toBeCloseTo(lineAt([184, 185, 186], short.map((p) => p.u), 187), 9);
     expect(read.frames).toEqual([184, 185, 186]);
+  });
+});
+
+describe("followedPinsRead", () => {
+  // IMG_2986 on the owner's phone: seen to frame 176, followed to 179, the last frame before a pin moves 182.
+  const places = [176, 177, 178, 179].map((frame, k) => ({ frame, u: 20 + 0.4 * k }));
+
+  it("reads on the frame when the ball was followed onto it", () => {
+    expect(followedPinsRead([...places.slice(1), { frame: 182, u: 21.5 }], 182, 182)!.u).toBe(21.5);
+  });
+
+  it("runs the line through the last places on to the frame when lost up to three short with three places", () => {
+    const read = followedPinsRead(places, 179, 182)!;
+    expect(read.u).toBeCloseTo(20 + 0.4 * 6, 9);
+    expect(read.frames).toEqual([176, 177, 178, 179]);
+    expect(followedPinsRead(places.slice(1), 179, 182)).not.toBeNull();
+  });
+
+  it("reads nothing lost further short, or three short with fewer than three places", () => {
+    expect(followedPinsRead(places, 179, 179 + FOLLOW_SHORT_FRAMES + 1)).toBeNull();
+    expect(followedPinsRead(places.slice(2), 179, 182)).toBeNull();
+    // A frame or two short, two places are enough, as before.
+    expect(followedPinsRead(places.slice(2), 179, 181)).not.toBeNull();
+    expect(followedPinsRead([], 179, 181)).toBeNull();
   });
 });
 

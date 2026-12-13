@@ -125,8 +125,8 @@ export interface TraceDebug {
   followed?: number[];
 }
 
-/** How the board at the pins was read: the ball followed onto the frame before it touches a pin, seen up to it, or followed on with the rack never seen to move (an estimate). */
-export type PinsHow = "followed" | "seen" | "estimated";
+/** How the board at the pins was read: the ball followed onto the frame before it touches a pin, its line run on to that frame from a few frames short, seen up to it, or followed on with the rack never seen to move (an estimate). */
+export type PinsHow = "followed" | "extended" | "seen" | "estimated";
 
 export interface TraceOutput {
   result: TrackResult | TrackError;
@@ -1006,14 +1006,14 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
     }
     const track = debug.toPins.filter((d) => d.frame <= lastBefore);
     const reach = track.length ? track[track.length - 1].frame : lastSeen.frame;
-    if (reach >= lastBefore - 2) {
-      // The ball's own board on the last frame before it touches a pin when it
-      // is followed onto that frame; a line through its last four frames only
-      // when it is lost a frame or two short (`boardAtFrame`).
-      const near = [{ frame: lastSeen.frame, cx: lastSeen.cx }, ...track].slice(-4);
-      const read = boardAtFrame(near.map((d) => ({ frame: d.frame, u: uAtColumn(geometry[d.frame - first].H, d.cx, PIN_V) })), lastBefore);
+    // The ball's own board on the last frame before it touches a pin when it
+    // is followed onto that frame; a line through its last four frames when it
+    // is lost a few frames short (`followedPinsRead`).
+    const near = [{ frame: lastSeen.frame, cx: lastSeen.cx }, ...track].slice(-4);
+    const read = followedPinsRead(near.map((d) => ({ frame: d.frame, u: uAtColumn(geometry[d.frame - first].H, d.cx, PIN_V) })), reach, lastBefore);
+    if (read) {
       pinsU = read.u;
-      debug.pinsRead = { frame: lastBefore, u: pinsU, frames: read.frames, how: "followed" };
+      debug.pinsRead = { frame: lastBefore, u: pinsU, frames: read.frames, how: read.frames.includes(lastBefore) ? "followed" : "extended" };
     }
   } else if (pinFrame !== null && lastSeen.v > 50 && lastBefore - lastSeen.frame >= 0 && lastBefore - lastSeen.frame < 2) {
     // Seen up to that frame: where the ball stands on the lane, a straight
@@ -1325,6 +1325,34 @@ function releaseBody(state: TailState, source: FrameSource, release: OverFoulLin
  * seen on pulls the reading back toward where it was before: a hooking ball
  * still turns in its last frames. Pure.
  */
+/**
+ * Frames short of the last one before the ball touches a pin that the ball
+ * followed to the pins may be lost and still read, on the line through its
+ * last places, when there are `FOLLOW_SHORT_PLACES` of them. Lost further
+ * short, or with fewer places, the line cannot show the hook in the last feet.
+ */
+export const FOLLOW_SHORT_FRAMES = 3;
+export const FOLLOW_SHORT_PLACES = 3;
+
+/**
+ * The board at the pins from the ball followed to them (`places`: its last
+ * few, lane u at the pins, by frame; `reach`: the last frame it was followed
+ * onto), on `lastBefore`, the last frame before it touches a pin: on that
+ * frame when followed onto it, on the line through its places when lost a
+ * frame or two short, or up to `FOLLOW_SHORT_FRAMES` short with
+ * `FOLLOW_SHORT_PLACES` places. Null otherwise, and the board is read off the
+ * last sightings, which stop short of the pins and read low (2026-12-13,
+ * IMG_2986 on the owner's phone: followed to frame 179 of 182, three short,
+ * read off the sightings at 13.9; the owner: about 16.2. Followed three short
+ * in Node, the line through the last places reads 16.6).
+ */
+export function followedPinsRead(places: { frame: number; u: number }[], reach: number, lastBefore: number): { u: number; frames: number[] } | null {
+  if (!places.length) return null;
+  const short = lastBefore - reach;
+  if (short > 2 && (short > FOLLOW_SHORT_FRAMES || places.length < FOLLOW_SHORT_PLACES)) return null;
+  return boardAtFrame(places, lastBefore);
+}
+
 export function boardAtFrame(places: { frame: number; u: number }[], frame: number): { u: number; frames: number[] } {
   const on = places.filter((p) => p.frame === frame);
   if (on.length) return { u: on.reduce((a, p) => a + p.u, 0) / on.length, frames: [frame] };
