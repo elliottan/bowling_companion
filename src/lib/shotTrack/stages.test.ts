@@ -563,7 +563,7 @@ describe("pathFit", () => {
     expect(bendSign({ kind: "hook", u0: 20, a: 0, s: 30, L: 20, k: -0.004 }, "left")).toBe(1);
   });
 
-  it("reads the laydown, the touchdown and the arrows off one straight line through the skid", () => {
+  it("reads the laydown off the ball at the foul line, and the touchdown and the arrows off one straight line through the skid", () => {
     // Straight to 22 ft, then a hard turn; the sightings a little noisy.
     const u = (v: number) => 20 + 0.2 * v - (v > 22 ? 0.012 * (v - 22) ** 2 : 0);
     const rolled = Array.from({ length: 110 }, (_, i) => ({ v: 2 + i * 0.5, u: u(2 + i * 0.5) + 0.05 * Math.sin(i * 1.7), w: 1, sv: 0.1 }));
@@ -572,21 +572,23 @@ describe("pathFit", () => {
       path: fit.path, hand: "left" as const, seen: rolled.map((p) => p.v), touchdown: 3, points: rolled,
       motion: { v0: -10, w: 25, d: -1 }, tFirst: 0.5, tLast: 2.8, speedMeasured: true
     };
-    // The ball followed back through the air reads a higher board than the
-    // line the ball rolls on (12 clips: 0.1 to 1.1); the line is the laydown,
-    // near the tolerance or far beyond it (IMG_2438: 22.4 against 20.0).
-    for (const followedU of [20 + LAYDOWN_LINE_TOL - 0.1, 22.4]) {
-      const m = metrics({ ...input, overFoulLineU: followedU });
-      expect(m.laydown.state).toBe("measured");
-      expect(Math.abs(m.laydown.value! - u(0))).toBeLessThan(0.1);
-      expect(Math.abs(m.touchdown.value! - u(3))).toBeLessThan(0.1);
-      expect(Math.abs(m.arrows.value! - u(15))).toBeLessThan(0.1);
-      // The three on one line, to the hundredth.
-      const slope = (m.arrows.value! - m.laydown.value!) / 15;
-      expect(m.touchdown.value!).toBeCloseTo(m.laydown.value! + 3 * slope, 9);
-    }
-    // First seen past 6 ft there is no skid line run back to the foul line:
-    // the ball followed back is read as it was.
+    // The ball followed back to the foul line is the laydown, off the line the
+    // ball skids on by up to the tolerance (IMG_2986: the ball 18.6, the owner
+    // 18.9, the line 18.1).
+    const off = 20 + LAYDOWN_LINE_TOL - 0.1;
+    const m = metrics({ ...input, overFoulLineU: off });
+    expect(m.laydown.state).toBe("measured");
+    expect(m.laydown.value).toBe(off);
+    // The touchdown and the arrows lie on the skid line, to the hundredth.
+    expect(Math.abs(m.touchdown.value! - u(3))).toBeLessThan(0.1);
+    expect(Math.abs(m.arrows.value! - u(15))).toBeLessThan(0.1);
+    const lineAt0 = metrics({ ...input, overFoulLineU: 30 }).laydown.value!;
+    expect(Math.abs(lineAt0 - u(0))).toBeLessThan(0.1);
+    expect(m.touchdown.value!).toBeCloseTo(lineAt0 + (3 * (m.arrows.value! - lineAt0)) / 15, 9);
+    // Beyond the tolerance it is the ball still in the hand, and the skid line
+    // run back stands in (IMG_2438: 22.4 against 20.0; the owner: 20 to 21).
+    expect(Math.abs(metrics({ ...input, overFoulLineU: 22.4 }).laydown.value! - u(0))).toBeLessThan(0.1);
+    // First seen past 6 ft there is no line to check it by: the ball followed back is read as it was.
     const late = rolled.filter((p) => p.v > 8);
     const lateIn = { ...input, seen: late.map((p) => p.v), points: late, touchdown: null };
     expect(metrics({ ...lateIn, overFoulLineU: 21 }).laydown.value).toBe(21);

@@ -154,6 +154,26 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## Laydown back on the ball at the foul line (0.121.5, 2026-12-14)
+
+**The owner's count** (IMG_2986): the board under the ball at the foul line,
+counted to the board's middle as the tracer counts, is 18.9. The ball
+followed back read 18.64; the skid line run back (0.121.3) 18.10, and 18.4 on
+the phone. The owner: "Laydown should always be the ball at the foul line."
+
+**So the 0.121.3 reasoning was wrong**: the gap between the ball at the foul
+line and the skid line run back (0.1 to 1.1 boards, always the higher board)
+is the ball's path, not the camera's view of a ball in the air. Its first
+feet on the lane drift a little off the line it then skids on.
+
+**The change** (`pathFit.ts`, `metrics`): the laydown is the ball followed
+back to the foul line again, as before 0.121.3; the skid line stands in where
+the ball followed back is beyond `LAYDOWN_LINE_TOL` of the line through its
+first 10 ft (the ball still in the hand, IMG_2438) or was not followed. The
+touchdown and the arrows stay on the skid line. On the regression clips only
+the five laydowns 0.121.3 moved move back (shot-03 13.59, shot-05 18.58,
+IMG_2986 18.64, img1996 sdr 18.54, vp9 18.44); nothing else moves.
+
 ## The ball lost a few frames short of the pins (0.121.4, 2026-12-13)
 
 **The report** (the owner, IMG_2986 on their phone, 0.121.3): Pins 13.9;
