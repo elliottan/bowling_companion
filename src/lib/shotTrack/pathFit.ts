@@ -365,11 +365,11 @@ export const LOCAL_SPAN_FT = 10;
 export const LAYDOWN_LINE_TOL = 1.5;
 
 /**
- * The laydown, the touchdown and the arrows are read off one straight line
- * through the sightings from the first to this far, feet: the ball skids
- * straight there (on the 16 clips of the regression check the line moves the
- * arrows 0.0 to 0.34 board from the 10 ft around them), and three readings
- * off one line lie on it.
+ * The touchdown and the arrows are read off one straight line through the
+ * sightings from the first to this far, feet: the ball skids straight there
+ * (on the 16 clips of the regression check the line moves the arrows 0.0 to
+ * 0.34 board from the 10 ft around them), and two readings off one line lie
+ * on it. The laydown is the ball itself at the foul line (`metrics`).
  */
 export const SKID_LINE_TO_FT = 20;
 
@@ -512,11 +512,10 @@ export function metrics(inp: MetricInput): TrackMetrics {
     return u === null ? board(at) : handedBoard(u, hand);
   };
   // The skid, from the first sighting to 20 ft, as one straight line
-  // (`SKID_LINE_TO_FT`): read off it, the laydown, the touchdown and the
-  // arrows lie on one line, as the ball does (2026-12-12, the owner: "the
+  // (`SKID_LINE_TO_FT`): the touchdown and the arrows are read off it, so the
+  // two lie on one line, as the ball does (2026-12-12, the owner: "the
   // laydown to touchdown to arrows is still not a straight line across many
-  // videos"; read each on its own, the laydown sat 0.1 to 1.1 boards off the
-  // other two on every one of 12 clips, always the higher board).
+  // videos"). The laydown is not: it is the ball itself at the foul line (below).
   const skid = from <= 6 ? (at: number) => localU(pts, from, SKID_LINE_TO_FT, at) : () => null;
   const onSkid = (at: number, otherwise: () => number) => {
     const u = skid(at);
@@ -531,24 +530,28 @@ export function metrics(inp: MetricInput): TrackMetrics {
   // sightings runs back a few feet at most. Where the ball lands is reported
   // beside it.
   //
-  // Run back to the foul line, the skid line is where the ball crossed it:
-  // once the ball leaves the hand nothing pushes it across, so from the
-  // release over the foul line to its first feet on the lane it runs
-  // straight. The ball followed back through the air is read only where
-  // there is no such line, and then where it is within `LAYDOWN_LINE_TOL` of
-  // the line through the first 10 ft: seen in the air it sits above the lane,
-  // and read through the lane it is not over the board under it (2026-12-08,
-  // IMG_2438: a backup ball followed back in the hand read 22.4, its first
-  // 10 ft on the lane run back to 20.0; the owner: 20 to 21).
+  // The laydown is the ball itself, followed back to the foul line, read
+  // there. From 0.121.3 to 0.121.4 it was read off the skid line run back to
+  // the foul line instead, on the reasoning that a ball seen in the air is
+  // not over the board under it: run back, the line sat 0.1 to 1.1 boards
+  // below the ball on every one of 12 clips. The owner's count settled it the
+  // other way (2026-12-14, IMG_2986, the board under the ball at the foul
+  // line, counted to the board's middle: 18.9; the ball followed back read
+  // 18.6, the skid line 18.1): the ball is where it is seen, and its first
+  // feet on the lane drift a little off the line it then skids on. "Laydown
+  // should always be the ball at the foul line."
+  //
+  // The skid line stands in only where the ball followed back is off the line
+  // through its first 10 ft by more than `LAYDOWN_LINE_TOL`, which is the ball
+  // still in the hand, not over the foul line (2026-12-08, IMG_2438: a backup
+  // ball followed back in the hand read 22.4, its first 10 ft on the lane run
+  // back to 20.0; the owner: 20 to 21), and where the ball was not followed.
   const followed = inp.overFoulLineU !== undefined ? handedBoard(inp.overFoulLineU, hand) : null;
-  const onSkidLine = skid(0);
   const onLine = from <= 6 ? localU(pts, from, from + LOCAL_SPAN_FT, 0) : null;
   const laydown =
-    onSkidLine !== null
-      ? M(handedBoard(onSkidLine, hand), "measured")
-      : followed !== null
-        ? M(onLine !== null && Math.abs(followed - handedBoard(onLine, hand)) > LAYDOWN_LINE_TOL ? handedBoard(onLine, hand) : followed, "measured")
-        : inp.touchdown !== null ? M(board0, "measured") : from <= 30 ? M(board0, "estimated") : M(null, "missing");
+    followed !== null
+      ? M(onLine !== null && Math.abs(followed - handedBoard(onLine, hand)) > LAYDOWN_LINE_TOL ? board0 : followed, "measured")
+      : inp.touchdown !== null ? M(board0, "measured") : from <= 30 ? M(board0, "estimated") : M(null, "missing");
   const touchdown = inp.touchdown !== null ? M(onSkid(inp.touchdown, () => board(inp.touchdown!)), "measured") : M(null, "missing");
   const touchdownFeet = inp.touchdown !== null ? M(inp.touchdown, "measured") : M(null, "missing");
   const arrows = near(15, 3) ? M(board15, "measured") : from <= 30 && skidCount >= 6 ? M(board15, "estimated") : M(null, "missing");

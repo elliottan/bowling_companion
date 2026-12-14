@@ -9,6 +9,15 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.121.5: Laydown is the ball at the foul line again (2026-12-14)
+
+- Fixed: a traced shot's laydown is again the board under the ball as it
+  crosses the foul line. Since 0.121.3 it was read off the line the ball
+  skids on, run back to the foul line, which read up to a board low (a shot
+  counted at 18.9 read 18.1; it now reads 18.6). Touchdown and arrows stay
+  on that line, so the replay can show a slight bend between the laydown
+  and the touchdown: that is the ball's own path.
+
 ## 0.121.4: Pins read when the ball is lost just short of them (2026-12-13)
 
 - Fixed: when the tracer loses the ball up to three frames before it reaches

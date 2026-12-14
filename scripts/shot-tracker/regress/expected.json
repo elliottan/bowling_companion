@@ -19,7 +19,7 @@
       "hand": "right",
       "readings": {
         "laydown": {
-          "value": 24.0471,
+          "value": 24.3063,
           "state": "measured"
         },
         "arrows": {
@@ -54,7 +54,7 @@
       "hand": "right",
       "readings": {
         "laydown": {
-          "value": 21.1884,
+          "value": 21.2881,
           "state": "measured"
         },
         "arrows": {
@@ -86,7 +86,7 @@
       "hand": "right",
       "readings": {
         "laydown": {
-          "value": 12.9871,
+          "value": 13.5921,
           "state": "measured"
         },
         "arrows": {
@@ -121,7 +121,7 @@
       "hand": "right",
       "readings": {
         "laydown": {
-          "value": 6.1269,
+          "value": 6.2458,
           "state": "measured"
         },
         "arrows": {
@@ -144,7 +144,7 @@
       "hand": "right",
       "readings": {
         "laydown": {
-          "value": 17.5054,
+          "value": 18.5805,
           "state": "measured"
         },
         "arrows": {
@@ -173,7 +173,7 @@
       "hand": "left",
       "readings": {
         "laydown": {
-          "value": 17.4746,
+          "value": 17.6165,
           "state": "measured"
         },
         "arrows": {
@@ -210,7 +210,7 @@
       "bytes": 12913194,
       "readings": {
         "laydown": {
-          "value": 13.5705,
+          "value": 13.7962,
           "state": "measured"
         },
         "arrows": {
@@ -247,7 +247,7 @@
       "bytes": 3173667,
       "readings": {
         "laydown": {
-          "value": 12.1544,
+          "value": 12.1324,
           "state": "measured"
         },
         "arrows": {
@@ -284,7 +284,7 @@
       "bytes": 4089690,
       "readings": {
         "laydown": {
-          "value": 10.409,
+          "value": 10.5947,
           "state": "measured"
         },
         "arrows": {
@@ -318,7 +318,7 @@
       "bytes": 2199313,
       "readings": {
         "laydown": {
-          "value": 14.616,
+          "value": 14.6891,
           "state": "measured"
         },
         "arrows": {
@@ -355,7 +355,7 @@
       "bytes": 14620954,
       "readings": {
         "laydown": {
-          "value": 8.2111,
+          "value": 8.4693,
           "state": "measured"
         },
         "arrows": {
@@ -383,7 +383,7 @@
       "bytes": 12095047,
       "readings": {
         "laydown": {
-          "value": 12.0965,
+          "value": 12.4197,
           "state": "measured"
         },
         "arrows": {
@@ -420,7 +420,7 @@
       "bytes": 14693727,
       "readings": {
         "laydown": {
-          "value": 18.0981,
+          "value": 18.635,
           "state": "measured",
           "known": {
             "value": 18.9,
@@ -465,7 +465,7 @@
       "bytes": 14415232,
       "readings": {
         "laydown": {
-          "value": 13.7971,
+          "value": 14.1902,
           "state": "measured"
         },
         "arrows": {
@@ -502,7 +502,7 @@
       "bytes": 8106993,
       "readings": {
         "laydown": {
-          "value": 17.6918,
+          "value": 18.541,
           "state": "measured"
         },
         "arrows": {
@@ -533,7 +533,7 @@
       "bytes": 6059503,
       "readings": {
         "laydown": {
-          "value": 17.7268,
+          "value": 18.4408,
           "state": "measured"
         },
         "arrows": {
