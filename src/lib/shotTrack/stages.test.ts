@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { associate, FAR_FT, FAR_SLACK_FT, GAP_PACE, MIN_PIECE_PACE, onePace, polyfit, rollsOn, STILL_MIN_SIGHTINGS, STILL_SPAN_S } from "./associate";
+import { associate, FAR_FT, FAR_SLACK_FT, GAP_PACE, MAX_PIECE_BACK_FT, MIN_PIECE_PACE, onePace, polyfit, rollsOn, STILL_MIN_SIGHTINGS, STILL_SPAN_S } from "./associate";
 import { laneRoi, medianBackground, steady } from "./background";
 import { closeGaps, findCandidates, placedScale, refineCircle, steadiedScale, ZOOM_PLACE } from "./ballDetect";
 import { PIN_POSITIONS } from "../pinGeometry";
@@ -498,6 +498,22 @@ describe("rollsOn", () => {
     expect(rollsOn([...slow, ...mid])).toEqual([...slow, ...mid]);
     const stillFar = pins.map((c) => ({ ...c, v: FAR_FT + 1 }));
     expect(rollsOn([...mid, ...stillFar])).toEqual([...mid, ...stillFar]);
+  });
+
+  it("drops a piece that falls back up the lane, even where its line in time runs fast enough", () => {
+    // IMG_1450: the ball from 2 to 6 ft, then the bowler's trousers at 21 ft,
+    // back to 19.4 and on to 23 over 0.3 s: 8 ft/s on its line.
+    const ball = Array.from({ length: 10 }, (_, i) => ({ frame: 19 + i, t: 3.192 + i / 60, v: 2 + 0.4 * i, u: 34 }));
+    const vs = [20.9, 20.6, 20.3, 20.3, 20.0, 20.0, 19.7, 19.4, 19.4, 19.8, 21.5, 22.2, 22.2, 22.8, 23.2];
+    const frames = [79, 80, 81, 82, 83, 84, 86, 87, 88, 91, 92, 95, 96, 97, 98];
+    const trousers = vs.map((v, i) => ({ frame: frames[i], t: 2.875 + frames[i] / 60, v, u: 8 }));
+    expect(polyfit(trousers.map((c) => c.t), trousers.map((c) => c.v), 1)[1]).toBeGreaterThan(MIN_PIECE_PACE);
+    expect(rollsOn([...ball, ...trousers])).toEqual(ball);
+    // Noise of up to MAX_PIECE_BACK_FT behind the furthest reached is kept.
+    const noisy = trousers.map((c, i) => ({ ...c, v: 20 + 0.6 * i - (i % 2 ? 0.9 : 0) }));
+    expect(rollsOn([...ball, ...noisy])).toEqual([...ball, ...noisy]);
+    const fallsBack = noisy.map((c, i) => ({ ...c, v: c.v - (i === 7 ? MAX_PIECE_BACK_FT + 0.2 : 0) }));
+    expect(rollsOn([...ball, ...fallsBack])).toEqual(ball);
   });
 });
 

@@ -1,7 +1,7 @@
 {
   "release": {
-    "tag": "shot-clips-v2",
-    "asset": "shot-clips-v2.zip"
+    "tag": "shot-clips-v3",
+    "asset": "shot-clips-v3.zip"
   },
   "tolerance": {
     "laydown": 0.5,
@@ -882,6 +882,382 @@
         }
       },
       "hand": "left"
+    },
+    {
+      "file": "IMG_2434.mov",
+      "from": "release",
+      "sha256": "46841a58d028c98fff2e01c3688eff28bf214fec98df74bec6417932c96e758b",
+      "bytes": 8454765,
+      "readings": {
+        "laydown": {
+          "value": 18.1598,
+          "state": "measured",
+          "known": {
+            "value": 18.5,
+            "note": "owner by eye 2026-12-15, guess"
+          }
+        },
+        "touchdown": {
+          "value": 17.5565,
+          "state": "measured",
+          "known": {
+            "value": 17,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "arrows": {
+          "value": 14.0476,
+          "state": "measured",
+          "known": {
+            "value": 14,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "breakpoint": {
+          "value": 10.0387,
+          "state": "measured",
+          "known": {
+            "value": 10,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "breakpointFeet": {
+          "value": 38.7007,
+          "state": "measured"
+        },
+        "pins": {
+          "value": 27.583,
+          "state": "measured"
+        },
+        "launchSpeed": {
+          "value": 14.8813,
+          "state": "measured"
+        },
+        "entrySpeed": {
+          "value": 10.9799,
+          "state": "estimated"
+        }
+      },
+      "hand": "left"
+    },
+    {
+      "file": "IMG_2432.mov",
+      "from": "release",
+      "sha256": "066e05f4a5ff53921851334ab37171a52ad0b3f30a5e930b47511b52e8bda7d3",
+      "bytes": 13527392,
+      "readings": {
+        "laydown": {
+          "value": 15.8218,
+          "state": "measured",
+          "known": {
+            "value": 16,
+            "note": "owner by eye 2026-12-15, guess"
+          }
+        },
+        "touchdown": null,
+        "arrows": {
+          "value": 12.786,
+          "state": "measured",
+          "known": {
+            "value": 13,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "breakpoint": {
+          "value": 6.7881,
+          "state": "measured",
+          "known": {
+            "value": 7.5,
+            "note": "owner by eye 2026-12-15, guess"
+          }
+        },
+        "breakpointFeet": {
+          "value": 44.5273,
+          "state": "measured"
+        },
+        "pins": {
+          "value": 14.0917,
+          "state": "measured"
+        },
+        "launchSpeed": {
+          "value": 15.312,
+          "state": "estimated"
+        },
+        "entrySpeed": {
+          "value": 15.1295,
+          "state": "measured"
+        }
+      },
+      "hand": "right"
+    },
+    {
+      "file": "IMG_2431.mov",
+      "from": "release",
+      "sha256": "fba46f643ff62e694df10d4bfe13061506cdf2bfc5d0ea7a4d3f4806c1006f44",
+      "bytes": 11800524,
+      "readings": {
+        "laydown": {
+          "value": 12.1761,
+          "state": "measured",
+          "known": {
+            "value": 12.6,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "touchdown": {
+          "value": 12.1328,
+          "state": "measured",
+          "known": {
+            "value": 12.6,
+            "note": "owner by eye 2026-12-15, clear, the ball landed at the foul line"
+          }
+        },
+        "arrows": {
+          "value": 9.9215,
+          "state": "measured",
+          "known": {
+            "value": 11,
+            "note": "owner by eye 2026-12-15, clear, stood by on a second look"
+          }
+        },
+        "breakpoint": {
+          "value": 9.1602,
+          "state": "measured",
+          "known": {
+            "value": 9,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "breakpointFeet": {
+          "value": 42.5376,
+          "state": "measured"
+        },
+        "pins": {
+          "value": 16.9817,
+          "state": "measured"
+        },
+        "launchSpeed": {
+          "value": 15.1095,
+          "state": "measured"
+        },
+        "entrySpeed": {
+          "value": 13.042,
+          "state": "measured"
+        }
+      },
+      "hand": "left"
+    },
+    {
+      "file": "5624116129184861288.mov",
+      "from": "release",
+      "sha256": "1dbd77801b4f7d3559d4a84fa6ea8578c9629b51a0430c62b5e35a98178c8b1d",
+      "bytes": 2562382,
+      "readings": {
+        "laydown": {
+          "value": 17.7363,
+          "state": "measured",
+          "known": {
+            "value": 18,
+            "note": "owner by eye 2026-12-15, guess"
+          }
+        },
+        "touchdown": {
+          "value": 17.5866,
+          "state": "measured",
+          "known": {
+            "value": 17.5,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "arrows": {
+          "value": 14.9427,
+          "state": "measured",
+          "known": {
+            "value": 14.5,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "breakpoint": {
+          "value": 12.3026,
+          "state": "measured",
+          "known": {
+            "value": 12,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "breakpointFeet": {
+          "value": 38.3035,
+          "state": "measured"
+        },
+        "pins": {
+          "value": 18.2616,
+          "state": "measured"
+        },
+        "launchSpeed": {
+          "value": 18.8153,
+          "state": "measured"
+        },
+        "entrySpeed": {
+          "value": 16.5784,
+          "state": "measured"
+        }
+      },
+      "hand": "left"
+    },
+    {
+      "file": "6602189354812137706.mp4",
+      "from": "release",
+      "sha256": "f3e27d3d10ebe8136726d51b033a4592ae4a7d8dfb7c279b10debaca5f02fb25",
+      "bytes": 5875536,
+      "readings": {
+        "laydown": {
+          "value": 26.5122,
+          "state": "measured",
+          "known": {
+            "value": 27,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "touchdown": {
+          "value": 26.0154,
+          "state": "measured",
+          "known": {
+            "value": 24,
+            "note": "owner by eye 2026-12-15, clear, lands a little after the first sighting, which reads 26"
+          }
+        },
+        "arrows": {
+          "value": 14.9389,
+          "state": "measured",
+          "known": {
+            "value": 14.5,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "breakpoint": {
+          "value": 4.1809,
+          "state": "estimated",
+          "known": {
+            "value": 3,
+            "note": "owner by eye 2026-12-15, guess"
+          }
+        },
+        "breakpointFeet": {
+          "value": 44.144,
+          "state": "estimated"
+        },
+        "pins": {
+          "value": 15.6609,
+          "state": "measured"
+        },
+        "launchSpeed": {
+          "value": 13.0139,
+          "state": "measured"
+        },
+        "entrySpeed": {
+          "value": 8.2238,
+          "state": "estimated"
+        }
+      },
+      "hand": "right"
+    },
+    {
+      "file": "IMG_9365.mov",
+      "from": "release",
+      "sha256": "59f22ae0a41f6da3360eae4b759ba5ff5917ee93287406bc4f668cb569675edd",
+      "bytes": 10573890,
+      "readings": {
+        "laydown": {
+          "value": 21.7751,
+          "state": "measured",
+          "known": {
+            "value": 22,
+            "note": "owner by eye 2026-12-15, guess"
+          }
+        },
+        "touchdown": {
+          "value": 20.7536,
+          "state": "measured",
+          "known": {
+            "value": 19.8,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "arrows": {
+          "value": 13.9207,
+          "state": "measured",
+          "known": {
+            "value": 13.5,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "breakpoint": {
+          "value": 3.6745,
+          "state": "estimated",
+          "known": {
+            "value": 2,
+            "note": "owner by eye 2026-12-15, guess"
+          }
+        },
+        "breakpointFeet": {
+          "value": 45.2008,
+          "state": "estimated"
+        },
+        "pins": {
+          "value": 6.5335,
+          "state": "measured"
+        },
+        "launchSpeed": {
+          "value": 17.087,
+          "state": "measured"
+        },
+        "entrySpeed": {
+          "value": 17.4086,
+          "state": "measured"
+        }
+      },
+      "hand": "right"
+    },
+    {
+      "file": "IMG_1450.mov",
+      "from": "release",
+      "sha256": "d03bd96cd5165cd3804739bbec549a9bef0e5b16d5afc70beee211e00e5e3f36",
+      "bytes": 9914608,
+      "readings": {
+        "laydown": {
+          "value": 6.242,
+          "state": "measured",
+          "known": {
+            "value": 6.2,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "touchdown": {
+          "value": 6.1475,
+          "state": "measured",
+          "known": {
+            "value": 6,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "arrows": {
+          "value": 5.0806,
+          "state": "estimated",
+          "known": {
+            "value": 5.5,
+            "note": "owner by eye 2026-12-15, clear"
+          }
+        },
+        "breakpoint": null,
+        "breakpointFeet": null,
+        "pins": null,
+        "launchSpeed": {
+          "value": 17.1357,
+          "state": "measured"
+        },
+        "entrySpeed": null
+      },
+      "hand": "right"
     }
   ]
 }

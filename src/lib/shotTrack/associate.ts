@@ -154,6 +154,8 @@ export const STILL_SPAN_S = 0.08;
 export const STILL_MIN_SIGHTINGS = 5;
 /** Below this pace, feet a second, such a piece is not a ball rolling: six tenths of the slowest ball. */
 export const MIN_PIECE_PACE = 0.6 * MIN_SPEED_FTS;
+/** A piece that falls back up the lane this many feet behind the furthest it reached is not a ball rolling. */
+export const MAX_PIECE_BACK_FT = 1;
 
 /**
  * The run without its pieces that stand still or go back up the lane. Short
@@ -165,14 +167,29 @@ export const MIN_PIECE_PACE = 0.6 * MIN_SPEED_FTS;
  * pins, and the run was the bowler's foot at 5 to 7 ft going back for 0.2 s,
  * something at 13 ft, and the falling pins at 52 ft, 17 ft/s from one to the
  * next (laydown 35.5 for 18.9). From `FAR_FT` a pixel is a foot or more and
- * a ball slows in front of the rack, so pieces there are not judged. Pure.
+ * a ball slows in front of the rack, so pieces there are not judged.
+ *
+ * Nor does a rolling ball go back: each step back may be noise (the run
+ * already allows half a foot), but a piece that ends up more than
+ * `MAX_PIECE_BACK_FT` behind the furthest it reached is something else, even
+ * where its straight line in time runs fast enough. IMG_1450 (2026-12-15):
+ * the ball was seen from 2 to 6 ft, then hidden behind the bowler, whose
+ * dark trousers were taken for it at 21 ft, falling back to 19.4 and then on
+ * to 23 over 0.3 s, 8 ft/s on its line; it put the laydown at board 0.2 for
+ * the owner's 6.2, and the arrows at 21.6 for 5.5. Pure.
  */
 export function rollsOn<T extends Track3>(set: T[]): T[] {
   const pieces = piecesOf(set);
   if (pieces.length < 2) return set;
   const still = (p: T[]) => {
     if (p.length < STILL_MIN_SIGHTINGS || p[p.length - 1].t - p[0].t < STILL_SPAN_S || p.some((c) => c.v >= FAR_FT)) return false;
-    return polyfit(p.map((c) => c.t), p.map((c) => c.v), 1)[1] < MIN_PIECE_PACE;
+    let reach = -Infinity;
+    let back = 0;
+    for (const c of p) {
+      reach = Math.max(reach, c.v);
+      back = Math.max(back, reach - c.v);
+    }
+    return back > MAX_PIECE_BACK_FT || polyfit(p.map((c) => c.t), p.map((c) => c.v), 1)[1] < MIN_PIECE_PACE;
   };
   return pieces.filter((p) => !still(p)).flat();
 }

@@ -154,6 +154,45 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## A run that falls back up the lane is not the ball (0.121.7, 2026-12-15)
+
+The owner counted seven more shots by eye (IMG_2434, IMG_2432, IMG_2431,
+5624116129184861288, 6602189354812137706, IMG_9365, IMG_1450). Six read as
+counted. IMG_1450 did not: laydown 0.2, touchdown 3.1, arrows 21.6, for the
+owner's 6.2, 6 and 5.5.
+
+The ball there is seen from 2 to 6 ft, at board 6, and is then hidden behind
+the bowler for the rest of the lane (the owner: "ball not visible at bpoint
+or pins"). The run went on with the bowler's dark trousers at 19 to 23 ft:
+back up the lane by 1.5 ft over 0.15 s, then on by 3.7. `rollsOn` drops a
+piece that stands still, judged by its straight line in time, and that line
+ran 8 ft/s, over the 7 it allows. Each step back was under the half foot the
+run allows, so nothing else caught it.
+
+A rolling ball does not go back. `rollsOn` now also drops a piece, short of
+`FAR_FT`, that falls more than `MAX_PIECE_BACK_FT` (1 ft) behind the furthest
+it reached. IMG_1450 then reads laydown 6.24, touchdown 6.15, arrows 5.08
+(estimated: the ball is not seen there), breakpoint and pins missing. The
+other 25 videos read exactly as before.
+
+The seven joined the regression set with the owner's counts as `known`
+values. The release is `shot-clips-v3` (20 videos: the 13 of v2 and these
+seven). `shot-clips-v2` was never published, so until v3 is, CI reads the six
+repo clips only.
+
+Against the owner's counts, two gaps stay open:
+
+- 6602189354812137706 touchdown: 26.0 for 24. The owner: the ball lands "a
+  tad after" the frame the tracer takes, where 26 is right. The touchdown is
+  the first sighting on the lane, and neither the ball's mirror image nor its
+  pace shows a lofted ball still coming down there; the line through laydown
+  and arrows then puts it at 26 at 0.6 ft. IMG_9365 is the same, smaller
+  (20.75 for 19.8).
+- IMG_2431 arrows: 9.92 for 11 (the owner stood by 11 on a second look).
+  The ball is measured right at 15.1 ft there, its laydown and breakpoint
+  are within 0.45 board of the owner's, and the lane edges sit on the lane.
+  No cause was found.
+
 ## Laydown, touchdown and arrows on one weighted line (0.121.6, 2026-12-15)
 
 **The owner's counts**: seven shots counted by eye on 2026-12-15, board under
@@ -3023,14 +3062,14 @@ npx tsx scripts/shot-tracker/regress.ts --gray phone      # the HDR videos as a 
 ```
 
 The six repo clips need nothing else. The rest are the release asset
-`shot-clips-v2.zip` (tag `shot-clips-v2`, published 2026-12-09, 119,857,294 bytes: the ten of v1 and the owner's IMG_2435, IMG_2436 and IMG_2438), unzipped into `SHOT_CLIPS_DIR`; each
+`shot-clips-v3.zip` (tag `shot-clips-v3`, 182,567,499 bytes: the ten of v1, the owner's IMG_2435, IMG_2436 and IMG_2438, and the seven counted on 2026-12-15), unzipped into `SHOT_CLIPS_DIR`; each
 is checked against its sha256 in the manifest. Without a clip the run skips it
 with a warning, or fails when `SHOT_CLIPS_REQUIRED=1` (CI sets it when the
 release exists). After an intended change, run `--update`, read the diff, and
 commit `expected.json` with the change.
 
 To add a clip: put it in a new zip with every video of the old one (top level,
-`zip -0`), upload it as the next release (`shot-clips-v3` with the asset
-`shot-clips-v3.zip`), add the clip to `expected.json` (`"from": "release"`, its
+`zip -0`), upload it as the next release (`shot-clips-v4` with the asset
+`shot-clips-v4.zip`), add the clip to `expected.json` (`"from": "release"`, its
 `sha256` and `bytes`; `--update` fills the readings) and set `release.tag` and
 `release.asset` there and `SHOT_RELEASE` in the workflow to the new tag.

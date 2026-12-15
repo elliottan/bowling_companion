@@ -9,6 +9,14 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.121.7: A shot hidden behind the bowler no longer reads the bowler (2026-12-15)
+
+- Fixed: where the ball was hidden behind the bowler after the release, the
+  tracer could follow the bowler's dark clothing instead, and read the
+  laydown, touchdown and arrows several boards to tens of boards off (a shot
+  counted at 6.2, 6 and 5.5 read 0.2, 3.1 and 21.6; it now reads 6.2, 6.1
+  and 5.1, with the breakpoint and pins left unread, as they were not seen).
+
 ## 0.121.6: Touchdown on the line through laydown and arrows (2026-12-15)
 
 - Fixed: a traced shot's touchdown board could read up to a board low, off
