@@ -35,10 +35,10 @@ const MANIFEST = join(HERE, "regress", "expected.json");
 const REPO_CLIPS = join(HERE, "fixtures", "clips");
 const CHILD_MARK = "@@regress@@";
 
-const READINGS = ["laydown", "arrows", "breakpoint", "breakpointFeet", "pins", "launchSpeed", "entrySpeed"] as const;
+const READINGS = ["laydown", "touchdown", "arrows", "breakpoint", "breakpointFeet", "pins", "launchSpeed", "entrySpeed"] as const;
 type Reading = (typeof READINGS)[number];
 type State = "measured" | "estimated";
-const UNIT: Record<Reading, string> = { laydown: "bd", arrows: "bd", breakpoint: "bd", breakpointFeet: "ft", pins: "bd", launchSpeed: "mph", entrySpeed: "mph" };
+const UNIT: Record<Reading, string> = { laydown: "bd", touchdown: "bd", arrows: "bd", breakpoint: "bd", breakpointFeet: "ft", pins: "bd", launchSpeed: "mph", entrySpeed: "mph" };
 
 interface Expect {
   value: number;
@@ -177,6 +177,25 @@ function compare(entry: Entry, tolerance: Manifest["tolerance"], r: Result): Row
   return rows;
 }
 
+/**
+ * Per reading, how far ours lies from the owner's counts (`known`), over the
+ * videos that have one: the count, the mean and the largest gap, boards. The
+ * owner counted seven shots by eye on 2026-12-15 (nine videos: shot-05 is a
+ * crop of IMG_1996, shot-03 of IMG_0047).
+ */
+function ownerGaps(entries: Entry[], results: (Result | null | undefined)[]): string[] {
+  const out: string[] = [];
+  for (const k of READINGS) {
+    const gaps = entries.flatMap((e, i) => {
+      const want = e.readings[k]?.known;
+      const got = results[i]?.readings[k];
+      return want && got ? [Math.abs(got.value - want.value)] : [];
+    });
+    if (gaps.length) out.push(`${k} ${gaps.length} videos, mean ${num(gaps.reduce((a, b) => a + b, 0) / gaps.length)}, max ${num(Math.max(...gaps))}`);
+  }
+  return out;
+}
+
 function table(rows: Row[]): string {
   const cols: (keyof Row)[] = ["video", "reading", "expected", "got", "verdict"];
   const w = cols.map((c) => Math.max(c.length, ...rows.map((r) => r[c].length)));
@@ -286,6 +305,8 @@ async function main() {
   console.log("");
   for (const v of perVideo) console.log(`${v.fails ? "FAIL" : "ok  "}  ${v.file.padEnd(28)} ${v.total - v.fails}/${v.total} within margin${v.known ? `, ${v.known} with a known gap` : ""}  (${v.seconds.toFixed(1)} s)`);
   for (const w of warnings) console.log(`WARNING ${w}`);
+  const owner = ownerGaps(todo.map(({ entry }) => entry), results);
+  if (owner.length) console.log(`\nagainst the owner's counts (the \`known\` values): ${owner.join("; ")}`);
   const verdictLine = `${failures.length ? "FAILED" : "passed"}: ${perVideo.length} videos read, ${rows.filter((r) => r.verdict === "FAIL").length} readings outside their margin, ${failures.length} problems, ${warnings.length} skipped; ${wall.toFixed(0)} s with ${workers} workers`;
   console.log(`\n${verdictLine}`);
   for (const f of failures) console.log(`  - ${f}`);

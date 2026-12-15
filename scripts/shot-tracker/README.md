@@ -154,6 +154,43 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## Laydown, touchdown and arrows on one weighted line (0.121.6, 2026-12-15)
+
+**The owner's counts**: seven shots counted by eye on 2026-12-15, board under
+the ball at the laydown, touchdown, arrows and breakpoint, each marked clear
+or guess (no feet: they cannot be told by eye). They are in
+`regress/expected.json` as `known` values on ten videos (shot-05 is a crop of
+IMG_1996, shot-03 of IMG_0047, and the vp9 clip is IMG_1996 re-encoded), and
+`regress.ts` now prints the mean and largest gap to them per reading.
+
+**What they showed**: the owner's laydown, touchdown and arrows lie on one
+straight line on every shot (shot-05: 18.5, 17.8 at about 2 ft, 13.5; the
+line through the last two runs back to 18.5). Ours did not: the laydown and
+the arrows were within 0.47 board of the counts, but the touchdown, read off
+the skid line where the ball has only just come down, read up to 0.87 board
+low (shot-05 16.9 against 17.8).
+
+**The change** (`pathFit.ts`, `straightThrough`, `LINE_WEIGHT`): the three go
+on one weighted least-squares line, each weighted by how far it is trusted:
+a measured laydown or arrows 1, an estimated one 0.3, the touchdown 0.1; each
+is then read off the line. The touchdown moves most, the laydown and the
+arrows at most 0.07 board. With any of the three missing they stand as read.
+The breakpoint stays off the line: the ball has turned by then (the owner's
+own idea, 2026-12-14: "the 3-4 points need to draw a line, and you should
+assign confidence levels to each and then try to fit the line towards the
+more confident readings").
+
+**Against the counts**: touchdown mean gap 0.38 to 0.18, largest 0.87 to
+0.49; laydown and arrows unchanged (mean 0.19, largest 0.39 and 0.47). The
+breakpoint is not touched and stays the furthest (mean 0.55, largest 1.16 on
+IMG_2986, 5.3 against 6.5); the gaps run both ways (IMG_2438 0.9 the other
+way), so there is no simple offset to take out.
+
+`regress.ts` now checks the touchdown too (0.5 board). The run also picked up
+two pins readings that had not been run since 0.121.4 (the three IMG_243x
+clips were not on hand): IMG_2435 33.60 to 34.20 (the owner: 34), IMG_2438
+17.59 to 17.95.
+
 ## Laydown back on the ball at the foul line (0.121.5, 2026-12-14)
 
 **The owner's count** (IMG_2986): the board under the ball at the foul line,
@@ -2973,7 +3010,7 @@ CI reads a set of real videos with the app's own read and fails a PR when a
 reading leaves its margin (the `shot-tracer` job in `.github/workflows/ci.yml`,
 in parallel with the others, and only when tracer code changed).
 `regress/expected.json` holds, per video, the hand and each reading (laydown,
-arrows, breakpoint and its feet, pins, launch speed, entry speed): its value,
+touchdown, arrows, breakpoint and its feet, pins, launch speed, entry speed): its value,
 `measured` or `estimated`, and a tolerance (0.5 board, 1.5 ft for the
 breakpoint's feet, 0.5 mph), or `null` for "must not be read". A `known` on a
 reading is an owner-corrected value: it is printed against ours and never fails.

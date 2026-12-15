@@ -9,7 +9,7 @@ import { fitLine, robustLine, snapEdge } from "./edgeSnap";
 import { apply, intersect, multiply, segmentLine } from "./homography";
 import { makeFrame, warp } from "./image";
 import { BALL_RADIUS_FT, BOARD_FT, CONTACT_IN, expectedRadiusPx, laneToWorld } from "./laneModel";
-import { bendSign, boardAtPins, BREAKPOINT_FT, LAYDOWN_LINE_TOL, breakpointState, fitMotion, fitPath, hookFrom, localU, MAX_HOOK_BOARDS, metrics, nelderMead, pathU, pinContactFeet, pinsPlausible, ROUGH_RMS, timeAtFeet, withoutIslands } from "./pathFit";
+import { bendSign, boardAtPins, BREAKPOINT_FT, LAYDOWN_LINE_TOL, breakpointState, fitMotion, fitPath, hookFrom, localU, MAX_HOOK_BOARDS, metrics, nelderMead, pathU, pinContactFeet, pinsPlausible, ROUGH_RMS, straightThrough, timeAtFeet, withoutIslands } from "./pathFit";
 import { globalShift, register } from "./registration";
 import { project, timeAt, truthAt } from "./synthetic";
 import { standardShot, syntheticSource } from "./syntheticSource";
@@ -563,7 +563,7 @@ describe("pathFit", () => {
     expect(bendSign({ kind: "hook", u0: 20, a: 0, s: 30, L: 20, k: -0.004 }, "left")).toBe(1);
   });
 
-  it("reads the laydown off the ball at the foul line, and the touchdown and the arrows off one straight line through the skid", () => {
+  it("reads the laydown off the ball at the foul line, the touchdown and the arrows off the skid line, and puts the three on one straight line", () => {
     // Straight to 22 ft, then a hard turn; the sightings a little noisy.
     const u = (v: number) => 20 + 0.2 * v - (v > 22 ? 0.012 * (v - 22) ** 2 : 0);
     const rolled = Array.from({ length: 110 }, (_, i) => ({ v: 2 + i * 0.5, u: u(2 + i * 0.5) + 0.05 * Math.sin(i * 1.7), w: 1, sv: 0.1 }));
@@ -578,13 +578,16 @@ describe("pathFit", () => {
     const off = 20 + LAYDOWN_LINE_TOL - 0.1;
     const m = metrics({ ...input, overFoulLineU: off });
     expect(m.laydown.state).toBe("measured");
-    expect(m.laydown.value).toBe(off);
-    // The touchdown and the arrows lie on the skid line, to the hundredth.
-    expect(Math.abs(m.touchdown.value! - u(3))).toBeLessThan(0.1);
+    // The touchdown, trusted least, gives way to the line; the laydown and the
+    // arrows barely move (`LINE_WEIGHT`).
+    expect(Math.abs(m.laydown.value! - off)).toBeLessThan(0.1);
     expect(Math.abs(m.arrows.value! - u(15))).toBeLessThan(0.1);
+    // The three lie on one straight line.
+    expect(m.touchdown.value!).toBeCloseTo(m.laydown.value! + (3 * (m.arrows.value! - m.laydown.value!)) / 15, 9);
+    // With the ball followed back on the skid line, all three are the skid line.
     const lineAt0 = metrics({ ...input, overFoulLineU: 30 }).laydown.value!;
     expect(Math.abs(lineAt0 - u(0))).toBeLessThan(0.1);
-    expect(m.touchdown.value!).toBeCloseTo(lineAt0 + (3 * (m.arrows.value! - lineAt0)) / 15, 9);
+    expect(Math.abs(metrics({ ...input, overFoulLineU: 30 }).touchdown.value! - u(3))).toBeLessThan(0.1);
     // Beyond the tolerance it is the ball still in the hand, and the skid line
     // run back stands in (IMG_2438: 22.4 against 20.0; the owner: 20 to 21).
     expect(Math.abs(metrics({ ...input, overFoulLineU: 22.4 }).laydown.value! - u(0))).toBeLessThan(0.1);
@@ -592,6 +595,26 @@ describe("pathFit", () => {
     const late = rolled.filter((p) => p.v > 8);
     const lateIn = { ...input, seen: late.map((p) => p.v), points: late, touchdown: null };
     expect(metrics({ ...lateIn, overFoulLineU: 21 }).laydown.value).toBe(21);
+  });
+
+  it("puts the laydown, the touchdown and the arrows on one line weighted toward the trusted readings", () => {
+    // Owner's IMG_5853-like case: the laydown and the arrows measured, the
+    // touchdown read low off the line between them.
+    const ms = (value: number) => ({ value, state: "measured" as const });
+    const [l, t, a] = straightThrough(ms(14.2), ms(13.0), 1.6, ms(9.5));
+    expect(t.value!).toBeCloseTo(l.value! + (1.6 * (a.value! - l.value!)) / 15, 9);
+    // The touchdown moves most, toward the line through the other two.
+    expect(t.value! - 13.0).toBeGreaterThan(0.5);
+    expect(Math.abs(l.value! - 14.2)).toBeLessThan(0.1);
+    expect(Math.abs(a.value! - 9.5)).toBeLessThan(0.05);
+    // An estimated laydown leans on the line more than a measured one.
+    const [le] = straightThrough({ value: 15, state: "estimated" }, ms(13.0), 1.6, ms(9.5));
+    const [lm] = straightThrough(ms(15), ms(13.0), 1.6, ms(9.5));
+    expect(Math.abs(le.value! - 15)).toBeGreaterThan(Math.abs(lm.value! - 15));
+    // Missing stays missing, and with no arrows there is no line.
+    const none = { value: null, state: "missing" as const };
+    expect(straightThrough(ms(14.2), none, null, ms(9.5))).toEqual([ms(14.2), none, ms(9.5)]);
+    expect(straightThrough(ms(14.2), ms(13.0), 1.6, none)).toEqual([ms(14.2), ms(13.0), none]);
   });
 
   it("reads the laydown and the arrows off the whole path without sightings, and the local line stays robust", () => {

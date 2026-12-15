@@ -9,6 +9,15 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.121.6: Touchdown on the line through laydown and arrows (2026-12-15)
+
+- Fixed: a traced shot's touchdown board could read up to a board low, off
+  the straight line the ball skids on from the foul line to the arrows. The
+  laydown, touchdown and arrows are now put on one straight line, leaning on
+  the readings the tracer is surest of, so the touchdown follows the laydown
+  and the arrows. Against a bowler's own counts on seven shots, the touchdown
+  is now within half a board on every one (it was up to 0.9 off).
+
 ## 0.121.5: Laydown is the ball at the foul line again (2026-12-14)
 
 - Fixed: a traced shot's laydown is again the board under the ball as it
