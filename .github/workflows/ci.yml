@@ -133,7 +133,7 @@ jobs:
     permissions:
       contents: read
     env:
-      SHOT_RELEASE: shot-clips-v2
+      SHOT_RELEASE: shot-clips-v3
     steps:
       - uses: actions/checkout@v4
 
