@@ -188,8 +188,8 @@
           "value": 17.7919,
           "state": "measured",
           "known": {
-            "value": 17.8,
-            "note": "owner by eye 2026-12-15, clear, same throw as IMG_1996"
+            "value": 17,
+            "note": "owner by eye 2026-12-17, clear, same throw as IMG_1996, on its landing frames"
           }
         },
         "arrows": {
@@ -448,7 +448,7 @@
           "state": "measured"
         },
         "touchdown": {
-          "value": 9.6243,
+          "value": 10.2,
           "state": "measured"
         },
         "arrows": {
@@ -544,8 +544,8 @@
           "value": 5.3421,
           "state": "measured",
           "known": {
-            "value": 6.5,
-            "note": "owner by eye 2026-12-15, clear"
+            "value": 6,
+            "note": "owner by eye 2026-12-17, clear, on a second look"
           }
         },
         "breakpointFeet": {
@@ -643,11 +643,11 @@
           }
         },
         "touchdown": {
-          "value": 17.8332,
+          "value": 17.13,
           "state": "measured",
           "known": {
-            "value": 17.8,
-            "note": "owner by eye 2026-12-15, clear"
+            "value": 17,
+            "note": "owner by eye 2026-12-17, clear, on the landing frames 448 to 453"
           }
         },
         "arrows": {
@@ -694,11 +694,11 @@
           }
         },
         "touchdown": {
-          "value": 17.667,
+          "value": 17.12,
           "state": "measured",
           "known": {
-            "value": 17.8,
-            "note": "owner by eye 2026-12-15, clear, IMG_1996 re-encoded"
+            "value": 17,
+            "note": "owner by eye 2026-12-17, clear, IMG_1996 re-encoded, on the landing frames 448 to 453"
           }
         },
         "arrows": {
@@ -756,8 +756,8 @@
           "value": 17.4233,
           "state": "measured",
           "known": {
-            "value": 18,
-            "note": "owner by eye 2026-12-15, clear"
+            "value": 17.8,
+            "note": "owner by eye 2026-12-15, clear, on a second look"
           }
         },
         "breakpointFeet": {
@@ -1016,8 +1016,8 @@
           "value": 9.9215,
           "state": "measured",
           "known": {
-            "value": 11,
-            "note": "owner by eye 2026-12-15, clear, stood by on a second look"
+            "value": 10.5,
+            "note": "owner by eye 2026-12-17, guess, where the ball crosses the 2nd arrow (about 13.3 ft): 10.5 to 11, about 10.2 at 15 ft"
           }
         },
         "breakpoint": {
@@ -1119,11 +1119,11 @@
           }
         },
         "touchdown": {
-          "value": 26.0154,
+          "value": 24.69,
           "state": "measured",
           "known": {
-            "value": 24,
-            "note": "owner by eye 2026-12-15, clear, lands a little after the first sighting, which reads 26"
+            "value": 24.5,
+            "note": "owner by eye 2026-12-17, clear, on the landing frame 61 (the tracer took 58)"
           }
         },
         "arrows": {
@@ -1179,8 +1179,8 @@
           "value": 20.7536,
           "state": "measured",
           "known": {
-            "value": 19.8,
-            "note": "owner by eye 2026-12-15, clear"
+            "value": 20,
+            "note": "owner by eye 2026-12-17, clear, on the landing frame 183"
           }
         },
         "arrows": {
