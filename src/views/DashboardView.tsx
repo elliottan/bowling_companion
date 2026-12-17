@@ -175,11 +175,12 @@ export function DashboardView({
           </IconButton>
         )}
         {/* The app's mark, and once this copy has Pro, the Pro mark in its
-            place (ADR-167). */}
+            place (ADR-167). Both are cut to the mark's own 23% corner, so the
+            swap keeps one shape. */}
         {owned ? (
-          <ProMark size={40} title="Headpin Pro" className="shrink-0 rounded-xl shadow-sm" />
+          <ProMark size={40} title="Headpin Pro" className="shadow-sm" />
         ) : (
-          <img src="/icons/icon-192.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded-xl shadow-sm" />
+          <img src="/icons/icon-192.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded-[23%] shadow-sm" />
         )}
       </div>
 

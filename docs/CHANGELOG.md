@@ -9,6 +9,13 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.124.1: A cleaner Pro mark on Home (2026-12-17)
+
+- Fixed: the Pro mark at the top right of Home had its corners cut rounder than
+  it was drawn, which clipped its gold edge at all four corners and made the
+  tile look lumpy. It now clips to its own corner, the same one the free icon
+  beside the search button uses, on Home, the Pro page and Settings.
+
 ## 0.124.0: The web offers the iPhone app on every tab (2026-12-17)
 
 - New: on headpin.app, every tab shows a "Headpin for iPhone" bar with Get above
