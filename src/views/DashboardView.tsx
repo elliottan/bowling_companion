@@ -12,7 +12,6 @@ import { ArsenalRow, HomeHero, ProfileTiles } from "../components/HomeProfile";
 import { summarizeHome } from "../lib/homeSummary";
 import { BowlerNameSheet } from "../components/BowlerNameSheet";
 import { GREETINGS, greeting } from "../lib/greeting";
-import { GetTheAppBanner } from "../components/GetTheAppBanner";
 import { NextSteps } from "../components/NextSteps";
 import { FeedbackPrompt } from "../components/FeedbackPrompt";
 import { EmptyState } from "../components/ui/EmptyState";
@@ -149,7 +148,6 @@ export function DashboardView({
     // Start session is in the hero now, so there is no floating button to
     // clear: `<main>` already pads by the tab bar.
     <section className="mx-auto w-full max-w-xl px-3 pb-4 pt-3 sm:px-6 sm:pt-5">
-      <GetTheAppBanner />
       {/* The greeting is the screen's title, on a line of its own with the
           app's mark at its end (ADR-245). It offers a name only while there is
           none: a name is set once, and changing it lives in Settings. */}

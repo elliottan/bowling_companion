@@ -1529,10 +1529,6 @@ msgstr "カラー {number}"
 msgid "Columns"
 msgstr "列"
 
-#: src/components/GetTheAppBanner.tsx
-msgid "Coming soon to the App Store"
-msgstr "App Storeで近日公開"
-
 #: src/components/ui/useProAction.tsx
 msgid "Coming to the App Store"
 msgstr "まもなくApp Storeに登場"
@@ -2276,7 +2272,7 @@ msgstr "フレーム{frameNumber}"
 msgid "Frame {frameNumber}, ball {ball} is already recorded. Changing it rescores the game from that frame on."
 msgstr "{frameNumber}フレームの{ball}投目はすでに記録されています。変更すると、そのフレーム以降のスコアが再計算されます。"
 
-#: src/components/GetTheAppBanner.tsx
+#: src/components/GetTheAppBar.tsx
 msgid "Free on the App Store"
 msgstr "App Storeで無料"
 
@@ -2376,7 +2372,7 @@ msgid "Games behind {name}, game {gameNumber}"
 msgstr "{name}のゲーム{gameNumber}の内訳"
 
 #. Button that opens the app in the App Store.
-#: src/components/GetTheAppBanner.tsx
+#: src/components/GetTheAppBar.tsx
 msgid "Get"
 msgstr "入手"
 
@@ -2393,6 +2389,7 @@ msgstr "Headpin Proを入手"
 msgid "Get Pro to visualize your ball layout"
 msgstr "Proでボールのレイアウトを可視化"
 
+#: src/components/GetTheAppBar.tsx
 #: src/components/ui/useProAction.tsx
 msgid "Get the app"
 msgstr "アプリを入手"
@@ -2485,7 +2482,7 @@ msgstr "ラインあり"
 msgid "Headpin {version}"
 msgstr "Headpin {version}"
 
-#: src/components/GetTheAppBanner.tsx
+#: src/components/GetTheAppBar.tsx
 msgid "Headpin for iPhone"
 msgstr "Headpin for iPhone"
 
@@ -3469,7 +3466,6 @@ msgstr "ポケットに入らず"
 msgid "Not linked to the catalog"
 msgstr "カタログにリンクされていません"
 
-#: src/components/GetTheAppBanner.tsx
 #: src/components/InstallPrompt.tsx
 #: src/components/MoveGamesDialog.tsx
 #: src/views/ArsenalView.tsx

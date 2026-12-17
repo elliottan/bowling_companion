@@ -9,6 +9,13 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.124.0: The web offers the iPhone app on every tab (2026-12-17)
+
+- New: on headpin.app, every tab shows a "Headpin for iPhone" bar with Get above
+  the tab bar, and a wide screen has "Get the app" in its header. It replaces
+  the row on Home that could be closed. Scoring, history and stats stay free on
+  the web; Pro is in the app.
+
 ## 0.123.0: Headpin is on the App Store (2026-12-17)
 
 - New: headpin.app shows Apple's "Download on the App Store" badge, and its

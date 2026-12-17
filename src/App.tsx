@@ -73,6 +73,8 @@ import { useHistoryRoute } from "./lib/useHistoryRoute";
 import { useNativeBackSwipe } from "./lib/backGesture";
 import { isIOSApp } from "./lib/platform";
 import { useNativeTabBar } from "./lib/nativeTabBar";
+import { GetTheAppBar } from "./components/GetTheAppBar";
+import { getTheAppOffer } from "./lib/getTheAppOffer";
 import { getOpenSheets, subscribeSheets } from "./lib/sheetBackStack";
 
 // Pushed screens, loaded when pushed: the catalog carries the whole ball list
@@ -223,6 +225,8 @@ function App() {
   // anywhere else (ADR-154, ADR-158). Provided below to every locked card.
   const proStore = useProStore();
   const pro = useMemo(() => appProAccess(proStore), [proStore]);
+  // The free web app offers the iPhone app on every tab (ADR-280).
+  const appOffer = useMemo(() => getTheAppOffer(pro, typeof navigator === "undefined" ? "" : navigator.userAgent), [pro]);
   useAppliedPalette(!pro.locked);
   // The Live Activity is Pro (ADR-244), and what starts one runs outside
   // React: told before any effect, so the launch's tidy already knows.
@@ -629,7 +633,9 @@ function App() {
             ? "0px"
             : nativeTabBar
               ? `${nativeTabs.height}px`
-              : "calc(4.25rem + max(env(safe-area-inset-bottom), 0.5rem))"
+              : appOffer
+                ? "calc(7.75rem + max(env(safe-area-inset-bottom), 0.5rem))"
+                : "calc(4.25rem + max(env(safe-area-inset-bottom), 0.5rem))"
         } as React.CSSProperties
       }
     >
@@ -646,16 +652,19 @@ function App() {
           ) : (
             <span />
           )}
-          <nav className="hidden gap-1 sm:flex">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.view}
-                item={item}
-                active={view === item.view}
+          <div className="flex items-center gap-3">
+            <nav className="hidden gap-1 sm:flex">
+              {NAV_ITEMS.map((item) => (
+                <NavLink
+                  key={item.view}
+                  item={item}
+                  active={view === item.view}
                   onClick={() => goTo(item.view)}
-              />
-            ))}
-          </nav>
+                />
+              ))}
+            </nav>
+            {appOffer && <GetTheAppBar access={appOffer} wide />}
+          </div>
         </div>
       </header>
 
@@ -809,6 +818,14 @@ function App() {
       {!nativeTabBar && (
       <nav className={`type-cap-dense pointer-events-none absolute inset-x-0 bottom-0 z-10 sm:hidden ${keyboardOpen ? "hidden" : ""}`}>
         <div className="pointer-events-auto relative px-3 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-1">
+          {/* The free web app's offer of the iPhone app, on every tab, with no
+              close (ADR-280). `--tab-bar-h` counts it, so everything that
+              clears the tab bar clears it too. */}
+          {appOffer && (
+            <div className="mb-2">
+              <GetTheAppBar access={appOffer} />
+            </div>
+          )}
           <div className="relative grid grid-cols-5 rounded-full border border-edge/70 bg-surface/75 p-1 shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_6px_20px_rgb(0_0_0/0.14)] backdrop-blur-xl backdrop-saturate-150">
             <span
               aria-hidden="true"
