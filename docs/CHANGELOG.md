@@ -22,6 +22,13 @@ had all shipped.
   microphone as iOS requires. The app had neither prompt, so iOS would close
   it on the tap.
 
+## 0.125.1: A cleaner Pro mark on Home (2026-12-17)
+
+- Fixed: the Pro mark at the top right of Home had its corners cut rounder than
+  it was drawn, which clipped its gold edge at all four corners and made the
+  tile look lumpy. It now clips to its own corner, the same one the free icon
+  beside the search button uses, on Home, the Pro page and Settings.
+
 ## 0.125.0: The shot tracer, tidied for bowlers (2026-12-17)
 
 - Changed: a traced shot opens on the trace, a one-line summary (the board at

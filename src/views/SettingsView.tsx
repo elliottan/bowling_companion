@@ -504,7 +504,7 @@ function ProSection() {
   // that shows nothing for the seconds the store takes reads as a dead button.
   const [busy, setBusy] = useState<"buy" | "restore" | null>(null);
   const [message, setMessage] = useState<string | null>(null);
-  const mark = <ProMark size={30} word={false} className="rounded-[8px]" />;
+  const mark = <ProMark size={30} word={false} />;
   if (!store) {
     // Pro merely open (a web with nothing to sell, a stray address) has nothing to show.
     if (!openOffer || (!access.locked && !owned)) return null;

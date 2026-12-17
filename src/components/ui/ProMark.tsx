@@ -23,6 +23,13 @@ const GRAPHITE_TOP = "#27303d";
 const GRAPHITE_BOTTOM = "#0f141b";
 export const CREAM = "#fff8ed";
 
+/** The tile's corner, as a share of its side: the same 23% the drawing rounds
+ *  to and the felt icon is cut to on Home. The mark clips itself to it, so a
+ *  shadow or a clip from outside cannot round it to another corner. Rounded
+ *  wider than it drew, the old Home mark cut the gold hairline away at the four
+ *  corners, and the tile read as lumpy. */
+export const MARK_RADIUS = "23%";
+
 export function ProMark({
   size = 44,
   word = size >= 32,
@@ -53,6 +60,7 @@ export function ProMark({
       aria-label={title}
       aria-hidden={title ? undefined : true}
       className={`shrink-0 ${className}`.trim()}
+      style={{ borderRadius: MARK_RADIUS }}
     >
       <defs>
         <linearGradient id={ground} x1="0" y1="0" x2="0" y2="1">
@@ -63,7 +71,7 @@ export function ProMark({
       <rect width="100" height="100" rx="23" fill={`url(#${ground})`} />
       {/* A hairline of gold inside the edge, so the dark tile holds its shape
           on a dark screen. */}
-      <rect x="1.5" y="1.5" width="97" height="97" rx="21.5" fill="none" stroke={PRO_GOLD} strokeOpacity="0.35" strokeWidth="1.5" />
+<rect x="1.5" y="1.5" width="97" height="97" rx="21.5" fill="none" stroke={PRO_GOLD} strokeOpacity="0.35" strokeWidth="1.5" />
       <g transform={`translate(${x} ${y}) scale(${scale})`}>
         <path d={PIN_PATH} fill={CREAM} />
         <rect x="41" y="44" width="18" height="5" rx="2.5" fill={PRO_GOLD} />

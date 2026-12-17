@@ -109,7 +109,7 @@ export function ProOfferView({ onBack }: ProOfferViewProps) {
     >
       <div className="mx-auto w-full max-w-xl px-3 pb-4 pt-4 sm:px-6">
         <header className="text-center">
-          <ProMark size={72} className="mx-auto rounded-2xl shadow-md" />
+          <ProMark size={72} className="mx-auto shadow-md" />
           <h2 className="mt-3 text-2xl font-bold text-ink">{t`Headpin Pro`}</h2>
           <p className="mt-1 text-sm text-ink-secondary">{t`Pay once and it is yours, with every Pro feature added later included. No subscription, no account.`}</p>
         </header>
