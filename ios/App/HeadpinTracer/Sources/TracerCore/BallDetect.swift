@@ -399,7 +399,7 @@ public func findCandidates(_ steadied: FloatFrame, _ bg: Background, _ roi: Roi,
     }
 
     var out = collect(mask)
-    for c in collect(closeGaps(mask, w, h, 2)) where !out.contains(where: { hypot($0.x - c.x, $0.y - c.y) < c.r }) {
+    for c in collect(closeGaps(mask, w, h, 2)) where !out.contains(where: { jsHypot($0.x - c.x, $0.y - c.y) < c.r }) {
         out.append(c)
     }
     return out

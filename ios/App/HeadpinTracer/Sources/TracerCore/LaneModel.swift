@@ -25,7 +25,7 @@ public func expectedRadiusPx(_ H: Mat3, _ u: Double, _ v: Double) -> Double {
     let half = Lane.ballDiameterBoards / 2
     let a = apply(H, Point(u - half, v))
     let b = apply(H, Point(u + half, v))
-    return hypot(b.x - a.x, b.y - a.y) / 2
+    return jsHypot(b.x - a.x, b.y - a.y) / 2
 }
 
 /// The lane point under a ball whose circle is (c, r) in the picture (`contactPoint`).

@@ -17,6 +17,7 @@ import { createInterface } from "node:readline";
 import { LANE_EVERY } from "../../src/lib/shotTrack/framePick";
 import { findLanes, frameLanes } from "../../src/lib/shotTrack/laneFind";
 import { runTraceJob, traceSteps, traceTail, type TraceInput, type TraceOutput } from "../../src/lib/shotTrack/pipeline";
+import { apply } from "../../src/lib/shotTrack/homography";
 import type { GrayFrame } from "../../src/lib/shotTrack/types";
 import { traceNative, type NativeHandle, type NativeTracer } from "../../src/shotTracer/nativeTrace";
 import type { Handedness } from "../../src/types/bowling";
@@ -82,6 +83,27 @@ interface Dumped {
 }
 
 const READINGS = ["laydown", "touchdown", "touchdownFeet", "arrows", "breakpoint", "breakpointFeet", "pins", "entryAngle", "launchAngle", "launchSpeed", "entrySpeed"] as const;
+
+/** The first place two values differ to the bit, as a path; null where they are the same. */
+function firstDifference(a: unknown, b: unknown, path = ""): string | null {
+  if (typeof a === "number" && typeof b === "number") return Object.is(a, b) || (a === b) ? null : `${path}: ${a} against ${b}`;
+  if (a instanceof Map && b instanceof Map) {
+    for (const [k, v] of a) {
+      const d = firstDifference(v, b.get(k), `${path}[${String(k)}]`);
+      if (d) return d;
+    }
+    return null;
+  }
+  if (ArrayBuffer.isView(a) && ArrayBuffer.isView(b)) return firstDifference(Array.from(a as Float32Array), Array.from(b as Float32Array), path);
+  if (a && b && typeof a === "object" && typeof b === "object") {
+    for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      const d = firstDifference((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k], `${path}.${k}`);
+      if (d) return d;
+    }
+    return null;
+  }
+  return a === b ? null : `${path}: ${String(a)} against ${String(b)}`;
+}
 
 /** Each reading's move, native minus TypeScript (null where either has none). */
 function drift(a: Record<string, unknown>, b: Record<string, unknown>): Record<string, number | null> {
@@ -153,6 +175,55 @@ async function main() {
     console.log(`  TypeScript ${Math.round(tsMs)} ms ${JSON.stringify(round(tsTimes))}`);
     console.log(`  native     ${Math.round(nMs)} ms ${JSON.stringify(round(nativeTimes))} (host ${Math.round(host.ms)} ms)`);
     for (const k of READINGS) console.log(`  ${k.padEnd(15)} ${String(a[k] ?? "-").padStart(10)} ${String(b[k] ?? "-").padStart(10)}  ${moved[k] === null ? "?" : moved[k]}`);
+    if (!nativeOnly) {
+      // Where the two lane mappings part, pixels, at the foul line's middle and the pins.
+      const gaps: { frame: number; px: number }[] = [];
+      tsOut.debug.geometry.forEach((g, k) => {
+        const h = nOut.debug.geometry[k];
+        if (!g || !h) return;
+        const px = Math.max(...[[20, 0], [20, 60]].map(([u, v]) => {
+          const p = apply(g.H, { x: u, y: v });
+          const q = apply(h.H, { x: u, y: v });
+          return Math.hypot(p.x - q.x, p.y - q.y);
+        }));
+        gaps.push({ frame: g.index, px });
+      });
+      const worst = gaps.reduce((a, b) => (b.px > a.px ? b : a), { frame: -1, px: 0 });
+      const over = gaps.filter((g) => g.px > 0.1);
+      console.log(`  lane mapping: ${over.length} of ${gaps.length} frames apart by over 0.1 px, the most ${worst.px.toFixed(3)} px on frame ${worst.frame}${over.length ? `, first ${over[0].frame}` : ""}`);
+      const cands = (o: TraceOutput) => o.debug.candidates.length;
+      let candGap = 0;
+      tsOut.debug.candidates.forEach((c, k) => {
+        const d = nOut.debug.candidates[k];
+        if (d && d.frame === c.frame) candGap = Math.max(candGap, Math.hypot(c.x - d.x, c.y - d.y));
+        else candGap = Infinity;
+      });
+      let steadyGap = 0;
+      for (const [i, S] of tsOut.debug.steady) {
+        const T = nOut.debug.steady.get(i);
+        if (!T) continue;
+        const p = apply(S, { x: 400, y: 300 });
+        const q = apply(T, { x: 400, y: 300 });
+        steadyGap = Math.max(steadyGap, Math.hypot(p.x - q.x, p.y - q.y));
+      }
+      const ba = tsOut.debug.background as (GrayFrame & { spread: Float32Array }) | null;
+      const bb = nOut.debug.background as (GrayFrame & { spread: Float32Array }) | null;
+      let bgGap = 0;
+      let spreadGap = 0;
+      if (ba && bb) {
+        for (let i = 0; i < ba.data.length; i++) {
+          const d = Math.abs(ba.data[i] - bb.data[i]);
+          if (d > bgGap || (Number.isNaN(ba.data[i]) !== Number.isNaN(bb.data[i]))) bgGap = Number.isNaN(d) && Number.isNaN(ba.data[i]) === Number.isNaN(bb.data[i]) ? bgGap : Math.max(bgGap, Number.isNaN(d) ? Infinity : d);
+          spreadGap = Math.max(spreadGap, Math.abs(ba.spread[i] - bb.spread[i]) || 0);
+        }
+      }
+      for (const part of ["geometry", "steady", "candidates"] as const) {
+        const d = firstDifference(tsOut.debug[part], nOut.debug[part], part);
+        console.log(`  ${part}: ${d ? `first apart at ${d}` : "the same to the bit"}`);
+      }
+      console.log(`  empty lane apart by ${bgGap} grey levels at most, its spread by ${spreadGap}`);
+      console.log(`  candidates ${cands(tsOut)} / ${cands(nOut)}, the most apart ${candGap.toFixed(4)} px; steadying apart by ${steadyGap.toFixed(4)} px at most`);
+    }
     console.log(`  sightings ${sightings.ts} / ${sightings.native}; pins frame ${String(a.pinFrame)} / ${String(b.pinFrame)}; failure ${String(a.failure ?? "-")} / ${String(b.failure ?? "-")}`);
     report.push({ name, frames: frames.length, ts: { ms: Math.round(tsMs), jobs: round(tsTimes), reading: a }, native: { ms: Math.round(nMs), jobs: round(nativeTimes), hostMs: Math.round(host.ms), reading: b }, drift: moved, sightings });
   }

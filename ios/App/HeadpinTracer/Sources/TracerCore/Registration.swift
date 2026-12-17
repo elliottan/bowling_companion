@@ -342,13 +342,12 @@ public func matchPatch<T: PixelValue>(_ prep: Prepared, _ f: Frame<T>, _ I: [Dou
                                 var e = 0.0
                                 var r0 = 0
                                 var r1 = at
+                                // Summed one pixel at a time in row order, as `ssdFloats` sums (the order is the rounding).
                                 for _ in 0..<side {
-                                    var row = 0.0
                                     for i in 0..<side {
                                         let d = tpl[r0 + i] - b[r1 + i].double
-                                        row += d * d
+                                        e += d * d
                                     }
-                                    e += row
                                     if e > bound { return e }
                                     r0 += side
                                     r1 += bw
@@ -470,11 +469,11 @@ public struct Lens: Codable, Equatable, Sendable {
 
 /// A rotation matrix from a rotation vector (Rodrigues).
 public func rotation(_ r: [Double]) -> [Double] {
-    let th = (r[0] * r[0] + r[1] * r[1] + r[2] * r[2]).squareRoot()
+    let th = jsHypot(r[0], r[1], r[2])
     if th < 1e-12 { return [1, -r[2], r[1], r[2], 1, -r[0], -r[1], r[0], 1] }
     let (x, y, z) = (r[0] / th, r[1] / th, r[2] / th)
-    let c = cos(th)
-    let s = sin(th)
+    let c = DetMath.cos(th)
+    let s = DetMath.sin(th)
     let C = 1 - c
     return [
         c + x * x * C, x * y * C - z * s, x * z * C + y * s,
@@ -486,7 +485,7 @@ public func rotation(_ r: [Double]) -> [Double] {
 /// H = K' R K^-1 for a camera that turns by p[0...2] and zooms by exp(p[3]).
 public func turnHomography(_ lens: Lens, _ p: [Double]) -> Mat3 {
     let R = rotation([p[0], p[1], p[2]])
-    let fz = lens.f * exp(p[3])
+    let fz = lens.f * DetMath.exp(p[3])
     let K2 = Mat3([fz, 0, lens.cx, 0, fz, lens.cy, 0, 0, 1])
     let Ki = Mat3([1 / lens.f, 0, -lens.cx / lens.f, 0, 1 / lens.f, -lens.cy / lens.f, 0, 0, 1])
     return normalize(multiply(K2, multiply(Mat3(R), Ki)))
@@ -572,7 +571,7 @@ public func robustTurn(_ lens: Lens, _ guess: [Double], _ P: [Point], _ Q: [Poin
         var inl: [Int] = []
         for k in 0..<n {
             let r = apply(H, P[k])
-            if hypot(r.x - Q[k].x, r.y - Q[k].y) < tol { inl.append(k) }
+            if jsHypot(r.x - Q[k].x, r.y - Q[k].y) < tol { inl.append(k) }
         }
         return inl
     }
@@ -637,7 +636,7 @@ private func startLens(_ width: Int, _ height: Int, _ opts: RegisterOptions) -> 
 }
 
 private func jumpedTurn(_ prev: [Double], _ next: [Double], _ f: Double, _ w: Int, _ h: Int, _ maxJump: Double) -> Bool {
-    let pan = hypot(next[0] - prev[0], next[1] - prev[1]) * f
+    let pan = jsHypot(next[0] - prev[0], next[1] - prev[1]) * f
     return pan > maxJump * Double(max(w, h)) || abs(next[3] - prev[3]) > maxJump || abs(next[2] - prev[2]) > maxJump
 }
 
@@ -770,7 +769,7 @@ public func anchoredHomography(_ P: [Point], _ Q: [Point], _ prior: Mat3, _ cont
         var inl: [Int] = []
         for k in 0..<P.count {
             let r = apply(H, P[k])
-            if hypot(r.x - Q[k].x, r.y - Q[k].y) < within { inl.append(k) }
+            if jsHypot(r.x - Q[k].x, r.y - Q[k].y) < within { inl.append(k) }
         }
         return inl
     }
@@ -830,7 +829,7 @@ private func disagreement(_ A: Mat3, _ B: Mat3, _ H0: Mat3) -> Double {
         let p = apply(H0, Point(u, v))
         let qa = apply(A, p)
         let qb = apply(B, p)
-        d = max(d, hypot(qa.x - qb.x, qa.y - qb.y))
+        d = max(d, jsHypot(qa.x - qb.x, qa.y - qb.y))
     }
     return d
 }
@@ -843,7 +842,7 @@ public func robustHomography(_ P: [Point], _ Q: [Point], _ tol: Double) -> (H: M
         var inl: [Int] = []
         for k in 0..<n {
             let r = apply(H, P[k])
-            if hypot(r.x - Q[k].x, r.y - Q[k].y) < tol { inl.append(k) }
+            if jsHypot(r.x - Q[k].x, r.y - Q[k].y) < tol { inl.append(k) }
         }
         return inl
     }
@@ -911,7 +910,7 @@ public final class PlanePass {
         set = PatchSet(c0, patches)
         let a = apply(H0, Point(20, 0))
         let b = apply(H0, Point(21, 0))
-        travelled = max(1.5, 0.25 * hypot(b.x - a.x, b.y - a.y))
+        travelled = max(1.5, 0.25 * jsHypot(b.x - a.x, b.y - a.y))
         laneV = patches.map { apply(G0, $0.point).y }
         laneU = patches.map { apply(G0, $0.point).x }
         anchors = floorAnchors.map { apply(H0, Point($0.0, $0.1)) }
@@ -940,7 +939,7 @@ public final class PlanePass {
     }
 
     private func turnOf(_ g: FrameGeometry, _ lens: Lens, _ P: [Point], _ Q: [Point]) -> (turn: (p: [Double], inliers: [Int])?, St: Mat3, isPicture: Bool) {
-        let turn = robustTurn(lens, [g.turn[0], g.turn[1], g.turn[2], log(g.zoom)], P, Q, tol: tol)
+        let turn = robustTurn(lens, [g.turn[0], g.turn[1], g.turn[2], DetMath.log(g.zoom)], P, Q, tol: tol)
         if let turn = turn, turn.inliers.count >= minPatches { return (turn, turnHomography(lens, turn.p), false) }
         return (turn, g.S, true)
     }
@@ -1066,7 +1065,7 @@ public func alignTo(_ ref: AlignReference, _ img: FloatFrame, tol: Double = 0.8)
     let W = Double(ref.width), Hh = Double(ref.height)
     for (x, y) in [(0.0, 0.0), (W, 0), (0, Hh), (W, Hh), (W / 2, Hh / 2)] {
         let q = apply(fit.H, Point(x, y))
-        most = max(most, hypot(q.x - x, q.y - y))
+        most = max(most, jsHypot(q.x - x, q.y - y))
     }
     return most < 0.5 ? nil : fit.H
 }

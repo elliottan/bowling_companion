@@ -134,7 +134,7 @@ private func normalizer(_ pts: [Point]) -> Mat3 {
     for p in pts { cy += p.y }
     cy /= n
     var md = 0.0
-    for p in pts { md += hypot(p.x - cx, p.y - cy) }
+    for p in pts { md += jsHypot(p.x - cx, p.y - cy) }
     md /= n
     let k = md > 0 ? 2.0.squareRoot() / md : 1
     return Mat3([k, 0, -k * cx, 0, k, -k * cy, 0, 0, 1])
@@ -170,7 +170,7 @@ public func solveHomography(_ src: [Point], _ dst: [Point], weights: [Double]? =
 public typealias Line3 = (Double, Double, Double)
 
 public func lineDistance(_ l: Line3, _ p: Point) -> Double {
-    (l.0 * p.x + l.1 * p.y + l.2) / hypot(l.0, l.1)
+    (l.0 * p.x + l.1 * p.y + l.2) / jsHypot(l.0, l.1)
 }
 
 public func mapLine(_ H: Mat3, _ l: Line3) -> Line3 {
@@ -183,7 +183,7 @@ public func horizon(_ H: Mat3) -> Line3 { mapLine(H, (0, 0, 1)) }
 /// "Down" on the lane surface at an image point below the horizon (`downAt`).
 public func downAt(_ H: Mat3, _ p: Point) -> Point {
     let hz = horizon(H)
-    let n = hypot(hz.0, hz.1)
+    let n = jsHypot(hz.0, hz.1)
     if n < 1e-12 { return Point(0, 1) }
     var dx = hz.0 / n
     var dy = hz.1 / n
