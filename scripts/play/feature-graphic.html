@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  The Google Play feature graphic, 1024 x 500: artwork, not a screenshot.
+  graphics.mjs (this folder) opens it, puts the app's icon in #icon from the
+  same pin data as scripts/native/icons.mjs (scripts/pin-mark.mjs), and saves
+  what it draws.
+
+  The landing page's hero, the lane at night (index.html): the night navy, the
+  mint glow and the amber one, and the drawn lane with the ball's path into the
+  pocket. Play crops the edges in places and lays its own play button over the
+  middle when a video is set, so the name and the line sit in the middle,
+  nothing that matters within 15% of an edge (154 px a side, 75 px top and
+  foot), and the lane is decoration that may run off the frame.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Headpin feature graphic</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1024px; height: 500px; overflow: hidden; }
+      body {
+        position: relative; color: #fff; font-family: "Inter Display", Inter, system-ui, sans-serif;
+        background:
+          radial-gradient(70% 90% at 82% 100%, rgb(245 158 11 / 0.30), transparent 62%),
+          radial-gradient(60% 80% at 8% 0%, rgb(94 214 193 / 0.30), transparent 60%),
+          #0b1220;
+      }
+      /* The boards, faint, as behind the store screenshots. */
+      #boards { position: absolute; inset: 0; opacity: 0.05;
+        background: repeating-linear-gradient(90deg, #ffd9a0 0 1px, transparent 1px 22px);
+        -webkit-mask-image: linear-gradient(180deg, transparent, #000 75%); mask-image: linear-gradient(180deg, transparent, #000 75%); }
+      #lane { position: absolute; right: 36px; bottom: -40px; width: 310px; height: 560px; transform: rotate(-6deg); transform-origin: 50% 100%;
+        filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.6)); }
+      #copy { position: absolute; left: 170px; top: 50%; transform: translateY(-50%); width: 500px; }
+      #brand { display: flex; align-items: center; gap: 28px; }
+      #icon { width: 128px; height: 128px; border-radius: 30px; overflow: hidden; flex: none;
+        box-shadow: 0 18px 50px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.08); }
+      #icon svg { display: block; width: 100%; height: 100%; }
+      h1 { margin: 0; font-weight: 900; font-size: 92px; line-height: 1; letter-spacing: -0.045em;
+        text-shadow: 0 6px 30px rgb(0 0 0 / 0.45); }
+      p { margin: 26px 0 0; font: 700 34px/1.2 Inter, system-ui, sans-serif; letter-spacing: -0.015em; color: #5ed6c1; }
+    </style>
+  </head>
+  <body>
+    <div id="boards"></div>
+    <svg id="lane" viewBox="0 0 300 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="wood" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#c98b4b" />
+          <stop offset="0.6" stop-color="#b9783c" />
+          <stop offset="1" stop-color="#6b4220" />
+        </linearGradient>
+        <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0b1220" stop-opacity="0.85" />
+          <stop offset="0.35" stop-color="#0b1220" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M8 600 L104 40 L196 40 L292 600 Z" fill="#05080f" />
+      <path d="M30 600 L112 40 L188 40 L270 600 Z" fill="url(#wood)" />
+      <g stroke="#5a3417" stroke-opacity="0.35" stroke-width="0.8">
+        <path d="M60 600 L117 40" /><path d="M90 600 L123 40" /><path d="M120 600 L135 40" />
+        <path d="M150 600 L150 40" /><path d="M180 600 L165 40" /><path d="M210 600 L177 40" />
+        <path d="M240 600 L183 40" />
+      </g>
+      <g fill="#3b1f0b" fill-opacity="0.85">
+        <path d="M74 420 l6 -16 l6 16 z" /><path d="M100 400 l5 -15 l5 15 z" /><path d="M125 380 l5 -14 l5 14 z" />
+        <path d="M145 362 l5 -14 l5 14 z" /><path d="M170 380 l5 -14 l5 14 z" /><path d="M195 400 l5 -15 l5 15 z" />
+        <path d="M219 420 l6 -16 l6 16 z" />
+      </g>
+      <g fill="#f8fafc">
+        <circle cx="150" cy="78" r="5" />
+        <circle cx="143" cy="70" r="4.6" /><circle cx="157" cy="70" r="4.6" />
+        <circle cx="136" cy="62" r="4.2" /><circle cx="150" cy="62" r="4.2" /><circle cx="164" cy="62" r="4.2" />
+        <circle cx="129" cy="54" r="3.8" /><circle cx="143" cy="54" r="3.8" /><circle cx="157" cy="54" r="3.8" /><circle cx="171" cy="54" r="3.8" />
+      </g>
+      <path d="M196 590 C 206 470, 222 330, 200 220 S 158 108, 156 84" fill="none" stroke="#5ed6c1" stroke-width="4" stroke-linecap="round" />
+      <circle cx="203" cy="250" r="11" fill="#1e293b" stroke="#5ed6c1" stroke-width="2.5" />
+      <rect x="0" y="0" width="300" height="600" fill="url(#glow)" />
+    </svg>
+    <div id="copy">
+      <div id="brand"><div id="icon"></div><h1>Headpin</h1></div>
+      <p>Bowling score &amp; stats</p>
+    </div>
+  </body>
+</html>

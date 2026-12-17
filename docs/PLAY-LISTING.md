@@ -202,21 +202,21 @@ Monetize, Products, One-time products, Create:
 
 ## Graphics
 
-Not made yet. Play's rules differ from Apple's, so the App Store sets cannot be
-uploaded as they are:
+Made 2026-12-17, in `marketing/play/2026-12-17/` (its README has the commands
+to make them again):
 
-- **App icon:** 512 x 512 PNG, 32-bit, up to 1 MB. `scripts/native/icons.mjs`
-  draws the launcher icons from the same pin and can write this size too.
-- **Feature graphic:** 1024 x 500, required. Artwork, not a screenshot, with no
-  important content near the edges (Play crops it in places). Nothing in the
-  repo yet.
-- **Phone screenshots:** 2 to 8, each side 320 to 3,840 pixels, and the long
-  side **no more than twice** the short side. The App Store sets are 1320 x
-  2868 and 1206 x 2622, about 2.17 to 1, which Play refuses. They need a Play
-  size from `scripts/app-store/screenshots.mjs`, 1080 x 1920 (9 to 16) for
-  Play to promote them, with the captioned phone fitted inside rather than
-  cropped. The screens themselves should be taken from the Android app, or at
-  least with nothing iPhone-only in them (no Live Activity).
+- **App icon:** `icon-512.png`, 512 x 512, 32-bit PNG, the launcher icon's pin
+  (`ICON_PLAY_OUT` in `scripts/native/icons.mjs`).
+- **Feature graphic:** `feature-graphic.png`, 1024 x 500, from
+  `scripts/play/feature-graphic.html`: the icon, "Headpin", "Bowling score &
+  stats" and the landing page's lane, with the text well inside Play's crop.
+- **Phone screenshots:** eight in `captioned/` (upload these) and the same
+  eight in `plain/`, 1080 x 1920 (9 to 16, which Play can promote): score,
+  line, arsenal, stats, catalog, pattern, layout, Pro. They are taken with the
+  app told it is the Android app, so there is no shot tracer, and in an Android
+  frame (punch-hole camera, Android status bar), so nothing iPhone-only shows.
+  The captions are the App Store's, in English. `STORE_TARGET=play` in
+  `scripts/app-store/screenshots.mjs` makes them.
 - Tablet screenshots are optional, and the app is phone first.
 
 ## Testing before production
