@@ -11551,3 +11551,33 @@ still set before the first ball.
 **Consequences.** One place to set a lane's pattern, next to the lane it is
 for. Nothing stored changes.
 
+## ADR-280: The free web app offers the iPhone app on every tab, with no close
+
+**Status.** Accepted, 2026-12-17, by the owner's decision. Amends ADR-170 on
+Home's row offering the app.
+
+**Context.** The app is on the App Store (0.123.0), so the web locks Pro and
+points there. The owner wants the web to stay a real way to try Headpin, with
+the free scoring, history and stats working, but to keep asking for the app.
+Home's row offering it could be waved away for 14 days, and was not drawn in
+iPhone Safari at all, where Safari's own banner stood in for it.
+
+**Decision.**
+
+- **Pro stays locked on the web.** Nothing about what is free changes.
+- **Every tab offers the app.** On a phone, a bar above the tab bar: the app's
+  icon, "Headpin for iPhone", "Free on the App Store" and Get. On a wide
+  screen, a "Get the app" button at the end of the header's tabs. Get runs the
+  same action as a locked card: the steps for moving games over, then the App
+  Store page. It has no close, and it is drawn in iPhone Safari too.
+- **It is where there is an app to get**: the free web app once the app is
+  listed. Not inside the app, not where Pro is open or owned, and not on
+  Android until the app is on Google Play.
+- **`--tab-bar-h` counts it**, so every scroll end, the floating action row and
+  the scroll edge clear the bar as they clear the tab bar. It goes with the tab
+  bar while the keyboard is up.
+- **Home's closable row goes**, so Home does not ask twice.
+
+**Consequences.** A web bowler always has the app one tap away, on every tab.
+The bar takes about 3.5rem of a phone's screen above the tab bar, on the web
+only.

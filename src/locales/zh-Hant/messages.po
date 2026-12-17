@@ -1529,10 +1529,6 @@ msgstr "配色 {number}"
 msgid "Columns"
 msgstr "欄位"
 
-#: src/components/GetTheAppBanner.tsx
-msgid "Coming soon to the App Store"
-msgstr "即將登陸 App Store"
-
 #: src/components/ui/useProAction.tsx
 msgid "Coming to the App Store"
 msgstr "即將登陸 App Store"
@@ -2276,7 +2272,7 @@ msgstr "第 {frameNumber} 格"
 msgid "Frame {frameNumber}, ball {ball} is already recorded. Changing it rescores the game from that frame on."
 msgstr "第 {frameNumber} 格第 {ball} 球已有記錄。變更後會從該格起重新計算本局分數。"
 
-#: src/components/GetTheAppBanner.tsx
+#: src/components/GetTheAppBar.tsx
 msgid "Free on the App Store"
 msgstr "於 App Store 免費下載"
 
@@ -2376,7 +2372,7 @@ msgid "Games behind {name}, game {gameNumber}"
 msgstr "組成 {name} 的各局，第 {gameNumber} 局"
 
 #. Button that opens the app in the App Store.
-#: src/components/GetTheAppBanner.tsx
+#: src/components/GetTheAppBar.tsx
 msgid "Get"
 msgstr "取得"
 
@@ -2393,6 +2389,7 @@ msgstr "取得 Headpin Pro"
 msgid "Get Pro to visualize your ball layout"
 msgstr "升級 Pro 即可視覺化你的球打孔配置"
 
+#: src/components/GetTheAppBar.tsx
 #: src/components/ui/useProAction.tsx
 msgid "Get the app"
 msgstr "下載 App"
@@ -2485,7 +2482,7 @@ msgstr "已有路線"
 msgid "Headpin {version}"
 msgstr "Headpin {version}"
 
-#: src/components/GetTheAppBanner.tsx
+#: src/components/GetTheAppBar.tsx
 msgid "Headpin for iPhone"
 msgstr "適用於 iPhone 的 Headpin"
 
@@ -3469,7 +3466,6 @@ msgstr "未打中甜蜜點"
 msgid "Not linked to the catalog"
 msgstr "未連結至型錄"
 
-#: src/components/GetTheAppBanner.tsx
 #: src/components/InstallPrompt.tsx
 #: src/components/MoveGamesDialog.tsx
 #: src/views/ArsenalView.tsx

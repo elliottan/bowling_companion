@@ -1529,10 +1529,6 @@ msgstr "Color {number}"
 msgid "Columns"
 msgstr "Columnas"
 
-#: src/components/GetTheAppBanner.tsx
-msgid "Coming soon to the App Store"
-msgstr "Próximamente en la App Store"
-
 #: src/components/ui/useProAction.tsx
 msgid "Coming to the App Store"
 msgstr "Próximamente en la App Store"
@@ -2276,7 +2272,7 @@ msgstr "Cuadro {frameNumber}"
 msgid "Frame {frameNumber}, ball {ball} is already recorded. Changing it rescores the game from that frame on."
 msgstr "El cuadro {frameNumber}, bola {ball}, ya está registrado. Si lo cambias, se recalcula el juego desde ese cuadro."
 
-#: src/components/GetTheAppBanner.tsx
+#: src/components/GetTheAppBar.tsx
 msgid "Free on the App Store"
 msgstr "Gratis en la App Store"
 
@@ -2376,7 +2372,7 @@ msgid "Games behind {name}, game {gameNumber}"
 msgstr "Juegos con {name}, juego {gameNumber}"
 
 #. Button that opens the app in the App Store.
-#: src/components/GetTheAppBanner.tsx
+#: src/components/GetTheAppBar.tsx
 msgid "Get"
 msgstr "Obtener"
 
@@ -2393,6 +2389,7 @@ msgstr "Obtener Headpin Pro"
 msgid "Get Pro to visualize your ball layout"
 msgstr "Obtén Pro para visualizar el layout de tu bola"
 
+#: src/components/GetTheAppBar.tsx
 #: src/components/ui/useProAction.tsx
 msgid "Get the app"
 msgstr "Obtener la app"
@@ -2485,7 +2482,7 @@ msgstr "Con línea"
 msgid "Headpin {version}"
 msgstr "Headpin {version}"
 
-#: src/components/GetTheAppBanner.tsx
+#: src/components/GetTheAppBar.tsx
 msgid "Headpin for iPhone"
 msgstr "Headpin para iPhone"
 
@@ -3469,7 +3466,6 @@ msgstr "No pegó en el bolsillo"
 msgid "Not linked to the catalog"
 msgstr "No vinculada al catálogo"
 
-#: src/components/GetTheAppBanner.tsx
 #: src/components/InstallPrompt.tsx
 #: src/components/MoveGamesDialog.tsx
 #: src/views/ArsenalView.tsx

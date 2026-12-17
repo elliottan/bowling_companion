@@ -1529,10 +1529,6 @@ msgstr "Warna {number}"
 msgid "Columns"
 msgstr "Kolom"
 
-#: src/components/GetTheAppBanner.tsx
-msgid "Coming soon to the App Store"
-msgstr "Segera hadir di App Store"
-
 #: src/components/ui/useProAction.tsx
 msgid "Coming to the App Store"
 msgstr "Segera hadir di App Store"
@@ -2276,7 +2272,7 @@ msgstr "Frame {frameNumber}"
 msgid "Frame {frameNumber}, ball {ball} is already recorded. Changing it rescores the game from that frame on."
 msgstr "Frame {frameNumber}, lemparan {ball} sudah tercatat. Mengubahnya akan menghitung ulang skor game mulai dari frame itu."
 
-#: src/components/GetTheAppBanner.tsx
+#: src/components/GetTheAppBar.tsx
 msgid "Free on the App Store"
 msgstr "Gratis di App Store"
 
@@ -2376,7 +2372,7 @@ msgid "Games behind {name}, game {gameNumber}"
 msgstr "Lihat game {name}, game {gameNumber}"
 
 #. Button that opens the app in the App Store.
-#: src/components/GetTheAppBanner.tsx
+#: src/components/GetTheAppBar.tsx
 msgid "Get"
 msgstr "Dapatkan"
 
@@ -2393,6 +2389,7 @@ msgstr "Dapatkan Headpin Pro"
 msgid "Get Pro to visualize your ball layout"
 msgstr "Dapatkan Pro untuk memvisualisasikan layout bolamu"
 
+#: src/components/GetTheAppBar.tsx
 #: src/components/ui/useProAction.tsx
 msgid "Get the app"
 msgstr "Dapatkan aplikasinya"
@@ -2485,7 +2482,7 @@ msgstr "Punya jalur"
 msgid "Headpin {version}"
 msgstr "Headpin {version}"
 
-#: src/components/GetTheAppBanner.tsx
+#: src/components/GetTheAppBar.tsx
 msgid "Headpin for iPhone"
 msgstr "Headpin untuk iPhone"
 
@@ -3469,7 +3466,6 @@ msgstr "Tidak kena pocket"
 msgid "Not linked to the catalog"
 msgstr "Tidak tertaut ke katalog"
 
-#: src/components/GetTheAppBanner.tsx
 #: src/components/InstallPrompt.tsx
 #: src/components/MoveGamesDialog.tsx
 #: src/views/ArsenalView.tsx

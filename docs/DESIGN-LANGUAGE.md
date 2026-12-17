@@ -406,9 +406,10 @@ tiles, since it reads nothing but their games (ADR-146).
 Home holds **one prompt at a time**: the backup card, else one setup step,
 else the feedback ask, and none of them before the first session, where the
 empty state is the only ask. The free web app does not ask to be added to the
-home screen any more: the iPhone app is where games are kept now, and Home
-opens on a row offering it, drawn like a store's own banner (a close, the icon,
-Get), which stands apart from the prompts (`GetTheAppBanner`, ADR-170). A step the screen already makes elsewhere, the
+home screen any more: the iPhone app is where games are kept now, and every
+tab offers it in a bar above the tab bar (the icon, the name, Get, no close),
+with "Get the app" in a wide screen's header instead (`GetTheAppBar`, ADR-280).
+It stands apart from Home's prompts. A step the screen already makes elsewhere, the
 arsenal's empty slot asking for the balls, is not made twice (ADR-150).
 
 ## 4b. Numbers on screen
