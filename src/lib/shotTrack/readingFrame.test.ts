@@ -72,7 +72,7 @@ describe("readingShots", () => {
 
   it("cuts the crop from the frame the reading was taken on, with the ball and the base in the crop's pixels", () => {
     const arrows = shotOf(made(), "arrows")!;
-    // The nearest sighting to 15 ft: 16 ft, the 6th (frame 15).
+    // The nearest sighting to where the ball crosses the arrows (about 15 ft): 16 ft, the 6th (frame 15).
     const [p] = arrows.parts;
     expect(p.frame).toBe(15);
     expect(p.t).toBeCloseTo(15 / 30, 6);
@@ -106,11 +106,12 @@ describe("readingShots", () => {
     const s = shotOf(out, "arrows")!;
     expect(s.estimated).toBe(true);
     const [p] = s.parts;
-    // On the board 17 (the left hand's own) at the reading's 15 ft: x = 170, y = 600 - 120, in the crop's pixels.
+    // On the board 17 (the left hand's own) where it crosses the arrows, 15.2 ft (`arrowsFeetOf`): x = 170,
+    // y = 600 - 121.6, in the crop's pixels.
     const ox = SIGHTINGS[5].cx + 0.5 - p.disc!.cx;
     const oy = SIGHTINGS[5].cy + 0.5 - p.disc!.cy;
     expect(p.cross!.x).toBeCloseTo(170 - ox + 0.5, 6);
-    expect(p.cross!.y).toBeCloseTo(480 - oy + 0.5, 6);
+    expect(p.cross!.y).toBeCloseTo(478.4 - oy + 0.5, 6);
     expect(shotOf(made(), "arrows")!.estimated).toBe(false);
   });
 
@@ -121,22 +122,22 @@ describe("readingShots", () => {
   });
 
   it("shows an estimated reading the ball was not seen near on the frame the path puts it at the spot, with no ring, cut round the spot", () => {
-    // Seen to 7 ft and from 25 ft: the arrows' 15 ft is 8 ft from either.
+    // Seen to 7 ft and from 25 ft: the arrows' 15.2 ft is 8 ft from either.
     const gappy = SIGHTINGS.filter((s) => s.v < 8 || s.v > 22);
     const s = shotOf(made({ sightings: gappy, metrics: { arrows: m(17, "estimated") } }), "arrows")!;
     expect(s.estimated).toBe(true);
     const [p] = s.parts;
     expect(p.disc).toBeNull();
     expect(p.feet).toBeNull();
-    // 20 ft a second from 0 ft at 0 s: 15 ft at 0.75 s, frame 22.5 by the sightings' pace (frame 10 at 1/3 s, 29 at 29/30 s).
+    // 20 ft a second from 0 ft at 0 s: 15.2 ft at 0.76 s, frame 22.8 by the sightings' pace (frame 10 at 1/3 s, 29 at 29/30 s).
     expect([22, 23]).toContain(p.frame);
-    // The cross is the spot: board 17 at 15 ft, x = 170, y = 480, inside the crop and near its middle.
+    // The cross is the spot: board 17 at 15.2 ft, x = 170, y = 478.4, inside the crop and near its middle.
     expect(p.cross!.x).toBeGreaterThan(0.25 * p.width);
     expect(p.cross!.x).toBeLessThan(0.75 * p.width);
     expect(p.cross!.y).toBeGreaterThan(0.25 * p.height);
     expect(p.cross!.y).toBeLessThan(0.85 * p.height);
     const ox = 170 + 0.5 - p.cross!.x;
-    const oy = 480 + 0.5 - p.cross!.y;
+    const oy = 478.4 + 0.5 - p.cross!.y;
     expect(p.gray[2 * p.width + 3]).toBe(frameAt(p.frame).data[(2 + Math.round(oy)) * W + 3 + Math.round(ox)]);
     // As wide as a crop round a ball standing there (here 4 boards, 40 px, a radius): the lane's 16 boards at the least.
     expect(p.width).toBeGreaterThanOrEqual(160);
@@ -154,8 +155,8 @@ describe("readingShots", () => {
     expect(p.frame).toBe(15);
     expect(p.disc).not.toBeNull();
     expect(p.feet).toBe(16);
-    // 15 ft is a foot nearer than the ball's base: 8 px below it.
-    expect(p.cross!.y).toBeCloseTo(p.disc!.cy + p.disc!.r + 8, 6);
+    // 15.2 ft is 0.8 ft nearer than the ball's base: 6.4 px below it.
+    expect(p.cross!.y).toBeCloseTo(p.disc!.cy + p.disc!.r + 6.4, 6);
   });
 
   it("falls back to the nearest sighting's frame, with no ring, when the motion never reaches the spot", () => {

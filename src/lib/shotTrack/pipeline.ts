@@ -12,6 +12,7 @@ import { median } from "./image";
 import { CONTACT_IN, DECK_END_FT, LEFT_U, RIGHT_U, contactPoint, expectedRadiusPx, imageToLane, laneU } from "./laneModel";
 import { FTS_TO_MPH, fitMotion, fitPath, handedMetrics, pathU, pinContactFeet, timeAtFeet, withoutIslands, type MotionPoint, type ReadOff } from "./pathFit";
 import { bodyAtRelease, decideHand, driftCue, hookAgainstDrift, hookCue, lineCue, pinsCue, releaseCue, type HandCue, type HandFound } from "./handFind";
+import { landedAt, landingBump } from "./landing";
 import { laneTrack, type FrameLane, type LaneTrack, type LaneTrackOptions } from "./laneTrack";
 import { atFoulLineTime, chainCandidates, followForward, overFoulLine, uAtColumn, type FollowPrediction, type OverFoulLine, type ReleaseFrame } from "./release";
 import { followNear, nearRuns } from "./nearFollow";
@@ -117,6 +118,8 @@ export interface TraceDebug {
   nearFollow?: Candidate[];
   /** Seen over the near lane only (`NEAR_FROM_FT`, `NEAR_SPAN_FT`): the far readings are left missing. */
   nearOnly?: boolean;
+  /** The landing check's bump per sighting from the first on the lane (`landing.ts`). */
+  landing?: { frame: number; bump: number | null }[];
   /** The bowler's hand as the video shows it (`handFind.ts`), whether or not it was used. */
   hand?: HandFound;
   /** The frames the ball was found on again past a long gap (`reacquireBall`). */
@@ -142,6 +145,8 @@ export interface TraceOutput {
 
 /** The rolling ball's sightings judge the touchdown and time the laydown only when they spread this far down the lane, feet; else every sighting does. */
 export const MOTION_SPAN_FT = 10;
+/** The landing by the lane under the ball moves the touchdown on by this many seconds at most (`landing.ts`). */
+export const LANDING_LATER_S = 0.12;
 
 const fail = (failure: TrackFailure, detail: string): TrackError => ({ ok: false, failure, detail });
 
@@ -802,6 +807,33 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
     if (s.airborne && s.v < 10) lastAir = i;
   });
   for (let i = 0; i < lastAir; i++) sightings[i].airborne = true;
+  // The landing by the lane between the ball and its mirror image
+  // (`landing.ts`): the distance between them closes a frame or three before
+  // the bright band under the ball does (the owner's landing frames,
+  // 2026-12-15: 6602189354812137706 61 against 58, IMG_1996 448 to 453
+  // against 444). Only ever later, and by `LANDING_LATER_S` at most. It
+  // moves the touchdown alone: the sightings before it still carry the path,
+  // the laydown and the speed (taken out of them, they moved the laydown of
+  // IMG_1996 re-encoded 0.7 board and its breakpoint 7 ft).
+  let landed: BallSighting | null = null;
+  {
+    const from = sightings.findIndex((s) => !s.airborne);
+    if (from >= 0) {
+      const t0 = sightings[from].t;
+      const near = sightings.slice(from).filter((s) => s.v < 6 && s.t - t0 <= LANDING_LATER_S);
+      const bumps = near.map((s) => {
+        const g = geometry[s.frame - first];
+        if (!g || !g.ok || !s.rExpected) return null;
+        const c = { x: s.cx, y: s.cy };
+        const down = downAt(g.H, c);
+        const mirror = s.reflection ?? { x: c.x + down.x * 2.6 * s.rExpected, y: c.y + down.y * 2.6 * s.rExpected };
+        return landingBump(source.frame(s.frame), c, mirror, s.rExpected);
+      });
+      debug.landing = near.map((s, k) => ({ frame: s.frame, bump: bumps[k] }));
+      const k = landedAt(bumps);
+      if (k > 0) landed = near[k];
+    }
+  }
   let seen = withoutIslands(sightings.filter((s) => !s.airborne));
   const svOf = new Map(sightings.map((s, k) => [s.frame, sv[k]]));
   let vs = seen.map((s) => s.v);
@@ -858,7 +890,8 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
   const pathOf = (ss: BallSighting[]) => ss.map((s) => ({ v: s.v, u: s.u, w: s.weight, sv: svOf.get(s.frame), t: s.followed ? undefined : s.t }));
   let pathPts = pathOf(seen);
   let fit = fitPath(pathPts);
-  const touchdown = seen[0].v <= 6 ? seen[0].v : null;
+  const landedOn = landed && seen.includes(landed) ? landed : seen[0];
+  const touchdown = landedOn.v <= 6 ? landedOn.v : null;
 
   // Speed: distance against time, anchored at the pins (plan 7.6).
   const motionOf = (ss: BallSighting[]): MotionPoint[] => ss.map((s) => ({ t: s.t, v: s.v, w: s.weight / (1 + (svOf.get(s.frame) ?? 0) ** 2) }));
@@ -923,7 +956,7 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
         motion = fitMotion(motionPts);
         contactV = pinContactFeet(fit.path) ?? contactV;
       }
-      if (touchdown !== null && found.t > seen[0].t) anchoredSpeed = (contactV - seen[0].v) / (found.t - seen[0].t);
+      if (touchdown !== null && found.t > landedOn.t) anchoredSpeed = (contactV - landedOn.v) / (found.t - landedOn.t);
       const total = motionPts.reduce((s, p) => s + p.w, 0);
       motion = fitMotion([...motionPts, { t: found.t, v: contactV, w: 0.25 * total }]);
     }
@@ -1126,7 +1159,7 @@ export function traceTail(state: TailState, source: FrameSource, progress: (stag
   const output: TraceOutput = {
     result: {
       ok: true, hand: used, sightings, path: fit.path, from: Math.min(...vs), to: Math.max(...vs), drawTo: drawnTo(vs, met.pins.value !== null), rms: fit.rms,
-      metrics: met, readOff, handFound: state.handFromVideo ? handFound : undefined, motion, touchdownFrame: touchdown !== null ? seen[0].frame : null, pinFrame
+      metrics: met, readOff, handFound: state.handFromVideo ? handFound : undefined, motion, touchdownFrame: touchdown !== null ? landedOn.frame : null, pinFrame
     },
     debug
   };

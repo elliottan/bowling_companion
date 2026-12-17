@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { makeFrame } from "./image";
-import { atFoulLineTime, CHAIN_GAP_FRAMES, chainCandidates, findDisc, fitOutline, FOLLOW_GROWTH, FOLLOW_STRAY, followBack, followedDisc, followPrediction, followForward, MATCH_MIN, onTheRun, overFoulLine, REFACE_RUN, REFACE_STEP } from "./release";
+import { atFoulLineTime, CHAIN_GAP_FRAMES, chainCandidates, findDisc, fitOutline, FOLLOW_GROWTH, FOLLOW_STRAY, followBack, followedDisc, followPrediction, followForward, MATCH_MIN, onTheRun, overFoulLine, REFACE_RUN, REFACE_STEP, runsOf } from "./release";
 import type { GrayFrame, Mat3 } from "./types";
 
 // A lane seen square on: x = 100 + 10 u, y = 400 - 5 v (the foul line is row 400).
@@ -301,5 +301,71 @@ describe("a followed-back ball keeps a ball's size", () => {
     const kinked = [{ cx: 90, cy: 100, r: 20 }, { cx: 92, cy: 100, r: 20 }, { cx: 100, cy: 100, r: 20 }];
     const d = followBack(smeared(20, 0), kinked)!;
     expect(Math.abs(d.cx - 100)).toBeLessThan(1);
+  });
+});
+
+describe("the disc search by running sums", () => {
+  // The search as it was, a pixel at a time: the same offsets, the same order.
+  function bruteDisc(f: GrayFrame, near: { x: number; y: number }, radii: number[], reach: number, reachY = reach) {
+    const sets = radii.map((radius) => {
+      const r = Number(radius.toFixed(1));
+      const inner: number[] = [];
+      const ring: number[] = [];
+      const R = Math.ceil(1.6 * r);
+      for (let j = -R; j <= R; j++) {
+        for (let i = -R; i <= R; i++) {
+          const d = Math.hypot(i, j);
+          if (d <= 0.8 * r) inner.push(i, j);
+          else if (d >= 1.2 * r && d <= 1.6 * r && j > -0.5 * d) ring.push(i, j);
+        }
+      }
+      return { inner, ring };
+    });
+    const mean = (x: number, y: number, offs: number[]) => {
+      let s = 0;
+      for (let k = 0; k < offs.length; k += 2) {
+        const px = x + offs[k];
+        const py = y + offs[k + 1];
+        if (px < 0 || py < 0 || px >= f.width || py >= f.height) return NaN;
+        s += f.data[py * f.width + px];
+      }
+      return s / (offs.length / 2);
+    };
+    let best: { cx: number; cy: number; r: number; contrast: number } | null = null;
+    radii.forEach((r, k) => {
+      for (let y = Math.round(near.y - reachY); y <= Math.round(near.y + reachY); y++) {
+        for (let x = Math.round(near.x - reach); x <= Math.round(near.x + reach); x++) {
+          const c = mean(x, y, sets[k].ring) - mean(x, y, sets[k].inner);
+          if (Number.isFinite(c) && (!best || c > best.contrast)) best = { cx: x, cy: y, r, contrast: c };
+        }
+      }
+    });
+    return best;
+  }
+
+  it("turns offsets into runs along rows that cover exactly them", () => {
+    expect([...runsOf([-1, -2, 0, -2, 1, -2, -3, 0, 3, 0, 0, 1])]).toEqual([-2, -1, 1, 0, -3, -3, 0, 3, 3, 1, 0, 0]);
+  });
+
+  it("finds the same disc, with the same contrast to the last bit, as summing a pixel at a time, at the picture's edge too", () => {
+    let seed = 7;
+    const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+    // An 8-bit picture, as the reader gives one: a dark ball on a textured, noisy lane.
+    const W = 120;
+    const H = 90;
+    const data = new Uint8ClampedArray(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) data[y * W + x] = 160 + 60 * Math.sin(x / 7) * Math.cos(y / 5) + 30 * rand() - (Math.hypot(x - 30, y - 70) < 9 ? 90 : 0);
+    const f: GrayFrame = { width: W, height: H, data, t: 0 };
+    for (const [near, radii, reach, reachY] of [
+      [{ x: 30, y: 70 }, [8, 8.32, 8.64], 7, 7],
+      [{ x: 60.4, y: 40.6 }, [5.5], 12, 4],
+      [{ x: 4, y: 3 }, [3, 3.2], 6, 6],
+      [{ x: 117, y: 88 }, [10], 9, 9]
+    ] as const) {
+      expect(findDisc(f, near, [...radii], reach, reachY)).toEqual(bruteDisc(f, near, [...radii], reach, reachY));
+    }
+    // A picture of fractions is summed a pixel at a time, as before.
+    const fr: GrayFrame = { ...f, data: Float32Array.from(f.data, (v) => v + 0.3) };
+    expect(findDisc(fr, { x: 30, y: 70 }, [8], 6)).toEqual(bruteDisc(fr, { x: 30, y: 70 }, [8], 6));
   });
 });

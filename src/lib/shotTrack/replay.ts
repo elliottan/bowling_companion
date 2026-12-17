@@ -1,7 +1,7 @@
 import type { FramePrints } from "./frameSync";
 import { apply, downAt, normalize, solveHomography, solveLinear } from "./homography";
 import { LEFT_U, RIGHT_U, expectedRadiusPx, laneU } from "./laneModel";
-import { pathU, timeAtFeet } from "./pathFit";
+import { arrowsFeetOf, pathU, timeAtFeet } from "./pathFit";
 import type { TraceOutput } from "./pipeline";
 import { followedPins, PIN_V, speedStretch, type ShotKey } from "./readingFrame";
 import type { Mat3, Point, TrackResult } from "./types";
@@ -243,8 +243,8 @@ export function uOnTrack(track: readonly TrackPoint[], v: number): number {
 
 /**
  * The readings' spots on the lane (the laydown on the foul line, the
- * touchdown, the arrows at 15 ft, the breakpoint, the board at the pins on
- * the head pin's row), each with the time the ball's run reaches it (its end,
+ * touchdown, the arrows where the ball crosses them (`arrowsFeetOf`), the
+ * breakpoint, the board at the pins on the head pin's row), each with the time the ball's run reaches it (its end,
  * for a spot past where the tracer followed it), and the two speeds, which
  * appear as the ball leaves the stretch they were measured over. In the order
  * they appear.
@@ -256,7 +256,7 @@ export function replayMarks(result: TrackResult, track: readonly TrackPoint[]): 
   const spots: { key: ShotKey; value: number | null; v: number | null; state: string; feet?: number | null }[] = [
     { key: "laydown", value: m.laydown.value, v: 0, state: m.laydown.state },
     { key: "touchdown", value: m.touchdown.value, v: m.touchdownFeet.value, state: m.touchdown.state },
-    { key: "arrows", value: m.arrows.value, v: 15, state: m.arrows.state },
+    { key: "arrows", value: m.arrows.value, v: arrowsFeetOf(m.arrows.value), state: m.arrows.state },
     { key: "breakpoint", value: m.breakpoint.value, v: m.breakpointFeet.value, state: m.breakpoint.state, feet: m.breakpointFeet.value },
     { key: "pins", value: m.pins.value, v: PIN_V, state: m.pins.state }
   ];

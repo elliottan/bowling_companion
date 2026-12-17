@@ -938,7 +938,7 @@ function Readings({ m, shots, numbering }: { m: TrackResult["metrics"]; shots?: 
       metric: m.touchdown,
       feet: m.touchdownFeet
     },
-    { key: "arrows", label: t({ message: "Arrows", comment: "A bowling term: the aiming arrows 15 feet down the lane; here the board the ball crosses there" }), metric: m.arrows },
+    { key: "arrows", label: t({ message: "Arrows", comment: "A bowling term: the aiming arrows, 12 to 16 feet down the lane; here the board the ball crosses them on" }), metric: m.arrows },
     {
       key: "breakpoint",
       label: t({ message: "Breakpoint", comment: "Bowling term: the point where the ball turns from skid to hook" }),

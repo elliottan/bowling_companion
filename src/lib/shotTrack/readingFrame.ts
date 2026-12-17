@@ -1,6 +1,6 @@
 import { apply, downAt, intersect, lineThrough, mapLine } from "./homography";
 import { CONTACT_IN, expectedRadiusPx, handedBoard, imageToLane, laneU } from "./laneModel";
-import { timeAtFeet } from "./pathFit";
+import { arrowsFeetOf, timeAtFeet } from "./pathFit";
 import type { TraceDebug, TraceOutput } from "./pipeline";
 import type { FrameSource } from "./registration";
 import { uAtColumn } from "./release";
@@ -109,10 +109,10 @@ export function pickFrame(name: ReadingName, run: Ok, hand: Handedness, otherFee
   }
 
   if (name === "arrows" || name === "breakpoint") {
-    const feet = name === "arrows" ? 15 : (m.breakpointFeet.value ?? otherFeet ?? 45);
+    const feet = name === "arrows" ? arrowsFeetOf(m.arrows.value) : (m.breakpointFeet.value ?? otherFeet ?? 45);
     const s = nearest(feet);
     notes.push(`the sighting nearest ${feet.toFixed(1)} ft is on frame ${s.frame}, at ${s.v.toFixed(1)} ft (${Math.abs(s.v - feet).toFixed(1)} ft from ${feet.toFixed(1)})`);
-    if (name === "arrows") notes.push("the reading is a straight line through the sightings between 10 and 20 ft, taken at 15 ft; the ball's own sighted board on this frame is shown beside it");
+    if (name === "arrows") notes.push(`the reading is the board where the ball crosses the arrows, ${feet.toFixed(1)} ft down the lane on that board; the ball's own sighted board on this frame is shown beside it`);
     else notes.push("the breakpoint is the fitted path's furthest point toward the bowler's own gutter");
     return { frame: s.frame, disc: s, ball: asSighted(s), metric, feet, notes };
   }

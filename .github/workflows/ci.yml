@@ -194,6 +194,17 @@ jobs:
           path: .shot-clips-cache
           key: ${{ steps.key.outputs.key }}
 
+      # The decoded frames (regress.ts's frame cache): half the check's time is
+      # ffmpeg decoding the same frames every run. Each kept set is named by
+      # the video, the frames asked for and the decoding code, so a stale one
+      # is never read; the key changes with that code and with the clips.
+      - name: Cache the decoded frames
+        if: steps.filter.outputs.run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .shot-frame-cache
+          key: shot-frames-${{ hashFiles('scripts/shot-tracker/app-read.ts', 'src/lib/shotTrack/marking.ts', 'src/lib/shotTrack/grayRange.ts', 'src/lib/shotTrack/mp4.ts') }}-${{ steps.key.outputs.key }}
+
       # The release holds the videos too big or too private for the repo.
       # Without it (the first run, a fork) the repo's own clips are still read.
       - name: Fetch the clips release
@@ -218,6 +229,7 @@ jobs:
           else
             echo "::notice::Release $SHOT_RELEASE is missing, so only the repo clips are checked and the release clips are skipped."
           fi
+          export SHOT_FRAME_CACHE="$PWD/.shot-frame-cache"
           start=$SECONDS
           # The shell runs with -e, so keep the status to print the time first.
           status=0

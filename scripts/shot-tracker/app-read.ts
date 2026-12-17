@@ -32,8 +32,11 @@
  * app's (the details block's "search" and "band" lines) to check.
  */
 import { spawn } from "node:child_process";
-import { closeSync, mkdirSync, openSync, readFileSync, readSync, statSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { createHash } from "node:crypto";
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { brotliCompressSync, brotliDecompressSync, constants as zlib } from "node:zlib";
 import { FIRST_LANE_EVERY, gridFrames, LANE_EVERY, readPick, readStep, scanPick, type PickPlan } from "../../src/lib/shotTrack/framePick";
 import { lumaRange, toFullRange } from "../../src/lib/shotTrack/grayRange";
 import { findLanes, frameLanes } from "../../src/lib/shotTrack/laneFind";
@@ -188,6 +191,71 @@ async function decodeLuma(path: string, track: Decoded, wanted: ReadonlyMap<numb
   });
 }
 
+/** A decoded frame: where it goes in the read, its time, its grey. */
+interface Placed {
+  place: number;
+  t: number;
+  data: Uint8ClampedArray;
+}
+
+/**
+ * Where decoded frames are kept between runs (`SHOT_FRAME_CACHE`, a folder),
+ * or nowhere. Decoding is half of a regression run and the same every run,
+ * so `regress.ts` keeps them. A set is kept by what makes it and nothing
+ * else: the video's bytes, the frames asked for and how (`how`), and the
+ * code that decodes and scales them (this file, `marking.ts`, `grayRange.ts`,
+ * `mp4.ts`); the tracer's own code, which picks what to ask for, is not in
+ * the key, so a change to it reads from the kept frames and still asks
+ * afresh. A long video keeps about 200 MB. Clear the folder to start over.
+ */
+const FRAME_CACHE = process.env.SHOT_FRAME_CACHE || null;
+const sha = (b: string | Buffer) => createHash("sha256").update(b).digest("hex");
+let decodeCode: string | null = null;
+const videoSha = new Map<string, string>();
+
+function frameKey(path: string, how: unknown): string {
+  if (decodeCode === null) {
+    const here = dirname(fileURLToPath(import.meta.url));
+    const lib = resolve(here, "../../src/lib/shotTrack");
+    decodeCode = sha([join(here, "app-read.ts"), join(lib, "marking.ts"), join(lib, "grayRange.ts"), join(lib, "mp4.ts")].map((f) => readFileSync(f, "utf8")).join("\0"));
+  }
+  if (!videoSha.has(path)) videoSha.set(path, sha(readFileSync(path)));
+  return sha(JSON.stringify([decodeCode, videoSha.get(path), how])).slice(0, 32);
+}
+
+/** The frames `decode` gives, from the cache when it holds them (`FRAME_CACHE`), else decoded and kept. */
+async function keptFrames(path: string, how: unknown, decode: (put: (f: Placed) => void) => Promise<unknown>): Promise<Placed[]> {
+  const out: Placed[] = [];
+  if (!FRAME_CACHE) {
+    await decode((f) => out.push(f));
+    return out;
+  }
+  const key = frameKey(path, how);
+  const bin = join(FRAME_CACHE, `${key}.gray`);
+  const meta = join(FRAME_CACHE, `${key}.json`);
+  if (existsSync(bin) && existsSync(meta)) {
+    const raw = brotliDecompressSync(readFileSync(bin));
+    const index = JSON.parse(readFileSync(meta, "utf8")) as { place: number; t: number; length: number }[];
+    let at = 0;
+    for (const f of index) {
+      out.push({ place: f.place, t: f.t, data: new Uint8ClampedArray(raw.subarray(at, at + f.length)) });
+      at += f.length;
+    }
+    return out;
+  }
+  await decode((f) => out.push(f));
+  mkdirSync(FRAME_CACHE, { recursive: true });
+  // Written under another name and then moved, so a run stopped halfway leaves nothing half kept.
+  const part = `.${process.pid}.part`;
+  // Squeezed at brotli's quickest: about half the size, under a second a video either way.
+  const raw = Buffer.concat(out.map((f) => Buffer.from(f.data.buffer, f.data.byteOffset, f.data.byteLength)));
+  writeFileSync(bin + part, brotliCompressSync(raw, { params: { [zlib.BROTLI_PARAM_QUALITY]: 1, [zlib.BROTLI_PARAM_SIZE_HINT]: raw.length } }));
+  writeFileSync(meta + part, JSON.stringify(out.map((f) => ({ place: f.place, t: f.t, length: f.data.length }))));
+  renameSync(bin + part, bin);
+  renameSync(meta + part, meta);
+  return out;
+}
+
 /** The first look, as `codecScan` gives it to the search worker. */
 export async function look(path: string, track: Decoded, gray: GrayMode, tweak: GrayTweak = same): Promise<CoarseFrame[]> {
   const pick = scanPick(track.samples, track.duration);
@@ -198,10 +266,14 @@ export async function look(path: string, track: Decoded, gray: GrayMode, tweak: 
   const quarter = turn % 180 !== 0;
   const made: CoarseFrame[] = [];
   const wanted = new Map(pick.order.map((s, k) => [s, k]));
-  await decodeLuma(path, track, wanted, (place, t, plane) => {
-    const data = planeGray(plane, track.bitDepth, 0, track.codedWidth * (track.bitDepth > 8 ? 2 : 1), track.codedWidth, track.codedHeight, quarter ? height : width, quarter ? width : height, turn);
-    made[place] = { width, height, data: tweak(gray !== "decoded" ? toFullRange(data, lumaRange(null, track.fullRange)) : data), t };
-  });
+  const how = { look: [...wanted], gray, convert: track.convert ?? null, width, height, turn };
+  const frames = await keptFrames(path, how, (put) =>
+    decodeLuma(path, track, wanted, (place, t, plane) => {
+      const data = planeGray(plane, track.bitDepth, 0, track.codedWidth * (track.bitDepth > 8 ? 2 : 1), track.codedWidth, track.codedHeight, quarter ? height : width, quarter ? width : height, turn);
+      put({ place, t, data: gray !== "decoded" ? toFullRange(data, lumaRange(null, track.fullRange)) : data });
+    })
+  );
+  for (const f of frames) made[f.place] = { width, height, data: tweak(f.data), t: f.t };
   return made.filter(Boolean);
 }
 
@@ -234,12 +306,19 @@ export function reader(path: string, track: Decoded, gray: GrayMode, log: string
     const c = planeCrop(pick.band, track.codedWidth, track.codedHeight, turn);
     const placed: Uint8ClampedArray[] = [];
     const placedT: number[] = [];
-    if (pick.span)
-      await decodeLuma(path, track, pick.wanted, (place, t, plane) => {
-        const g = planeGray(plane, track.bitDepth, c.y * track.codedWidth * bytes + c.x * bytes, track.codedWidth * bytes, c.w, c.h, quarter ? pick.height : pick.width, quarter ? pick.width : pick.height, turn);
-        placed[place] = tweak(gray !== "decoded" ? toFullRange(g, lumaRange(null, track.fullRange)) : g);
-        placedT[place] = t;
-      });
+    if (pick.span) {
+      const how = { read: [...pick.wanted], gray, convert: track.convert ?? null, crop: c, width: pick.width, height: pick.height, turn };
+      const frames = await keptFrames(path, how, (put) =>
+        decodeLuma(path, track, pick.wanted, (place, t, plane) => {
+          const g = planeGray(plane, track.bitDepth, c.y * track.codedWidth * bytes + c.x * bytes, track.codedWidth * bytes, c.w, c.h, quarter ? pick.height : pick.width, quarter ? pick.width : pick.height, turn);
+          put({ place, t, data: gray !== "decoded" ? toFullRange(g, lumaRange(null, track.fullRange)) : g });
+        })
+      );
+      for (const f of frames) {
+        placed[f.place] = tweak(f.data);
+        placedT[f.place] = f.t;
+      }
+    }
     const out: VideoFrames = { width: pick.width, height: pick.height, gray: [], times: [], src: pick.src, step: pick.step, missing: pick.missing, via: "ffmpeg" };
     placed.forEach((g, k) => {
       if (!g) return;

@@ -77,16 +77,18 @@ function meanAt(f: GrayFrame, x: number, y: number, offs: Int16Array, reach = In
   return s / n;
 }
 
-const offsetCache = new Map<string, { inner: Int16Array; ring: Int16Array; reach: number }>();
+type DiscOffsets = { inner: Int16Array; ring: Int16Array; innerRuns: Int16Array; ringRuns: Int16Array; reach: number; box: { left: number; right: number; top: number; bottom: number } };
+const offsetCache = new Map<string, DiscOffsets>();
 
 /**
  * Pixel offsets inside 0.8 r, and in the ring 1.2 r to 1.6 r below and beside
  * the centre (not the top third), for r to a tenth of a pixel: kept by that
  * tenth, so they are made from it (made from the first r asked for, every
  * radius within the tenth took that radius's offsets, and a reading depended
- * on what had been asked before).
+ * on what had been asked before). Each also as runs along rows (`runsOf`),
+ * with the box both sets reach (left, right, top, bottom, as offsets).
  */
-function offsets(radius: number): { inner: Int16Array; ring: Int16Array; reach: number } {
+function offsets(radius: number): DiscOffsets {
   const key = radius.toFixed(1);
   const known = offsetCache.get(key);
   if (known) return known;
@@ -102,19 +104,87 @@ function offsets(radius: number): { inner: Int16Array; ring: Int16Array; reach: 
     }
   }
   // How far any offset reaches from the middle, pixels.
-  const out = { inner: Int16Array.from(inner), ring: Int16Array.from(ring), reach: R };
+  const xs = [...inner, ...ring].filter((_, k) => k % 2 === 0);
+  const ys = [...inner, ...ring].filter((_, k) => k % 2 === 1);
+  const box = { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
+  const out = { inner: Int16Array.from(inner), ring: Int16Array.from(ring), innerRuns: runsOf(inner), ringRuns: runsOf(ring), reach: R, box };
   offsetCache.set(key, out);
   return out;
 }
 
-/** The darkest-against-its-surroundings disc near `near`, with a radius from `radii`, within `reach` pixels across and `reachY` (default `reach`) up and down. */
+/**
+ * Offsets (i, j pairs, row by row, each row left to right, as `offsets` makes
+ * them) as runs along rows: [j, first i, last i] for each stretch of
+ * neighbouring columns. A run sums with two lookups into its row's running
+ * sums (`findDisc`), so a disc's mean costs a few lookups a row, not one a
+ * pixel.
+ */
+export function runsOf(offs: readonly number[]): Int16Array {
+  const out: number[] = [];
+  for (let k = 0; k < offs.length; k += 2) {
+    const n = out.length;
+    if (n && out[n - 3] === offs[k + 1] && out[n - 1] === offs[k] - 1) out[n - 1] = offs[k];
+    else out.push(offs[k + 1], offs[k], offs[k]);
+  }
+  return Int16Array.from(out);
+}
+
+/**
+ * The darkest-against-its-surroundings disc near `near`, with a radius from
+ * `radii`, within `reach` pixels across and `reachY` (default `reach`) up and
+ * down. Every centre and radius is tried; the means come from each row's
+ * running sums over the part of the picture the discs can reach (`runsOf`),
+ * which add the same whole pixel values as a pixel-by-pixel sum, so the
+ * answer is the same to the last bit, several times sooner (IMG_2986: half of
+ * the trace was here). A disc not wholly inside the picture has no mean
+ * (`meanAt` gives NaN) and is passed over, as before; a picture of fractions,
+ * whose sums would round differently, is summed pixel by pixel (`meanAt`).
+ */
 export function findDisc(f: GrayFrame, near: Point, radii: number[], reach: number, reachY = reach): { cx: number; cy: number; r: number; contrast: number } | null {
   let best: { cx: number; cy: number; r: number; contrast: number } | null = null;
-  for (const r of radii) {
-    const o = offsets(r);
-    for (let y = Math.round(near.y - reachY); y <= Math.round(near.y + reachY); y++) {
-      for (let x = Math.round(near.x - reach); x <= Math.round(near.x + reach); x++) {
-        const c = meanAt(f, x, y, o.ring, o.reach) - meanAt(f, x, y, o.inner, o.reach);
+  const x0 = Math.round(near.x - reach);
+  const x1 = Math.round(near.x + reach);
+  const y0 = Math.round(near.y - reachY);
+  const y1 = Math.round(near.y + reachY);
+  const sets = radii.map(offsets);
+  const R = Math.max(0, ...sets.map((o) => o.reach));
+  // Running sums along each row of the part of the picture any disc reaches.
+  const rx0 = Math.max(0, x0 - R);
+  const rx1 = Math.min(f.width - 1, x1 + R);
+  const ry0 = Math.max(0, y0 - R);
+  const ry1 = Math.min(f.height - 1, y1 + R);
+  const whole = !(f.data instanceof Float32Array);
+  const pw = rx1 - rx0 + 2;
+  const pre = new Int32Array(whole ? Math.max(0, pw * (ry1 - ry0 + 1)) : 0);
+  for (let y = ry0; whole && y <= ry1; y++) {
+    const from = y * f.width + rx0;
+    const to = (y - ry0) * pw;
+    let sum = 0;
+    for (let c = 0; c <= rx1 - rx0; c++) {
+      sum += f.data[from + c];
+      pre[to + c + 1] = sum;
+    }
+  }
+  const runMean = (x: number, y: number, runs: Int16Array, n: number): number => {
+    let sum = 0;
+    for (let k = 0; k < runs.length; k += 3) {
+      const row = (y + runs[k] - ry0) * pw + x - rx0;
+      sum += pre[row + runs[k + 2] + 1] - pre[row + runs[k + 1]];
+    }
+    return sum / n;
+  };
+  for (let ri = 0; ri < radii.length; ri++) {
+    const r = radii[ri];
+    const o = sets[ri];
+    const nInner = o.inner.length / 2;
+    const nRing = o.ring.length / 2;
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        let c: number;
+        if (!whole) c = meanAt(f, x, y, o.ring, o.reach) - meanAt(f, x, y, o.inner, o.reach);
+        // A pixel of either set outside the picture: no mean.
+        else if (x + o.box.left < 0 || y + o.box.top < 0 || x + o.box.right >= f.width || y + o.box.bottom >= f.height) continue;
+        else c = runMean(x, y, o.ringRuns, nRing) - runMean(x, y, o.innerRuns, nInner);
         if (Number.isFinite(c) && (!best || c > best.contrast)) best = { cx: x, cy: y, r, contrast: c };
       }
     }
