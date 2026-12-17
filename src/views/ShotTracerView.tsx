@@ -36,6 +36,7 @@ import { useProEntry } from "../components/ui/useProAction";
 import type { LockedProAccess } from "../lib/pro";
 import { ProMark } from "../components/ui/ProMark";
 import { findInPool, Pool, traceInPool, WorkerCrash } from "../shotTracer/pool";
+import { rememberNativePath, traceFrames } from "../shotTracer/nativeFrames";
 import { InlineWorker } from "../shotTracer/inlineWorker";
 import type { FindMessage } from "../shotTracer/protocol";
 import { SearchClient } from "../shotTracer/searchClient";
@@ -563,7 +564,7 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
     try {
       try {
         // The frames move to the pool's last job; the screen keeps only the one it shows.
-        out = await traceInPool(poolFor(mine), framesOf(video), input);
+        out = await traceFrames(poolFor(mine), framesOf(video), input, (line) => notes.current.add("trace on", line));
       } catch (e) {
         // A worker that failed while working: the whole trace again on this
         // thread, while the screen still has the frames (the last job moves them).
@@ -620,7 +621,10 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
       try {
         const shot = await camera.record({ strings: cameraStrings(), maxSeconds: MAX_RECORD_SECONDS });
         if (shot.cancelled) return;
-        void choose(await recordedFile(shot.path), true);
+        const file = await recordedFile(shot.path);
+        // The phone reads and traces its own recording (ADR-284).
+        rememberNativePath(file, shot.path);
+        void choose(file, true);
       } catch (e) {
         console.info(`Shot tracer: the camera failed: ${e instanceof Error ? e.message : String(e)}`);
         setStep(cameraDenied(e) ? { kind: "pick", denied: true } : { kind: "pick", cameraFailed: true });

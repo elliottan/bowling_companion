@@ -1,6 +1,6 @@
 import type { Background } from "../lib/shotTrack/background";
 import { lanesFrom, laneSteps, type LaneJob, type LanesFound } from "../lib/shotTrack/laneFind";
-import { traceSteps, type TraceInput, type TraceJob, type TraceOutput } from "../lib/shotTrack/pipeline";
+import { traceSteps, type TailState, type TraceInput, type TraceJob, type TraceOutput } from "../lib/shotTrack/pipeline";
 import type { GrayFrame } from "../lib/shotTrack/types";
 import { joinBackground, rowBands, rowsOf } from "../lib/shotTrack/workers";
 import { InlineWorker, type WorkerLike } from "./inlineWorker";
@@ -332,10 +332,8 @@ export async function traceInPool(pool: Pool, frames: GrayFrame[], input: Omit<T
           { frames: [wire(frames[job.index], job.index)], shares: b ? [a.share, b.share] : [a.share], transfer: sent ? [sent.data.buffer as ArrayBuffer] : [] }
         );
       }
-      case "tail": {
-        const moved = frames.map((f, i) => wire(f, i, true));
-        return pool.run({ kind: "trace", job, stream: false }, { frames: moved, transfer: moved.map((f) => f.data), onProgress: input.onProgress });
-      }
+      case "tail":
+        return tailInPool(pool, frames, job.state, input.onProgress);
     }
   };
   try {
@@ -345,4 +343,14 @@ export async function traceInPool(pool: Pool, frames: GrayFrame[], input: Omit<T
   } finally {
     pool.forget(shared);
   }
+}
+
+/**
+ * The trace's last part on one worker, handed the frames (moved where a
+ * frame's pixels are a buffer of its own, so the screen must not need them
+ * after; copied where they are part of a bigger one, as the native reader's are).
+ */
+export function tailInPool(pool: Pool, frames: GrayFrame[], state: TailState, onProgress?: TraceInput["onProgress"]): Promise<TraceOutput> {
+  const moved = frames.map((f, i) => wire(f, i, true));
+  return pool.run({ kind: "trace", job: { kind: "tail", state }, stream: false }, { frames: moved, transfer: moved.map((f) => f.data), onProgress }) as Promise<TraceOutput>;
 }

@@ -134,6 +134,8 @@ private final class LinkMessageHandler: NSObject, WKScriptMessageHandler {
 class HeadpinViewController: CAPBridgeViewController, UIGestureRecognizerDelegate {
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
+        // The shot tracer's reads and heavy jobs (ADR-284).
+        bridge?.registerPluginInstance(HeadpinTracerPlugin())
         bridge?.registerPluginInstance(HeadpinStorePlugin())
         bridge?.registerPluginInstance(HeadpinTabBarPlugin())
         bridge?.registerPluginInstance(HeadpinLiveActivityPlugin())

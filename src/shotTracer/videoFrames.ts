@@ -23,6 +23,7 @@ import { lumaRange, toFullRange } from "../lib/shotTrack/grayRange";
 import { grayStats, type Notes } from "../lib/shotTrack/notes";
 import { within } from "../lib/shotTrack/stall";
 import { codecRead, codecScan, dropCodec, openCodec, reasonOf } from "./codecFrames";
+import { loadNativeTracer, nativePathOf, nativeRead } from "./nativeFrames";
 
 /**
  * Frames read out of a video file in the browser, for the shot tracer
@@ -527,6 +528,19 @@ export async function readVideoFrames(file: Blob, onProgress: (fraction: number)
   const progress = (f: number) => {
     if (f > reached) onProgress((reached = f));
   };
+  // The app's own recording, read by the phone where it can (ADR-284).
+  const path = nativePathOf(file);
+  const native = path ? await loadNativeTracer() : null;
+  if (path && native) {
+    try {
+      const read = await nativeRead(native, file, path, plan, notes);
+      progress(1);
+      return read;
+    } catch (e) {
+      notes?.add("read", `the phone's read failed (${reasonOf(e)}), decoded here instead`);
+      console.info(`Shot tracer: the phone's read failed (${reasonOf(e)}); decoding here instead`);
+    }
+  }
   const codec = await openCodec(file);
   let why = typeof codec === "string" ? codec : "";
   if (typeof codec !== "string") {

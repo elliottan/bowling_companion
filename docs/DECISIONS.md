@@ -11687,3 +11687,54 @@ the band search. The outline's place is a first guess from the sample clips,
 to be tuned on real shots. The Android app needs its own camera when it gets
 the tracer.
 
+## ADR-284: The iPhone app reads and traces the camera's shots natively
+
+**Status.** Accepted, 2026-12-17, by the owner's decision.
+
+**Context.** A trace on an iPhone took about 6 s (looking 0.5, reading 2.1,
+the lane 0.4, the trace 2.8), and the owner wants 2 to 3 s at most. The time
+is the tracer's own arithmetic in the web view: decoding and greying 60 frames
+a second at 960 by 720, then lining each frame up with the lane (registration)
+and finding the ball. The code was already tuned; the web view's JavaScript
+was the limit. The owner chose a native rewrite for the iPhone and said that
+some drift from the web tracer is fine, since the web tracer is not one
+bowlers use (Pro is not sold on the web).
+
+**Decision.**
+
+- **The slow jobs in Swift.** `ios/App/HeadpinTracer` is a Swift package
+  (`TracerCore`) with the trace's `register`, `plane`, `steady`, `median` and
+  `align` jobs (and the ball's candidates), ported line by line from
+  `src/lib/shotTrack`. The trace's plan and its last part (`traceTail`) stay
+  in TypeScript: `traceSteps` drives both, so every decision is still made in
+  one place (`src/shotTracer/nativeTrace.ts`).
+- **The same bits, not just close.** The port uses the web tracer's own
+  arithmetic: fdlibm's exp, log, sin and cos (`DetMath.swift`, as
+  `detMath.ts`), V8's `Math.hypot`, JavaScript's rounding, `Float32` storage
+  where TypeScript uses a `Float32Array`, and the same summing order. With it,
+  all six repo clips trace to the same bits as the TypeScript tracer. So drift
+  is zero today, though the owner allowed some, and any drift a later change
+  brings is a bug the check names rather than noise.
+- **Frames stay on the phone.** `HeadpinTracerPlugin.swift` decodes the frames
+  the page planned (`readPick`: which frames, which band, what size) with
+  AVAssetReader and greys each luma plane with the same `planeGray` the page
+  uses. It keeps them, hands the page one file of the read for the lane
+  search, and runs the jobs on its own copy. Every picture the jobs make stays
+  there too, named to the page by a handle; only the empty lane comes back,
+  for the last part.
+- **Only the camera's shots.** A video the app's camera recorded has a path on
+  the phone (`rememberNativePath`) and takes this path. A video picked from
+  the library is read and traced by the page, as before. Any failure on the
+  phone (a read, a job) falls back to the page's own reader or pool, and the
+  details block says so.
+- **Checked on every change.** CI's `native-tracer` job builds the package on
+  Linux, runs its tests, and traces every repo clip both ways, failing on any
+  bit apart (`scripts/shot-tracker/native-compare.ts --strict`). The iPhone
+  build is checked on a Mac by `ios-device-check.yml`.
+
+**Consequences.** On a 4-core Linux machine the native jobs ran 4 to 8 times
+faster than the TypeScript ones (shot-01: 19.5 s on one JavaScript thread, 2.5
+s native). On an iPhone the trace's own part should take about a second;
+whether the whole run gets under 3 s is measured on a phone, not here. Two
+copies of the tracer's slow parts now exist, held together by the strict
+check. Android, which gets the tracer later, still runs the web tracer.

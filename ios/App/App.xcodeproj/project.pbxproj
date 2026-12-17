@@ -31,6 +31,8 @@
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+		BADA55000000000000000002 /* HeadpinTracerPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = BADA55000000000000000001 /* HeadpinTracerPlugin.swift */; };
+		BADA55000000000000000005 /* TracerCore in Frameworks */ = {isa = PBXBuildFile; productRef = BADA55000000000000000004 /* TracerCore */; };
 		9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9582B6822FE993A50072D4E8 /* SceneDelegate.swift */; };
 		C0FFEE0000000000000000D0 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C0FFEE0000000000000000D1 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
@@ -95,6 +97,7 @@
 		C0FFEE0000000000000000D6 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		C0FFEE0000000000000000D7 /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		C0FFEE0000000000000000D8 /* ms */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ms; path = ms.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		BADA55000000000000000001 /* HeadpinTracerPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadpinTracerPlugin.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -103,6 +106,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */,
+				BADA55000000000000000005 /* TracerCore in Frameworks */,
 				C0FFEE0000000000000000BF /* ActivityKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -162,6 +166,7 @@
 				504EC3131FED79650016851F /* Info.plist */,
 				2FAD9762203C412B000D30F8 /* config.xml */,
 				50B271D01FEDC1A000F3C39B /* public */,
+				BADA55000000000000000001 /* HeadpinTracerPlugin.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -215,6 +220,7 @@
 			name = App;
 			packageProductDependencies = (
 				4D22ABE82AF431CB00220026 /* CapApp-SPM */,
+				BADA55000000000000000004 /* TracerCore */,
 			);
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
@@ -275,6 +281,7 @@
 			mainGroup = 504EC2FB1FED79650016851F;
 			packageReferences = (
 				D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */,
+				BADA55000000000000000003 /* XCLocalSwiftPackageReference "HeadpinTracer" */,
 			);
 			productRefGroup = 504EC3051FED79650016851F /* Products */;
 			projectDirPath = "";
@@ -316,6 +323,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BADA55000000000000000002 /* HeadpinTracerPlugin.swift in Sources */,
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
 				C0FFEE0000000000000000A4 /* HeadpinStorePlugin.swift in Sources */,
@@ -622,6 +630,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = "CapApp-SPM";
 		};
+		BADA55000000000000000003 /* XCLocalSwiftPackageReference "HeadpinTracer" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = HeadpinTracer;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -629,6 +641,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */;
 			productName = "CapApp-SPM";
+		};
+		BADA55000000000000000004 /* TracerCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BADA55000000000000000003 /* XCLocalSwiftPackageReference "HeadpinTracer" */;
+			productName = TracerCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

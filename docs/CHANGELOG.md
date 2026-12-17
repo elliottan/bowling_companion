@@ -9,6 +9,12 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.128.0: A faster shot tracer on iPhone (2026-12-17)
+
+- Changed: on iPhone, a shot recorded with the app's camera is read and traced
+  by the phone's own code, several times faster than before, with the same
+  trace. A video picked from the library is traced as before.
+
 ## 0.127.0: The iPhone app's own camera for the shot tracer (2026-12-17)
 
 - New: in the iPhone app, "Record a shot" opens Headpin's own camera: portrait,
