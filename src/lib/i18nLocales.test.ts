@@ -43,14 +43,14 @@ describe("every list of the app's languages agrees", () => {
   });
 
   it("iOS translates the Info.plist text for each (InfoPlist.strings)", () => {
-    // The Home Screen quick actions and the Photos prompt are read from
+    // The Home Screen quick actions and the Photos, camera and microphone prompts are read from
     // Info.plist by iOS, not from a catalog, so each language has its own
     // InfoPlist.strings, keyed by the English, listed in the Xcode project.
     const titles = [...infoPlist.matchAll(/<key>UIApplicationShortcutItemTitle<\/key>\s*<string>([^<]+)<\/string>/g)].map(
       (m) => m[1]
     );
     expect(titles.length).toBeGreaterThan(0);
-    const keys = [...titles, "NSPhotoLibraryAddUsageDescription"];
+    const keys = [...titles, "NSPhotoLibraryAddUsageDescription", "NSCameraUsageDescription", "NSMicrophoneUsageDescription"];
     const translated = Object.keys(infoPlistStrings)
       .map((path) => path.split("/").slice(-2, -1)[0].replace(".lproj", ""))
       .sort();

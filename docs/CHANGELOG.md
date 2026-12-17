@@ -18,6 +18,9 @@ had all shipped.
   camera, for a run of shots at practice.
 - Changed: the seven taps on the version line now open the tracer free on the
   owner's copy, and show the diagnostics switch.
+- Fixed: "Record a shot" in the iPhone app asks for the camera and the
+  microphone as iOS requires. The app had neither prompt, so iOS would close
+  it on the tap.
 
 ## 0.125.0: The shot tracer, tidied for bowlers (2026-12-17)
 

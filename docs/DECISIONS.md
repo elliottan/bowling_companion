@@ -11638,6 +11638,10 @@ and left out of the Android app's first Play release.
   leaves its result on screen.
 - **"Record the next shot"** on a result opens the camera straight away, for a
   run of shots at practice.
+- **The iPhone app says why it wants the camera and the microphone**
+  (`NSCameraUsageDescription`, `NSMicrophoneUsageDescription`, in every
+  language's `InfoPlist.strings`). iOS closes an app that opens the camera
+  without them, and the system camera records sound with a video.
 
 **Consequences.** A bowler finds the tracer without a trick and sees what it
 does once before paying. The free trace is per device and comes back if the
