@@ -56,7 +56,8 @@
       WebSite is what Google reads to print a site name over the result instead
       of the bare domain, and it only reads it from the domain root, which is
       this page. SoftwareApplication says what the thing actually is: an app,
-      free, that runs in a browser.
+      free, that runs in a browser. MobileApplication is the iPhone app, with
+      its App Store page, the one listing a search can lead to (id6827599111).
     -->
     <script type="application/ld+json">
       {
@@ -79,6 +80,23 @@
             "browserRequirements": "Requires JavaScript. Works offline once installed.",
             "image": "https://headpin.app/og-image.png",
             "description": "Bowling score and stats tracker. Scores every frame, logs the ball and line for each shot, draws your line over the oil pattern, keeps your whole arsenal, and tracks your averages. Free, with unlimited games, works offline, and needs no account.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "sameAs": ["https://apps.apple.com/app/id6827599111"]
+          },
+          {
+            "@type": "MobileApplication",
+            "name": "Headpin: Bowling Score & Stats",
+            "isPartOf": { "@id": "https://headpin.app/#website" },
+            "url": "https://apps.apple.com/app/id6827599111",
+            "installUrl": "https://apps.apple.com/app/id6827599111",
+            "applicationCategory": "SportsApplication",
+            "operatingSystem": "iOS",
+            "image": "https://headpin.app/og-image.png",
+            "description": "Bowling score and stats tracker for iPhone. Scores every frame, logs the ball and line for each shot, draws your line over the oil pattern, keeps your whole arsenal, and tracks your averages. Works offline, with no account.",
             "offers": {
               "@type": "Offer",
               "price": "0",
