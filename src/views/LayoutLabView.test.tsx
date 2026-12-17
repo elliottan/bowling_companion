@@ -1,6 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { withCheck } from "../lib/shareCheck";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { renderProOpen as render } from "../test/proOpen";
 import { LayoutLabView } from "./LayoutLabView";
 import { db } from "../db/bowlingDb";
 import {

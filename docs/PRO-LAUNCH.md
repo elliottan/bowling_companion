@@ -213,8 +213,9 @@ switch.
 ### 2. Pro itself
 
 - [x] One module that answers "is Pro open": `src/lib/pro.ts` and
-      `useProAccess`. The web half is built, and stays open until
-      `APP_STORE_URL` is set. The store apps read the receipt (`proStore.ts`).
+      `useProAccess`. The web half is built, and points at the App Store since
+      `APP_STORE_URL` was set (0.123.0, id6827599111). The store apps read the
+      receipt (`proStore.ts`).
 - [x] A purchase plugin with Restore purchases: the app's own, on StoreKit 2
       (`HeadpinStorePlugin.swift`, ADR-158), product `app.headpin.pro`. Try it
       in the simulator from Xcode, with `Headpin.storekit` (the `App` scheme

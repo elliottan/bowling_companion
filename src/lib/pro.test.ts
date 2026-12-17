@@ -4,11 +4,10 @@ import { APP_STORE_URL, FREE_APP_PATH, PRO_OPEN, PRO_OWNED, appProAccess, appSto
 import { LOCK_FREE_WEB } from "./appStore";
 
 describe("webProAccess", () => {
-  it("keeps everything open until the app is listed", () => {
-    // Shipped open. Locking anything is a deliberate edit, made when the iOS
-    // app goes live, not a default (ADR-154).
-    expect(APP_STORE_URL).toBeNull();
-    expect(webProAccess()).toEqual(PRO_OPEN);
+  it("keeps everything open with no App Store page, and points at the listed app's", () => {
+    // Listed 2026-12-17: the web's Pro buttons lead to the App Store (ADR-154).
+    expect(APP_STORE_URL).toBe("https://apps.apple.com/app/id6827599111");
+    expect(appStoreId()).toBe("6827599111");
     expect(webProAccess(null)).toEqual({ locked: false });
   });
 

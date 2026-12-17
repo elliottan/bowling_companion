@@ -219,6 +219,23 @@
       .cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
       .cta svg { width: 1.1rem; height: 1.1rem; }
       .hero h1 + .cta { margin-top: 1.75rem; }
+      /*
+       * Apple's own "Download on the App Store" badge, as Apple draws it
+       * (public/badges, unaltered: the Marketing Guidelines allow no other).
+       * At least 40 px tall on screen, with a quarter of its height clear all
+       * round. Once the app is listed it stands where the hero's and the
+       * closing's buttons were; Android keeps the buttons to the web app
+       * (`html.android`, set by the script below), as the App Store is the
+       * iPhone's.
+       */
+      .store-badge { display: inline-block; line-height: 0; border-radius: 9px; }
+      .store-badge img { display: block; height: 3.25rem; width: auto; }
+      .store-badge:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      .hero h1 + .store-badge, .closing h2 + .store-badge { margin-top: 1.75rem; }
+      .store-badge ~ .cta { display: none; }
+      html.android .store-badge { display: none; }
+      html.android .store-badge ~ .cta { display: inline-flex; }
+      .hero h1 + .store-badge ~ .cta { margin-top: 1.75rem; }
       .cta-note {
         margin: 0.75rem 0 0;
         font-size: 0.9rem;
@@ -580,6 +597,7 @@
             </p>
             <!--/store:web-->
             <h1>The best way to keep <em>score</em>.</h1>
+            <!--store:app <a class="store-badge" href="{appStoreUrl}"><img src="/badges/download-on-the-app-store.svg" width="156" height="52" alt="Download on the App Store" /></a>-->
             <a class="cta" id="hero-cta" href="/app" data-store>
               <span data-store-label="Free on the App Store" data-web-label="Open Headpin">Open Headpin</span>
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
@@ -727,6 +745,7 @@
     <section class="closing" aria-labelledby="closing">
       <div class="wrap">
         <h2 id="closing">Try it now.</h2>
+        <!--store:app <a class="store-badge" href="{appStoreUrl}"><img src="/badges/download-on-the-app-store.svg" width="156" height="52" alt="Download on the App Store" /></a>-->
         <a class="cta" href="/app" data-store>
           <span data-store-label="Free on the App Store" data-web-label="Open Headpin">Open Headpin</span>
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
@@ -777,7 +796,10 @@
 
         // The App Store is the iPhone's. Until the app is on Google Play, an
         // Android phone keeps the web app behind every button (PRO-LAUNCH.md).
-        if (/Android/i.test(ua)) {
+        var android = /Android/i.test(ua);
+        if (android) {
+          // The App Store badge gives way to the button to the web app (the CSS).
+          document.documentElement.classList.add("android");
           document.querySelectorAll("a[data-store]").forEach(function (link) {
             link.setAttribute("href", "/app");
             var label = link.querySelector("[data-web-label]");
@@ -787,7 +809,9 @@
 
         // The sticky bar shows once the hero's button has scrolled out of view.
         var bar = document.getElementById("sticky");
-        var hero = document.getElementById("hero-cta");
+        // Watched is whichever of the hero's badge and button is shown.
+        var heroBadge = document.querySelector(".hero .store-badge");
+        var hero = heroBadge && !android ? heroBadge : document.getElementById("hero-cta");
         if (bar && hero && "IntersectionObserver" in window) {
           new IntersectionObserver(function (entries) {
             var away = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
