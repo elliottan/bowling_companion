@@ -51,3 +51,29 @@ export function countLabsTap(count: number, lastAt: number, now: number): { coun
   const next = now - lastAt > LABS_TAP_GAP_MS ? 1 : count + 1;
   return next >= LABS_TAPS ? { count: 0, toggle: true } : { count: next, toggle: false };
 }
+
+const TRACER_DIAGNOSTICS_KEY = "tracer-diagnostics";
+
+/**
+ * Whether the shot tracer shows its diagnostics: the timing line, the details
+ * block and the pictures of what it saw, under every end screen. Off unless
+ * turned on in Settings' Labs group, so a bowler sees the trace and its
+ * readings and nothing written for tuning. Off wherever Labs is off.
+ */
+export function readTracerDiagnostics(scope: object = globalThis): boolean {
+  if (!readLabsOn(scope)) return false;
+  try {
+    return localStorage.getItem(TRACER_DIAGNOSTICS_KEY) === "on";
+  } catch {
+    return false;
+  }
+}
+
+export function writeTracerDiagnostics(on: boolean): void {
+  try {
+    if (on) localStorage.setItem(TRACER_DIAGNOSTICS_KEY, "on");
+    else localStorage.removeItem(TRACER_DIAGNOSTICS_KEY);
+  } catch {
+    // Private mode or storage blocked: it holds for this run only.
+  }
+}

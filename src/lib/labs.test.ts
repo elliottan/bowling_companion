@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import { countLabsTap, LABS_TAP_GAP_MS, LABS_TAPS, labsAllowed, readLabsOn, writeLabsOn } from "./labs";
+import { countLabsTap, LABS_TAP_GAP_MS, LABS_TAPS, labsAllowed, readLabsOn, readTracerDiagnostics, writeLabsOn, writeTracerDiagnostics } from "./labs";
 
 describe("Labs", () => {
   afterEach(() => localStorage.clear());
@@ -34,5 +34,16 @@ describe("Labs", () => {
     expect(labsAllowed(iphone)).toBe(true);
     expect(readLabsOn(iphone)).toBe(true);
     expect(labsAllowed({})).toBe(true);
+  });
+
+  it("keeps the tracer's diagnostics off until turned on, and off wherever Labs is off", () => {
+    expect(readTracerDiagnostics()).toBe(false);
+    writeTracerDiagnostics(true);
+    // Labs off: a stored "on" reads as off.
+    expect(readTracerDiagnostics()).toBe(false);
+    writeLabsOn(true);
+    expect(readTracerDiagnostics()).toBe(true);
+    writeTracerDiagnostics(false);
+    expect(readTracerDiagnostics()).toBe(false);
   });
 });

@@ -9,6 +9,17 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.125.0: The shot tracer, tidied for bowlers (2026-12-17)
+
+- Changed: a traced shot opens on the trace, a one-line summary (the board at
+  the arrows, the breakpoint and the speed off the hand) and the readings.
+  The timing line, the "Details:" readout and the small frames of what the
+  tracer saw are gone from the screen unless "Tracer diagnostics" is switched
+  on, a new switch under Shot tracer in Settings, off by default.
+- New: a video that couldn't be read, or a trace that failed part way, offers
+  "Try again" with the same video, beside choosing another.
+- New: while the tracer works it asks to keep Headpin open until it's done.
+
 ## 0.124.0: The web offers the iPhone app on every tab (2026-12-17)
 
 - New: on headpin.app, every tab shows a "Headpin for iPhone" bar with Get above

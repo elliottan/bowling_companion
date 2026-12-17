@@ -572,6 +572,10 @@ msgstr "{shots, plural, other {# 次投球}}"
 msgid "{speed} mph"
 msgstr "{speed} mph"
 
+#: src/views/ShotTracerView.tsx
+msgid "{speed} mph off the hand."
+msgstr "出手 {speed} mph。"
+
 #: src/components/BallGameSessionsDialog.tsx
 msgid "{spoken} {made} of {of}"
 msgstr "{spoken} {of} 中 {made}"
@@ -1235,6 +1239,10 @@ msgstr "第 {board} 板"
 msgid "Board {board} at {feet} ft"
 msgstr "{feet} ft 处第 {board} 板"
 
+#: src/views/ShotTracerView.tsx
+msgid "Board {board} at the arrows."
+msgstr "箭头处第 {board} 板。"
+
 #: src/views/BowlingProfileView.tsx
 msgid "boards"
 msgstr "板"
@@ -1322,6 +1330,14 @@ msgstr "恢复 {name}"
 #: src/components/BallFormDialog.tsx
 msgid "Bring back to arsenal"
 msgstr "恢复到球库"
+
+#: src/views/ShotTracerView.tsx
+msgid "Broke on board {board} at {feet} ft."
+msgstr "在 {feet} ft 处第 {board} 板转折。"
+
+#: src/views/ShotTracerView.tsx
+msgid "Broke on board {board}."
+msgstr "在第 {board} 板转折。"
 
 #: src/components/SpareLineBulkSheet.tsx
 msgid "Bulk edit"
@@ -5221,6 +5237,10 @@ msgid "This tab is running an older version of the app than your scores were sav
 msgstr "这个标签页运行的 App 版本，比保存你分数时的版本还旧。所有数据仍保留在此设备上。"
 
 #: src/views/ShotTracerView.tsx
+msgid "This takes a few seconds. Keep Headpin open until it's done."
+msgstr "这需要几秒钟。完成前请保持 Headpin 打开。"
+
+#: src/views/ShotTracerView.tsx
 msgid "This video couldn't be read."
 msgstr "无法读取这段视频。"
 
@@ -5228,10 +5248,18 @@ msgstr "无法读取这段视频。"
 msgid "This video couldn't be read. Try another one."
 msgstr "无法读取这段视频。请换一段试试。"
 
+#: src/views/ShotTracerView.tsx
+msgid "This video couldn't be read. Try it again, or choose another one."
+msgstr "无法读取这段视频。请再试一次，或选择另一段。"
+
 #. A short greeting at the top of Home; the bowler's name may follow it
 #: src/lib/greeting.ts
 msgid "Time to bowl"
 msgstr "该打球了"
+
+#: src/views/SettingsView.tsx
+msgid "Timings, decoder notes and frames under each trace, for tuning"
+msgstr "每次追踪下方显示耗时、解码器记录和帧，供调校用"
 
 #: src/lib/backupNudge.ts
 msgid "today"
@@ -5261,6 +5289,10 @@ msgstr "落点"
 msgid "Touchdown {board}"
 msgstr "落点 {board}"
 
+#: src/views/SettingsView.tsx
+msgid "Tracer diagnostics"
+msgstr "追踪诊断"
+
 #: src/views/ShotTracerView.tsx
 msgid "Tracing the shot…"
 msgstr "正在追踪…"
@@ -5278,6 +5310,10 @@ msgstr "试试"
 #: src/views/SearchView.tsx
 msgid "Try a ball, a pattern, an alley or a word you've heard, like pocket."
 msgstr "试试搜索球、油型、球馆，或听过的术语，例如球袋（pocket）。"
+
+#: src/views/ShotTracerView.tsx
+msgid "Try again"
+msgstr "再试一次"
 
 #: src/components/PatternSheet.tsx
 msgid "Try in the line visualizer"

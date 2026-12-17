@@ -572,6 +572,10 @@ msgstr "{shots, plural, other {투구 #회}}"
 msgid "{speed} mph"
 msgstr "{speed} mph"
 
+#: src/views/ShotTracerView.tsx
+msgid "{speed} mph off the hand."
+msgstr "릴리스 때 {speed} mph."
+
 #: src/components/BallGameSessionsDialog.tsx
 msgid "{spoken} {made} of {of}"
 msgstr "{spoken} {of}번 중 {made}번"
@@ -1235,6 +1239,10 @@ msgstr "{board}번 보드"
 msgid "Board {board} at {feet} ft"
 msgstr "{feet} ft에서 {board}번 보드"
 
+#: src/views/ShotTracerView.tsx
+msgid "Board {board} at the arrows."
+msgstr "스팟에서 {board}번 보드."
+
 #: src/views/BowlingProfileView.tsx
 msgid "boards"
 msgstr "보드"
@@ -1322,6 +1330,14 @@ msgstr "{name} 복귀"
 #: src/components/BallFormDialog.tsx
 msgid "Bring back to arsenal"
 msgstr "아스널로 복귀"
+
+#: src/views/ShotTracerView.tsx
+msgid "Broke on board {board} at {feet} ft."
+msgstr "{feet} ft에서 {board}번 보드로 꺾임."
+
+#: src/views/ShotTracerView.tsx
+msgid "Broke on board {board}."
+msgstr "{board}번 보드에서 꺾임."
 
 #: src/components/SpareLineBulkSheet.tsx
 msgid "Bulk edit"
@@ -5221,6 +5237,10 @@ msgid "This tab is running an older version of the app than your scores were sav
 msgstr "이 탭은 점수를 저장한 버전보다 오래된 앱 버전으로 실행되고 있어요. 모든 데이터는 여전히 이 기기에 있어요."
 
 #: src/views/ShotTracerView.tsx
+msgid "This takes a few seconds. Keep Headpin open until it's done."
+msgstr "몇 초 걸립니다. 끝날 때까지 Headpin을 열어 두세요."
+
+#: src/views/ShotTracerView.tsx
 msgid "This video couldn't be read."
 msgstr "이 동영상을 읽을 수 없습니다."
 
@@ -5228,10 +5248,18 @@ msgstr "이 동영상을 읽을 수 없습니다."
 msgid "This video couldn't be read. Try another one."
 msgstr "이 동영상을 읽을 수 없습니다. 다른 동영상으로 해 보세요."
 
+#: src/views/ShotTracerView.tsx
+msgid "This video couldn't be read. Try it again, or choose another one."
+msgstr "이 동영상을 읽을 수 없습니다. 다시 시도하거나 다른 동영상을 고르세요."
+
 #. A short greeting at the top of Home; the bowler's name may follow it
 #: src/lib/greeting.ts
 msgid "Time to bowl"
 msgstr "볼링 칠 시간"
+
+#: src/views/SettingsView.tsx
+msgid "Timings, decoder notes and frames under each trace, for tuning"
+msgstr "각 추적 아래에 소요 시간, 디코더 메모, 프레임 표시(조정용)"
 
 #: src/lib/backupNudge.ts
 msgid "today"
@@ -5261,6 +5289,10 @@ msgstr "착지 지점"
 msgid "Touchdown {board}"
 msgstr "착지 {board}"
 
+#: src/views/SettingsView.tsx
+msgid "Tracer diagnostics"
+msgstr "트레이서 진단"
+
 #: src/views/ShotTracerView.tsx
 msgid "Tracing the shot…"
 msgstr "투구 추적 중…"
@@ -5278,6 +5310,10 @@ msgstr "추천 검색"
 #: src/views/SearchView.tsx
 msgid "Try a ball, a pattern, an alley or a word you've heard, like pocket."
 msgstr "볼, 패턴, 볼링장, 또는 포켓처럼 들어 본 용어를 검색해 보세요."
+
+#: src/views/ShotTracerView.tsx
+msgid "Try again"
+msgstr "다시 시도"
 
 #: src/components/PatternSheet.tsx
 msgid "Try in the line visualizer"
