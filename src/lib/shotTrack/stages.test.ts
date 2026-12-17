@@ -9,7 +9,7 @@ import { fitLine, robustLine, snapEdge } from "./edgeSnap";
 import { apply, intersect, multiply, segmentLine } from "./homography";
 import { makeFrame, warp } from "./image";
 import { BALL_RADIUS_FT, BOARD_FT, CONTACT_IN, expectedRadiusPx, laneToWorld } from "./laneModel";
-import { bendSign, boardAtPins, BREAKPOINT_FT, LAYDOWN_LINE_TOL, breakpointState, fitMotion, fitPath, hookFrom, localU, MAX_HOOK_BOARDS, metrics, nelderMead, pathU, pinContactFeet, pinsPlausible, ROUGH_RMS, straightThrough, timeAtFeet, withoutIslands } from "./pathFit";
+import { arrowsCrossing, arrowsFeetOf, bendSign, boardAtPins, BREAKPOINT_FT, LAYDOWN_LINE_TOL, breakpointState, fitMotion, fitPath, hookFrom, localU, MAX_HOOK_BOARDS, metrics, nelderMead, pathU, pinContactFeet, pinsPlausible, ROUGH_RMS, straightThrough, timeAtFeet, withoutIslands } from "./pathFit";
 import { globalShift, register } from "./registration";
 import { project, timeAt, truthAt } from "./synthetic";
 import { standardShot, syntheticSource } from "./syntheticSource";
@@ -538,7 +538,10 @@ describe("pathFit", () => {
     expect(m.touchdown.value!).toBeCloseTo(40 - pathU(fit.path, 1), 5);
     expect(m.touchdownFeet.value).toBe(1);
     expect(m.arrows.state).toBe("measured");
-    expect(m.arrows.value!).toBeCloseTo(40 - pathU(fit.path, 15), 5);
+    // The arrows are the board where the ball crosses their V, not at 15 ft.
+    const crossing = arrowsFeetOf(m.arrows.value);
+    expect(crossing).not.toBeCloseTo(15, 1);
+    expect(m.arrows.value!).toBeCloseTo(40 - pathU(fit.path, crossing), 5);
     expect(m.breakpoint.state).toBe("measured");
     expect(m.pins.state).toBe("measured");
     expect(m.launchAngle.state).toBe("measured");
@@ -597,9 +600,11 @@ describe("pathFit", () => {
     // The touchdown, trusted least, gives way to the line; the laydown and the
     // arrows barely move (`LINE_WEIGHT`).
     expect(Math.abs(m.laydown.value! - off)).toBeLessThan(0.1);
-    expect(Math.abs(m.arrows.value! - u(15))).toBeLessThan(0.1);
-    // The three lie on one straight line.
-    expect(m.touchdown.value!).toBeCloseTo(m.laydown.value! + (3 * (m.arrows.value! - m.laydown.value!)) / 15, 9);
+    const crossing = arrowsFeetOf(m.arrows.value);
+    expect(Math.abs(m.arrows.value! - u(crossing))).toBeLessThan(0.1);
+    // The three lie on one straight line (the crossing, taken from the
+    // arrows as read before the line moved them a hair, to a thousandth).
+    expect(m.touchdown.value!).toBeCloseTo(m.laydown.value! + (3 * (m.arrows.value! - m.laydown.value!)) / crossing, 3);
     // With the ball followed back on the skid line, all three are the skid line.
     const lineAt0 = metrics({ ...input, overFoulLineU: 30 }).laydown.value!;
     expect(Math.abs(lineAt0 - u(0))).toBeLessThan(0.1);
@@ -862,5 +867,26 @@ describe("pathFit", () => {
     expect(timeAtFeet({ v0: 0, w: 0, d: 0 }, 40)).toBeNull();
     expect(timeAtFeet({ v0: 0, w: 10, d: -10 }, 40)).toBeNull();
     expect(nelderMead((x) => (x[0] - 3) ** 2 + (x[1] + 1) ** 2, [0, 0], [1, 1]).x[0]).toBeCloseTo(3, 3);
+  });
+});
+
+describe("arrowsCrossing", () => {
+  it("puts the arrows where they stand in the V: 16 ft on board 20, 12 ft on the outer arrows and beyond, 15 ft with no reading", () => {
+    expect(arrowsFeetOf(20)).toBeCloseTo(16, 9);
+    expect(arrowsFeetOf(10)).toBeCloseTo(16 - 40 / 15, 9);
+    expect(arrowsFeetOf(35)).toBeCloseTo(12, 9);
+    expect(arrowsFeetOf(2)).toBeCloseTo(12, 9);
+    expect(arrowsFeetOf(null)).toBe(15);
+  });
+
+  it("finds where a ball's line crosses the V, which is where its board puts the arrows", () => {
+    // From board 8 at the foul line out half a board a foot: about board 14.4 at the crossing.
+    const line = (v: number) => 8 + 0.5 * v;
+    const v = arrowsCrossing(line);
+    expect(arrowsFeetOf(line(v))).toBeCloseTo(v, 3);
+    expect(v).toBeGreaterThan(12);
+    expect(v).toBeLessThan(16);
+    // A line with no board stays at 15 ft.
+    expect(arrowsCrossing(() => null)).toBe(15);
   });
 });

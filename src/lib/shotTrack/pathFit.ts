@@ -1,5 +1,6 @@
 import type { Handedness } from "../../types/bowling";
 import { BOARD_FT, CONTACT_IN, handedBoard, hookSlope, hookU, LEFT_U, RIGHT_U, type HookShape } from "./laneModel";
+import { arrowFeet } from "../laneGeometry";
 import { PIN_POSITIONS } from "../pinGeometry";
 import { entrySpeed, launchSpeed } from "./speeds";
 import type { Metric, MetricState, PathModel, TrackMetrics } from "./types";
@@ -493,8 +494,8 @@ export function pinsPlausible(board: number, state: MetricState, pts: PathPoint[
 export const LINE_WEIGHT = { laydown: { measured: 1, estimated: 0.3 }, touchdown: 0.1, arrows: { measured: 1, estimated: 0.3 } } as const;
 
 /**
- * The laydown (0 ft), the touchdown (`touchdownFeet`) and the arrows (15 ft)
- * put on one straight line: the weighted least-squares line through the three
+ * The laydown (0 ft), the touchdown (`touchdownFeet`) and the arrows
+ * (`arrowsFeet`, where the ball crosses them) put on one straight line: the weighted least-squares line through the three
  * (`LINE_WEIGHT`), each then read off it. The ball skids straight from the
  * foul line past the arrows, so the three lie on one line (2026-12-14, the
  * owner: "the 3-4 points need to draw a line, and you should assign
@@ -503,14 +504,14 @@ export const LINE_WEIGHT = { laydown: { measured: 1, estimated: 0.3 }, touchdown
  * then. A reading that is missing stays missing, and with the laydown or the
  * arrows missing there is no line, so the three stand as read.
  */
-export function straightThrough(laydown: Metric, touchdown: Metric, touchdownFeet: number | null, arrows: Metric): [Metric, Metric, Metric] {
+export function straightThrough(laydown: Metric, touchdown: Metric, touchdownFeet: number | null, arrows: Metric, arrowsFeet = 15): [Metric, Metric, Metric] {
   // Two readings already lie on the line through them.
   if (laydown.value === null || arrows.value === null || touchdown.value === null || touchdownFeet === null) return [laydown, touchdown, arrows];
   const w = (m: Metric, by: { measured: number; estimated: number }) => (m.state === "measured" ? by.measured : by.estimated);
   const pts: [number, number, number][] = [
     [0, laydown.value, w(laydown, LINE_WEIGHT.laydown)],
     [touchdownFeet, touchdown.value, LINE_WEIGHT.touchdown],
-    [15, arrows.value, w(arrows, LINE_WEIGHT.arrows)]
+    [arrowsFeet, arrows.value, w(arrows, LINE_WEIGHT.arrows)]
   ];
   const sw = pts.reduce((a, [, , wt]) => a + wt, 0);
   const mx = pts.reduce((a, [x, , wt]) => a + wt * x, 0) / sw;
@@ -518,7 +519,7 @@ export function straightThrough(laydown: Metric, touchdown: Metric, touchdownFee
   const sxx = pts.reduce((a, [x, , wt]) => a + wt * (x - mx) ** 2, 0);
   const slope = pts.reduce((a, [x, y, wt]) => a + wt * (x - mx) * (y - my), 0) / sxx;
   const at = (x: number) => my + slope * (x - mx);
-  return [{ ...laydown, value: at(0) }, { ...touchdown, value: at(touchdownFeet) }, { ...arrows, value: at(15) }];
+  return [{ ...laydown, value: at(0) }, { ...touchdown, value: at(touchdownFeet) }, { ...arrows, value: at(arrowsFeet) }];
 }
 
 /** What the readings are read off, without the hand they are counted from: kept with a result so another hand reads it again (`handedMetrics`). */
@@ -526,13 +527,43 @@ export type ReadOff = Omit<MetricInput, "hand">;
 
 /**
  * `metrics`, with the arrows estimated where the sightings stop short of
- * them (15 ft): a trace seen near the foul line only reads them off the line
- * through what it saw (shot-04, seen to 13.6 ft).
+ * where the ball crosses them (`arrowsCrossing`): a trace seen near the foul
+ * line only reads them off the line through what it saw (shot-04, seen to
+ * 13.6 ft).
  */
 export function handedMetrics(inp: MetricInput): TrackMetrics {
   const met = metrics(inp);
-  if (inp.seen.length && Math.max(...inp.seen) < 15 && met.arrows.state === "measured") met.arrows = { ...met.arrows, state: "estimated" };
+  if (inp.seen.length && Math.max(...inp.seen) < arrowsFeetOf(met.arrows.value) && met.arrows.state === "measured") met.arrows = { ...met.arrows, state: "estimated" };
   return met;
+}
+
+/**
+ * Where a ball read at handed board `board` at the arrows crossed them: the
+ * V's distance on that board (`arrowFeet`), the outer arrows' (12 ft) beyond
+ * them; 15 ft with no reading. The arrows reading is the board at that
+ * distance, so the one gives the other (`arrowsCrossing`).
+ */
+export function arrowsFeetOf(board: number | null): number {
+  return board === null || !Number.isFinite(board) ? 15 : arrowFeet(Math.min(Math.max(board, 5), 35));
+}
+
+/**
+ * The distance at which a ball on the line `boardAt` (handed board at a
+ * distance) crosses the arrows. The arrows stand in a V, every five boards,
+ * the middle one (board 20) furthest out (`arrowFeet`: 16 ft, the outer ones
+ * at 12), and the arrows reading is the board where the ball crosses that V,
+ * as the owner counts it (2026-12-17: IMG_2431, a ball near board 10 read at
+ * the 2nd arrow, about 13.3 ft, not at 15). `boardAt` changes little over a
+ * foot, so a few rounds settle it.
+ */
+export function arrowsCrossing(boardAt: (v: number) => number | null): number {
+  let v = 15;
+  for (let i = 0; i < 4; i++) {
+    const b = boardAt(v);
+    if (b === null || !Number.isFinite(b)) return v;
+    v = arrowsFeetOf(b);
+  }
+  return v;
 }
 
 const M = (value: number | null, state: MetricState): Metric => (value === null || !Number.isFinite(value) ? { value: null, state: "missing" } : { value, state });
@@ -563,7 +594,10 @@ export function metrics(inp: MetricInput): TrackMetrics {
     return u === null ? otherwise() : handedBoard(u, hand);
   };
   const board0 = from <= 6 ? onSkid(0, () => local(from, from + LOCAL_SPAN_FT, 0)) : board(0);
-  const board15 = onSkid(15, () => local(15 - LOCAL_SPAN_FT / 2, 15 + LOCAL_SPAN_FT / 2, 15));
+  // The arrows are read where the ball crosses their V (`arrowsCrossing`),
+  // on the skid line, or where the sightings run there.
+  const arrowsFeet = arrowsCrossing((v) => onSkid(v, () => local(v - LOCAL_SPAN_FT / 2, v + LOCAL_SPAN_FT / 2, v)));
+  const boardArrows = onSkid(arrowsFeet, () => local(arrowsFeet - LOCAL_SPAN_FT / 2, arrowsFeet + LOCAL_SPAN_FT / 2, arrowsFeet));
 
   // The laydown is the board over the foul line (0 ft), wherever the ball
   // comes down: one distance for every shot, so shots compare. The touchdown
@@ -595,10 +629,10 @@ export function metrics(inp: MetricInput): TrackMetrics {
       : inp.touchdown !== null ? M(board0, "measured") : from <= 30 ? M(board0, "estimated") : M(null, "missing");
   const touchdownRead = inp.touchdown !== null ? M(onSkid(inp.touchdown, () => board(inp.touchdown!)), "measured") : M(null, "missing");
   const touchdownFeet = inp.touchdown !== null ? M(inp.touchdown, "measured") : M(null, "missing");
-  const arrowsRead = near(15, 3) ? M(board15, "measured") : from <= 30 && skidCount >= 6 ? M(board15, "estimated") : M(null, "missing");
+  const arrowsRead = near(arrowsFeet, 3) ? M(boardArrows, "measured") : from <= 30 && skidCount >= 6 ? M(boardArrows, "estimated") : M(null, "missing");
   // The three then go on one straight line, as the ball does through its
   // skid, weighted by how far each is trusted (`straightThrough`).
-  const [laydown, touchdown, arrows] = straightThrough(laydownRead, touchdownRead, inp.touchdown, arrowsRead);
+  const [laydown, touchdown, arrows] = straightThrough(laydownRead, touchdownRead, inp.touchdown, arrowsRead, arrowsFeet);
 
   // Breakpoint: the point furthest out before the ball turns back. For a
   // hook that is the lowest handed board (furthest toward the bowler's own

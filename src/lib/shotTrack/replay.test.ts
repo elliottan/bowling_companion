@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { arrowsFeetOf } from "./pathFit";
 import { apply, downAt, multiply, solveHomography } from "./homography";
 import { BALL_DIAMETER_BOARDS, laneU } from "./laneModel";
 import { trace, type TraceDebug, type TraceOutput } from "./pipeline";
@@ -272,8 +273,9 @@ describe("replayMarks", () => {
     expect(at.laydown.t).toBeCloseTo(0.4, 9);
     expect(at.laydown.v).toBe(0);
     expect(at.touchdown.v).toBe(4);
-    // 15 ft: 1.15 s on the ball's run.
-    expect(at.arrows.t).toBeCloseTo(1.15, 9);
+    // Board 20 crosses the arrows at the V's point, 16 ft: 1.2 s on the ball's run.
+    expect(at.arrows.v).toBe(16);
+    expect(at.arrows.t).toBeCloseTo(1.2, 9);
     expect(at.arrows.u).toBe(laneU(20, "right"));
     expect(at.breakpoint).toMatchObject({ v: 42, feet: 42, estimated: true, value: 18 });
     expect(at.pins).toMatchObject({ v: PIN_V, t: TIMES[29], estimated: false });
@@ -680,9 +682,9 @@ describe("the replay of a traced synthetic shot", () => {
       const head = headAt(replay.track, s.t)!;
       expect(Math.abs(head.v - s.v)).toBeLessThan(0.01);
     }
-    // The arrows marker comes up within a frame or two of the ball really crossing 15 ft.
+    // The arrows marker comes up within a frame or two of the ball really crossing the arrows.
     const arrows = replay.marks.find((m) => m.key === "arrows")!;
-    expect(Math.abs(arrows.t - timeAt(spec, 15))).toBeLessThan(2 / 30);
+    expect(Math.abs(arrows.t - timeAt(spec, arrowsFeetOf(r.metrics.arrows.value)))).toBeLessThan(2 / 30);
     expect(replay.marks.map((m) => m.key).sort()).toEqual(["arrows", "breakpoint", "entrySpeed", "launchSpeed", "laydown", "pins", "touchdown"]);
     // Every frame traced has its lane.
     expect(replay.lanes.filter(Boolean).length).toBeGreaterThan(0.8 * src.count);

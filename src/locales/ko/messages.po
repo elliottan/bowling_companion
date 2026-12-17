@@ -1006,15 +1006,15 @@ msgstr "왼손 볼러용 어프로치 보드 도식, 바깥쪽·중앙·안쪽 �
 msgid "Approach board diagram for a right-handed bowler, split into outside, middle and inside drift zones"
 msgstr "오른손 볼러용 어프로치 보드 도식, 바깥쪽·중앙·안쪽 드리프트 구역으로 구분"
 
-#. A bowling term: the aiming arrows 15 feet down the lane; here the board the ball crosses there
+#. A bowling term: the aiming arrows, 12 to 16 feet down the lane; here the board the ball crosses them on
 #: src/views/ShotTracerView.tsx
 msgid "Arrows"
 msgstr "스팟"
 
-#. A label on the shot replay: the board the ball crosses 15 feet down the lane, where the aiming arrows are, as in Arrows 14.2 at 15 ft
+#. A label on the shot replay: the board the ball crosses the aiming arrows on, as in Arrows 14.2
 #: src/components/ShotReplay.tsx
-msgid "Arrows {board} at {feet} ft"
-msgstr "스팟 {feet} ft에서 {board}"
+msgid "Arrows {board}"
+msgstr "스팟 {board}"
 
 #: src/components/HomeProfile.tsx
 #: src/views/ArsenalView.tsx

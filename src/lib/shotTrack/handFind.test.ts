@@ -186,7 +186,7 @@ describe("handedMetrics", () => {
   });
 
   it("shows the arrows as estimated when the sightings stop short of them", () => {
-    // Seen to 12 ft: the arrows, at 15 ft, are read off the line through what was seen.
+    // Seen to 12 ft: the arrows, crossed past 12 ft, are read off the line through what was seen.
     expect(handedMetrics({ ...readOff, hand: "right" }).arrows.state).toBe("estimated");
   });
 });

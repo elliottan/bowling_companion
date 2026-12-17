@@ -1006,15 +1006,15 @@ msgstr "Diagram papan approach untuk peboling kidal, dibagi menjadi zona pergese
 msgid "Approach board diagram for a right-handed bowler, split into outside, middle and inside drift zones"
 msgstr "Diagram papan approach untuk peboling tangan kanan, dibagi menjadi zona pergeseran luar, tengah, dan dalam"
 
-#. A bowling term: the aiming arrows 15 feet down the lane; here the board the ball crosses there
+#. A bowling term: the aiming arrows, 12 to 16 feet down the lane; here the board the ball crosses them on
 #: src/views/ShotTracerView.tsx
 msgid "Arrows"
 msgstr "Panah"
 
-#. A label on the shot replay: the board the ball crosses 15 feet down the lane, where the aiming arrows are, as in Arrows 14.2 at 15 ft
+#. A label on the shot replay: the board the ball crosses the aiming arrows on, as in Arrows 14.2
 #: src/components/ShotReplay.tsx
-msgid "Arrows {board} at {feet} ft"
-msgstr "Panah {board} di {feet} ft"
+msgid "Arrows {board}"
+msgstr "Panah {board}"
 
 #: src/components/HomeProfile.tsx
 #: src/views/ArsenalView.tsx

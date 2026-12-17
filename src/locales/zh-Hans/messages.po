@@ -1006,15 +1006,15 @@ msgstr "左手球友的助跑道球板示意图，分为外侧、中间、内侧
 msgid "Approach board diagram for a right-handed bowler, split into outside, middle and inside drift zones"
 msgstr "右手球友的助跑道球板示意图，分为外侧、中间、内侧偏移区域"
 
-#. A bowling term: the aiming arrows 15 feet down the lane; here the board the ball crosses there
+#. A bowling term: the aiming arrows, 12 to 16 feet down the lane; here the board the ball crosses them on
 #: src/views/ShotTracerView.tsx
 msgid "Arrows"
 msgstr "箭头"
 
-#. A label on the shot replay: the board the ball crosses 15 feet down the lane, where the aiming arrows are, as in Arrows 14.2 at 15 ft
+#. A label on the shot replay: the board the ball crosses the aiming arrows on, as in Arrows 14.2
 #: src/components/ShotReplay.tsx
-msgid "Arrows {board} at {feet} ft"
-msgstr "箭头 {feet} ft 处第 {board} 板"
+msgid "Arrows {board}"
+msgstr "箭头第 {board} 板"
 
 #: src/components/HomeProfile.tsx
 #: src/views/ArsenalView.tsx
