@@ -30,6 +30,7 @@ import { poolSize } from "../lib/shotTrack/workers";
 import { isIOSApp } from "../lib/platform";
 import { readTracerDiagnostics } from "../lib/labs";
 import { findInPool, Pool, traceInPool, WorkerCrash } from "../shotTracer/pool";
+import { traceFrames } from "../shotTracer/nativeFrames";
 import { InlineWorker } from "../shotTracer/inlineWorker";
 import type { FindMessage } from "../shotTracer/protocol";
 import { SearchClient } from "../shotTracer/searchClient";
@@ -530,7 +531,7 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
     try {
       try {
         // The frames move to the pool's last job; the screen keeps only the one it shows.
-        out = await traceInPool(poolFor(mine), framesOf(video), input);
+        out = await traceFrames(poolFor(mine), framesOf(video), input, (line) => notes.current.add("trace on", line));
       } catch (e) {
         // A worker that failed while working: the whole trace again on this
         // thread, while the screen still has the frames (the last job moves them).

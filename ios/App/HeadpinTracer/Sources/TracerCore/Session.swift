@@ -15,6 +15,14 @@ public struct Handle: Codable, Equatable, Sendable {
     public var t: Double
     public var background: Bool?
 
+    public init(native: Int, width: Int, height: Int, t: Double, background: Bool? = nil) {
+        self.native = native
+        self.width = width
+        self.height = height
+        self.t = t
+        self.background = background
+    }
+
     enum CodingKeys: String, CodingKey {
         case native = "$native"
         case width, height, t, background

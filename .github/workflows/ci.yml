@@ -237,6 +237,64 @@ jobs:
           echo "Shot tracer check took $((SECONDS - start)) s." | tee -a "$GITHUB_STEP_SUMMARY"
           exit $status
 
+  # The iPhone app's native tracer (ADR-284, ios/App/HeadpinTracer): its
+  # unit tests, then every repo clip traced twice, by the TypeScript tracer
+  # and by the Swift one built for Linux, held to the same bits
+  # (native-compare.ts --strict). Runs only when the tracer or the package
+  # changed; like shot-tracer it is not in `report`'s needs. The iPhone
+  # build itself is checked on a Mac by ios-device-check.yml.
+  native-tracer:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Did the tracer change?
+        id: filter
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          paths='^(src/lib/shotTrack/|src/shotTracer/nativeTrace\.ts$|scripts/shot-tracker/|ios/App/HeadpinTracer/)'
+          run=true
+          if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ] && git fetch --no-tags --depth=1 origin "$BASE"; then
+            if ! git diff --name-only "$BASE" HEAD | grep -Eq "$paths"; then
+              run=false
+              echo "No tracer files changed: nothing to check."
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.filter.outputs.run == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies, ffmpeg and Swift
+        if: steps.filter.outputs.run == 'true'
+        run: |
+          npm ci
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+          curl -fsSL https://download.swift.org/swift-6.0.3-release/ubuntu2404/swift-6.0.3-RELEASE/swift-6.0.3-RELEASE-ubuntu24.04.tar.gz | tar xz -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/swift-6.0.3-RELEASE-ubuntu24.04/usr/bin" >> "$GITHUB_PATH"
+
+      - name: Swift unit tests
+        if: steps.filter.outputs.run == 'true'
+        run: swift test --package-path ios/App/HeadpinTracer
+
+      - name: The native tracer against the TypeScript one
+        if: steps.filter.outputs.run == 'true'
+        run: |
+          swift build -c release --package-path ios/App/HeadpinTracer
+          names=""
+          for v in scripts/shot-tracker/fixtures/clips/*.mp4; do
+            n=$(basename "$v" .mp4)
+            npx tsx scripts/shot-tracker/app-read.ts "$v" --dump "$RUNNER_TEMP/dump/$n" > /dev/null
+            names="$names $n"
+          done
+          for n in $names; do npx tsx scripts/shot-tracker/native-compare.ts "$RUNNER_TEMP/dump/$n" "$n" --strict; done
+
   # A red run on `main` is a shipped-broken production build, because
   # Vercel deploys the push regardless of this workflow. Four such runs
   # once went unnoticed for a day, so a failure files an issue rather than

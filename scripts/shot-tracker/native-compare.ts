@@ -8,7 +8,11 @@
  *
  *   swift build -c release --package-path ios/App/HeadpinTracer
  *   npx tsx scripts/shot-tracker/app-read.ts scripts/shot-tracker/fixtures/clips/shot-01.mp4 --dump out/dump
- *   npx tsx scripts/shot-tracker/native-compare.ts out/dump shot-01 [shot-02 ...] [--json out.json]
+ *   npx tsx scripts/shot-tracker/native-compare.ts out/dump shot-01 [shot-02 ...] [--json out.json] [--strict]
+ *
+ * `--strict` (CI's native-tracer job) exits 1 when any clip's trace is not
+ * the TypeScript one to the bit: its readings, lane mappings, steadying or
+ * candidates.
  */
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -121,6 +125,10 @@ async function main() {
   const only = args.indexOf("--native-only");
   const nativeOnly = only >= 0;
   if (nativeOnly) args.splice(only, 1);
+  const strictAt = args.indexOf("--strict");
+  const strict = strictAt >= 0;
+  if (strict) args.splice(strictAt, 1);
+  const apart: string[] = [];
   const jsonAt = args.indexOf("--json");
   const jsonOut = jsonAt >= 0 ? args.splice(jsonAt, 2)[1] : null;
   const [dir, ...names] = args;
@@ -220,14 +228,20 @@ async function main() {
       for (const part of ["geometry", "steady", "candidates"] as const) {
         const d = firstDifference(tsOut.debug[part], nOut.debug[part], part);
         console.log(`  ${part}: ${d ? `first apart at ${d}` : "the same to the bit"}`);
+        if (d) apart.push(`${name} ${part}`);
       }
       console.log(`  empty lane apart by ${bgGap} grey levels at most, its spread by ${spreadGap}`);
       console.log(`  candidates ${cands(tsOut)} / ${cands(nOut)}, the most apart ${candGap.toFixed(4)} px; steadying apart by ${steadyGap.toFixed(4)} px at most`);
     }
     console.log(`  sightings ${sightings.ts} / ${sightings.native}; pins frame ${String(a.pinFrame)} / ${String(b.pinFrame)}; failure ${String(a.failure ?? "-")} / ${String(b.failure ?? "-")}`);
+    for (const k of READINGS) if (moved[k] !== 0 && moved[k] !== undefined && !nativeOnly) apart.push(`${name} ${k} moved ${String(moved[k])}`);
     report.push({ name, frames: frames.length, ts: { ms: Math.round(tsMs), jobs: round(tsTimes), reading: a }, native: { ms: Math.round(nMs), jobs: round(nativeTimes), hostMs: Math.round(host.ms), reading: b }, drift: moved, sightings });
   }
   if (jsonOut) writeFileSync(jsonOut, JSON.stringify(report, null, 2));
+  if (strict && apart.length) {
+    console.log(`\nNot the TypeScript trace: ${apart.join("; ")}`);
+    process.exitCode = 1;
+  } else if (strict) console.log(`\nEvery clip traced to the same bits as the TypeScript tracer.`);
 }
 
 void main();
