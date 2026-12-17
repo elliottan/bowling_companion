@@ -461,25 +461,45 @@ describe("SettingsView's Headpin Pro", () => {
   });
 });
 
-describe("Labs", () => {
+describe("Shot tracer", () => {
   beforeEach(() => localStorage.clear());
 
-  it("is hidden until the version line is tapped seven times, then opens the shot tracer", () => {
+  it("offers one free trace without Pro, opening the tracer", () => {
     const onSectionChange = vi.fn();
     renderMenu(onSectionChange);
-    expect(screen.queryByRole("button", { name: /Shot tracer/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Shot tracer.*Try one free/ }));
+    expect(onSectionChange).toHaveBeenCalledWith("shot-tracer");
+    cleanup();
+  });
+
+  it("locks once the free trace is spent, the row opening Pro instead", () => {
+    localStorage.setItem("tracer-free-used", "1");
+    const onSectionChange = vi.fn();
+    renderMenu(onSectionChange);
+    const row = screen.getByRole("button", { name: /Shot tracer/ });
+    expect(row.textContent).not.toMatch(/free/);
+    expect(row.querySelector("[data-pro-mark]")).toBeTruthy();
+    fireEvent.click(row);
+    expect(onSectionChange).not.toHaveBeenCalledWith("shot-tracer");
+    cleanup();
+  });
+
+  it("opens free with Labs, turned on by seven taps on the version line, which also shows the diagnostics switch", () => {
+    localStorage.setItem("tracer-free-used", "1");
+    const onSectionChange = vi.fn();
+    renderMenu(onSectionChange);
+    expect(screen.queryByRole("switch", { name: /Tracer diagnostics/ })).toBeNull();
     const version = screen.getByText(/^Headpin \d/);
     for (let i = 0; i < 7; i++) fireEvent.click(version);
+    expect(localStorage.getItem("labs")).toBe("on");
     fireEvent.click(screen.getByRole("button", { name: /Shot tracer/ }));
     expect(onSectionChange).toHaveBeenCalledWith("shot-tracer");
-    expect(localStorage.getItem("labs")).toBe("on");
     // The tracer's diagnostics: off until switched on, and remembered.
     const diagnostics = screen.getByRole("switch", { name: /Tracer diagnostics/ }) as HTMLInputElement;
     expect(diagnostics.checked).toBe(false);
     fireEvent.click(diagnostics);
     expect(localStorage.getItem("tracer-diagnostics")).toBe("on");
     for (let i = 0; i < 7; i++) fireEvent.click(version);
-    expect(screen.queryByRole("button", { name: /Shot tracer/ })).toBeNull();
     expect(screen.queryByRole("switch", { name: /Tracer diagnostics/ })).toBeNull();
     cleanup();
   });

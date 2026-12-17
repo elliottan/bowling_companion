@@ -11613,6 +11613,79 @@ still there to tune it.
 readings. A bug report from a bowler needs the switch turned on and the shot
 run again; the owner's runs keep the full readout.
 
+## ADR-282: The shot tracer is Pro, with one free trace, and not on Android yet
+
+**Status.** Accepted, 2026-12-17, by the owner's decision. Amends ADR-154's
+split (`docs/PRO-LAUNCH.md`) with a Shot tracer row.
+
+**Context.** The tracer was in Labs, seven taps on the version line, for the
+owner alone. The owner wants it ready for bowlers: locked like the other Pro
+features on headpin.app and in the iPhone app, free on the owner's own copy,
+and left out of the Android app's first Play release.
+
+**Decision.**
+
+- **One row**, "Shot tracer", in Settings' "Your bowling" group, for every
+  bowler on the web and in the iPhone app. Not drawn in the Android app.
+- **Pro, with one free trace** (`tracerAccess`, `lib/tracerAccess.ts`). A
+  bowler without Pro traces one shot free; the free trace is spent only when a
+  shot is traced, never on a failure, and is remembered on the device. After
+  it, the row carries the lock and opens the Pro page, and the screen offers
+  Pro where it offered the next shot. The Pro page lists the tracer.
+- **The owner's copy** is Labs, as before: with Labs on, the tracer is open
+  whatever Pro says. `/score` stays retired (ADR-190).
+- **The access is settled as the screen opens**, so spending the free trace
+  leaves its result on screen.
+- **"Record the next shot"** on a result opens the camera straight away, for a
+  run of shots at practice.
+- **The iPhone app says why it wants the camera and the microphone**
+  (`NSCameraUsageDescription`, `NSMicrophoneUsageDescription`, in every
+  language's `InfoPlist.strings`). iOS closes an app that opens the camera
+  without them, and the system camera records sound with a video.
+
+**Consequences.** A bowler finds the tracer without a trick and sees what it
+does once before paying. The free trace is per device and comes back if the
+app's storage is cleared, which costs little next to a free trace that never
+shows what the tracer is.
+
+## ADR-283: The iPhone app films a shot with its own camera
+
+**Status.** Accepted, 2026-12-17, by the owner's decision.
+
+**Context.** "Record a shot" opened the system camera through a file input,
+which leaves every setting to the phone: HEVC that WebCodecs does not always
+decode, stabilisation that warps each frame, exposure long enough to streak
+the ball, focus and exposure that hunt mid-shot, and no help framing the lane.
+The tracer then spent time finding where the lane was in the picture, and
+sometimes read the first part of the shot twice for a foul line cut off at
+the band's bottom (ADR-281's timing line: 2.1 s reading, on a 6 s trace). The
+owner wants the camera quality ensured and a trace in 2 to 3 seconds.
+
+**Decision.**
+
+- **`HeadpinCameraPlugin`** (`ios/App/App/HeadpinCameraPlugin.swift`), shown
+  full screen over the app: the back wide camera, portrait, 1920 x 1080 at 60
+  frames a second, H.264, no sound, no video stabilisation, exposure at most
+  1/240 s. Focus, exposure and white balance follow the scene until Record,
+  then lock for the shot. It stops by itself after 15 seconds.
+- **An outline of the lane** to line the shot up with, over the tracer's band
+  (`DEFAULT_BAND`, 30% to 72% of the height, the sample clips' band), with the
+  foul line clear of the band's bottom fifth (`FOUL_LOW`). A video filmed this
+  way is read in that band alone, never a second.
+- **A steadiness light** from the gyroscope: "Steady" or "Hold the phone
+  still".
+- **The page owns the words** (`cameraStrings`, Lingui) and the file: the
+  plugin hands back a path in the app's temporary folder, read through the
+  web view's file address (`nativeCamera.ts`).
+- **Everywhere else**, and in an iPhone build from before the plugin, the
+  system camera stays, through the file input. Choosing a saved video is
+  unchanged.
+- A camera the bowler has not allowed says so, with the way to turn it on.
+
+**Consequences.** The iPhone app films what the tracer reads best, and skips
+the band search. The outline's place is a first guess from the sample clips,
+to be tuned on real shots. The Android app needs its own camera when it gets
+the tracer.
 
 ## ADR-284: The iPhone app reads and traces the camera's shots natively
 

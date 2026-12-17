@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { Camera, ChevronRight, FileVideo, RotateCcw } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PushScreen } from "../components/PushScreen";
 import { Button } from "../components/ui/Button";
 import { FramePicture, type Crop } from "../components/FramePicture";
@@ -22,15 +22,21 @@ import { bandRows, MARK_LINES, pathInPicture, type MarkLine } from "../lib/shotT
 import { framePrints } from "../lib/shotTrack/frameSync";
 import { replayOf, type Replay, type ReplayPicture } from "../lib/shotTrack/replay";
 import { FIRST_LANE_EVERY, gridFrames, LANE_EVERY, readStep } from "../lib/shotTrack/framePick";
-import { laneBands, readFrom, ShotSearch, type Band, type CoarseFrame, type ShotFound } from "../lib/shotTrack/shotStart";
+import { DEFAULT_BAND, laneBands, readFrom, ShotSearch, type Band, type CoarseFrame, type ShotFound } from "../lib/shotTrack/shotStart";
+import { cameraDenied, loadCamera, MAX_RECORD_SECONDS, recordedFile, type CameraPlugin, type CameraStrings } from "../lib/nativeCamera";
 import type { GrayFrame, Mat3, Metric, Point, TrackError, TrackFailure, TrackResult } from "../lib/shotTrack/types";
 import { frameLanes } from "../lib/shotTrack/laneFind";
 import type { TraceOutput } from "../lib/shotTrack/pipeline";
 import { poolSize } from "../lib/shotTrack/workers";
 import { isIOSApp } from "../lib/platform";
 import { readTracerDiagnostics } from "../lib/labs";
+import { spendFreeTrace, tracerAccess, type TracerAccess } from "../lib/tracerAccess";
+import { useProAccess } from "../lib/useProAccess";
+import { useProEntry } from "../components/ui/useProAction";
+import type { LockedProAccess } from "../lib/pro";
+import { ProMark } from "../components/ui/ProMark";
 import { findInPool, Pool, traceInPool, WorkerCrash } from "../shotTracer/pool";
-import { traceFrames } from "../shotTracer/nativeFrames";
+import { rememberNativePath, traceFrames } from "../shotTracer/nativeFrames";
 import { InlineWorker } from "../shotTracer/inlineWorker";
 import type { FindMessage } from "../shotTracer/protocol";
 import { SearchClient } from "../shotTracer/searchClient";
@@ -46,7 +52,7 @@ import { readVideoFrames, scanVideo, type ReadPlan, type VideoFrames } from "../
 import type { Handedness } from "../types/bowling";
 
 /**
- * The shot tracer, in Labs (Settings, behind seven taps on the version line):
+ * The shot tracer (Settings, "Your bowling"; Pro with one free trace, ADR-282):
  * a video recorded or chosen, with nothing more asked of the bowler. A first
  * look over the whole video finds the shot (the ball's run up the lane,
  * `lib/shotTrack/shotStart.ts`) and, in a portrait video, the band of the
@@ -56,8 +62,8 @@ import type { Handedness } from "../types/bowling";
  * another, its readings shown on the frame. The result opens on the shot played
  * back over the video itself, the path and each reading drawn as the ball
  * reaches them (`ShotReplay`, `lib/shotTrack/replay.ts`), and falls back to the
- * still frame where the video will not play. For the owner to try on real shots before it
- * is part of a session.
+ * still frame where the video will not play. "Record the next shot" goes straight back to
+ * the camera, for a run of shots at practice.
  *
  * A bowler sees the trace, a line of what it found and its readings. What the
  * tracer did (the timing line, the details block, the pictures of what it saw)
@@ -94,7 +100,7 @@ interface Glimpses {
 
 type Step =
   /** `why`: what the reader said when the video couldn't be read, for the details line. */
-  | { kind: "pick"; unreadable?: boolean; why?: string; details?: string }
+  | { kind: "pick"; unreadable?: boolean; why?: string; details?: string; denied?: boolean; cameraFailed?: boolean }
   | { kind: "searching"; fraction: number }
   | { kind: "reading"; fraction: number }
   | { kind: "finding" }
@@ -155,6 +161,23 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
   const [step, setStep] = useState<Step>({ kind: "pick" });
   // Read once as the screen opens: the switch is in Settings, behind it.
   const [tuning] = useState(() => diagnostics ?? readTracerDiagnostics());
+  // Settled once as the screen opens (ADR-282), so spending the free trace
+  // leaves its result on screen; only what comes after it locks.
+  const pro = useProAccess();
+  const [access] = useState<TracerAccess>(() => tracerAccess(pro.locked));
+  const [spent, setSpent] = useState(false);
+  // The two ways in, kept mounted so the result's "Next shot" opens the camera from its own tap.
+  const recordInput = useRef<HTMLInputElement>(null);
+  const pickInput = useRef<HTMLInputElement>(null);
+  // The app's own camera, where the build has one (the iPhone app); the system camera otherwise.
+  const [camera, setCamera] = useState<CameraPlugin | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void loadCamera().then((c) => alive && setCamera(c));
+    return () => {
+      alive = false;
+    };
+  }, []);
   // The frame the lane was found best on, kept for the result: the frames
   // themselves go to the worker.
   const [shown, setShown] = useState<{ gray: Uint8ClampedArray; width: number; height: number } | null>(null);
@@ -245,7 +268,12 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
     }
   }
 
-  async function choose(f: File | undefined) {
+  /**
+   * `framed`: filmed with the app's own camera, the lane lined up with its
+   * outline, which is drawn over the tracer's band (`DEFAULT_BAND`): that band
+   * alone is read, never a second one.
+   */
+  async function choose(f: File | undefined, framed = false) {
     if (!f) return;
     const mine = ++attempt.current;
     chosen.current = f;
@@ -266,7 +294,7 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
     try {
       looked = await search(f, mine);
       from = readFrom(looked.duration, looked.found);
-      bands = laneBands(looked.width, looked.height, looked.found);
+      bands = framed && looked.height > looked.width ? [DEFAULT_BAND] : laneBands(looked.width, looked.height, looked.found);
     } catch (e) {
       unreadable(e, mine);
       return;
@@ -505,6 +533,11 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
       // The frame numbers are a nicety: a table that never reads leaves them out rather than the result.
       const times = await within(frameTimes.current, FRAME_TIMES_MS, "the frame table").catch(() => null);
       if (attempt.current !== mine) return;
+      // The free trace is spent on a shot traced, never on one that failed.
+      if (access === "free" && r.ok) {
+        spendFreeTrace();
+        setSpent(true);
+      }
       setStep({ ...next, timing: took, details: details(), pictures: pictures(), numbering: { times, step: video.src } });
     };
     // Each frame's picture in small, for the replay to tell by the picture which one the video shows; taken now, as the frames are about to move to the pool.
@@ -578,18 +611,56 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
     setStep({ kind: "pick" });
   };
 
+  /** Films a shot: the app's own camera where there is one, the system camera otherwise. */
+  const record = () => {
+    if (!camera) {
+      recordInput.current?.click();
+      return;
+    }
+    void (async () => {
+      try {
+        const shot = await camera.record({ strings: cameraStrings(), maxSeconds: MAX_RECORD_SECONDS });
+        if (shot.cancelled) return;
+        const file = await recordedFile(shot.path);
+        // The phone reads and traces its own recording (ADR-284).
+        rememberNativePath(file, shot.path);
+        void choose(file, true);
+      } catch (e) {
+        console.info(`Shot tracer: the camera failed: ${e instanceof Error ? e.message : String(e)}`);
+        setStep(cameraDenied(e) ? { kind: "pick", denied: true } : { kind: "pick", cameraFailed: true });
+      }
+    })();
+  };
+
+  /** Straight to the camera for the next shot, from the result's own tap. */
+  const nextShot = () => {
+    another();
+    record();
+  };
+
+  // Without Pro, once the free trace is spent (or arriving with it spent), the screen offers Pro instead of another video.
+  const locked = (access === "locked" || access === "hidden" || spent) && pro.locked ? pro : null;
+  const proNext = locked ? <ProNext access={locked} /> : undefined;
+
   return (
     <PushScreen history="route" mode="inline" title={t`Shot tracer`} onBack={onBack}>
       <div className="mx-auto w-full max-w-3xl space-y-5 px-3 pb-10 pt-2 sm:px-6">
-        {step.kind === "pick" && (
-          <PickVideo
-            unreadable={step.unreadable}
-            why={tuning ? step.why : undefined}
-            details={tuning ? step.details : undefined}
-            onChoose={(f) => void choose(f)}
-            onRetry={step.unreadable ? again : undefined}
-          />
-        )}
+        {step.kind === "pick" &&
+          (locked ? (
+            <Locked access={locked} />
+          ) : (
+            <PickVideo
+              free={access === "free"}
+              denied={step.denied}
+              cameraFailed={step.cameraFailed}
+              unreadable={step.unreadable}
+              why={tuning ? step.why : undefined}
+              details={tuning ? step.details : undefined}
+              onRecord={record}
+              onPick={() => pickInput.current?.click()}
+              onRetry={step.unreadable ? again : undefined}
+            />
+          ))}
         {step.kind === "searching" && <Waiting label={t`Looking for the shot…`} fraction={step.fraction} />}
         {step.kind === "reading" && <Waiting label={t`Reading the video…`} fraction={step.fraction} />}
         {step.kind === "finding" && <Waiting label={t`Finding the lane…`} />}
@@ -600,6 +671,7 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
             details={tuning ? step.details : undefined}
             pictures={tuning ? step.pictures : undefined}
             onAnother={another}
+            pro={proNext}
           />
         )}
         {step.kind === "done" && (
@@ -616,35 +688,79 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
             details={tuning ? step.details : undefined}
             pictures={tuning ? step.pictures : undefined}
             onAnother={another}
+            onNextShot={nextShot}
             onRetry={again}
+            pro={proNext}
           />
         )}
+        <input
+          ref={recordInput}
+          type="file"
+          accept="video/*"
+          capture="environment"
+          className="hidden"
+          onChange={(e) => {
+            void choose(e.target.files?.[0]);
+            // The same file chosen twice is still a change.
+            e.target.value = "";
+          }}
+        />
+        <input
+          ref={pickInput}
+          type="file"
+          accept="video/*"
+          className="hidden"
+          onChange={(e) => {
+            void choose(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
       </div>
     </PushScreen>
   );
 }
 
 function PickVideo({
+  free,
+  denied,
+  cameraFailed,
   unreadable,
   why,
   details,
-  onChoose,
+  onRecord,
+  onPick,
   onRetry
 }: {
+  /** The free trace, without Pro: said once, so it is no surprise when the next one asks for Pro. */
+  free?: boolean;
+  /** The camera refused: the bowler has not allowed it. */
+  denied?: boolean;
+  /** The camera stopped without a video (a call, the storage full). */
+  cameraFailed?: boolean;
   unreadable?: boolean;
   why?: string;
   details?: string;
-  onChoose: (f: File | undefined) => void;
+  onRecord: () => void;
+  onPick: () => void;
   /** Reads the same video again, after one that couldn't be read. */
   onRetry?: () => void;
 }) {
-  const record = useRef<HTMLInputElement>(null);
-  const pick = useRef<HTMLInputElement>(null);
   return (
     <div className="space-y-4">
       <p className="text-subhead text-ink-secondary">
         {t`Film one shot from behind the bowler, with the whole lane in view from the foul line to the pins, and hold the phone still. The video can start before the approach and run past the pins: the shot is found in it.`}
       </p>
+      {free && <p className="text-subhead text-ink">{t`Your first trace is free. After it, the shot tracer comes with Headpin Pro.`}</p>}
+      {denied && (
+        <p role="alert" className="text-subhead text-danger-700">
+          {t`Headpin isn't allowed to use the camera. Turn it on in the iPhone's Settings, under Headpin, or choose a video you filmed.`}
+        </p>
+      )}
+      {cameraFailed && (
+        <p role="alert" className="text-subhead text-danger-700">
+          {t`The camera couldn't record that shot. Try again, or choose a video you filmed.`}
+        </p>
+      )}
       {unreadable && (
         <p role="alert" className="text-subhead text-danger-700">
           {onRetry ? t`This video couldn't be read. Try it again, or choose another one.` : t`This video couldn't be read. Try another one.`}
@@ -662,25 +778,45 @@ function PickVideo({
             {t`Try again`}
           </Button>
         )}
-        <Button variant={onRetry ? "secondary" : "primary"} onClick={() => record.current?.click()}>
+        <Button variant={onRetry ? "secondary" : "primary"} onClick={onRecord}>
           <Camera size={18} aria-hidden="true" />
           {t`Record a shot`}
         </Button>
-        <Button onClick={() => pick.current?.click()}>
+        <Button onClick={onPick}>
           <FileVideo size={18} aria-hidden="true" />
           {t`Choose a video`}
         </Button>
       </div>
-      <input
-        ref={record}
-        type="file"
-        accept="video/*"
-        capture="environment"
-        className="hidden"
-        onChange={(e) => onChoose(e.target.files?.[0])}
-      />
-      <input ref={pick} type="file" accept="video/*" className="hidden" onChange={(e) => onChoose(e.target.files?.[0])} />
     </div>
+  );
+}
+
+/** The tracer without Pro, its free trace spent: what it does, and the way to Pro. */
+function Locked({ access }: { access: LockedProAccess }) {
+  const entry = useProEntry(access);
+  return (
+    <div className="space-y-4 py-6 text-center">
+      <ProMark size={56} className="mx-auto rounded-2xl" />
+      <p className="text-body text-ink">{t`The shot tracer comes with Headpin Pro: your laydown, arrows, breakpoint and speed from a video of any shot.`}</p>
+      <Button variant="primary" onClick={entry.start} disabled={entry.busy || entry.unavailable}>
+        {entry.label}
+      </Button>
+      {entry.dialog}
+    </div>
+  );
+}
+
+/** In place of "Another video" once the free trace is spent. */
+function ProNext({ access }: { access: LockedProAccess }) {
+  const entry = useProEntry(access);
+  return (
+    <>
+      <p className="w-full text-subhead text-ink-secondary">{t`That was your free trace. Trace every shot with Headpin Pro.`}</p>
+      <Button variant="primary" onClick={entry.start} disabled={entry.busy || entry.unavailable}>
+        {entry.label}
+      </Button>
+      {entry.dialog}
+    </>
   );
 }
 
@@ -690,13 +826,16 @@ function Failure({
   details,
   pictures,
   onAnother,
-  onRetry
+  onRetry,
+  pro
 }: {
   text: string;
   details?: string;
   pictures?: Glimpses;
   onAnother: () => void;
   onRetry?: () => void;
+  /** Replaces "Another video" where the tracer is locked. */
+  pro?: ReactNode;
 }) {
   return (
     <div className="space-y-4">
@@ -713,7 +852,7 @@ function Failure({
             {t`Try again`}
           </Button>
         )}
-        <Button onClick={onAnother}>{t`Another video`}</Button>
+        {pro ?? <Button onClick={onAnother}>{t`Another video`}</Button>}
       </div>
       {details && <Details text={details} />}
       {pictures && <Seen pictures={pictures} />}
@@ -769,6 +908,19 @@ function Details({ text }: { text: string }) {
   );
 }
 
+/** The words on the app's own camera, in the bowler's language. */
+function cameraStrings(): CameraStrings {
+  return {
+    lineUp: t`Line the lane up with the outline: the foul line on its bottom edge, the pins at its top.`,
+    steady: t({ message: "Steady", comment: "The camera's light that says the phone is held still enough to film" }),
+    unsteady: t`Hold the phone still`,
+    recording: t`Recording. Stop once the pins fall.`,
+    cancel: t`Cancel`,
+    record: t({ message: "Record", comment: "The camera's button that starts filming" }),
+    stop: t({ message: "Stop", comment: "The camera's button that stops filming" })
+  };
+}
+
 /** No fraction means no bar: the lane search reports no progress. */
 function Waiting({ label, fraction }: { label: string; fraction?: number }) {
   return (
@@ -814,7 +966,9 @@ function Result({
   details,
   pictures,
   onAnother,
-  onRetry
+  onNextShot,
+  onRetry,
+  pro
 }: {
   result: TrackResult | TrackError;
   H: Mat3 | null;
@@ -830,8 +984,12 @@ function Result({
   details?: string;
   pictures?: Glimpses;
   onAnother: () => void;
+  /** Straight to the camera for the next shot. */
+  onNextShot: () => void;
   /** The same video again: offered only where the trace itself failed to run, not where the video showed too little. */
   onRetry: () => void;
+  /** In place of the next shot, once the free trace is spent. */
+  pro?: ReactNode;
 }) {
   const [unplayable, setUnplayable] = useState(false);
   if (!result.ok)
@@ -842,6 +1000,7 @@ function Result({
         pictures={pictures}
         onAnother={onAnother}
         onRetry={result.failure === "unsupported-video" ? onRetry : undefined}
+        pro={pro}
       />
     );
   // The hand comes from the video, never from the bowler (the owner,
@@ -899,7 +1058,15 @@ function Result({
       <Readings m={m} shots={shots} numbering={numbering} />
       {timing && <TimingLine timing={timing} />}
       <div className="flex flex-wrap gap-3">
-        <Button onClick={onAnother}>{t`Another video`}</Button>
+        {pro ?? (
+          <>
+            <Button variant="primary" onClick={onNextShot}>
+              <Camera size={18} aria-hidden="true" />
+              {t`Record the next shot`}
+            </Button>
+            <Button onClick={onAnother}>{t`Another video`}</Button>
+          </>
+        )}
       </div>
       {details && <Details text={details} />}
       {pictures && <Seen pictures={pictures} />}

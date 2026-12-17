@@ -568,6 +568,7 @@ msgctxt "balls thrown"
 msgid "{shots, plural, one {# ball} other {# balls}}"
 msgstr "{shots, plural, one {# tiro} other {# tiros}}"
 
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "{speed} mph"
 msgstr "{speed} mph"
@@ -1011,6 +1012,8 @@ msgid "Approach board diagram for a right-handed bowler, split into outside, mid
 msgstr "Diagrama de las tablas de la aproximación para un jugador diestro, dividido en zonas de deriva exterior, centro e interior"
 
 #. A bowling term: the aiming arrows, 12 to 16 feet down the lane; here the board the ball crosses them on
+#. A bowling term: the aiming arrows, 12 to 16 feet down the lane; here the board the ball crosses them on
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Arrows"
 msgstr "Flechas"
@@ -1231,10 +1234,12 @@ msgid "Benchmark"
 msgstr "Referencia"
 
 #: src/components/DriftZoneLane.tsx
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Board {board}"
 msgstr "Tabla {board}"
 
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Board {board} at {feet} ft"
 msgstr "Tabla {board} a {feet} ft"
@@ -1307,6 +1312,7 @@ msgstr "Quiebre {board}·{feet}ft"
 #. Bowling term: the point where the ball turns from skid to hook
 #. Bowling term: the point where the ball turns from skid to hook
 #. Bowling term: the point where the ball turns from skid to hook
+#. Bowling term: the point where the ball turns from skid to hook
 #: src/components/ProOfferSamples.tsx
 #: src/lib/shareCard.ts
 #: src/views/ShotTracerView.tsx
@@ -1363,6 +1369,7 @@ msgstr "Calendario"
 
 #: src/components/ConfirmDialog.tsx
 #: src/components/ui/SearchField.tsx
+#: src/views/ShotTracerView.tsx
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -2134,6 +2141,10 @@ msgstr "Fieltro"
 msgid "Fills in the core, coverstock, RG and diff."
 msgstr "Completa el núcleo, la cubierta, el RG y el diff."
 
+#: src/views/ProOfferView.tsx
+msgid "Film a shot and see your laydown, arrows, breakpoint and speed, with the line drawn over the video."
+msgstr "Graba un tiro y ve tu punto de soltada, flechas, punto de quiebre y velocidad, con la línea dibujada sobre el video."
+
 #: src/views/ShotTracerView.tsx
 msgid "Film from behind the bowler, with the whole lane in view from the foul line to the pins, and hold the phone still."
 msgstr "Graba desde detrás del jugador, con toda la pista a la vista desde la línea de falta hasta los pinos, y mantén el teléfono quieto."
@@ -2502,6 +2513,10 @@ msgstr "Headpin {version}"
 msgid "Headpin for iPhone"
 msgstr "Headpin para iPhone"
 
+#: src/views/ShotTracerView.tsx
+msgid "Headpin isn't allowed to use the camera. Turn it on in the iPhone's Settings, under Headpin, or choose a video you filmed."
+msgstr "Headpin no tiene permiso para usar la cámara. Actívalo en Ajustes del iPhone, en Headpin, o elige un video que hayas grabado."
+
 #: src/components/StaleShellScreen.tsx
 msgid "Headpin needs to update"
 msgstr "Headpin necesita actualizarse"
@@ -2555,6 +2570,10 @@ msgstr "Historial"
 #: src/components/ActiveGameScorer.tsx
 msgid "Hit {pinsThisShot}"
 msgstr "Derribó {pinsThisShot}"
+
+#: src/views/ShotTracerView.tsx
+msgid "Hold the phone still"
+msgstr "Mantén el teléfono quieto"
 
 #. Tab name: the first screen, a summary of your bowling
 #: src/App.tsx
@@ -2855,6 +2874,8 @@ msgid "Launch {speed} mph"
 msgstr "Salida {speed} mph"
 
 #. Bowling: the ball's speed over the first 15 feet past the foul line, in miles an hour
+#. Bowling: the ball's speed over the first 15 feet past the foul line, in miles an hour
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Launch speed"
 msgstr "Velocidad de salida"
@@ -3017,6 +3038,10 @@ msgstr "Herramientas de línea y layout, estadísticas más detalladas, promedio
 #: src/App.tsx
 msgid "Line sandbox"
 msgstr "Laboratorio de líneas"
+
+#: src/views/ShotTracerView.tsx
+msgid "Line the lane up with the outline: the foul line on its bottom edge, the pins at its top."
+msgstr "Alinea la pista con el contorno: la línea de falta en su borde inferior y los pinos arriba."
 
 #: src/components/ToolCards.tsx
 #: src/components/ToolsList.tsx
@@ -4026,9 +4051,22 @@ msgstr "Listo para jugar"
 msgid "Recent"
 msgstr "Recientes"
 
+#. The camera's button that starts filming
+#: src/views/ShotTracerView.tsx
+msgid "Record"
+msgstr "Grabar"
+
 #: src/views/ShotTracerView.tsx
 msgid "Record a shot"
 msgstr "Grabar un tiro"
+
+#: src/views/ShotTracerView.tsx
+msgid "Record the next shot"
+msgstr "Grabar el siguiente tiro"
+
+#: src/views/ShotTracerView.tsx
+msgid "Recording. Stop once the pins fall."
+msgstr "Grabando. Detén cuando caigan los pinos."
 
 #. Bowling term: the easiest oil pattern tier, a high oil ratio (Kegel's tiers are Sport, Challenge and Recreation)
 #: src/lib/oilPattern.ts
@@ -4584,6 +4622,7 @@ msgstr "Hoja"
 msgid "Short pin"
 msgstr "Pin corto"
 
+#: src/views/ProOfferView.tsx
 #: src/views/SettingsView.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Shot tracer"
@@ -4811,6 +4850,16 @@ msgstr "Nueva sesión"
 #: src/views/StatsView.tsx
 msgid "Stats"
 msgstr "Estadísticas"
+
+#. The camera's light that says the phone is held still enough to film
+#: src/views/ShotTracerView.tsx
+msgid "Steady"
+msgstr "Estable"
+
+#. The camera's button that stops filming
+#: src/views/ShotTracerView.tsx
+msgid "Stop"
+msgstr "Detener"
 
 #. Bowling term: Storm's Value Layout System, a ball layout written as pin to PAP, PSA to PAP and pin buffer. Storm is a brand; the three letters are an abbreviation
 #: src/components/LayoutEditor.tsx
@@ -5051,6 +5100,10 @@ msgstr "No se pudo leer ese archivo."
 msgid "That file is not a Headpin backup."
 msgstr "Ese archivo no es un respaldo de Headpin."
 
+#: src/views/ShotTracerView.tsx
+msgid "That was your free trace. Trace every shot with Headpin Pro."
+msgstr "Ese fue tu trazado gratis. Traza cada tiro con Headpin Pro."
+
 #: src/components/AppErrorBoundary.tsx
 msgid "The app crashed"
 msgstr "La app falló"
@@ -5082,6 +5135,10 @@ msgstr "La tabla donde termina tu pie de deslizamiento: tu posición, desplazada
 #: src/views/BowlingProfileView.tsx
 msgid "The board your slide foot starts on."
 msgstr "La tabla donde empieza tu pie de deslizamiento."
+
+#: src/views/ShotTracerView.tsx
+msgid "The camera couldn't record that shot. Try again, or choose a video you filmed."
+msgstr "La cámara no pudo grabar ese tiro. Inténtalo de nuevo o elige un video que hayas grabado."
 
 #: src/views/ShotTracerView.tsx
 msgid "The camera moves too much to follow the lane."
@@ -5153,6 +5210,10 @@ msgstr "No se pudo crear la imagen para compartir."
 #: src/views/ShotTracerView.tsx
 msgid "The shot couldn't be found in this video."
 msgstr "No se pudo encontrar el tiro en este video."
+
+#: src/views/ShotTracerView.tsx
+msgid "The shot tracer comes with Headpin Pro: your laydown, arrows, breakpoint and speed from a video of any shot."
+msgstr "El trazador de tiros viene con Headpin Pro: tu punto de soltada, flechas, punto de quiebre y velocidad desde un video de cualquier tiro."
 
 #. Describes the Pin down drilling layout preset. Back ends means the end of the lane
 #: src/lib/ballLayout.ts
@@ -5718,6 +5779,10 @@ msgstr "Tus juegos anteriores están en Todos."
 msgid "Your estimated average with each ball, by alley, lane pair and pattern. Open a ball to see its rates against your others and the leaves it costs you most."
 msgstr "Tu promedio estimado con cada bola, por boliche, par de pistas y patrón. Abre una bola para ver sus porcentajes frente a las demás y las dejadas que más te cuestan."
 
+#: src/views/ShotTracerView.tsx
+msgid "Your first trace is free. After it, the shot tracer comes with Headpin Pro."
+msgstr "Tu primer trazado es gratis. Después, el trazador de tiros viene con Headpin Pro."
+
 #: src/views/LiveActivityView.tsx
 msgid "Your game follows you off the screen. From the first ball, the score is on your Lock Screen, in the Dynamic Island and on your Apple Watch, and it changes with every ball you enter."
 msgstr "Tu juego te sigue fuera de la pantalla. Desde la primera bola, la puntuación está en la pantalla bloqueada, en la Dynamic Island y en tu Apple Watch, y cambia con cada bola que anotas."
@@ -5735,8 +5800,12 @@ msgid "Your line"
 msgstr "Tu línea"
 
 #: src/views/SettingsView.tsx
-msgid "Your line and boards from a video"
-msgstr "Tu línea y tus tablas desde un video"
+msgid "Your line and speed from a video"
+msgstr "Tu línea y velocidad desde un video"
+
+#: src/views/SettingsView.tsx
+msgid "Your line and speed from a video. Try one free."
+msgstr "Tu línea y velocidad desde un video. Prueba uno gratis."
 
 #: src/components/BowlerNameSheet.tsx
 msgid "Your name"

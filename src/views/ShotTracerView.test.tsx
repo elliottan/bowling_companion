@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ShotFound } from "../lib/shotTrack/shotStart";
 import type { LanesFound } from "../lib/shotTrack/laneFind";
@@ -6,6 +6,8 @@ import type { TraceInput, TraceOutput } from "../lib/shotTrack/pipeline";
 import type { Notes } from "../lib/shotTrack/notes";
 import type { ReadingShot } from "../lib/shotTrack/readingFrame";
 import type { GrayFrame, Mat3, TrackError, TrackResult } from "../lib/shotTrack/types";
+import { PRO_OPEN, type ProAccess } from "../lib/pro";
+import { ProAccessContext } from "../lib/useProAccess";
 import type { FindMessage, SearchRequest } from "../shotTracer/protocol";
 import { WorkerCrash } from "../shotTracer/pool";
 import { SEEK_PARTS } from "../shotTracer/readShot";
@@ -14,6 +16,13 @@ import { ShotTracerView } from "./ShotTracerView";
 const readVideoFrames = vi.hoisted(() => vi.fn());
 const scanVideo = vi.hoisted(() => vi.fn());
 vi.mock("../shotTracer/videoFrames", () => ({ readVideoFrames, scanVideo }));
+/** The iPhone app's own camera (`nativeCamera.ts`): none unless a test gives one, as on the web. */
+const nativeCamera = vi.hoisted(() => ({ plugin: null as null | { available: () => Promise<{ available: boolean }>; record: ReturnType<typeof vi.fn> } }));
+vi.mock("../lib/nativeCamera", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../lib/nativeCamera")>()),
+  loadCamera: () => Promise.resolve(nativeCamera.plugin),
+  recordedFile: (path: string) => Promise.resolve(new File(["x"], path, { type: "video/quicktime" }))
+}));
 /** The file's sample table (`readVideoTrack`): by default the file cannot be read, as the test's stand-in file cannot. */
 const track = vi.hoisted(() => ({ read: vi.fn() }));
 vi.mock("../lib/shotTrack/mp4", async (importOriginal) => ({
@@ -209,8 +218,16 @@ const out = (result: TrackResult | TrackError, evidence?: Evidence, H0: Mat3 | n
 const done = (evidence?: Evidence) => out(TRACED, evidence);
 
 /** Picks a video; with the diagnostics on unless `diagnostics` says not, as most of these read them. */
+/** Pro as the screen sees it: open, unless a test locks it. */
+let pro: ProAccess = PRO_OPEN;
+const LOCKED: ProAccess = { locked: true, appStoreUrl: "https://apps.apple.com/app/id1" };
+
 function pickFile(diagnostics = true) {
-  const view = render(<ShotTracerView handedness="right" onBack={vi.fn()} diagnostics={diagnostics} />);
+  const view = render(
+    <ProAccessContext.Provider value={pro}>
+      <ShotTracerView handedness="right" onBack={vi.fn()} diagnostics={diagnostics} />
+    </ProAccessContext.Provider>
+  );
   const input = document.querySelectorAll<HTMLInputElement>('input[type="file"]')[1];
   fireEvent.change(input, { target: { files: [new File(["x"], "shot.mp4", { type: "video/mp4" })] } });
   return view;
@@ -282,6 +299,9 @@ async function chooseVideo(diagnostics = true) {
 
 describe("ShotTracerView", () => {
   beforeEach(() => {
+    nativeCamera.plugin = null;
+    pro = PRO_OPEN;
+    localStorage.clear();
     FakeWorker.all = [];
     FakeWorker.mode = "ready";
     mainSearch.pushed.length = 0;
@@ -310,7 +330,11 @@ describe("ShotTracerView", () => {
   });
 
   it("opens on recording or choosing a video, and says nothing of lines to drag", () => {
-    render(<ShotTracerView handedness="right" onBack={vi.fn()} />);
+    render(
+      <ProAccessContext.Provider value={PRO_OPEN}>
+        <ShotTracerView handedness="right" onBack={vi.fn()} />
+      </ProAccessContext.Provider>
+    );
     expect(screen.getByRole("button", { name: /Record a shot/ })).toBeTruthy();
     expect(screen.getByRole("button", { name: /Choose a video/ })).toBeTruthy();
     expect(screen.getByText(/the shot is found in it/)).toBeTruthy();
@@ -1100,6 +1124,113 @@ describe("ShotTracerView", () => {
       fireEvent.click(screen.getByRole("button", { name: "Try again" }));
       await waitFor(() => expect(scanVideo).toHaveBeenCalledTimes(2));
       expect(scanVideo.mock.calls[1][0]).toBe(scanVideo.mock.calls[0][0]);
+    });
+
+    it("offers the next shot straight to the camera, with Pro", async () => {
+      await chooseVideo(false);
+      find()!.reply(found());
+      await waitFor(() => expect(trace()).toBeTruthy());
+      trace()!.reply(done());
+      await screen.findByText("Board 23.8");
+      const clicked = vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(() => {});
+      fireEvent.click(screen.getByRole("button", { name: "Record the next shot" }));
+      expect(clicked).toHaveBeenCalledTimes(1);
+      expect((clicked.mock.contexts[0] as HTMLInputElement).getAttribute("capture")).toBe("environment");
+      expect(screen.getByRole("button", { name: /Choose a video/ })).toBeTruthy();
+    });
+
+    it("gives a bowler without Pro one free trace, then offers Pro in place of the next", async () => {
+      pro = LOCKED;
+      render(
+        <ProAccessContext.Provider value={pro}>
+          <ShotTracerView handedness="right" onBack={vi.fn()} diagnostics={false} />
+        </ProAccessContext.Provider>
+      );
+      expect(screen.getByText(/Your first trace is free/)).toBeTruthy();
+      cleanup();
+      await chooseVideo(false);
+      find()!.reply(found());
+      await waitFor(() => expect(trace()).toBeTruthy());
+      trace()!.reply(done());
+      expect(await screen.findByText("Board 23.8")).toBeTruthy();
+      expect(localStorage.getItem("tracer-free-used")).toBe("1");
+      expect(screen.getByText("That was your free trace. Trace every shot with Headpin Pro.")).toBeTruthy();
+      expect(screen.getByRole("button", { name: "Get the app" })).toBeTruthy();
+      expect(screen.queryByRole("button", { name: "Record the next shot" })).toBeNull();
+      expect(screen.queryByRole("button", { name: "Another video" })).toBeNull();
+    });
+
+    it("keeps the free trace when the trace fails", async () => {
+      pro = LOCKED;
+      await searchFinds(null, false);
+      expect((await screen.findByRole("alert")).textContent).toMatch(/shot couldn't be found/);
+      expect(localStorage.getItem("tracer-free-used")).toBeNull();
+      expect(screen.getByRole("button", { name: "Another video" })).toBeTruthy();
+    });
+
+    it("opens on Pro once the free trace is spent", () => {
+      localStorage.setItem("tracer-free-used", "1");
+      render(
+        <ProAccessContext.Provider value={LOCKED}>
+          <ShotTracerView handedness="right" onBack={vi.fn()} diagnostics={false} />
+        </ProAccessContext.Provider>
+      );
+      expect(screen.getByText(/The shot tracer comes with Headpin Pro/)).toBeTruthy();
+      expect(screen.getByRole("button", { name: "Get the app" })).toBeTruthy();
+      expect(screen.queryByRole("button", { name: /Record a shot/ })).toBeNull();
+    });
+
+    it("films with the app's own camera where there is one, reading only the band its outline is drawn over", async () => {
+      const record = vi.fn().mockResolvedValue({ path: "file:///tmp/shot-1.mov", width: 1080, height: 1920, fps: 60, duration: 6 });
+      nativeCamera.plugin = { available: () => Promise.resolve({ available: true }), record };
+      scanning({ width: 1080, height: 1920, duration: 6 });
+      const clicked = vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(() => {});
+      render(
+        <ProAccessContext.Provider value={PRO_OPEN}>
+          <ShotTracerView handedness="right" onBack={vi.fn()} diagnostics={false} />
+        </ProAccessContext.Provider>
+      );
+      // The camera is asked for as the screen opens; until it answers, the button would use the system camera.
+      await act(async () => {});
+      fireEvent.click(screen.getByRole("button", { name: /Record a shot/ }));
+      await waitFor(() => expect(record).toHaveBeenCalledTimes(1));
+      expect(clicked).not.toHaveBeenCalled();
+      expect(record.mock.calls[0][0].strings.lineUp).toMatch(/Line the lane up with the outline/);
+      expect(await screen.findByText("Looking for the shot…")).toBeTruthy();
+      expect((scanVideo.mock.calls[0][0] as File).name).toBe("file:///tmp/shot-1.mov");
+      await waitFor(() => expect(searcher()?.posted.some((m) => (m as SearchRequest).kind === "done")).toBe(true));
+      searcher()!.reply({ kind: "found", found: SHOT });
+      await waitFor(() => expect(readVideoFrames).toHaveBeenCalled());
+      expect(readVideoFrames.mock.calls[0][2].band).toEqual({ top: 0.3, bottom: 0.72 });
+    });
+
+    it("says so when the camera is not allowed, and leaves choosing a video", async () => {
+      const record = vi.fn().mockRejectedValue(Object.assign(new Error("The camera is not allowed"), { code: "denied" }));
+      nativeCamera.plugin = { available: () => Promise.resolve({ available: true }), record };
+      render(
+        <ProAccessContext.Provider value={PRO_OPEN}>
+          <ShotTracerView handedness="right" onBack={vi.fn()} diagnostics={false} />
+        </ProAccessContext.Provider>
+      );
+      await act(async () => {});
+      fireEvent.click(screen.getByRole("button", { name: /Record a shot/ }));
+      expect((await screen.findByRole("alert")).textContent).toMatch(/isn't allowed to use the camera/);
+      expect(screen.getByRole("button", { name: /Choose a video/ })).toBeTruthy();
+    });
+
+    it("stays put when the camera is cancelled", async () => {
+      const record = vi.fn().mockResolvedValue({ cancelled: true });
+      nativeCamera.plugin = { available: () => Promise.resolve({ available: true }), record };
+      render(
+        <ProAccessContext.Provider value={PRO_OPEN}>
+          <ShotTracerView handedness="right" onBack={vi.fn()} diagnostics={false} />
+        </ProAccessContext.Provider>
+      );
+      await act(async () => {});
+      fireEvent.click(screen.getByRole("button", { name: /Record a shot/ }));
+      await waitFor(() => expect(record).toHaveBeenCalledTimes(1));
+      expect(scanVideo).not.toHaveBeenCalled();
+      expect(screen.getByRole("button", { name: /Record a shot/ })).toBeTruthy();
     });
 
     it("asks to keep the app open while it works", async () => {

@@ -568,6 +568,7 @@ msgctxt "balls thrown"
 msgid "{shots, plural, one {# ball} other {# balls}}"
 msgstr "{shots, plural, other {#投}}"
 
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "{speed} mph"
 msgstr "{speed} mph"
@@ -1011,6 +1012,8 @@ msgid "Approach board diagram for a right-handed bowler, split into outside, mid
 msgstr "右投げ用のアプローチのボード図。アウトサイド、ミドル、インサイドのドリフトゾーンに分割"
 
 #. A bowling term: the aiming arrows, 12 to 16 feet down the lane; here the board the ball crosses them on
+#. A bowling term: the aiming arrows, 12 to 16 feet down the lane; here the board the ball crosses them on
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Arrows"
 msgstr "スパット"
@@ -1231,10 +1234,12 @@ msgid "Benchmark"
 msgstr "ベンチマーク"
 
 #: src/components/DriftZoneLane.tsx
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Board {board}"
 msgstr "{board}枚目"
 
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Board {board} at {feet} ft"
 msgstr "{feet} ftで{board}枚目"
@@ -1307,6 +1312,7 @@ msgstr "ブレイク {board}·{feet}ft"
 #. Bowling term: the point where the ball turns from skid to hook
 #. Bowling term: the point where the ball turns from skid to hook
 #. Bowling term: the point where the ball turns from skid to hook
+#. Bowling term: the point where the ball turns from skid to hook
 #: src/components/ProOfferSamples.tsx
 #: src/lib/shareCard.ts
 #: src/views/ShotTracerView.tsx
@@ -1363,6 +1369,7 @@ msgstr "カレンダー"
 
 #: src/components/ConfirmDialog.tsx
 #: src/components/ui/SearchField.tsx
+#: src/views/ShotTracerView.tsx
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -2134,6 +2141,10 @@ msgstr "フェルト"
 msgid "Fills in the core, coverstock, RG and diff."
 msgstr "コア、カバーストック、RG、Diffが自動で入力されます。"
 
+#: src/views/ProOfferView.tsx
+msgid "Film a shot and see your laydown, arrows, breakpoint and speed, with the line drawn over the video."
+msgstr "投球を撮影すると、リリース位置、スパット、ブレイクポイント、スピードがわかり、動画の上にラインが描かれます。"
+
 #: src/views/ShotTracerView.tsx
 msgid "Film from behind the bowler, with the whole lane in view from the foul line to the pins, and hold the phone still."
 msgstr "ボウラーの後ろから、ファウルラインからピンまでレーン全体が入るように、スマートフォンを動かさずに撮影してください。"
@@ -2502,6 +2513,10 @@ msgstr "Headpin {version}"
 msgid "Headpin for iPhone"
 msgstr "Headpin for iPhone"
 
+#: src/views/ShotTracerView.tsx
+msgid "Headpin isn't allowed to use the camera. Turn it on in the iPhone's Settings, under Headpin, or choose a video you filmed."
+msgstr "Headpinはカメラの使用を許可されていません。iPhoneの設定のHeadpinでオンにするか、撮影済みの動画を選んでください。"
+
 #: src/components/StaleShellScreen.tsx
 msgid "Headpin needs to update"
 msgstr "Headpinの更新が必要です"
@@ -2555,6 +2570,10 @@ msgstr "履歴"
 #: src/components/ActiveGameScorer.tsx
 msgid "Hit {pinsThisShot}"
 msgstr "{pinsThisShot}本倒した"
+
+#: src/views/ShotTracerView.tsx
+msgid "Hold the phone still"
+msgstr "スマホを動かさないでください"
 
 #. Tab name: the first screen, a summary of your bowling
 #: src/App.tsx
@@ -2855,6 +2874,8 @@ msgid "Launch {speed} mph"
 msgstr "リリース {speed} mph"
 
 #. Bowling: the ball's speed over the first 15 feet past the foul line, in miles an hour
+#. Bowling: the ball's speed over the first 15 feet past the foul line, in miles an hour
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Launch speed"
 msgstr "リリーススピード"
@@ -3017,6 +3038,10 @@ msgstr "ラインとレイアウトのツール、詳細な統計、推定アベ
 #: src/App.tsx
 msgid "Line sandbox"
 msgstr "ラインサンドボックス"
+
+#: src/views/ShotTracerView.tsx
+msgid "Line the lane up with the outline: the foul line on its bottom edge, the pins at its top."
+msgstr "レーンを枠に合わせてください。ファウルラインを下の辺に、ピンを上に。"
 
 #: src/components/ToolCards.tsx
 #: src/components/ToolsList.tsx
@@ -4026,9 +4051,22 @@ msgstr "さあ、投げましょう"
 msgid "Recent"
 msgstr "最近の検索"
 
+#. The camera's button that starts filming
+#: src/views/ShotTracerView.tsx
+msgid "Record"
+msgstr "撮影"
+
 #: src/views/ShotTracerView.tsx
 msgid "Record a shot"
 msgstr "投球を撮影"
+
+#: src/views/ShotTracerView.tsx
+msgid "Record the next shot"
+msgstr "次の投球を撮影"
+
+#: src/views/ShotTracerView.tsx
+msgid "Recording. Stop once the pins fall."
+msgstr "撮影中。ピンが倒れたら停止してください。"
 
 #. Bowling term: the easiest oil pattern tier, a high oil ratio (Kegel's tiers are Sport, Challenge and Recreation)
 #: src/lib/oilPattern.ts
@@ -4584,6 +4622,7 @@ msgstr "シート"
 msgid "Short pin"
 msgstr "ショートピン"
 
+#: src/views/ProOfferView.tsx
 #: src/views/SettingsView.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Shot tracer"
@@ -4811,6 +4850,16 @@ msgstr "セッションを開始"
 #: src/views/StatsView.tsx
 msgid "Stats"
 msgstr "統計"
+
+#. The camera's light that says the phone is held still enough to film
+#: src/views/ShotTracerView.tsx
+msgid "Steady"
+msgstr "安定"
+
+#. The camera's button that stops filming
+#: src/views/ShotTracerView.tsx
+msgid "Stop"
+msgstr "停止"
 
 #. Bowling term: Storm's Value Layout System, a ball layout written as pin to PAP, PSA to PAP and pin buffer. Storm is a brand; the three letters are an abbreviation
 #: src/components/LayoutEditor.tsx
@@ -5051,6 +5100,10 @@ msgstr "このファイルを読み込めませんでした。"
 msgid "That file is not a Headpin backup."
 msgstr "このファイルはHeadpinのバックアップではありません。"
 
+#: src/views/ShotTracerView.tsx
+msgid "That was your free trace. Trace every shot with Headpin Pro."
+msgstr "無料のトレースはこれで終わりです。Headpin Proですべての投球をトレースできます。"
+
 #: src/components/AppErrorBoundary.tsx
 msgid "The app crashed"
 msgstr "アプリがクラッシュしました"
@@ -5082,6 +5135,10 @@ msgstr "スライド足が止まるボード: 立ち位置をドリフト分だ�
 #: src/views/BowlingProfileView.tsx
 msgid "The board your slide foot starts on."
 msgstr "スライド足を置き始めるボードです。"
+
+#: src/views/ShotTracerView.tsx
+msgid "The camera couldn't record that shot. Try again, or choose a video you filmed."
+msgstr "その投球を撮影できませんでした。もう一度試すか、撮影済みの動画を選んでください。"
 
 #: src/views/ShotTracerView.tsx
 msgid "The camera moves too much to follow the lane."
@@ -5153,6 +5210,10 @@ msgstr "共有画像を作成できませんでした。"
 #: src/views/ShotTracerView.tsx
 msgid "The shot couldn't be found in this video."
 msgstr "この動画では投球を見つけられませんでした。"
+
+#: src/views/ShotTracerView.tsx
+msgid "The shot tracer comes with Headpin Pro: your laydown, arrows, breakpoint and speed from a video of any shot."
+msgstr "ショットトレーサーはHeadpin Proの機能です。どの投球の動画からも、リリース位置、スパット、ブレイクポイント、スピードがわかります。"
 
 #. Describes the Pin down drilling layout preset. Back ends means the end of the lane
 #: src/lib/ballLayout.ts
@@ -5718,6 +5779,10 @@ msgstr "以前のゲームは「すべて」にあります。"
 msgid "Your estimated average with each ball, by alley, lane pair and pattern. Open a ball to see its rates against your others and the leaves it costs you most."
 msgstr "ボールごとの予想アベレージを、ボウリング場、レーンペア、パターン別に表示します。ボールを開くと、ほかのボールと比べた各率と、損失の大きい残りピンが見られます。"
 
+#: src/views/ShotTracerView.tsx
+msgid "Your first trace is free. After it, the shot tracer comes with Headpin Pro."
+msgstr "最初のトレースは無料です。その後、ショットトレーサーはHeadpin Proの機能になります。"
+
 #: src/views/LiveActivityView.tsx
 msgid "Your game follows you off the screen. From the first ball, the score is on your Lock Screen, in the Dynamic Island and on your Apple Watch, and it changes with every ball you enter."
 msgstr "アプリを閉じてもゲームを追えます。最初の投球から、スコアがロック画面、ダイナミックアイランド、Apple Watchに表示され、投球を入力するたびに更新されます。"
@@ -5735,8 +5800,12 @@ msgid "Your line"
 msgstr "あなたのライン"
 
 #: src/views/SettingsView.tsx
-msgid "Your line and boards from a video"
-msgstr "動画からラインと枚数を"
+msgid "Your line and speed from a video"
+msgstr "動画からラインとスピード"
+
+#: src/views/SettingsView.tsx
+msgid "Your line and speed from a video. Try one free."
+msgstr "動画からラインとスピード。1回無料で試せます。"
 
 #: src/components/BowlerNameSheet.tsx
 msgid "Your name"

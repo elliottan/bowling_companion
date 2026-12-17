@@ -67,6 +67,8 @@ is built and free today, so with no bowlers yet nothing is taken from anyone.
 | Sharing | Night, line and layout share cards, and the links they carry | ✓ | | How new bowlers find the app |
 | Sharing | Opening a shared line or layout to read | ✓ | | A link opens for anyone, and is the best preview of Pro |
 | Sharing | Changing a shared line or layout (moving it, turning the ball) | | ✓ | That is the sandbox and the layout lab |
+| Shot tracer | One trace, to see what it does (ADR-282) | ✓ | | A taste |
+| Shot tracer | Every trace after the first: the line and readings from a video (ADR-282) | | ✓ | The deepest read of a shot, and costly to build; not in the Android app yet |
 | Appearance | Light, dark and the Felt accent | ✓ | | Everyone |
 | Appearance | Four more accent colors (Ocean, Sunset, Grape, Rose) | | ✓ | Looks only, so it takes nothing away (ADR-164) |
 
