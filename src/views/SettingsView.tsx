@@ -31,7 +31,7 @@ import { canPromptInstall, isIOSSafari, isStandalone } from "../lib/installPromp
 import { InstallPrompt } from "../components/InstallPrompt";
 import { storeAsking, storeDidNotAnswer, storeNotBought } from "../lib/storeWords";
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { countLabsTap, readLabsOn, writeLabsOn } from "../lib/labs";
+import { countLabsTap, labsAllowed, readLabsOn, writeLabsOn } from "../lib/labs";
 export type { SettingsSection };
 
 interface SettingsViewProps {
@@ -145,7 +145,7 @@ export function SettingsView({ section, onSectionChange, handedness, onHandednes
           </PushScreen>
         ) : section === "legal" ? (
           <LegalView onBack={back} />
-        ) : section === "shot-tracer" ? (
+        ) : section === "shot-tracer" && labsAllowed() ? (
           <ShotTracerView handedness={handedness} onBack={back} />
         ) : section === "live-activity" ? (
           // Reached only from its row, which is drawn only once the phone has
@@ -229,7 +229,7 @@ function SettingsMenu({
     const now = Date.now();
     const next = countLabsTap(taps.current.count, taps.current.at, now);
     taps.current = { count: next.count, at: now };
-    if (next.toggle) {
+    if (next.toggle && labsAllowed()) {
       writeLabsOn(!labs);
       setLabs(!labs);
     }

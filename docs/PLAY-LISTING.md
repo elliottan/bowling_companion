@@ -28,6 +28,16 @@ Headpin: Bowling Score & Stats
 The same name as the App Store, so a bowler who hears of it finds the same
 thing on either phone.
 
+The name is open on Play (the owner's check, 2026-12-17): the iOS app called
+"Headpin: Bowling Tracker" (another developer's, once named Sparewise) is not
+on Google Play under either name, and the only "Headpin" there is a $3.99
+Wear OS watch scorekeeper from another developer, launched in November 2026
+with almost no downloads.
+
+The Android app ships without the shot tracer: Labs, where it lives, cannot be
+turned on there (`labsAllowed` in `src/lib/labs.ts`), and nothing in this
+listing mentions it.
+
 ## Short description (76 of 80)
 
 The line under the name in search results and on the listing.

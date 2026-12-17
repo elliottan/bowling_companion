@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from "vitest";
-import { countLabsTap, LABS_TAP_GAP_MS, LABS_TAPS, readLabsOn, writeLabsOn } from "./labs";
+import { countLabsTap, LABS_TAP_GAP_MS, LABS_TAPS, labsAllowed, readLabsOn, writeLabsOn } from "./labs";
 
 describe("Labs", () => {
   afterEach(() => localStorage.clear());
@@ -23,5 +23,16 @@ describe("Labs", () => {
     }
     expect(countLabsTap(state.count, at, at + 100)).toEqual({ count: 0, toggle: true });
     expect(countLabsTap(state.count, at, at + LABS_TAP_GAP_MS + 1)).toEqual({ count: 1, toggle: false });
+  });
+
+  it("is never on in the Android app, whose Play listing ships without the shot tracer", () => {
+    const android = { Capacitor: { isNativePlatform: () => true, getPlatform: () => "android" } };
+    const iphone = { Capacitor: { isNativePlatform: () => true, getPlatform: () => "ios" } };
+    writeLabsOn(true);
+    expect(labsAllowed(android)).toBe(false);
+    expect(readLabsOn(android)).toBe(false);
+    expect(labsAllowed(iphone)).toBe(true);
+    expect(readLabsOn(iphone)).toBe(true);
+    expect(labsAllowed({})).toBe(true);
   });
 });

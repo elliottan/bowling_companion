@@ -3,7 +3,13 @@
  * from everyone else. Turned on and off on this device by tapping the version
  * line at the foot of Settings `LABS_TAPS` times, and remembered here as the
  * theme is. Nothing in Labs touches a bowler's games.
+ *
+ * Never in the Android app: its Play listing ships without the shot tracer
+ * (2026-12-17, the owner), so there the taps do nothing, a stored "on" reads
+ * as off, and the tracer's address opens Settings.
  */
+
+import { isAndroidApp } from "./platform";
 
 const LABS_KEY = "labs";
 
@@ -13,7 +19,13 @@ export const LABS_TAPS = 7;
 /** Two taps further apart than this start the count again, milliseconds. */
 export const LABS_TAP_GAP_MS = 1500;
 
-export function readLabsOn(): boolean {
+/** Whether Labs can be turned on here at all: everywhere but the Android app. */
+export function labsAllowed(scope: object = globalThis): boolean {
+  return !isAndroidApp(scope);
+}
+
+export function readLabsOn(scope: object = globalThis): boolean {
+  if (!labsAllowed(scope)) return false;
   try {
     return localStorage.getItem(LABS_KEY) === "on";
   } catch {
