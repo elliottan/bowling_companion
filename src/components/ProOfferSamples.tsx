@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { plural, t } from "@lingui/core/macro";
 import { ArrowRight } from "lucide-react";
 import { PALETTES } from "../lib/palette";
+import { formatNumber } from "../lib/format";
 import { DEFAULT_ASYMMETRIC, DEFAULT_PAP, readMotion } from "../lib/ballLayout";
 import { defaultOrientationFor } from "../lib/ballProjection";
 import { oilBands, oilZones, peakUnits } from "../lib/oilPattern";
@@ -400,6 +401,35 @@ export function ThemesSample() {
           className="h-9 w-9 rounded-full border-2 border-surface shadow-sm"
           style={{ backgroundColor: palette.swatch }}
         />
+      ))}
+    </Sample>
+  );
+}
+
+/** The shot tracer's readings for a sample shot, as its result lists them. */
+export function TracerSample() {
+  const rows: [string, string][] = [
+    [t`Laydown`, t`Board ${{ board: formatNumber(22.5, 1) }}`],
+    [
+      t({ message: "Arrows", comment: "A bowling term: the aiming arrows, 12 to 16 feet down the lane; here the board the ball crosses them on" }),
+      t`Board ${{ board: formatNumber(14.2, 1) }}`
+    ],
+    [
+      t({ message: "Breakpoint", comment: "Bowling term: the point where the ball turns from skid to hook" }),
+      t`Board ${{ board: formatNumber(7.5, 1) }} at ${{ feet: formatNumber(41) }} ft`
+    ],
+    [
+      t({ message: "Launch speed", comment: "Bowling: the ball's speed over the first 15 feet past the foul line, in miles an hour" }),
+      t`${{ speed: formatNumber(17.4, 1) }} mph`
+    ]
+  ];
+  return (
+    <Sample className="divide-y divide-edge px-3">
+      {rows.map(([label, value]) => (
+        <div key={label} className="flex items-center justify-between py-2 text-sm">
+          <span className="text-ink">{label}</span>
+          <span className="font-semibold tabular-nums text-ink">{value}</span>
+        </div>
       ))}
     </Sample>
   );

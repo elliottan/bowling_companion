@@ -32,6 +32,10 @@ import { InstallPrompt } from "../components/InstallPrompt";
 import { storeAsking, storeDidNotAnswer, storeNotBought } from "../lib/storeWords";
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { countLabsTap, labsAllowed, readLabsOn, readTracerDiagnostics, writeLabsOn, writeTracerDiagnostics } from "../lib/labs";
+import { tracerAccess } from "../lib/tracerAccess";
+import type { LockedProAccess } from "../lib/pro";
+import { ProPill } from "../components/ui/ProLock";
+import { useProEntry } from "../components/ui/useProAction";
 export type { SettingsSection };
 
 interface SettingsViewProps {
@@ -146,6 +150,7 @@ export function SettingsView({ section, onSectionChange, handedness, onHandednes
         ) : section === "legal" ? (
           <LegalView onBack={back} />
         ) : section === "shot-tracer" && labsAllowed() ? (
+          // The screen settles once, as it opens, whether this is the free trace or Pro (`tracerAccess`).
           <ShotTracerView handedness={handedness} onBack={back} />
         ) : section === "live-activity" ? (
           // Reached only from its row, which is drawn only once the phone has
@@ -288,6 +293,7 @@ function SettingsMenu({
       </button>
 
       <ListGroup heading={t`Your bowling`}>
+        <ShotTracerRow onOpen={() => onSectionChange("shot-tracer")} />
         <ListRow
           icon={UserRoundCog}
           label={t`Bowling profile`}
@@ -364,12 +370,6 @@ function SettingsMenu({
 
       {labs && (
         <ListGroup>
-          <ListRow
-            icon={Video}
-            label={t`Shot tracer`}
-            description={t`Your line and boards from a video`}
-            onClick={() => onSectionChange("shot-tracer")}
-          />
           <ListSwitchRow
             icon={Stethoscope}
             label={t`Tracer diagnostics`}
@@ -394,6 +394,42 @@ function SettingsMenu({
         <BowlerNameSheet name={name} onClose={() => setEditingName(false)} />
       )}
     </section>
+  );
+}
+
+/**
+ * The shot tracer's row (ADR-282): open with Pro, the free trace without it,
+ * and once that is spent, a lock that opens the Pro page. Not in the Android
+ * app yet.
+ */
+function ShotTracerRow({ onOpen }: { onOpen: () => void }) {
+  const access = useProAccess();
+  const tracer = tracerAccess(access.locked);
+  if (tracer === "hidden") return null;
+  if (tracer === "locked" && access.locked) return <LockedShotTracerRow access={access} />;
+  return (
+    <ListRow
+      icon={Video}
+      label={t`Shot tracer`}
+      description={tracer === "free" ? t`Your line and speed from a video. Try one free.` : t`Your line and speed from a video`}
+      onClick={onOpen}
+    />
+  );
+}
+
+function LockedShotTracerRow({ access }: { access: LockedProAccess }) {
+  const entry = useProEntry(access);
+  return (
+    <>
+      <ListRow
+        icon={Video}
+        label={t`Shot tracer`}
+        description={t`Your line and speed from a video`}
+        onClick={entry.start}
+        trailing={<ProPill srLabel={entry.label} />}
+      />
+      {entry.dialog && <li className="contents">{entry.dialog}</li>}
+    </>
   );
 }
 

@@ -113,6 +113,10 @@
 	</dict>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Headpin films your shot to trace its line and speed.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>The camera records sound with the video of your shot. Headpin does not use it.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Headpin saves the share cards you make to your photos when you ask it to.</string>
 	<key>UILaunchStoryboardName</key>

@@ -11613,3 +11613,38 @@ still there to tune it.
 readings. A bug report from a bowler needs the switch turned on and the shot
 run again; the owner's runs keep the full readout.
 
+## ADR-282: The shot tracer is Pro, with one free trace, and not on Android yet
+
+**Status.** Accepted, 2026-12-17, by the owner's decision. Amends ADR-154's
+split (`docs/PRO-LAUNCH.md`) with a Shot tracer row.
+
+**Context.** The tracer was in Labs, seven taps on the version line, for the
+owner alone. The owner wants it ready for bowlers: locked like the other Pro
+features on headpin.app and in the iPhone app, free on the owner's own copy,
+and left out of the Android app's first Play release.
+
+**Decision.**
+
+- **One row**, "Shot tracer", in Settings' "Your bowling" group, for every
+  bowler on the web and in the iPhone app. Not drawn in the Android app.
+- **Pro, with one free trace** (`tracerAccess`, `lib/tracerAccess.ts`). A
+  bowler without Pro traces one shot free; the free trace is spent only when a
+  shot is traced, never on a failure, and is remembered on the device. After
+  it, the row carries the lock and opens the Pro page, and the screen offers
+  Pro where it offered the next shot. The Pro page lists the tracer.
+- **The owner's copy** is Labs, as before: with Labs on, the tracer is open
+  whatever Pro says. `/score` stays retired (ADR-190).
+- **The access is settled as the screen opens**, so spending the free trace
+  leaves its result on screen.
+- **"Record the next shot"** on a result opens the camera straight away, for a
+  run of shots at practice.
+- **The iPhone app says why it wants the camera and the microphone**
+  (`NSCameraUsageDescription`, `NSMicrophoneUsageDescription`, in every
+  language's `InfoPlist.strings`). iOS closes an app that opens the camera
+  without them, and the system camera records sound with a video.
+
+**Consequences.** A bowler finds the tracer without a trick and sees what it
+does once before paying. The free trace is per device and comes back if the
+app's storage is cleared, which costs little next to a free trace that never
+shows what the tracer is.
+

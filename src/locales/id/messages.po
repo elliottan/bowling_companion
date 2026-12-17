@@ -568,6 +568,7 @@ msgctxt "balls thrown"
 msgid "{shots, plural, one {# ball} other {# balls}}"
 msgstr "{shots, plural, other {# lemparan}}"
 
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "{speed} mph"
 msgstr "{speed} mph"
@@ -1011,6 +1012,8 @@ msgid "Approach board diagram for a right-handed bowler, split into outside, mid
 msgstr "Diagram papan approach untuk peboling tangan kanan, dibagi menjadi zona pergeseran luar, tengah, dan dalam"
 
 #. A bowling term: the aiming arrows, 12 to 16 feet down the lane; here the board the ball crosses them on
+#. A bowling term: the aiming arrows, 12 to 16 feet down the lane; here the board the ball crosses them on
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Arrows"
 msgstr "Panah"
@@ -1231,10 +1234,12 @@ msgid "Benchmark"
 msgstr "Benchmark"
 
 #: src/components/DriftZoneLane.tsx
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Board {board}"
 msgstr "Papan {board}"
 
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Board {board} at {feet} ft"
 msgstr "Papan {board} di {feet} ft"
@@ -1304,6 +1309,7 @@ msgstr "Titik belok {board} ({feet}ft)"
 msgid "Break {board}·{feet}ft"
 msgstr "Belok {board}·{feet}ft"
 
+#. Bowling term: the point where the ball turns from skid to hook
 #. Bowling term: the point where the ball turns from skid to hook
 #. Bowling term: the point where the ball turns from skid to hook
 #. Bowling term: the point where the ball turns from skid to hook
@@ -2134,6 +2140,10 @@ msgstr "Felt"
 msgid "Fills in the core, coverstock, RG and diff."
 msgstr "Mengisi inti, coverstock, RG, dan diff."
 
+#: src/views/ProOfferView.tsx
+msgid "Film a shot and see your laydown, arrows, breakpoint and speed, with the line drawn over the video."
+msgstr "Rekam lemparan dan lihat titik lepas, panah, titik belok, dan kecepatanmu, dengan garis digambar di atas video."
+
 #: src/views/ShotTracerView.tsx
 msgid "Film from behind the bowler, with the whole lane in view from the foul line to the pins, and hold the phone still."
 msgstr "Rekam dari belakang peboling, dengan seluruh lintasan terlihat dari garis foul sampai pin, dan pegang ponsel dengan diam."
@@ -2855,6 +2865,8 @@ msgid "Launch {speed} mph"
 msgstr "Awal {speed} mph"
 
 #. Bowling: the ball's speed over the first 15 feet past the foul line, in miles an hour
+#. Bowling: the ball's speed over the first 15 feet past the foul line, in miles an hour
+#: src/components/ProOfferSamples.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Launch speed"
 msgstr "Kecepatan awal"
@@ -4030,6 +4042,10 @@ msgstr "Terbaru"
 msgid "Record a shot"
 msgstr "Rekam lemparan"
 
+#: src/views/ShotTracerView.tsx
+msgid "Record the next shot"
+msgstr "Rekam lemparan berikutnya"
+
 #. Bowling term: the easiest oil pattern tier, a high oil ratio (Kegel's tiers are Sport, Challenge and Recreation)
 #: src/lib/oilPattern.ts
 msgid "Recreation"
@@ -4584,6 +4600,7 @@ msgstr "Lembar"
 msgid "Short pin"
 msgstr "Pin pendek"
 
+#: src/views/ProOfferView.tsx
 #: src/views/SettingsView.tsx
 #: src/views/ShotTracerView.tsx
 msgid "Shot tracer"
@@ -5051,6 +5068,10 @@ msgstr "File itu tidak bisa dibaca."
 msgid "That file is not a Headpin backup."
 msgstr "File itu bukan cadangan Headpin."
 
+#: src/views/ShotTracerView.tsx
+msgid "That was your free trace. Trace every shot with Headpin Pro."
+msgstr "Itu lacakan gratismu. Lacak setiap lemparan dengan Headpin Pro."
+
 #: src/components/AppErrorBoundary.tsx
 msgid "The app crashed"
 msgstr "Aplikasi berhenti mendadak"
@@ -5153,6 +5174,10 @@ msgstr "Gambar untuk dibagikan tidak bisa dibuat."
 #: src/views/ShotTracerView.tsx
 msgid "The shot couldn't be found in this video."
 msgstr "Lemparan tidak ditemukan di video ini."
+
+#: src/views/ShotTracerView.tsx
+msgid "The shot tracer comes with Headpin Pro: your laydown, arrows, breakpoint and speed from a video of any shot."
+msgstr "Pelacak lemparan hadir dengan Headpin Pro: titik lepas, panah, titik belok, dan kecepatanmu dari video lemparan apa pun."
 
 #. Describes the Pin down drilling layout preset. Back ends means the end of the lane
 #: src/lib/ballLayout.ts
@@ -5718,6 +5743,10 @@ msgstr "Game sebelumnya ada di Semua."
 msgid "Your estimated average with each ball, by alley, lane pair and pattern. Open a ball to see its rates against your others and the leaves it costs you most."
 msgstr "Perkiraan rata-ratamu dengan tiap bola, menurut arena, pasangan lintasan, dan pola. Buka sebuah bola untuk melihat persentasenya dibanding bola lain dan sisa pin yang paling merugikanmu."
 
+#: src/views/ShotTracerView.tsx
+msgid "Your first trace is free. After it, the shot tracer comes with Headpin Pro."
+msgstr "Lacakan pertamamu gratis. Setelah itu, pelacak lemparan hadir dengan Headpin Pro."
+
 #: src/views/LiveActivityView.tsx
 msgid "Your game follows you off the screen. From the first ball, the score is on your Lock Screen, in the Dynamic Island and on your Apple Watch, and it changes with every ball you enter."
 msgstr "Game-mu tetap terlihat di luar aplikasi. Sejak bola pertama, skornya ada di Layar Terkunci, di Dynamic Island, dan di Apple Watch-mu, dan berubah setiap kali kamu memasukkan bola."
@@ -5735,8 +5764,12 @@ msgid "Your line"
 msgstr "Jalurmu"
 
 #: src/views/SettingsView.tsx
-msgid "Your line and boards from a video"
-msgstr "Line dan papanmu dari video"
+msgid "Your line and speed from a video"
+msgstr "Garis dan kecepatanmu dari video"
+
+#: src/views/SettingsView.tsx
+msgid "Your line and speed from a video. Try one free."
+msgstr "Garis dan kecepatanmu dari video. Coba satu gratis."
 
 #: src/components/BowlerNameSheet.tsx
 msgid "Your name"

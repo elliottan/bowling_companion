@@ -8,3 +8,9 @@
 
 /* The prompt iOS shows before Headpin first saves a share card to Photos. */
 "NSPhotoLibraryAddUsageDescription" = "요청할 때 만든 공유 카드를 사진에 저장해요.";
+
+/* The prompt iOS shows before Headpin first opens the camera, to film a shot for the shot tracer. */
+"NSCameraUsageDescription" = "투구를 촬영해 라인과 속도를 추적해요.";
+
+/* The prompt iOS shows when the system camera records a video, which takes sound with it. */
+"NSMicrophoneUsageDescription" = "카메라가 투구 동영상과 함께 소리를 녹음해요. Headpin은 소리를 사용하지 않아요.";

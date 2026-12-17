@@ -9,6 +9,19 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.126.0: The shot tracer for every bowler, with Pro (2026-12-17)
+
+- New: the shot tracer is in Settings under "Your bowling", on the web and in
+  the iPhone app. Your first trace is free; after it, the tracer is part of
+  Headpin Pro, and the Pro page shows it. It is not in the Android app yet.
+- New: a traced shot offers "Record the next shot", straight back to the
+  camera, for a run of shots at practice.
+- Changed: the seven taps on the version line now open the tracer free on the
+  owner's copy, and show the diagnostics switch.
+- Fixed: "Record a shot" in the iPhone app asks for the camera and the
+  microphone as iOS requires. The app had neither prompt, so iOS would close
+  it on the tap.
+
 ## 0.125.1: A cleaner Pro mark on Home (2026-12-17)
 
 - Fixed: the Pro mark at the top right of Home had its corners cut rounder than
