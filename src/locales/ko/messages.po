@@ -2719,11 +2719,6 @@ msgstr "점수와 함께 투구마다 볼과 라인을 기록해요. 모두 이 
 msgid "L"
 msgstr "L"
 
-#. Settings group for features still being tried out
-#: src/views/SettingsView.tsx
-msgid "Labs"
-msgstr "Labs"
-
 #: src/components/LaneNoteFormDialog.tsx
 #: src/components/SessionLanePanel.tsx
 #: src/views/GamePlanView.tsx

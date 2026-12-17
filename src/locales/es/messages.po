@@ -2719,11 +2719,6 @@ msgstr "Lleva el puntaje, además de la bola y la línea de cada tiro. Todo se q
 msgid "L"
 msgstr "Izq."
 
-#. Settings group for features still being tried out
-#: src/views/SettingsView.tsx
-msgid "Labs"
-msgstr "Labs"
-
 #: src/components/LaneNoteFormDialog.tsx
 #: src/components/SessionLanePanel.tsx
 #: src/views/GamePlanView.tsx

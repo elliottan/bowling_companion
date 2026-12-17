@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { LARGE_TITLE, TAB_TITLE_ROW } from "../components/ui/typography";
 import { CompactTitleBar, LARGE_TITLE_SCROLL_PX } from "../components/CompactTitleBar";
-import { Archive, ArrowUpRight, Check, ChevronRight, Compass, Download, FlaskConical, Lock, MessageSquare, Palette, RotateCcw, ScrollText, Smartphone, UserRound, UserRoundCog } from "lucide-react";
+import { Archive, ArrowUpRight, Check, ChevronRight, Compass, Download, Lock, MessageSquare, Palette, RotateCcw, ScrollText, Smartphone, UserRound, UserRoundCog, Video } from "lucide-react";
 import { ToolsList } from "../components/ToolsList";
 import { PushScreen } from "../components/PushScreen";
 import { AppearanceView } from "./AppearanceView";
@@ -361,9 +361,9 @@ function SettingsMenu({
       </ListGroup>
 
       {labs && (
-        <ListGroup heading={t({ message: "Labs", comment: "Settings group for features still being tried out" })}>
+        <ListGroup>
           <ListRow
-            icon={FlaskConical}
+            icon={Video}
             label={t`Shot tracer`}
             description={t`Your line and boards from a video`}
             onClick={() => onSectionChange("shot-tracer")}
@@ -371,7 +371,7 @@ function SettingsMenu({
         </ListGroup>
       )}
 
-      {/* Not a button to a bowler: it only counts taps for Labs. */}
+      {/* Not a button to a bowler: it only counts the taps that show the shot tracer. */}
       <p onClick={tapVersion} className="select-none px-4 text-xs text-ink-secondary">
         {t`Headpin ${version}`}
       </p>

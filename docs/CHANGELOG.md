@@ -18,6 +18,8 @@ had all shipped.
   any headpin.app page.
 - Changed: on the web app, "Get the app" and the Pro page's button now open
   the App Store, where they said the app was coming soon.
+- Changed: the hidden shot tracer row in Settings is just "Shot tracer", with
+  no "Labs" heading, and the Android app never shows it.
 
 ## 0.122.0: The arrows where the ball crosses them, and the touchdown where it lands (2026-12-17)
 

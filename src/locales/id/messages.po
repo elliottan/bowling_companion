@@ -2719,11 +2719,6 @@ msgstr "Catat skor, plus bola dan jalur untuk setiap lemparan. Semuanya tetap di
 msgid "L"
 msgstr "Ki"
 
-#. Settings group for features still being tried out
-#: src/views/SettingsView.tsx
-msgid "Labs"
-msgstr "Labs"
-
 #: src/components/LaneNoteFormDialog.tsx
 #: src/components/SessionLanePanel.tsx
 #: src/views/GamePlanView.tsx

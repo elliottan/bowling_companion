@@ -2719,11 +2719,6 @@ msgstr "记录分数，以及每一球使用的球与路线。一切都只存在
 msgid "L"
 msgstr "左"
 
-#. Settings group for features still being tried out
-#: src/views/SettingsView.tsx
-msgid "Labs"
-msgstr "Labs"
-
 #: src/components/LaneNoteFormDialog.tsx
 #: src/components/SessionLanePanel.tsx
 #: src/views/GamePlanView.tsx

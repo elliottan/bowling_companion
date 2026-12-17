@@ -34,8 +34,8 @@ on Google Play under either name, and the only "Headpin" there is a $3.99
 Wear OS watch scorekeeper from another developer, launched in November 2026
 with almost no downloads.
 
-The Android app ships without the shot tracer: Labs, where it lives, cannot be
-turned on there (`labsAllowed` in `src/lib/labs.ts`), and nothing in this
+The Android app ships without the shot tracer: its hidden Settings row cannot
+be turned on there (`labsAllowed` in `src/lib/labs.ts`), and nothing in this
 listing mentions it.
 
 ## Short description (76 of 80)
