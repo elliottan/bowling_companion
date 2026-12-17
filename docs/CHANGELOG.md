@@ -9,6 +9,18 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.123.0: Headpin is on the App Store (2026-12-17)
+
+- New: headpin.app shows Apple's "Download on the App Store" badge, and its
+  buttons open the app's App Store page. On Android they still open the web
+  app.
+- New: Safari on an iPhone offers to open Headpin, or get it, at the top of
+  any headpin.app page.
+- Changed: on the web app, "Get the app" and the Pro page's button now open
+  the App Store, where they said the app was coming soon.
+- Changed: the hidden shot tracer row in Settings is just "Shot tracer", with
+  no "Labs" heading, and the Android app never shows it.
+
 ## 0.122.0: The arrows where the ball crosses them, and the touchdown where it lands (2026-12-17)
 
 - Changed: a traced shot's arrows reading is the board where the ball crosses

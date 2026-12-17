@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { renderProOpen as render } from "../test/proOpen";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ArsenalView } from "./ArsenalView";
 import { db } from "../db/bowlingDb";

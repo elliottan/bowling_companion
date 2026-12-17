@@ -5,14 +5,14 @@
  */
 
 /**
- * The app's App Store page. Null until the app is listed, and null keeps every
- * feature open on the web except at /app, which previews the locked app
- * (`LOCK_FREE_WEB` below): locking what nobody can buy yet would otherwise only
- * take it away. Set it in the same release the iOS app goes live, with a minor version
- * bump, since that is when a web bowler first sees a locked card. The iOS app
- * sells Pro itself and does not wait on it (ADR-158).
+ * The app's App Store page (app.headpin, listed 2026-12-17). Null would keep
+ * every feature open on the web except at /app, which previews the locked app
+ * (`LOCK_FREE_WEB` below). Set, the web's Pro buttons, the Home banner, the
+ * landing page's buttons and badge and Safari's Smart App Banner all lead here.
+ * The country-free form, so the App Store opens the bowler's own store. The iOS
+ * app sells Pro itself and does not wait on it (ADR-158).
  */
-export const APP_STORE_URL: string | null = null;
+export const APP_STORE_URL: string | null = "https://apps.apple.com/app/id6827599111";
 
 /**
  * Whether the free web app at /app shows Pro locked before the app is listed.

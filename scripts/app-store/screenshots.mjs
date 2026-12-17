@@ -29,6 +29,13 @@
 // when what it features needs a purchase (App Review Guideline 2.3.2).
 //
 // The app is driven, never mocked: every screenshot is a screen the app has.
+//
+// STORE_TARGET=play takes the Google Play set instead (marketing/play/): the
+// app told it is the Android app (scripts/play/android.mjs, so no Labs and no
+// shot tracer, and Google Play's words for the purchase), on a 9:16 screen at
+// 1080 x 1920 with an Android status bar, captioned in an Android phone
+// (scripts/play/frame.html), the first eight screens only (Play takes eight),
+// and no 6.3 inch copies. Unset, every default above is as it was.
 import { readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -36,13 +43,17 @@ import { chromium } from "@playwright/test";
 import sharp from "sharp";
 import { seedHistory } from "../ad-content/history.mjs";
 import { CAPTIONS } from "./captions.mjs";
-import { SCREEN, STORE_DPR, actAsIphoneApp, drawStatusBar, emulateSafeAreas, removeStatusBar } from "./iphone.mjs";
+import * as iphone from "./iphone.mjs";
+import * as android from "../play/android.mjs";
 
 const BASE = process.env.STORE_BASE ?? "http://localhost:5173";
 const STATE = process.env.STORE_STATE;
 const OUT = resolve(process.env.STORE_OUT ?? "store-out");
 const ONLY = process.env.STORE_ONLY?.split(",");
 const LOCALE = process.env.STORE_LOCALE ?? "en";
+const PLAY = process.env.STORE_TARGET === "play";
+const { SCREEN, STORE_DPR, drawStatusBar, emulateSafeAreas, removeStatusBar } = PLAY ? android : iphone;
+const actAsStoreApp = PLAY ? android.actAsAndroidApp : iphone.actAsIphoneApp;
 if (!STATE) throw new Error("STORE_STATE must name a saved bowler (see the header).");
 if (!CAPTIONS[LOCALE]) throw new Error(`STORE_LOCALE ${LOCALE} has no captions in captions.mjs.`);
 
@@ -115,8 +126,10 @@ const SHOTS = [
   { name: "08-pro", theme: "dark", pro: true },
   { name: "09-home", theme: "dark" },
   { name: "10-history", theme: "dark" }
-].map((shot) => ({ ...shot, ...CAPTIONS[LOCALE][shot.name] }));
-const wanted = (name) => !ONLY || ONLY.some((o) => name.includes(o));
+].map((shot) => ({ ...shot, ...CAPTIONS[LOCALE][shot.name] }))
+  .slice(0, PLAY ? 8 : undefined);
+// The Play set leaves screens out, and a screen left out is not taken.
+const wanted = (name) => (!PLAY || SHOTS.some((s) => s.name.endsWith(name))) && (!ONLY || ONLY.some((o) => name.includes(o)));
 
 const browser = await chromium.launch(
   process.env.SHOTS_CHROMIUM ? { executablePath: process.env.SHOTS_CHROMIUM } : {}
@@ -133,7 +146,7 @@ const context = await browser.newContext({
 // The screens are the iPhone app's, not the web app's (iphone.mjs), and the
 // catalogs and photos it fetches from headpin.app are answered here from the
 // dev server.
-await actAsIphoneApp(context);
+await actAsStoreApp(context);
 await context.route("https://headpin.app/**", async (route) => {
   const url = new URL(route.request().url());
   route.fulfill({ response: await route.fetch({ url: `${BASE}${url.pathname}${url.search}` }) });
@@ -194,7 +207,7 @@ async function shoot(shot, { bar = shot.theme === "dark" ? "#fff" : "#0b1220" } 
   await wait(150);
   plain[shot.name] = await page.screenshot({ type: "png" });
   await save("plain", shot.name, plain[shot.name]);
-  await save("plain-6.3", shot.name, await small(plain[shot.name]));
+  if (!PLAY) await save("plain-6.3", shot.name, await small(plain[shot.name]));
   console.log("took", shot.name);
   await removeStatusBar(page);
 }
@@ -232,8 +245,10 @@ async function addFromCatalog(query, name) {
 
 await mkdir(join(OUT, "plain"), { recursive: true });
 await mkdir(join(OUT, "captioned"), { recursive: true });
-await mkdir(join(OUT, "plain-6.3"), { recursive: true });
-await mkdir(join(OUT, "captioned-6.3"), { recursive: true });
+if (!PLAY) {
+  await mkdir(join(OUT, "plain-6.3"), { recursive: true });
+  await mkdir(join(OUT, "captioned-6.3"), { recursive: true });
+}
 
 // --- Setup: weeks of league nights, and a bigger bag -----------------------
 
@@ -450,11 +465,11 @@ for (const [i, s] of SHOTS.entries()) {
   if (!plain[s.name]) continue;
   const q = new URLSearchParams({ h: s.h, sub: s.sub, img: `/store-shot/${encodeURIComponent(s.name)}`, n: String(i), lang: LOCALE });
   if (s.pro) q.set("pro", "1");
-  await framer.goto(`${BASE}/scripts/app-store/frame.html?${q}`);
+  await framer.goto(`${BASE}/scripts/${PLAY ? "play" : "app-store"}/frame.html?${q}`);
   await framer.evaluate(() => window.ready);
   const png = await framer.screenshot();
   const file = await save("captioned", s.name, png);
-  await save("captioned-6.3", s.name, await small(png));
+  if (!PLAY) await save("captioned-6.3", s.name, await small(png));
   console.log("wrote", file);
 }
 await browser.close();

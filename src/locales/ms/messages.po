@@ -2719,11 +2719,6 @@ msgstr "Catat skor, serta bola dan laluan untuk setiap balingan. Semuanya kekal 
 msgid "L"
 msgstr "Ki"
 
-#. Settings group for features still being tried out
-#: src/views/SettingsView.tsx
-msgid "Labs"
-msgstr "Labs"
-
 #: src/components/LaneNoteFormDialog.tsx
 #: src/components/SessionLanePanel.tsx
 #: src/views/GamePlanView.tsx

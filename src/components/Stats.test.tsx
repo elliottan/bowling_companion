@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { renderProOpen as render } from "../test/proOpen";
 import { Stats } from "./Stats";
 import { clearViewMemory } from "../lib/viewMemory";
 import type { BallPerformanceReport, BowlingStats, LeaveStats } from "../lib/stats";

@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { LARGE_TITLE, TAB_TITLE_ROW } from "../components/ui/typography";
 import { CompactTitleBar, LARGE_TITLE_SCROLL_PX } from "../components/CompactTitleBar";
-import { Archive, ArrowUpRight, Check, ChevronRight, Compass, Download, FlaskConical, Lock, MessageSquare, Palette, RotateCcw, ScrollText, Smartphone, UserRound, UserRoundCog } from "lucide-react";
+import { Archive, ArrowUpRight, Check, ChevronRight, Compass, Download, Lock, MessageSquare, Palette, RotateCcw, ScrollText, Smartphone, UserRound, UserRoundCog, Video } from "lucide-react";
 import { ToolsList } from "../components/ToolsList";
 import { PushScreen } from "../components/PushScreen";
 import { AppearanceView } from "./AppearanceView";
@@ -31,7 +31,7 @@ import { canPromptInstall, isIOSSafari, isStandalone } from "../lib/installPromp
 import { InstallPrompt } from "../components/InstallPrompt";
 import { storeAsking, storeDidNotAnswer, storeNotBought } from "../lib/storeWords";
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { countLabsTap, readLabsOn, writeLabsOn } from "../lib/labs";
+import { countLabsTap, labsAllowed, readLabsOn, writeLabsOn } from "../lib/labs";
 export type { SettingsSection };
 
 interface SettingsViewProps {
@@ -145,7 +145,7 @@ export function SettingsView({ section, onSectionChange, handedness, onHandednes
           </PushScreen>
         ) : section === "legal" ? (
           <LegalView onBack={back} />
-        ) : section === "shot-tracer" ? (
+        ) : section === "shot-tracer" && labsAllowed() ? (
           <ShotTracerView handedness={handedness} onBack={back} />
         ) : section === "live-activity" ? (
           // Reached only from its row, which is drawn only once the phone has
@@ -229,7 +229,7 @@ function SettingsMenu({
     const now = Date.now();
     const next = countLabsTap(taps.current.count, taps.current.at, now);
     taps.current = { count: next.count, at: now };
-    if (next.toggle) {
+    if (next.toggle && labsAllowed()) {
       writeLabsOn(!labs);
       setLabs(!labs);
     }
@@ -361,9 +361,9 @@ function SettingsMenu({
       </ListGroup>
 
       {labs && (
-        <ListGroup heading={t({ message: "Labs", comment: "Settings group for features still being tried out" })}>
+        <ListGroup>
           <ListRow
-            icon={FlaskConical}
+            icon={Video}
             label={t`Shot tracer`}
             description={t`Your line and boards from a video`}
             onClick={() => onSectionChange("shot-tracer")}
@@ -371,7 +371,7 @@ function SettingsMenu({
         </ListGroup>
       )}
 
-      {/* Not a button to a bowler: it only counts taps for Labs. */}
+      {/* Not a button to a bowler: it only counts the taps that show the shot tracer. */}
       <p onClick={tapVersion} className="select-none px-4 text-xs text-ink-secondary">
         {t`Headpin ${version}`}
       </p>

@@ -53,6 +53,17 @@ async function png(path, w, h, scale, shape, { opaque = false } = {}) {
   console.log("wrote", path.slice(root.length + 1));
 }
 
+// The Google Play listing's icon, alone: ICON_PLAY_OUT=<file.png> writes it and
+// nothing else. Play wants 512 x 512, 32-bit (with alpha), under 1 MB, square
+// and full bleed: it rounds the corners itself, so the pin sits where it does
+// on the iOS icon, clear of the cut.
+if (process.env.ICON_PLAY_OUT) {
+  const out = process.env.ICON_PLAY_OUT;
+  await writeFile(out, await sharp(svg(512, 512, 0.66, "square")).ensureAlpha().png().toBuffer());
+  console.log("wrote", out);
+  process.exit(0);
+}
+
 // iOS: one 1024 icon, which the system masks to its own corner shape, so the
 // pin keeps clear of where the corners cut.
 await png(join(ios, "AppIcon.appiconset", "AppIcon-512@2x.png"), 1024, 1024, 0.66, "square", { opaque: true });

@@ -2719,11 +2719,6 @@ msgstr "スコアに加えて、全ショットのボールとラインも記録
 msgid "L"
 msgstr "左"
 
-#. Settings group for features still being tried out
-#: src/views/SettingsView.tsx
-msgid "Labs"
-msgstr "Labs"
-
 #: src/components/LaneNoteFormDialog.tsx
 #: src/components/SessionLanePanel.tsx
 #: src/views/GamePlanView.tsx
