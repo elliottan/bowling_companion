@@ -1369,6 +1369,7 @@ msgstr "日历"
 
 #: src/components/ConfirmDialog.tsx
 #: src/components/ui/SearchField.tsx
+#: src/views/ShotTracerView.tsx
 msgid "Cancel"
 msgstr "取消"
 
@@ -2512,6 +2513,10 @@ msgstr "Headpin {version}"
 msgid "Headpin for iPhone"
 msgstr "适用于 iPhone 的 Headpin"
 
+#: src/views/ShotTracerView.tsx
+msgid "Headpin isn't allowed to use the camera. Turn it on in the iPhone's Settings, under Headpin, or choose a video you filmed."
+msgstr "Headpin 没有使用相机的权限。请到 iPhone 的“设置”中 Headpin 打开，或选择你拍好的视频。"
+
 #: src/components/StaleShellScreen.tsx
 msgid "Headpin needs to update"
 msgstr "Headpin 需要更新"
@@ -2565,6 +2570,10 @@ msgstr "历史"
 #: src/components/ActiveGameScorer.tsx
 msgid "Hit {pinsThisShot}"
 msgstr "击倒 {pinsThisShot}"
+
+#: src/views/ShotTracerView.tsx
+msgid "Hold the phone still"
+msgstr "请拿稳手机"
 
 #. Tab name: the first screen, a summary of your bowling
 #: src/App.tsx
@@ -3029,6 +3038,10 @@ msgstr "路线与打孔布局工具、高级统计、预估平均分，以及更
 #: src/App.tsx
 msgid "Line sandbox"
 msgstr "路线沙盒"
+
+#: src/views/ShotTracerView.tsx
+msgid "Line the lane up with the outline: the foul line on its bottom edge, the pins at its top."
+msgstr "把球道对准轮廓：犯规线在下缘，球瓶在上方。"
 
 #: src/components/ToolCards.tsx
 #: src/components/ToolsList.tsx
@@ -4038,6 +4051,11 @@ msgstr "准备开打"
 msgid "Recent"
 msgstr "最近搜索"
 
+#. The camera's button that starts filming
+#: src/views/ShotTracerView.tsx
+msgid "Record"
+msgstr "录像"
+
 #: src/views/ShotTracerView.tsx
 msgid "Record a shot"
 msgstr "拍摄一球"
@@ -4045,6 +4063,10 @@ msgstr "拍摄一球"
 #: src/views/ShotTracerView.tsx
 msgid "Record the next shot"
 msgstr "拍摄下一球"
+
+#: src/views/ShotTracerView.tsx
+msgid "Recording. Stop once the pins fall."
+msgstr "录像中。球瓶倒下后就停止。"
 
 #. Bowling term: the easiest oil pattern tier, a high oil ratio (Kegel's tiers are Sport, Challenge and Recreation)
 #: src/lib/oilPattern.ts
@@ -4829,6 +4851,16 @@ msgstr "开始场次"
 msgid "Stats"
 msgstr "统计"
 
+#. The camera's light that says the phone is held still enough to film
+#: src/views/ShotTracerView.tsx
+msgid "Steady"
+msgstr "稳定"
+
+#. The camera's button that stops filming
+#: src/views/ShotTracerView.tsx
+msgid "Stop"
+msgstr "停止"
+
 #. Bowling term: Storm's Value Layout System, a ball layout written as pin to PAP, PSA to PAP and pin buffer. Storm is a brand; the three letters are an abbreviation
 #: src/components/LayoutEditor.tsx
 msgid "Storm VLS"
@@ -5103,6 +5135,10 @@ msgstr "滑步脚最后停下的板：你的站位，加上偏移。"
 #: src/views/BowlingProfileView.tsx
 msgid "The board your slide foot starts on."
 msgstr "滑步脚起始的板。"
+
+#: src/views/ShotTracerView.tsx
+msgid "The camera couldn't record that shot. Try again, or choose a video you filmed."
+msgstr "相机无法录下这一球。请再试一次，或选择你拍好的视频。"
 
 #: src/views/ShotTracerView.tsx
 msgid "The camera moves too much to follow the lane."

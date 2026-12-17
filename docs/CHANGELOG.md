@@ -9,6 +9,15 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.127.0: The iPhone app's own camera for the shot tracer (2026-12-17)
+
+- New: in the iPhone app, "Record a shot" opens Headpin's own camera: portrait,
+  1080p at 60 frames a second, focus and exposure held for the shot, an
+  outline to line the lane up with, and a light that says when the phone is
+  steady. It stops by itself after 15 seconds.
+- New: if the camera is not allowed, the tracer says how to turn it on in the
+  iPhone's Settings.
+
 ## 0.126.0: The shot tracer for every bowler, with Pro (2026-12-17)
 
 - New: the shot tracer is in Settings under "Your bowling", on the web and in
