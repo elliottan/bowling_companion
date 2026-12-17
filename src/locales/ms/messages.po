@@ -1369,6 +1369,7 @@ msgstr "Kalendar"
 
 #: src/components/ConfirmDialog.tsx
 #: src/components/ui/SearchField.tsx
+#: src/views/ShotTracerView.tsx
 msgid "Cancel"
 msgstr "Batal"
 
@@ -2512,6 +2513,10 @@ msgstr "Headpin {version}"
 msgid "Headpin for iPhone"
 msgstr "Headpin untuk iPhone"
 
+#: src/views/ShotTracerView.tsx
+msgid "Headpin isn't allowed to use the camera. Turn it on in the iPhone's Settings, under Headpin, or choose a video you filmed."
+msgstr "Headpin tidak dibenarkan menggunakan kamera. Hidupkan dalam Tetapan iPhone, di bawah Headpin, atau pilih video yang anda rakam."
+
 #: src/components/StaleShellScreen.tsx
 msgid "Headpin needs to update"
 msgstr "Headpin perlu dikemas kini"
@@ -2565,6 +2570,10 @@ msgstr "Sejarah"
 #: src/components/ActiveGameScorer.tsx
 msgid "Hit {pinsThisShot}"
 msgstr "Kena {pinsThisShot}"
+
+#: src/views/ShotTracerView.tsx
+msgid "Hold the phone still"
+msgstr "Pegang telefon dengan stabil"
 
 #. Tab name: the first screen, a summary of your bowling
 #: src/App.tsx
@@ -3029,6 +3038,10 @@ msgstr "Alat laluan dan layout, statistik lebih mendalam, anggaran purata dan le
 #: src/App.tsx
 msgid "Line sandbox"
 msgstr "Sandbox laluan"
+
+#: src/views/ShotTracerView.tsx
+msgid "Line the lane up with the outline: the foul line on its bottom edge, the pins at its top."
+msgstr "Selaraskan lorong dengan garis panduan: garisan faul di tepi bawahnya, pin di atasnya."
 
 #: src/components/ToolCards.tsx
 #: src/components/ToolsList.tsx
@@ -4038,6 +4051,11 @@ msgstr "Sedia membaling"
 msgid "Recent"
 msgstr "Terkini"
 
+#. The camera's button that starts filming
+#: src/views/ShotTracerView.tsx
+msgid "Record"
+msgstr "Rakam"
+
 #: src/views/ShotTracerView.tsx
 msgid "Record a shot"
 msgstr "Rakam balingan"
@@ -4045,6 +4063,10 @@ msgstr "Rakam balingan"
 #: src/views/ShotTracerView.tsx
 msgid "Record the next shot"
 msgstr "Rakam balingan seterusnya"
+
+#: src/views/ShotTracerView.tsx
+msgid "Recording. Stop once the pins fall."
+msgstr "Merakam. Hentikan apabila pin jatuh."
 
 #. Bowling term: the easiest oil pattern tier, a high oil ratio (Kegel's tiers are Sport, Challenge and Recreation)
 #: src/lib/oilPattern.ts
@@ -4829,6 +4851,16 @@ msgstr "Mulakan sesi"
 msgid "Stats"
 msgstr "Statistik"
 
+#. The camera's light that says the phone is held still enough to film
+#: src/views/ShotTracerView.tsx
+msgid "Steady"
+msgstr "Stabil"
+
+#. The camera's button that stops filming
+#: src/views/ShotTracerView.tsx
+msgid "Stop"
+msgstr "Henti"
+
 #. Bowling term: Storm's Value Layout System, a ball layout written as pin to PAP, PSA to PAP and pin buffer. Storm is a brand; the three letters are an abbreviation
 #: src/components/LayoutEditor.tsx
 msgid "Storm VLS"
@@ -5103,6 +5135,10 @@ msgstr "Papan tempat kaki gelongsor anda berakhir: kedudukan awal anda, dianjakk
 #: src/views/BowlingProfileView.tsx
 msgid "The board your slide foot starts on."
 msgstr "Papan tempat kaki gelongsor anda bermula."
+
+#: src/views/ShotTracerView.tsx
+msgid "The camera couldn't record that shot. Try again, or choose a video you filmed."
+msgstr "Kamera tidak dapat merakam balingan itu. Cuba lagi, atau pilih video yang anda rakam."
 
 #: src/views/ShotTracerView.tsx
 msgid "The camera moves too much to follow the lane."

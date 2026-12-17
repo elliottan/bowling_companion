@@ -16,6 +16,13 @@ import { ShotTracerView } from "./ShotTracerView";
 const readVideoFrames = vi.hoisted(() => vi.fn());
 const scanVideo = vi.hoisted(() => vi.fn());
 vi.mock("../shotTracer/videoFrames", () => ({ readVideoFrames, scanVideo }));
+/** The iPhone app's own camera (`nativeCamera.ts`): none unless a test gives one, as on the web. */
+const nativeCamera = vi.hoisted(() => ({ plugin: null as null | { available: () => Promise<{ available: boolean }>; record: ReturnType<typeof vi.fn> } }));
+vi.mock("../lib/nativeCamera", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../lib/nativeCamera")>()),
+  loadCamera: () => Promise.resolve(nativeCamera.plugin),
+  recordedFile: (path: string) => Promise.resolve(new File(["x"], path, { type: "video/quicktime" }))
+}));
 /** The file's sample table (`readVideoTrack`): by default the file cannot be read, as the test's stand-in file cannot. */
 const track = vi.hoisted(() => ({ read: vi.fn() }));
 vi.mock("../lib/shotTrack/mp4", async (importOriginal) => ({
@@ -292,6 +299,7 @@ async function chooseVideo(diagnostics = true) {
 
 describe("ShotTracerView", () => {
   beforeEach(() => {
+    nativeCamera.plugin = null;
     pro = PRO_OPEN;
     localStorage.clear();
     FakeWorker.all = [];
@@ -1170,6 +1178,59 @@ describe("ShotTracerView", () => {
       expect(screen.getByText(/The shot tracer comes with Headpin Pro/)).toBeTruthy();
       expect(screen.getByRole("button", { name: "Get the app" })).toBeTruthy();
       expect(screen.queryByRole("button", { name: /Record a shot/ })).toBeNull();
+    });
+
+    it("films with the app's own camera where there is one, reading only the band its outline is drawn over", async () => {
+      const record = vi.fn().mockResolvedValue({ path: "file:///tmp/shot-1.mov", width: 1080, height: 1920, fps: 60, duration: 6 });
+      nativeCamera.plugin = { available: () => Promise.resolve({ available: true }), record };
+      scanning({ width: 1080, height: 1920, duration: 6 });
+      const clicked = vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(() => {});
+      render(
+        <ProAccessContext.Provider value={PRO_OPEN}>
+          <ShotTracerView handedness="right" onBack={vi.fn()} diagnostics={false} />
+        </ProAccessContext.Provider>
+      );
+      // The camera is asked for as the screen opens; until it answers, the button would use the system camera.
+      await act(async () => {});
+      fireEvent.click(screen.getByRole("button", { name: /Record a shot/ }));
+      await waitFor(() => expect(record).toHaveBeenCalledTimes(1));
+      expect(clicked).not.toHaveBeenCalled();
+      expect(record.mock.calls[0][0].strings.lineUp).toMatch(/Line the lane up with the outline/);
+      expect(await screen.findByText("Looking for the shot…")).toBeTruthy();
+      expect((scanVideo.mock.calls[0][0] as File).name).toBe("file:///tmp/shot-1.mov");
+      await waitFor(() => expect(searcher()?.posted.some((m) => (m as SearchRequest).kind === "done")).toBe(true));
+      searcher()!.reply({ kind: "found", found: SHOT });
+      await waitFor(() => expect(readVideoFrames).toHaveBeenCalled());
+      expect(readVideoFrames.mock.calls[0][2].band).toEqual({ top: 0.3, bottom: 0.72 });
+    });
+
+    it("says so when the camera is not allowed, and leaves choosing a video", async () => {
+      const record = vi.fn().mockRejectedValue(Object.assign(new Error("The camera is not allowed"), { code: "denied" }));
+      nativeCamera.plugin = { available: () => Promise.resolve({ available: true }), record };
+      render(
+        <ProAccessContext.Provider value={PRO_OPEN}>
+          <ShotTracerView handedness="right" onBack={vi.fn()} diagnostics={false} />
+        </ProAccessContext.Provider>
+      );
+      await act(async () => {});
+      fireEvent.click(screen.getByRole("button", { name: /Record a shot/ }));
+      expect((await screen.findByRole("alert")).textContent).toMatch(/isn't allowed to use the camera/);
+      expect(screen.getByRole("button", { name: /Choose a video/ })).toBeTruthy();
+    });
+
+    it("stays put when the camera is cancelled", async () => {
+      const record = vi.fn().mockResolvedValue({ cancelled: true });
+      nativeCamera.plugin = { available: () => Promise.resolve({ available: true }), record };
+      render(
+        <ProAccessContext.Provider value={PRO_OPEN}>
+          <ShotTracerView handedness="right" onBack={vi.fn()} diagnostics={false} />
+        </ProAccessContext.Provider>
+      );
+      await act(async () => {});
+      fireEvent.click(screen.getByRole("button", { name: /Record a shot/ }));
+      await waitFor(() => expect(record).toHaveBeenCalledTimes(1));
+      expect(scanVideo).not.toHaveBeenCalled();
+      expect(screen.getByRole("button", { name: /Record a shot/ })).toBeTruthy();
     });
 
     it("asks to keep the app open while it works", async () => {

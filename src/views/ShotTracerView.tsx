@@ -22,7 +22,8 @@ import { bandRows, MARK_LINES, pathInPicture, type MarkLine } from "../lib/shotT
 import { framePrints } from "../lib/shotTrack/frameSync";
 import { replayOf, type Replay, type ReplayPicture } from "../lib/shotTrack/replay";
 import { FIRST_LANE_EVERY, gridFrames, LANE_EVERY, readStep } from "../lib/shotTrack/framePick";
-import { laneBands, readFrom, ShotSearch, type Band, type CoarseFrame, type ShotFound } from "../lib/shotTrack/shotStart";
+import { DEFAULT_BAND, laneBands, readFrom, ShotSearch, type Band, type CoarseFrame, type ShotFound } from "../lib/shotTrack/shotStart";
+import { cameraDenied, loadCamera, MAX_RECORD_SECONDS, recordedFile, type CameraPlugin, type CameraStrings } from "../lib/nativeCamera";
 import type { GrayFrame, Mat3, Metric, Point, TrackError, TrackFailure, TrackResult } from "../lib/shotTrack/types";
 import { frameLanes } from "../lib/shotTrack/laneFind";
 import type { TraceOutput } from "../lib/shotTrack/pipeline";
@@ -98,7 +99,7 @@ interface Glimpses {
 
 type Step =
   /** `why`: what the reader said when the video couldn't be read, for the details line. */
-  | { kind: "pick"; unreadable?: boolean; why?: string; details?: string }
+  | { kind: "pick"; unreadable?: boolean; why?: string; details?: string; denied?: boolean; cameraFailed?: boolean }
   | { kind: "searching"; fraction: number }
   | { kind: "reading"; fraction: number }
   | { kind: "finding" }
@@ -167,6 +168,15 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
   // The two ways in, kept mounted so the result's "Next shot" opens the camera from its own tap.
   const recordInput = useRef<HTMLInputElement>(null);
   const pickInput = useRef<HTMLInputElement>(null);
+  // The app's own camera, where the build has one (the iPhone app); the system camera otherwise.
+  const [camera, setCamera] = useState<CameraPlugin | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void loadCamera().then((c) => alive && setCamera(c));
+    return () => {
+      alive = false;
+    };
+  }, []);
   // The frame the lane was found best on, kept for the result: the frames
   // themselves go to the worker.
   const [shown, setShown] = useState<{ gray: Uint8ClampedArray; width: number; height: number } | null>(null);
@@ -257,7 +267,12 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
     }
   }
 
-  async function choose(f: File | undefined) {
+  /**
+   * `framed`: filmed with the app's own camera, the lane lined up with its
+   * outline, which is drawn over the tracer's band (`DEFAULT_BAND`): that band
+   * alone is read, never a second one.
+   */
+  async function choose(f: File | undefined, framed = false) {
     if (!f) return;
     const mine = ++attempt.current;
     chosen.current = f;
@@ -278,7 +293,7 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
     try {
       looked = await search(f, mine);
       from = readFrom(looked.duration, looked.found);
-      bands = laneBands(looked.width, looked.height, looked.found);
+      bands = framed && looked.height > looked.width ? [DEFAULT_BAND] : laneBands(looked.width, looked.height, looked.found);
     } catch (e) {
       unreadable(e, mine);
       return;
@@ -595,10 +610,28 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
     setStep({ kind: "pick" });
   };
 
+  /** Films a shot: the app's own camera where there is one, the system camera otherwise. */
+  const record = () => {
+    if (!camera) {
+      recordInput.current?.click();
+      return;
+    }
+    void (async () => {
+      try {
+        const shot = await camera.record({ strings: cameraStrings(), maxSeconds: MAX_RECORD_SECONDS });
+        if (shot.cancelled) return;
+        void choose(await recordedFile(shot.path), true);
+      } catch (e) {
+        console.info(`Shot tracer: the camera failed: ${e instanceof Error ? e.message : String(e)}`);
+        setStep(cameraDenied(e) ? { kind: "pick", denied: true } : { kind: "pick", cameraFailed: true });
+      }
+    })();
+  };
+
   /** Straight to the camera for the next shot, from the result's own tap. */
   const nextShot = () => {
     another();
-    recordInput.current?.click();
+    record();
   };
 
   // Without Pro, once the free trace is spent (or arriving with it spent), the screen offers Pro instead of another video.
@@ -614,10 +647,12 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
           ) : (
             <PickVideo
               free={access === "free"}
+              denied={step.denied}
+              cameraFailed={step.cameraFailed}
               unreadable={step.unreadable}
               why={tuning ? step.why : undefined}
               details={tuning ? step.details : undefined}
-              onRecord={() => recordInput.current?.click()}
+              onRecord={record}
               onPick={() => pickInput.current?.click()}
               onRetry={step.unreadable ? again : undefined}
             />
@@ -683,6 +718,8 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
 
 function PickVideo({
   free,
+  denied,
+  cameraFailed,
   unreadable,
   why,
   details,
@@ -692,6 +729,10 @@ function PickVideo({
 }: {
   /** The free trace, without Pro: said once, so it is no surprise when the next one asks for Pro. */
   free?: boolean;
+  /** The camera refused: the bowler has not allowed it. */
+  denied?: boolean;
+  /** The camera stopped without a video (a call, the storage full). */
+  cameraFailed?: boolean;
   unreadable?: boolean;
   why?: string;
   details?: string;
@@ -706,6 +747,16 @@ function PickVideo({
         {t`Film one shot from behind the bowler, with the whole lane in view from the foul line to the pins, and hold the phone still. The video can start before the approach and run past the pins: the shot is found in it.`}
       </p>
       {free && <p className="text-subhead text-ink">{t`Your first trace is free. After it, the shot tracer comes with Headpin Pro.`}</p>}
+      {denied && (
+        <p role="alert" className="text-subhead text-danger-700">
+          {t`Headpin isn't allowed to use the camera. Turn it on in the iPhone's Settings, under Headpin, or choose a video you filmed.`}
+        </p>
+      )}
+      {cameraFailed && (
+        <p role="alert" className="text-subhead text-danger-700">
+          {t`The camera couldn't record that shot. Try again, or choose a video you filmed.`}
+        </p>
+      )}
       {unreadable && (
         <p role="alert" className="text-subhead text-danger-700">
           {onRetry ? t`This video couldn't be read. Try it again, or choose another one.` : t`This video couldn't be read. Try another one.`}
@@ -851,6 +902,19 @@ function Details({ text }: { text: string }) {
       {t`Details: ${why}`}
     </p>
   );
+}
+
+/** The words on the app's own camera, in the bowler's language. */
+function cameraStrings(): CameraStrings {
+  return {
+    lineUp: t`Line the lane up with the outline: the foul line on its bottom edge, the pins at its top.`,
+    steady: t({ message: "Steady", comment: "The camera's light that says the phone is held still enough to film" }),
+    unsteady: t`Hold the phone still`,
+    recording: t`Recording. Stop once the pins fall.`,
+    cancel: t`Cancel`,
+    record: t({ message: "Record", comment: "The camera's button that starts filming" }),
+    stop: t({ message: "Stop", comment: "The camera's button that stops filming" })
+  };
 }
 
 /** No fraction means no bar: the lane search reports no progress. */
