@@ -208,16 +208,17 @@ const out = (result: TrackResult | TrackError, evidence?: Evidence, H0: Mat3 | n
   }) as unknown as TraceOutput;
 const done = (evidence?: Evidence) => out(TRACED, evidence);
 
-function pickFile() {
-  const view = render(<ShotTracerView handedness="right" onBack={vi.fn()} />);
+/** Picks a video; with the diagnostics on unless `diagnostics` says not, as most of these read them. */
+function pickFile(diagnostics = true) {
+  const view = render(<ShotTracerView handedness="right" onBack={vi.fn()} diagnostics={diagnostics} />);
   const input = document.querySelectorAll<HTMLInputElement>('input[type="file"]')[1];
   fireEvent.change(input, { target: { files: [new File(["x"], "shot.mp4", { type: "video/mp4" })] } });
   return view;
 }
 
 /** Picks a video and answers the search with `shot`. */
-async function searchFinds(shot: ShotFound | null) {
-  pickFile();
+async function searchFinds(shot: ShotFound | null, diagnostics = true) {
+  pickFile(diagnostics);
   await waitFor(() => expect(searcher()?.posted.some((m) => (m as SearchRequest).kind === "done")).toBe(true));
   searcher()!.reply({ kind: "found", found: shot });
 }
@@ -274,8 +275,8 @@ async function answerParts(answer: LanesFound): Promise<number> {
 }
 
 /** Picks a video, the shot is found, the video read and the lane search started. */
-async function chooseVideo() {
-  await searchFinds(SHOT);
+async function chooseVideo(diagnostics = true) {
+  await searchFinds(SHOT, diagnostics);
   await firstFind();
 }
 
@@ -1059,5 +1060,51 @@ describe("ShotTracerView", () => {
     act(() => first.reject(new WorkerCrash("worker 1 threw while working: no message")));
     expect((await screen.findByRole("alert")).textContent).toBe("This video couldn't be read.");
     expect(pooled.traces).toHaveLength(1);
+    // The trace itself failed, not the video: the same one again, read from the start.
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByText("Looking for the shot…")).toBeTruthy();
+  });
+
+  describe("with the diagnostics off, as every bowler has them", () => {
+    it("shows the trace, a line of what it found and the readings, and nothing written for tuning", async () => {
+      await chooseVideo(false);
+      find()!.reply(found());
+      await waitFor(() => expect(trace()).toBeTruthy());
+      trace()!.reply(done({ kept: 3, dropped: 1, pinCheck: 0.2 }));
+      expect(await screen.findByText("Board 23.8")).toBeTruthy();
+      expect(screen.getByTestId("tracer-summary").textContent).toBe("Board 16.9 at the arrows. Broke on board 7.7 at 43 ft. 17.4 mph off the hand.");
+      expect(screen.getByRole("button", { name: "Another video" })).toBeTruthy();
+      expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+      expect(screen.queryByText(/^Read by /)).toBeNull();
+      expect(screen.queryByTestId("tracer-details")).toBeNull();
+      expect(screen.queryByTestId("tracer-seen")).toBeNull();
+    });
+
+    it("says the shot wasn't found and what to try, without the details or the pictures", async () => {
+      await searchFinds(null, false);
+      expect((await screen.findByRole("alert")).textContent).toMatch(/shot couldn't be found/);
+      expect(screen.getByText(/Film from behind the bowler/)).toBeTruthy();
+      expect(screen.queryByTestId("tracer-details")).toBeNull();
+      expect(screen.queryByTestId("tracer-seen")).toBeNull();
+      // Nothing to gain from the same video again.
+      expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+    });
+
+    it("says a video couldn't be read without the reader's words, and offers it again", async () => {
+      scanVideo.mockRejectedValueOnce(new Error("playback: no data after 10 s (WebCodecs codec hvc1.2.4.L150.B0 not supported)"));
+      pickFile(false);
+      expect((await screen.findByRole("alert")).textContent).toBe("This video couldn't be read. Try it again, or choose another one.");
+      expect(screen.queryByText(/^Details:/)).toBeNull();
+      expect(screen.queryByTestId("tracer-details")).toBeNull();
+      expect(scanVideo).toHaveBeenCalledTimes(1);
+      fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+      await waitFor(() => expect(scanVideo).toHaveBeenCalledTimes(2));
+      expect(scanVideo.mock.calls[1][0]).toBe(scanVideo.mock.calls[0][0]);
+    });
+
+    it("asks to keep the app open while it works", async () => {
+      pickFile(false);
+      expect(await screen.findByText("This takes a few seconds. Keep Headpin open until it's done.")).toBeTruthy();
+    });
   });
 });

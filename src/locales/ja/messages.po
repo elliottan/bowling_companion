@@ -572,6 +572,10 @@ msgstr "{shots, plural, other {#投}}"
 msgid "{speed} mph"
 msgstr "{speed} mph"
 
+#: src/views/ShotTracerView.tsx
+msgid "{speed} mph off the hand."
+msgstr "リリース時 {speed} mph。"
+
 #: src/components/BallGameSessionsDialog.tsx
 msgid "{spoken} {made} of {of}"
 msgstr "{spoken} {of}回中{made}回"
@@ -1235,6 +1239,10 @@ msgstr "{board}枚目"
 msgid "Board {board} at {feet} ft"
 msgstr "{feet} ftで{board}枚目"
 
+#: src/views/ShotTracerView.tsx
+msgid "Board {board} at the arrows."
+msgstr "スパットは{board}枚目。"
+
 #: src/views/BowlingProfileView.tsx
 msgid "boards"
 msgstr "枚"
@@ -1322,6 +1330,14 @@ msgstr "{name}を戻す"
 #: src/components/BallFormDialog.tsx
 msgid "Bring back to arsenal"
 msgstr "アーセナルに戻す"
+
+#: src/views/ShotTracerView.tsx
+msgid "Broke on board {board} at {feet} ft."
+msgstr "{feet} ftの{board}枚目でブレイク。"
+
+#: src/views/ShotTracerView.tsx
+msgid "Broke on board {board}."
+msgstr "{board}枚目でブレイク。"
 
 #: src/components/SpareLineBulkSheet.tsx
 msgid "Bulk edit"
@@ -5221,6 +5237,10 @@ msgid "This tab is running an older version of the app than your scores were sav
 msgstr "このタブは、スコアの保存時より古いバージョンのアプリで動いています。データはすべてこの端末に残っています。"
 
 #: src/views/ShotTracerView.tsx
+msgid "This takes a few seconds. Keep Headpin open until it's done."
+msgstr "数秒かかります。終わるまでHeadpinを開いたままにしてください。"
+
+#: src/views/ShotTracerView.tsx
 msgid "This video couldn't be read."
 msgstr "この動画は読み込めませんでした。"
 
@@ -5228,10 +5248,18 @@ msgstr "この動画は読み込めませんでした。"
 msgid "This video couldn't be read. Try another one."
 msgstr "この動画は読み込めませんでした。別の動画で試してください。"
 
+#: src/views/ShotTracerView.tsx
+msgid "This video couldn't be read. Try it again, or choose another one."
+msgstr "この動画は読み込めませんでした。もう一度試すか、別の動画を選んでください。"
+
 #. A short greeting at the top of Home; the bowler's name may follow it
 #: src/lib/greeting.ts
 msgid "Time to bowl"
 msgstr "ボウリングの時間です"
+
+#: src/views/SettingsView.tsx
+msgid "Timings, decoder notes and frames under each trace, for tuning"
+msgstr "各トレースの下に処理時間、デコーダーのメモ、フレームを表示（調整用）"
 
 #: src/lib/backupNudge.ts
 msgid "today"
@@ -5261,6 +5289,10 @@ msgstr "着床位置"
 msgid "Touchdown {board}"
 msgstr "着床 {board}"
 
+#: src/views/SettingsView.tsx
+msgid "Tracer diagnostics"
+msgstr "トレーサーの診断"
+
 #: src/views/ShotTracerView.tsx
 msgid "Tracing the shot…"
 msgstr "トレース中…"
@@ -5278,6 +5310,10 @@ msgstr "候補"
 #: src/views/SearchView.tsx
 msgid "Try a ball, a pattern, an alley or a word you've heard, like pocket."
 msgstr "ボール、パターン、ボウリング場、または「ポケット」のような用語を試してください。"
+
+#: src/views/ShotTracerView.tsx
+msgid "Try again"
+msgstr "もう一度試す"
 
 #: src/components/PatternSheet.tsx
 msgid "Try in the line visualizer"

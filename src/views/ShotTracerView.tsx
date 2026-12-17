@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import { Camera, ChevronRight, FileVideo } from "lucide-react";
+import { Camera, ChevronRight, FileVideo, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { PushScreen } from "../components/PushScreen";
 import { Button } from "../components/ui/Button";
@@ -28,6 +28,7 @@ import { frameLanes } from "../lib/shotTrack/laneFind";
 import type { TraceOutput } from "../lib/shotTrack/pipeline";
 import { poolSize } from "../lib/shotTrack/workers";
 import { isIOSApp } from "../lib/platform";
+import { readTracerDiagnostics } from "../lib/labs";
 import { findInPool, Pool, traceInPool, WorkerCrash } from "../shotTracer/pool";
 import { InlineWorker } from "../shotTracer/inlineWorker";
 import type { FindMessage } from "../shotTracer/protocol";
@@ -56,6 +57,11 @@ import type { Handedness } from "../types/bowling";
  * reaches them (`ShotReplay`, `lib/shotTrack/replay.ts`), and falls back to the
  * still frame where the video will not play. For the owner to try on real shots before it
  * is part of a session.
+ *
+ * A bowler sees the trace, a line of what it found and its readings. What the
+ * tracer did (the timing line, the details block, the pictures of what it saw)
+ * is for tuning, and shows only with Labs' "Tracer diagnostics" switch on
+ * (`readTracerDiagnostics`); the console has it either way.
  */
 
 /**
@@ -144,8 +150,10 @@ const LINE_TONE: Record<MarkLine, string> = {
   pinrow: "stroke-warning-700"
 };
 
-export function ShotTracerView({ handedness, onBack }: { handedness: Handedness; onBack: () => void }) {
+export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness: Handedness; onBack: () => void; diagnostics?: boolean }) {
   const [step, setStep] = useState<Step>({ kind: "pick" });
+  // Read once as the screen opens: the switch is in Settings, behind it.
+  const [tuning] = useState(() => diagnostics ?? readTracerDiagnostics());
   // The frame the lane was found best on, kept for the result: the frames
   // themselves go to the worker.
   const [shown, setShown] = useState<{ gray: Uint8ClampedArray; width: number; height: number } | null>(null);
@@ -557,6 +565,9 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
     void finish({ kind: "done", result: out.result, H: out.debug.H0 ?? null, verdict, shots: out.shots, replay, video: chosen.current ?? undefined });
   }
 
+  /** The same video again, from the start: for a read that stalled or a worker that failed. */
+  const again = () => void choose(chosen.current ?? undefined);
+
   const another = () => {
     attempt.current++;
     for (const w of workers.current) w.terminate();
@@ -569,7 +580,15 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
   return (
     <PushScreen history="route" mode="inline" title={t`Shot tracer`} onBack={onBack}>
       <div className="mx-auto w-full max-w-3xl space-y-5 px-3 pb-10 pt-2 sm:px-6">
-        {step.kind === "pick" && <PickVideo unreadable={step.unreadable} why={step.why} details={step.details} onChoose={(f) => void choose(f)} />}
+        {step.kind === "pick" && (
+          <PickVideo
+            unreadable={step.unreadable}
+            why={tuning ? step.why : undefined}
+            details={tuning ? step.details : undefined}
+            onChoose={(f) => void choose(f)}
+            onRetry={step.unreadable ? again : undefined}
+          />
+        )}
         {step.kind === "searching" && <Waiting label={t`Looking for the shot…`} fraction={step.fraction} />}
         {step.kind === "reading" && <Waiting label={t`Reading the video…`} fraction={step.fraction} />}
         {step.kind === "finding" && <Waiting label={t`Finding the lane…`} />}
@@ -577,8 +596,8 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
         {step.kind === "failed" && (
           <Failure
             text={step.missing === "shot" ? t`The shot couldn't be found in this video.` : t`The lane couldn't be found in this video.`}
-            details={step.details}
-            pictures={step.pictures}
+            details={tuning ? step.details : undefined}
+            pictures={tuning ? step.pictures : undefined}
             onAnother={another}
           />
         )}
@@ -592,10 +611,11 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
             numbering={step.numbering}
             replay={step.replay ?? null}
             video={step.video}
-            timing={step.timing}
-            details={step.details}
-            pictures={step.pictures}
+            timing={tuning ? step.timing : undefined}
+            details={tuning ? step.details : undefined}
+            pictures={tuning ? step.pictures : undefined}
             onAnother={another}
+            onRetry={again}
           />
         )}
       </div>
@@ -603,7 +623,20 @@ export function ShotTracerView({ handedness, onBack }: { handedness: Handedness;
   );
 }
 
-function PickVideo({ unreadable, why, details, onChoose }: { unreadable?: boolean; why?: string; details?: string; onChoose: (f: File | undefined) => void }) {
+function PickVideo({
+  unreadable,
+  why,
+  details,
+  onChoose,
+  onRetry
+}: {
+  unreadable?: boolean;
+  why?: string;
+  details?: string;
+  onChoose: (f: File | undefined) => void;
+  /** Reads the same video again, after one that couldn't be read. */
+  onRetry?: () => void;
+}) {
   const record = useRef<HTMLInputElement>(null);
   const pick = useRef<HTMLInputElement>(null);
   return (
@@ -613,16 +646,22 @@ function PickVideo({ unreadable, why, details, onChoose }: { unreadable?: boolea
       </p>
       {unreadable && (
         <p role="alert" className="text-subhead text-danger-700">
-          {t`This video couldn't be read. Try another one.`}
+          {onRetry ? t`This video couldn't be read. Try it again, or choose another one.` : t`This video couldn't be read. Try another one.`}
         </p>
       )}
       {unreadable && why && (
-        // A Labs screen: the reader's own words, for the owner to pass on.
+        // Diagnostics on: the reader's own words, for the owner to pass on.
         <p className="text-footnote text-ink-secondary [overflow-wrap:anywhere]">{t`Details: ${why}`}</p>
       )}
       {unreadable && details && <Details text={details} />}
       <div className="flex flex-wrap gap-3">
-        <Button variant="primary" onClick={() => record.current?.click()}>
+        {onRetry && (
+          <Button variant="primary" onClick={onRetry}>
+            <RotateCcw size={18} aria-hidden="true" />
+            {t`Try again`}
+          </Button>
+        )}
+        <Button variant={onRetry ? "secondary" : "primary"} onClick={() => record.current?.click()}>
           <Camera size={18} aria-hidden="true" />
           {t`Record a shot`}
         </Button>
@@ -644,8 +683,20 @@ function PickVideo({ unreadable, why, details, onChoose }: { unreadable?: boolea
   );
 }
 
-/** What could not be done, what to try, and another video. */
-function Failure({ text, details, pictures, onAnother }: { text: string; details?: string; pictures?: Glimpses; onAnother: () => void }) {
+/** What could not be done, what to try, and another video; the same one again where it may read the second time. */
+function Failure({
+  text,
+  details,
+  pictures,
+  onAnother,
+  onRetry
+}: {
+  text: string;
+  details?: string;
+  pictures?: Glimpses;
+  onAnother: () => void;
+  onRetry?: () => void;
+}) {
   return (
     <div className="space-y-4">
       <p role="alert" className="text-subhead text-ink">
@@ -654,7 +705,15 @@ function Failure({ text, details, pictures, onAnother }: { text: string; details
       <p className="text-subhead text-ink-secondary">
         {t`Film from behind the bowler, with the whole lane in view from the foul line to the pins, and hold the phone still.`}
       </p>
-      <Button onClick={onAnother}>{t`Another video`}</Button>
+      <div className="flex flex-wrap gap-3">
+        {onRetry && (
+          <Button variant="primary" onClick={onRetry}>
+            <RotateCcw size={18} aria-hidden="true" />
+            {t`Try again`}
+          </Button>
+        )}
+        <Button onClick={onAnother}>{t`Another video`}</Button>
+      </div>
       {details && <Details text={details} />}
       {pictures && <Seen pictures={pictures} />}
     </div>
@@ -719,6 +778,8 @@ function Waiting({ label, fraction }: { label: string; fraction?: number }) {
           <div className="h-full rounded-full bg-accent" style={{ width: `${Math.round(fraction * 100)}%` }} />
         </div>
       )}
+      {/* A phone that sleeps or leaves the app stops the read part way. */}
+      <p className="max-w-xs text-center text-footnote text-ink-secondary">{t`This takes a few seconds. Keep Headpin open until it's done.`}</p>
     </div>
   );
 }
@@ -751,7 +812,8 @@ function Result({
   timing,
   details,
   pictures,
-  onAnother
+  onAnother,
+  onRetry
 }: {
   result: TrackResult | TrackError;
   H: Mat3 | null;
@@ -767,9 +829,20 @@ function Result({
   details?: string;
   pictures?: Glimpses;
   onAnother: () => void;
+  /** The same video again: offered only where the trace itself failed to run, not where the video showed too little. */
+  onRetry: () => void;
 }) {
   const [unplayable, setUnplayable] = useState(false);
-  if (!result.ok) return <Failure text={failureText(result.failure)} details={details} pictures={pictures} onAnother={onAnother} />;
+  if (!result.ok)
+    return (
+      <Failure
+        text={failureText(result.failure)}
+        details={details}
+        pictures={pictures}
+        onAnother={onAnother}
+        onRetry={result.failure === "unsupported-video" ? onRetry : undefined}
+      />
+    );
   // The hand comes from the video, never from the bowler (the owner,
   // 2026-11-20): the result says which, with no switch.
   const hand = result.hand;
@@ -811,6 +884,7 @@ function Result({
           )}
         </FramePicture>
       )}
+      <Summary m={m} />
       {verdict?.level === "check" && (
         <p className="text-subhead text-ink-secondary">
           {t`The lane may be off. Check its lines on the picture.`}
@@ -833,6 +907,29 @@ function Result({
 }
 
 /**
+ * The shot in a line a bowler reads at a glance: the arrows, the breakpoint
+ * and the speed off the hand, each left out where the tracer has no reading.
+ * The rows under it carry the rest.
+ */
+function Summary({ m }: { m: TrackResult["metrics"] }) {
+  const parts: string[] = [];
+  if (m.arrows.value !== null) parts.push(t`Board ${{ board: formatNumber(m.arrows.value, 1) }} at the arrows.`);
+  if (m.breakpoint.value !== null)
+    parts.push(
+      m.breakpointFeet.value !== null
+        ? t`Broke on board ${{ board: formatNumber(m.breakpoint.value, 1) }} at ${{ feet: formatNumber(Math.round(m.breakpointFeet.value)) }} ft.`
+        : t`Broke on board ${{ board: formatNumber(m.breakpoint.value, 1) }}.`
+    );
+  if (m.launchSpeed.value !== null) parts.push(t`${{ speed: formatNumber(m.launchSpeed.value, 1) }} mph off the hand.`);
+  if (!parts.length) return null;
+  return (
+    <p data-testid="tracer-summary" className="text-body text-ink">
+      {parts.join(" ")}
+    </p>
+  );
+}
+
+/**
  * Which hand the boards are counted from, in one line: the video's, or the
  * app's setting when the video showed no cue at all.
  */
@@ -843,7 +940,7 @@ function handLine(hand: Handedness, found: HandFound): string {
     : t`Hand not clear in the video: counted as right-handed, the app's setting`;
 }
 
-/** How the video was read and how long each stage took, small, for the owner's runs on a phone. */
+/** How the video was read and how long each stage took, small, for the owner's runs on a phone: diagnostics only. */
 function TimingLine({ timing }: { timing: Timing }) {
   const s = (x: number) => formatNumber(x, 1);
   const [reader, look, read, lane, trace] = [timing.via || "?", s(timing.look), s(timing.read), s(timing.lane), s(timing.trace)];

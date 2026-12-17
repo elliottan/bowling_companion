@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { LARGE_TITLE, TAB_TITLE_ROW } from "../components/ui/typography";
 import { CompactTitleBar, LARGE_TITLE_SCROLL_PX } from "../components/CompactTitleBar";
-import { Archive, ArrowUpRight, Check, ChevronRight, Compass, Download, Lock, MessageSquare, Palette, RotateCcw, ScrollText, Smartphone, UserRound, UserRoundCog, Video } from "lucide-react";
+import { Archive, ArrowUpRight, Check, ChevronRight, Compass, Download, Lock, MessageSquare, Palette, RotateCcw, ScrollText, Smartphone, Stethoscope, UserRound, UserRoundCog, Video } from "lucide-react";
 import { ToolsList } from "../components/ToolsList";
 import { PushScreen } from "../components/PushScreen";
 import { AppearanceView } from "./AppearanceView";
@@ -14,7 +14,7 @@ import type { GripStyle } from "../types/bowling";
 import type { Handedness } from "../types/bowling";
 import type { DriftModel } from "../lib/driftModel";
 import { openFeedbackEmail } from "../lib/diagnostics";
-import { ListGroup, ListRow } from "../components/ui/ListGroup";
+import { ListGroup, ListRow, ListSwitchRow } from "../components/ui/ListGroup";
 import { useProAccess, useProOwned, useProStoreContext } from "../lib/useProAccess";
 import { ProBadge } from "../components/ui/ProBadge";
 import { ProMark } from "../components/ui/ProMark";
@@ -31,7 +31,7 @@ import { canPromptInstall, isIOSSafari, isStandalone } from "../lib/installPromp
 import { InstallPrompt } from "../components/InstallPrompt";
 import { storeAsking, storeDidNotAnswer, storeNotBought } from "../lib/storeWords";
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
-import { countLabsTap, labsAllowed, readLabsOn, writeLabsOn } from "../lib/labs";
+import { countLabsTap, labsAllowed, readLabsOn, readTracerDiagnostics, writeLabsOn, writeTracerDiagnostics } from "../lib/labs";
 export type { SettingsSection };
 
 interface SettingsViewProps {
@@ -224,6 +224,8 @@ function SettingsMenu({
   // Labs (the shot tracer) is the owner's: seven quick taps on the version
   // line turn it on or off on this phone, and no bowler is shown a way in.
   const [labs, setLabs] = useState(readLabsOn);
+  // The tracer's tuning readout, off unless the owner turns it on here.
+  const [diagnostics, setDiagnostics] = useState(readTracerDiagnostics);
   const taps = useRef({ count: 0, at: -Infinity });
   const tapVersion = () => {
     const now = Date.now();
@@ -367,6 +369,16 @@ function SettingsMenu({
             label={t`Shot tracer`}
             description={t`Your line and boards from a video`}
             onClick={() => onSectionChange("shot-tracer")}
+          />
+          <ListSwitchRow
+            icon={Stethoscope}
+            label={t`Tracer diagnostics`}
+            description={t`Timings, decoder notes and frames under each trace, for tuning`}
+            checked={diagnostics}
+            onChange={(on) => {
+              writeTracerDiagnostics(on);
+              setDiagnostics(on);
+            }}
           />
         </ListGroup>
       )}

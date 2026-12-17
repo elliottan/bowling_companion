@@ -572,6 +572,10 @@ msgstr "{shots, plural, one {# ball} other {# balls}}"
 msgid "{speed} mph"
 msgstr "{speed} mph"
 
+#: src/views/ShotTracerView.tsx
+msgid "{speed} mph off the hand."
+msgstr "{speed} mph off the hand."
+
 #: src/components/BallGameSessionsDialog.tsx
 msgid "{spoken} {made} of {of}"
 msgstr "{spoken} {made} of {of}"
@@ -1235,6 +1239,10 @@ msgstr "Board {board}"
 msgid "Board {board} at {feet} ft"
 msgstr "Board {board} at {feet} ft"
 
+#: src/views/ShotTracerView.tsx
+msgid "Board {board} at the arrows."
+msgstr "Board {board} at the arrows."
+
 #: src/views/BowlingProfileView.tsx
 msgid "boards"
 msgstr "boards"
@@ -1322,6 +1330,14 @@ msgstr "Bring back {name}"
 #: src/components/BallFormDialog.tsx
 msgid "Bring back to arsenal"
 msgstr "Bring back to arsenal"
+
+#: src/views/ShotTracerView.tsx
+msgid "Broke on board {board} at {feet} ft."
+msgstr "Broke on board {board} at {feet} ft."
+
+#: src/views/ShotTracerView.tsx
+msgid "Broke on board {board}."
+msgstr "Broke on board {board}."
 
 #: src/components/SpareLineBulkSheet.tsx
 msgid "Bulk edit"
@@ -5221,6 +5237,10 @@ msgid "This tab is running an older version of the app than your scores were sav
 msgstr "This tab is running an older version of the app than your scores were saved with. Everything is still on this device."
 
 #: src/views/ShotTracerView.tsx
+msgid "This takes a few seconds. Keep Headpin open until it's done."
+msgstr "This takes a few seconds. Keep Headpin open until it's done."
+
+#: src/views/ShotTracerView.tsx
 msgid "This video couldn't be read."
 msgstr "This video couldn't be read."
 
@@ -5228,10 +5248,18 @@ msgstr "This video couldn't be read."
 msgid "This video couldn't be read. Try another one."
 msgstr "This video couldn't be read. Try another one."
 
+#: src/views/ShotTracerView.tsx
+msgid "This video couldn't be read. Try it again, or choose another one."
+msgstr "This video couldn't be read. Try it again, or choose another one."
+
 #. A short greeting at the top of Home; the bowler's name may follow it
 #: src/lib/greeting.ts
 msgid "Time to bowl"
 msgstr "Time to bowl"
+
+#: src/views/SettingsView.tsx
+msgid "Timings, decoder notes and frames under each trace, for tuning"
+msgstr "Timings, decoder notes and frames under each trace, for tuning"
 
 #: src/lib/backupNudge.ts
 msgid "today"
@@ -5261,6 +5289,10 @@ msgstr "Touchdown"
 msgid "Touchdown {board}"
 msgstr "Touchdown {board}"
 
+#: src/views/SettingsView.tsx
+msgid "Tracer diagnostics"
+msgstr "Tracer diagnostics"
+
 #: src/views/ShotTracerView.tsx
 msgid "Tracing the shot…"
 msgstr "Tracing the shot…"
@@ -5278,6 +5310,10 @@ msgstr "Try"
 #: src/views/SearchView.tsx
 msgid "Try a ball, a pattern, an alley or a word you've heard, like pocket."
 msgstr "Try a ball, a pattern, an alley or a word you've heard, like pocket."
+
+#: src/views/ShotTracerView.tsx
+msgid "Try again"
+msgstr "Try again"
 
 #: src/components/PatternSheet.tsx
 msgid "Try in the line visualizer"

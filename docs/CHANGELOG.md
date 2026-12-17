@@ -9,12 +9,23 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
-## 0.124.1: A cleaner Pro mark on Home (2026-12-17)
+## 0.125.1: A cleaner Pro mark on Home (2026-12-17)
 
 - Fixed: the Pro mark at the top right of Home had its corners cut rounder than
   it was drawn, which clipped its gold edge at all four corners and made the
   tile look lumpy. It now clips to its own corner, the same one the free icon
   beside the search button uses, on Home, the Pro page and Settings.
+
+## 0.125.0: The shot tracer, tidied for bowlers (2026-12-17)
+
+- Changed: a traced shot opens on the trace, a one-line summary (the board at
+  the arrows, the breakpoint and the speed off the hand) and the readings.
+  The timing line, the "Details:" readout and the small frames of what the
+  tracer saw are gone from the screen unless "Tracer diagnostics" is switched
+  on, a new switch under Shot tracer in Settings, off by default.
+- New: a video that couldn't be read, or a trace that failed part way, offers
+  "Try again" with the same video, beside choosing another.
+- New: while the tracer works it asks to keep Headpin open until it's done.
 
 ## 0.124.0: The web offers the iPhone app on every tab (2026-12-17)
 
