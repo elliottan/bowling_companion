@@ -11581,3 +11581,35 @@ iPhone Safari at all, where Safari's own banner stood in for it.
 **Consequences.** A web bowler always has the app one tap away, on every tab.
 The bar takes about 3.5rem of a phone's screen above the tab bar, on the web
 only.
+
+## ADR-281: The shot tracer's diagnostics are behind a switch, off by default
+
+**Status.** Accepted, 2026-12-17, by the owner's decision.
+
+**Context.** The shot tracer (Labs, Settings) showed under every end screen
+what it did, written for tuning: the stage times ("Read by WebCodecs. Looking
+0.5 s, reading 2.1 s..."), a long "Details:" block of decoder, search and lane
+notes, and small frames of what it saw. On a phone the readout was longer than
+the result. The owner wants the tracer ready for bowlers, with that readout
+still there to tune it.
+
+**Decision.**
+
+- **"Tracer diagnostics"**, a switch under Shot tracer in Settings, off by
+  default and remembered on the device (`readTracerDiagnostics` in
+  `lib/labs.ts`). It reads as off wherever Labs is off.
+- **With it off**, an end screen shows only what a bowler acts on: the trace,
+  a one-line summary (arrows, breakpoint, speed off the hand, each left out
+  when not read), the lane check and hand lines, the readings, and what to try
+  next. The reader's own words on a video that couldn't be read go too.
+- **With it on**, every end screen shows the readout as before. The console has
+  it either way, so a run is never lost to the switch.
+- **"Try again"** with the same video where the cause may pass: a video that
+  couldn't be read (a stall, a codec that failed to start) and a trace whose
+  worker failed. Not where the shot, the lane or the ball was not found, which
+  the same video would only repeat.
+
+**Consequences.** A bowler's result is the trace and a short screen of
+readings. A bug report from a bowler needs the switch turned on and the shot
+run again; the owner's runs keep the full readout.
+

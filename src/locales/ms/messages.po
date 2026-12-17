@@ -572,6 +572,10 @@ msgstr "{shots, plural, other {# balingan}}"
 msgid "{speed} mph"
 msgstr "{speed} mph"
 
+#: src/views/ShotTracerView.tsx
+msgid "{speed} mph off the hand."
+msgstr "{speed} mph semasa lepas dari tangan."
+
 #: src/components/BallGameSessionsDialog.tsx
 msgid "{spoken} {made} of {of}"
 msgstr "{spoken} {made} daripada {of}"
@@ -1235,6 +1239,10 @@ msgstr "Papan {board}"
 msgid "Board {board} at {feet} ft"
 msgstr "Papan {board} pada {feet} ft"
 
+#: src/views/ShotTracerView.tsx
+msgid "Board {board} at the arrows."
+msgstr "Papan {board} pada anak panah."
+
 #: src/views/BowlingProfileView.tsx
 msgid "boards"
 msgstr "papan"
@@ -1322,6 +1330,14 @@ msgstr "Kembalikan {name}"
 #: src/components/BallFormDialog.tsx
 msgid "Bring back to arsenal"
 msgstr "Kembalikan ke arsenal"
+
+#: src/views/ShotTracerView.tsx
+msgid "Broke on board {board} at {feet} ft."
+msgstr "Belok pada papan {board} di {feet} ft."
+
+#: src/views/ShotTracerView.tsx
+msgid "Broke on board {board}."
+msgstr "Belok pada papan {board}."
 
 #: src/components/SpareLineBulkSheet.tsx
 msgid "Bulk edit"
@@ -5221,6 +5237,10 @@ msgid "This tab is running an older version of the app than your scores were sav
 msgstr "Tab ini menjalankan versi apl yang lebih lama daripada versi yang menyimpan skor anda. Semuanya masih ada pada peranti ini."
 
 #: src/views/ShotTracerView.tsx
+msgid "This takes a few seconds. Keep Headpin open until it's done."
+msgstr "Ini mengambil masa beberapa saat. Biarkan Headpin terbuka sehingga selesai."
+
+#: src/views/ShotTracerView.tsx
 msgid "This video couldn't be read."
 msgstr "Video ini tidak dapat dibaca."
 
@@ -5228,10 +5248,18 @@ msgstr "Video ini tidak dapat dibaca."
 msgid "This video couldn't be read. Try another one."
 msgstr "Video ini tidak dapat dibaca. Cuba video lain."
 
+#: src/views/ShotTracerView.tsx
+msgid "This video couldn't be read. Try it again, or choose another one."
+msgstr "Video ini tidak dapat dibaca. Cuba lagi, atau pilih video lain."
+
 #. A short greeting at the top of Home; the bowler's name may follow it
 #: src/lib/greeting.ts
 msgid "Time to bowl"
 msgstr "Masa untuk bermain boling"
+
+#: src/views/SettingsView.tsx
+msgid "Timings, decoder notes and frames under each trace, for tuning"
+msgstr "Masa, nota penyahkod dan bingkai di bawah setiap jejak, untuk penalaan"
 
 #: src/lib/backupNudge.ts
 msgid "today"
@@ -5261,6 +5289,10 @@ msgstr "Titik jatuh"
 msgid "Touchdown {board}"
 msgstr "Titik jatuh {board}"
 
+#: src/views/SettingsView.tsx
+msgid "Tracer diagnostics"
+msgstr "Diagnostik penjejak"
+
 #: src/views/ShotTracerView.tsx
 msgid "Tracing the shot…"
 msgstr "Menjejak balingan…"
@@ -5278,6 +5310,10 @@ msgstr "Cuba"
 #: src/views/SearchView.tsx
 msgid "Try a ball, a pattern, an alley or a word you've heard, like pocket."
 msgstr "Cuba bola, corak, pusat boling atau istilah yang pernah anda dengar, seperti pocket."
+
+#: src/views/ShotTracerView.tsx
+msgid "Try again"
+msgstr "Cuba lagi"
 
 #: src/components/PatternSheet.tsx
 msgid "Try in the line visualizer"

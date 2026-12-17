@@ -473,8 +473,14 @@ describe("Labs", () => {
     fireEvent.click(screen.getByRole("button", { name: /Shot tracer/ }));
     expect(onSectionChange).toHaveBeenCalledWith("shot-tracer");
     expect(localStorage.getItem("labs")).toBe("on");
+    // The tracer's diagnostics: off until switched on, and remembered.
+    const diagnostics = screen.getByRole("switch", { name: /Tracer diagnostics/ }) as HTMLInputElement;
+    expect(diagnostics.checked).toBe(false);
+    fireEvent.click(diagnostics);
+    expect(localStorage.getItem("tracer-diagnostics")).toBe("on");
     for (let i = 0; i < 7; i++) fireEvent.click(version);
     expect(screen.queryByRole("button", { name: /Shot tracer/ })).toBeNull();
+    expect(screen.queryByRole("switch", { name: /Tracer diagnostics/ })).toBeNull();
     cleanup();
   });
 });
