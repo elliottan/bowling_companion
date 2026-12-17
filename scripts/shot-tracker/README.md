@@ -3055,7 +3055,8 @@ breakpoint's feet, 0.5 mph), or `null` for "must not be read". A `known` on a
 reading is an owner-corrected value: it is printed against ours and never fails.
 
 ```
-SHOT_CLIPS_DIR=<dir with the release videos> npx tsx scripts/shot-tracker/regress.ts   # about 3 minutes with 4 workers
+SHOT_CLIPS_DIR=<dir with the release videos> npx tsx scripts/shot-tracker/regress.ts   # about 7 minutes with 4 workers, 2.5 once the frames are kept
+npx tsx scripts/shot-tracker/regress.ts --fresh           # decode every video afresh and keep nothing
 npx tsx scripts/shot-tracker/regress.ts --only shot-06    # the videos whose name contains this
 npx tsx scripts/shot-tracker/regress.ts --update          # an intended change: rewrite expected.json, print the diff
 npx tsx scripts/shot-tracker/regress.ts --gray phone      # the HDR videos as a phone decodes them (app-read's --gray phone), held to the same margins
@@ -3067,6 +3068,17 @@ is checked against its sha256 in the manifest. Without a clip the run skips it
 with a warning, or fails when `SHOT_CLIPS_REQUIRED=1` (CI sets it when the
 release exists). After an intended change, run `--update`, read the diff, and
 commit `expected.json` with the change.
+
+Half of a run was ffmpeg decoding the same frames every time, so the decoded
+frames are kept in `out/frame-cache` (`SHOT_FRAME_CACHE` names another
+folder, and CI keeps its own with `actions/cache`). A kept set is named by the
+video's bytes, the frames asked for and how (crop, size, turn, range), and the
+code that decodes them (`app-read.ts`, `marking.ts`, `grayRange.ts`, `mp4.ts`).
+The tracer's own code is not in the name: it still picks which frames to ask
+for every run, and a set it has not asked for before is decoded then. All 26
+videos keep about 3 GB; delete the folder to start over. On 2026-12-17 the
+26 took 411 s, then 155 s from the kept frames, every reading the same to the
+fourth decimal (`--update` changed nothing).
 
 To add a clip: put it in a new zip with every video of the old one (top level,
 `zip -0`), upload it as the next release (`shot-clips-v4` with the asset

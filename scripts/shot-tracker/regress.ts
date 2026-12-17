@@ -7,6 +7,7 @@
  *   npx tsx scripts/shot-tracker/regress.ts --update        # rewrite expected.json from the current reads (an intended change)
  *   npx tsx scripts/shot-tracker/regress.ts --verbose       # every reading, not just the ones that are not plain passes
  *   npx tsx scripts/shot-tracker/regress.ts --gray phone    # an HDR video decoded as a phone's decoder gives it (`app-read.ts`)
+ *   npx tsx scripts/shot-tracker/regress.ts --fresh         # decode every video afresh, keeping nothing
  *
  * Videos come from the repo (`fixtures/clips/`) or from the release asset
  * unzipped into `SHOT_CLIPS_DIR` (default `scripts/shot-tracker/out/shot-clips`),
@@ -20,6 +21,11 @@
  * `tolerance` block, or a `tol` on the reading), or `null`: must not be read.
  * A `known` beside a reading is an owner-corrected value: the reading is still
  * held to our current value, and the report prints the gap without failing.
+ *
+ * The decoded frames are kept between runs in `FRAME_CACHE` (`SHOT_FRAME_CACHE`
+ * in `app-read.ts`, by the video's bytes, the frames asked for and the decoding
+ * code), so a second run decodes nothing it decoded before: IMG_2986's read
+ * went from 40 s to 6 s. The tracer still picks the frames afresh each run.
  */
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -34,6 +40,8 @@ const ROOT = resolve(HERE, "../..");
 const MANIFEST = join(HERE, "regress", "expected.json");
 const REPO_CLIPS = join(HERE, "fixtures", "clips");
 const CHILD_MARK = "@@regress@@";
+/** Where the children keep decoded frames (`--fresh`: nowhere), unless `SHOT_FRAME_CACHE` says. */
+const FRAME_CACHE = process.env.SHOT_FRAME_CACHE ?? join(HERE, "out", "frame-cache");
 
 const READINGS = ["laydown", "touchdown", "arrows", "breakpoint", "breakpointFeet", "pins", "launchSpeed", "entrySpeed"] as const;
 type Reading = (typeof READINGS)[number];
@@ -104,9 +112,10 @@ async function child(path: string, gray: GrayMode): Promise<void> {
   process.stdout.write(`\n${CHILD_MARK}${JSON.stringify(result)}\n`);
 }
 
-function readInChild(path: string, gray: GrayMode): Promise<Result> {
+function readInChild(path: string, gray: GrayMode, cache: string): Promise<Result> {
   return new Promise((done, fail) => {
-    const p = spawn(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), "--child", path, "--gray", gray], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"] });
+    const env = { ...process.env, SHOT_FRAME_CACHE: cache };
+    const p = spawn(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), "--child", path, "--gray", gray], { cwd: ROOT, env, stdio: ["ignore", "pipe", "pipe"] });
     let out = "";
     let err = "";
     p.stdout.on("data", (d: Buffer) => (out += d.toString()));
@@ -263,7 +272,7 @@ async function main() {
   const t0 = Date.now();
   const results = await pool(todo, workers, async ({ entry, path }) => {
     try {
-      const r = await readInChild(path, gray);
+      const r = await readInChild(path, gray, flag("--fresh") ? "" : FRAME_CACHE);
       console.log(`read ${entry.file} (${r.seconds.toFixed(1)} s)`);
       return r;
     } catch (e) {
