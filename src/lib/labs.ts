@@ -1,6 +1,7 @@
 /**
- * Labs: screens still being tried out by the owner (the shot tracer), hidden
- * from everyone else. Turned on and off on this device by tapping the version
+ * Labs: the owner's copy, hidden from everyone else. With it on, the shot
+ * tracer opens free whatever Pro says (`tracerAccess`, ADR-282) and its
+ * diagnostics switch shows in Settings. Turned on and off on this device by tapping the version
  * line at the foot of Settings `LABS_TAPS` times, and remembered here as the
  * theme is. Nothing in Labs touches a bowler's games.
  *

@@ -13,7 +13,8 @@ import {
   GamePlanSample,
   LayoutSample,
   LineSample,
-  ThemesSample
+  ThemesSample,
+  TracerSample
 } from "../components/ProOfferSamples";
 import { IslandPreview, LockScreenPreview, WatchPreview } from "../components/LiveActivityPreviews";
 import { sampleLiveActivityState } from "../lib/liveActivitySample";
@@ -35,6 +36,7 @@ interface ProOfferViewProps {
   onBack: () => void;
 }
 
+/** `iPhoneOnly`: left out of the Android app, which has no Live Activity and no shot tracer yet (ADR-282). */
 const FEATURES: Array<{ title: MessageDescriptor; why: MessageDescriptor; sample: ReactNode; iPhoneOnly?: true }> = [
   {
     title: msg`Move your line`,
@@ -65,6 +67,12 @@ const FEATURES: Array<{ title: MessageDescriptor; why: MessageDescriptor; sample
         <BallDetailSample />
       </div>
     )
+  },
+  {
+    title: msg`Shot tracer`,
+    why: msg`Film a shot and see your laydown, arrows, breakpoint and speed, with the line drawn over the video.`,
+    sample: <TracerSample />,
+    iPhoneOnly: true
   },
   {
     title: msg`Live Activity`,
