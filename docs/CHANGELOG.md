@@ -9,6 +9,19 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.122.0: The arrows where the ball crosses them, and the touchdown where it lands (2026-12-17)
+
+- Changed: a traced shot's arrows reading is the board where the ball crosses
+  the arrows, which stand in a V from 12 to 16 feet down the lane, as a bowler
+  counts it, not the board at a flat 15 feet. The replay's marker sits where
+  the ball crosses and reads just the board, as in "Arrows 14.2".
+- Fixed: on a lofted shot the touchdown was read where the ball was first seen
+  over the lane, up to a few frames before it landed (a shot counted at 24.5
+  read 26). The tracer now waits until the ball meets its own reflection on
+  the lane, and takes the first touch of a bounce.
+- Faster: a shot followed far back toward the bowler traces in about half
+  the time, with the same readings.
+
 ## 0.121.7: A shot hidden behind the bowler no longer reads the bowler (2026-12-15)
 
 - Fixed: where the ball was hidden behind the bowler after the release, the

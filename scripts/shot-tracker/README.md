@@ -154,6 +154,61 @@ edges vs fit" column), so the edge definition agrees with the pin spots.
   fewer than 8 of them) are left out of the fit (`withoutIslands`), and the
   pins are then missing, not read off a path fitted across the gap.
 
+## Landing, the arrows on their V, and a quicker search (0.122.0, 2026-12-17)
+
+**Landing.** The touchdown was the first sighting on the lane, and the
+owner's landing frames came later on lofted shots (6602189354812137706: the
+tracer's frame 58, the owner's 61). A ball in the air shows a bright gap of
+lane between it and its mirror image; a rolling ball touches its image.
+`landingBump` (`landing.ts`) walks the brightness from the ball's centre to
+the image's, from the ball's darkness (0) to the lane's (1), and takes the
+largest rise that falls back after it: above 0.5 in the air, 0 to 0.3
+rolling. `landedAt` takes the first sighting under `LANDED_BUMP` (0.4) whose
+next measured one is under `CONFIRM_BUMP` (0.45), among those within
+`LANDING_LATER_S` (0.12 s) of the first on-lane sighting and short of 6 ft. A
+bounce lands on its first touch (IMG_2986: 0.32, then 0.43 as it comes up a
+little; the owner: "the ball bounces up and then comes back down"). Only the
+touchdown moves; the path, laydown and speeds keep every sighting (moving
+them shifted 6602's pins by 1.5 boards).
+
+| Shot | Touchdown now | Owner |
+|---|---|---|
+| 6602189354812137706 | 24.69 | 24.5 |
+| IMG_1996 (both encodes) | 17.13, 17.12 | 17 |
+| IMG_2986 | 18.04 | 18 |
+| IMG_2438 | 21.18 | 21 |
+| IMG_2434 | 17.55 | 17 |
+| IMG_9365 | 20.75 | 20 |
+| IMG_5853 | 13.19 | 13.8, on a frame the tracer sees at 12.9 (open) |
+
+**The arrows on their V.** The arrows stand in a V, board 20 furthest out
+(USBC: 12 to 16 ft; `arrowFeet`, 16 ft at board 20, 12 ft at boards 5 and
+35). 0.121.2 read every shot's arrows at 15 ft so shots compare; the owner
+counts the board where the ball crosses the arrows, and asked for that
+(IMG_2431: a ball near board 10 crosses the 2nd arrow at about 13.3 ft).
+`arrowsCrossing` finds where the ball's line meets the V, and the reading is
+the board there; the replay's marker sits there and reads "Arrows 14.2".
+Against the owner's 17 arrows counts: mean 0.25 boards (0.26 at 15 ft), max
+0.70 (0.58). Six moved nearer the owner by 0.2 to 0.4 (shot-03, IMG_2986,
+IMG_1996 vp9, IMG_2432, IMG_2431, IMG_1450) and four further by 0.2 to 0.5
+(IMG_0047, IMG_5853, 6602189354812137706, IMG_9365; the last two were
+already 0.4 high and are now 0.7). shot-04 and IMG_1450, on board 5, now count as
+measured: the ball was seen past the 12 ft where it crosses.
+
+**Speed.** On IMG_2986, followed back far, `findDisc` took half the trace,
+summing every pixel of every disc it tried. It now sums each row's run from
+that row's running sums (`runsOf`): the same whole numbers, so the same answer
+to the last bit (`release.test.ts` holds it to the pixel-by-pixel search, at
+the picture's edges too). A disc past the picture's edge, which had no mean,
+is passed over unsummed. IMG_2986's trace went from 53 s to 24 s; IMG_2938,
+IMG_0047, IMG_2434, 6602189354812137706 and shot-01 are unchanged (within a
+second). What is left of a typical trace has no single heavy part:
+registration (`matchPatch`, `integral`) about two fifths, the lane finder and
+the ball detector most of the rest.
+
+The regression run keeps ffmpeg's decoded frames (`regress.ts`, below): 411 s
+became 155 s, every reading the same.
+
 ## A run that falls back up the lane is not the ball (0.121.7, 2026-12-15)
 
 The owner counted seven more shots by eye (IMG_2434, IMG_2432, IMG_2431,
