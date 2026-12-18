@@ -1,7 +1,7 @@
 import { plural, t } from "@lingui/core/macro";
 import { BarChart3, ChevronLeft, Plus, Trash2, X } from "lucide-react";
 import { ShareIosIcon } from "../components/icons";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ActiveGameScorer } from "../components/ActiveGameScorer";
 import { SaveCopyPrompt } from "../components/SaveCopyPrompt";
 import { createPortal } from "react-dom";
@@ -13,7 +13,7 @@ import { getOilPattern, getOilPatterns } from "../services/ballRepository";
 import { ChoiceInput } from "../components/ui/SuggestInput";
 import { patternLabel } from "../lib/oilPattern";
 import { framePatternId, gameSlotCount, hasLaneOverride, slotPatternId } from "../lib/lanePatterns";
-import type { LaneSeedContext } from "../components/ActiveGameScorer";
+import type { LaneSeedContext, TracerProps } from "../components/ActiveGameScorer";
 import { SessionFormDialog } from "../components/SessionFormDialog";
 import { SessionHeaderText } from "../components/SessionHeaderText";
 import { laneSummary } from "../lib/sessionLabels";
@@ -70,6 +70,9 @@ import { GROUP_HEADING } from "../components/ui/typography";
 import type { UndoResult } from "../lib/frameController";
 import { alleyLabel } from "../lib/sessionLabels";
 import { markLanesPrompted, shouldPromptLanes } from "../lib/lanePrompt";
+
+// The tracer is the app's heaviest screen, loaded only when a shot asks for it (ADR-285).
+const ShotTracerView = lazy(() => import("./ShotTracerView").then((m) => ({ default: m.ShotTracerView })));
 
 
 /** How long a pushed screen takes to slide in (`animate-push-in` in index.css). */
@@ -929,6 +932,11 @@ export function ActiveSessionView({
         onUndoShot={handleUndoShot}
         onEditLanes={() => setShowLaneEditor(true)}
         onOpenArsenal={onOpenArsenal}
+        renderTracer={(p: TracerProps) => (
+          <Suspense fallback={null}>
+            <ShotTracerView handedness={handedness} history="layer" spare={p.spare} onUse={p.onUse} onBack={p.onBack} />
+          </Suspense>
+        )}
       />
 
 

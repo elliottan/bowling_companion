@@ -41,7 +41,36 @@ export interface ShotMetadata {
   foul?: boolean;
   intended?: LineSpec;
   actual?: LineSpec;
+  /** The shot as the tracer measured it from a video (ADR-285). */
+  trace?: ShotTrace;
   notes?: string;
+}
+
+/**
+ * What the shot tracer measured, kept on the shot it traced (ADR-285). Small
+ * on purpose (a few hundred bytes in a backup): points and readings, never the
+ * video, its frames or the fit's own parameters, so a later tracer can still
+ * draw an older trace. The Actual line stays the source for everything that
+ * reads a line; this is read only where the trace itself is shown.
+ */
+export interface ShotTrace {
+  /** Version of the stored shape, `SHOT_TRACE_VERSION`. */
+  v: number;
+  /** [feet from the foul line, handed board] along the fitted path, every 3 ft from `from` to `to`, one decimal. */
+  points: [number, number][];
+  /** Feet of the first and last sighting the path was fitted to. */
+  from: number;
+  to: number;
+  /** Miles an hour: over the lane, off the hand (the first 15 ft), and at the pins. */
+  speed?: number;
+  launch_speed?: number;
+  speed_end?: number;
+  /** Degrees the ball entered the pins at. */
+  entry_angle?: number;
+  /** The Actual line fields the tracer estimated rather than measured. */
+  estimated?: (keyof LineSpec)[];
+  /** Across-lane residual of the fit, boards, one decimal. */
+  rms: number;
 }
 
 export interface Shot {
@@ -53,6 +82,8 @@ export interface Shot {
   foul?: boolean;
   intended?: LineSpec;
   actual?: LineSpec;
+  /** See ShotMetadata.trace (ADR-285). */
+  trace?: ShotTrace;
   notes?: string;
 }
 

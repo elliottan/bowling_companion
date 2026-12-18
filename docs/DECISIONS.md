@@ -11738,3 +11738,54 @@ s native). On an iPhone the trace's own part should take about a second;
 whether the whole run gets under 3 s is measured on a phone, not here. Two
 copies of the tracer's slow parts now exist, held together by the strict
 check. Android, which gets the tracer later, still runs the web tracer.
+
+## ADR-285: A trace is kept on the shot it traced
+
+**Status.** Accepted, 2026-12-18, by the owner's decision (save each trace to
+its shot and show it in History, agreed 2026-12-17).
+
+**Context.** The shot tracer showed a result and kept nothing: the line, the
+speed and the entry angle were gone once the screen closed. The owner wants
+each trace saved to its shot, at practice, and seen again in History. The plan
+(`docs/SHOT-TRACKER-PLAN.md`, section 8) proposed the stored shape.
+
+**Decision.**
+
+- **`Shot.trace`** (`ShotTrace` in `src/types/bowling.ts`), optional and absent
+  on every shot that was not traced: the version of its shape, points along
+  the fitted path (feet, handed board) every 3 ft from the first sighting to
+  the last, the speeds over the lane, off the hand and at the pins, the entry
+  angle, which Actual line fields were estimated, and the fit's residual. One
+  decimal everywhere, a few hundred bytes a shot. Never the video, its frames
+  or the fit's parameters, so a later tracer can still read an older trace.
+  No index, so no Dexie version.
+- **The Actual line stays the line of record.** "Use for this shot" writes
+  the tracer's laydown, arrows (`target`), breakpoint and its distance, and
+  the board at the pins (`final_board`) as the Actual line, in the same write
+  as the trace, with the slide derived from the laydown (ADR-032). The
+  breakpoint is stored as the lane draws it (ADR-024): the hook timing is
+  solved to put the drawn apex as near the traced one as the lane's curve
+  reaches (`laneLineOf`, the breakpoint drag's solver, ADR-026), so a shot
+  never shows two breakpoints. Where the curve draws no apex, or the shot was
+  at a leave, the line keeps no breakpoint. Stats, seeding and the lane
+  drawing read the line, never `trace`; nothing derives a line from a trace
+  after it is kept, and editing the line by hand leaves the trace as measured.
+- **Where it is made:** "Trace from video" under a shot's Actual line, live or
+  recorded, with the same access as the tracer's own row (ADR-282): open with
+  Pro, the free trace without it, a Pro mark once that is spent, not in the
+  Android app. A finished game asks to be edited first (ADR-094). The tracer
+  opens over the game as a layer (ADR-272); the screen around the scorer draws
+  it (`renderTracer`), since a component may not import a view. Its result
+  offers "Use for this shot" in place of "Record the next shot", and the
+  result's actions now sit under its summary, above the readings, so they are
+  on screen without scrolling.
+- **Where it is seen:** the shot's line, as any Actual line, and a line under
+  it with the speed and the entry angle, in the game and in History.
+- **Backups:** `isShotTrace` (`src/lib/shotTrace.ts`) checks a trace, and a
+  malformed one fails its frame, as a malformed field does elsewhere. A
+  restore keeps frames whole, so a trace travels with its shot.
+
+**Consequences.** A replay of the stored path on the lane, the "Estimated"
+marks on the line's fields, and a trace's video are not part of this; the
+points are kept so the replay can come later without a new shape.
+

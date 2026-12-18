@@ -5350,6 +5350,30 @@ msgstr "Punto de contacto"
 msgid "Touchdown {board}"
 msgstr "Contacto {board}"
 
+#: src/components/ShotDetailBar.tsx
+msgid "Trace again"
+msgstr "Trazar de nuevo"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Trace from video"
+msgstr "Trazar desde un video"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced from video"
+msgstr "Trazado desde un video"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {angle}° entry"
+msgstr "Trazado: entrada de {angle}°"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {speed} mph"
+msgstr "Trazado: {speed} mph"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {speed} mph, {angle}° entry"
+msgstr "Trazado: {speed} mph, entrada de {angle}°"
+
 #: src/views/SettingsView.tsx
 msgid "Tracer diagnostics"
 msgstr "Diagnóstico del trazador"
@@ -5535,6 +5559,10 @@ msgstr "Usar una tabla de carga del catálogo"
 #: src/components/SpareLinePickerSheet.tsx
 msgid "Use another leave's line"
 msgstr "Usar la línea de otra dejada"
+
+#: src/views/ShotTracerView.tsx
+msgid "Use for this shot"
+msgstr "Usar para este tiro"
 
 #: src/views/LayoutLabView.tsx
 msgid "Use the {preset} layout?"

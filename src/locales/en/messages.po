@@ -5350,6 +5350,30 @@ msgstr "Touchdown"
 msgid "Touchdown {board}"
 msgstr "Touchdown {board}"
 
+#: src/components/ShotDetailBar.tsx
+msgid "Trace again"
+msgstr "Trace again"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Trace from video"
+msgstr "Trace from video"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced from video"
+msgstr "Traced from video"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {angle}° entry"
+msgstr "Traced: {angle}° entry"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {speed} mph"
+msgstr "Traced: {speed} mph"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {speed} mph, {angle}° entry"
+msgstr "Traced: {speed} mph, {angle}° entry"
+
 #: src/views/SettingsView.tsx
 msgid "Tracer diagnostics"
 msgstr "Tracer diagnostics"
@@ -5535,6 +5559,10 @@ msgstr "Use a load table from the catalog"
 #: src/components/SpareLinePickerSheet.tsx
 msgid "Use another leave's line"
 msgstr "Use another leave's line"
+
+#: src/views/ShotTracerView.tsx
+msgid "Use for this shot"
+msgstr "Use for this shot"
 
 #: src/views/LayoutLabView.tsx
 msgid "Use the {preset} layout?"

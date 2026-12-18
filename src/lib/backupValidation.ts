@@ -1,5 +1,6 @@
 import { t } from "@lingui/core/macro";
 import type { AppSetting, Ball, BowlingBackup, Frame, Game, LaneNote, OilPass, OilPattern, PinNumber, Session, SpareLine } from "../types/bowling";
+import { isShotTrace } from "./shotTrace";
 
 const PIN_NUMBERS = new Set<PinNumber>([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
 
@@ -153,7 +154,7 @@ function validateFrame(value: unknown): value is Frame {
 
 function validateShot(value: unknown): boolean {
   if (!isRecord(value)) return false;
-  return validatePins(value.pins_standing);
+  return validatePins(value.pins_standing) && (value.trace === undefined || isShotTrace(value.trace));
 }
 
 function validatePins(value: unknown): value is PinNumber[] {

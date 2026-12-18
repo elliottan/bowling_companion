@@ -190,6 +190,15 @@ ones, and the only thing the hand changes is which way `boardToX` draws it.
 `lib/laneGeometry.ts` may not flip a sign for the hand anywhere else, and the
 one place that did is what ADR-111 is about.
 
+## A shot's trace (ADR-285)
+
+`Shot.trace` is what the shot tracer measured, kept on the shot it traced and
+absent on every other. It is read only where the trace is shown: the Actual
+line it wrote stays the line of record for stats, seeding and the lane, and
+nothing derives a line from a trace afterwards. Its points are handed boards,
+as a line's are (ADR-111). `isShotTrace` is the backup's check; a change to
+what a field means bumps `SHOT_TRACE_VERSION`.
+
 ## Scoring rules summary
 
 Implemented in `lib/scoring.ts`. The full reference is the test file
