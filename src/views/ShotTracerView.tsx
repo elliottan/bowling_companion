@@ -49,7 +49,8 @@ import poolWorkerUrl from "../shotTracer/pool.worker.ts?worker&url";
 import searchWorkerUrl from "../shotTracer/search.worker.ts?worker&url";
 import { readShot } from "../shotTracer/readShot";
 import { readVideoFrames, scanVideo, type ReadPlan, type VideoFrames } from "../shotTracer/videoFrames";
-import type { Handedness } from "../types/bowling";
+import type { Handedness, LineSpec, ShotTrace } from "../types/bowling";
+import { shotTraceOf } from "../lib/shotTrack/savedTrace";
 
 /**
  * The shot tracer (Settings, "Your bowling"; Pro with one free trace, ADR-282):
@@ -157,7 +158,27 @@ const LINE_TONE: Record<MarkLine, string> = {
   pinrow: "stroke-warning-700"
 };
 
-export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness: Handedness; onBack: () => void; diagnostics?: boolean }) {
+export function ShotTracerView({
+  handedness,
+  onBack,
+  diagnostics,
+  onUse,
+  spare,
+  history = "route"
+}: {
+  handedness: Handedness;
+  onBack: () => void;
+  diagnostics?: boolean;
+  /**
+   * Opened from a shot (ADR-285): the result offers to fill that shot's
+   * Actual line and keep the trace on it, in place of the next shot.
+   */
+  onUse?: (saved: { trace: ShotTrace; line: LineSpec }) => void;
+  /** The shot was at a leave, so its line has no strike breakpoint. */
+  spare?: boolean;
+  /** `layer` when a shot opens it from its own state, `route` from Settings (ADR-272). */
+  history?: "route" | "layer";
+}) {
   const [step, setStep] = useState<Step>({ kind: "pick" });
   // Read once as the screen opens: the switch is in Settings, behind it.
   const [tuning] = useState(() => diagnostics ?? readTracerDiagnostics());
@@ -643,7 +664,7 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
   const proNext = locked ? <ProNext access={locked} /> : undefined;
 
   return (
-    <PushScreen history="route" mode="inline" title={t`Shot tracer`} onBack={onBack}>
+    <PushScreen history={history} mode={history === "layer" ? "overlay" : "inline"} title={t`Shot tracer`} onBack={onBack}>
       <div className="mx-auto w-full max-w-3xl space-y-5 px-3 pb-10 pt-2 sm:px-6">
         {step.kind === "pick" &&
           (locked ? (
@@ -690,6 +711,7 @@ export function ShotTracerView({ handedness, onBack, diagnostics }: { handedness
             onAnother={another}
             onNextShot={nextShot}
             onRetry={again}
+            onUse={onUse && step.result.ok ? () => onUse(shotTraceOf(step.result as TrackResult, spare)) : undefined}
             pro={proNext}
           />
         )}
@@ -968,6 +990,7 @@ function Result({
   onAnother,
   onNextShot,
   onRetry,
+  onUse,
   pro
 }: {
   result: TrackResult | TrackError;
@@ -988,6 +1011,8 @@ function Result({
   onNextShot: () => void;
   /** The same video again: offered only where the trace itself failed to run, not where the video showed too little. */
   onRetry: () => void;
+  /** Keeps the trace on the shot the screen was opened from. */
+  onUse?: () => void;
   /** In place of the next shot, once the free trace is spent. */
   pro?: ReactNode;
 }) {
@@ -1055,19 +1080,26 @@ function Result({
           {handLine(hand, result.handFound)}
         </p>
       )}
-      <Readings m={m} shots={shots} numbering={numbering} />
-      {timing && <TimingLine timing={timing} />}
-      <div className="flex flex-wrap gap-3">
-        {pro ?? (
-          <>
+      {/* What to do next, above the readings, so it is on screen with the summary rather than under seven rows. */}
+      {(onUse || !pro) && (
+        <div className="flex flex-wrap gap-3">
+          {onUse ? (
+            <Button variant="primary" onClick={onUse}>
+              {t`Use for this shot`}
+            </Button>
+          ) : (
             <Button variant="primary" onClick={onNextShot}>
               <Camera size={18} aria-hidden="true" />
               {t`Record the next shot`}
             </Button>
-            <Button onClick={onAnother}>{t`Another video`}</Button>
-          </>
-        )}
-      </div>
+          )}
+          {!pro && <Button onClick={onAnother}>{t`Another video`}</Button>}
+        </div>
+      )}
+      <Readings m={m} shots={shots} numbering={numbering} />
+      {timing && <TimingLine timing={timing} />}
+      {/* The offer of Pro, once the free trace is spent, after the trace it paid for. */}
+      {pro && !onUse && pro}
       {details && <Details text={details} />}
       {pictures && <Seen pictures={pictures} />}
     </div>

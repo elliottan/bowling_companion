@@ -1,6 +1,6 @@
 import { plural, t } from "@lingui/core/macro";
 import { Check, Hand, MoreHorizontal, Pencil, Plus, Undo2, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import {
   buildLiveFrame,
@@ -30,6 +30,7 @@ import type {
   OilPattern,
   PinNumber,
   ShotMetadata,
+  ShotTrace,
   SpareLine
 } from "../types/bowling";
 import { ConfirmDialog } from "./ConfirmDialog";
@@ -116,6 +117,20 @@ interface ActiveGameScorerProps {
   /** Persist an undo: rewrite the frame it changed, or delete the one it
    *  emptied. Absent in the standalone scorer, which stores nothing. */
   onUndoShot?: (result: UndoResult) => Promise<void> | void;
+  /**
+   * Draws the shot tracer over the game, for the shot it was opened from
+   * (ADR-285). The screen around the scorer supplies it, because the tracer
+   * is a view; without it a shot can show a trace but not make one.
+   */
+  renderTracer?: (props: TracerProps) => ReactNode;
+}
+
+/** What the scorer hands the screen that draws the tracer. */
+export interface TracerProps {
+  /** The shot was at a leave. */
+  spare: boolean;
+  onUse: (saved: { trace: ShotTrace; line: LineSpec }) => void;
+  onBack: () => void;
 }
 
 // AnchoredMenu's width, to keep the More menu on screen.
@@ -176,7 +191,8 @@ export function ActiveGameScorer({
   onGameComplete,
   onEditLanes,
   onOpenArsenal,
-  onUndoShot
+  onUndoShot,
+  renderTracer
 }: ActiveGameScorerProps) {
   const [gameState, setGameState] = useState(() => hydrateFrameController(initialFrames));
   // The history a shot is seeded from is the one on its own lane's pattern,
@@ -206,6 +222,9 @@ export function ActiveGameScorer({
   const [selectedBallId, setSelectedBallId] = useState<number | undefined>(undefined);
   const [intendedLine, setIntendedLine] = useState<LineSpec | undefined>(undefined);
   const [actualLine, setActualLine] = useState<LineSpec | undefined>(undefined);
+  const [shotTrace, setShotTrace] = useState<ShotTrace | undefined>(undefined);
+  // The shot tracer, open over the game for one shot (ADR-285).
+  const [tracer, setTracer] = useState<{ spare: boolean; use: (saved: { trace: ShotTrace; line: LineSpec }) => void } | null>(null);
   const [shotNotes, setShotNotes] = useState("");
   // Cursor: a recorded shot being edited inline (null = live entry).
   const [selectedShot, setSelectedShot] = useState<{ frameNumber: number; shotIndex: number } | null>(null);
@@ -478,6 +497,7 @@ export function ActiveGameScorer({
 
     setShotNotes("");
     setActualLine(undefined);
+    setShotTrace(undefined);
     setPocketOverride(undefined);
 
     const currentFrame = gameState.frames.find(
@@ -572,6 +592,7 @@ export function ActiveGameScorer({
       ball_id: selectedBallId,
       intended: intendedLine,
       actual: actualLine,
+      trace: shotTrace,
       notes: shotNotes.trim() || undefined
     };
   }
@@ -760,6 +781,7 @@ export function ActiveGameScorer({
         selectedBallId != null ||
         intendedLine != null ||
         actualLine != null ||
+        shotTrace != null ||
         shotNotes.trim() !== "";
       if (!hasInput) return;
       const frame = buildLiveFrame({ ...gameState, currentShotMeta: liveShotMeta() });
@@ -1069,6 +1091,16 @@ export function ActiveGameScorer({
           }
           actual={isEditing && recordedShot ? recordedShot.actual : actualLine}
           onActualChange={isEditing ? (l) => handleEditMeta({ actual: l }) : setActualLine}
+          trace={isEditing && recordedShot ? recordedShot.trace : shotTrace}
+          onOpenTracer={renderTracer ? (spare, use) => setTracer({ spare, use }) : undefined}
+          onTraced={
+            isEditing
+              ? (l, tr) => handleEditMeta({ actual: l, trace: tr })
+              : (l, tr) => {
+                  setActualLine(l);
+                  setShotTrace(tr);
+                }
+          }
           notes={isEditing && recordedShot ? recordedShot.notes ?? "" : shotNotes}
           spareLeave={shownLeave}
           spareLines={spareLines}
@@ -1091,6 +1123,16 @@ export function ActiveGameScorer({
       {errorMessage && (
         <ErrorBanner className="mt-3">{errorMessage}</ErrorBanner>
       )}
+
+      {tracer &&
+        renderTracer?.({
+          spare: tracer.spare,
+          onUse: (saved) => {
+            tracer.use(saved);
+            setTracer(null);
+          },
+          onBack: () => setTracer(null)
+        })}
 
       <ConfirmDialog
         open={showEditPrompt}

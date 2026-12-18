@@ -9,6 +9,18 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.129.0: A trace kept on its shot (2026-12-18)
+
+- New: a shot has "Trace from video" under its Actual line. The tracer opens
+  for that shot, and "Use for this shot" fills in the Actual line from the
+  video (laydown, arrows, breakpoint and the board at the pins) and keeps the
+  trace with the shot. The shot then shows its speed and entry angle, in the
+  game and when you open it again from History.
+- Changed: the tracer's buttons sit right under its summary, above the
+  readings, so they are on screen without scrolling.
+- New: a traced shot travels in backups. A backup with a broken trace is
+  refused, as any other broken field is.
+
 ## 0.128.0: A faster shot tracer on iPhone (2026-12-17)
 
 - Changed: on iPhone, a shot recorded with the app's camera is read and traced

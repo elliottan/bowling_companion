@@ -86,6 +86,21 @@ describe("validateBackup", () => {
     expect(result.errors[0]).toContain("frames");
   });
 
+  it("carries a shot's trace, and rejects a malformed one (ADR-285)", () => {
+    const withTrace = (trace: unknown) =>
+      validateBackup({
+        ...validBackup,
+        tables: {
+          ...validBackup.tables,
+          frames: [{ ...validBackup.tables.frames[0], shots: [{ pins_standing: [], trace }] }]
+        }
+      });
+    expect(withTrace({ v: 1, points: [[4, 10], [6, 10.4]], from: 4, to: 6, rms: 0.2, speed: 16.8 }).isValid).toBe(true);
+    const bad = withTrace({ v: 1, points: "4,10", from: 4, to: 6, rms: 0.2 });
+    expect(bad.isValid).toBe(false);
+    expect(bad.errors[0]).toContain("frames");
+  });
+
   it("rejects a payload that is not an object at all", () => {
     const result = validateBackup("[]");
 
