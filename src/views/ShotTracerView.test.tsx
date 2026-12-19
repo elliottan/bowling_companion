@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { ComponentProps } from "react";
 import type { ShotFound } from "../lib/shotTrack/shotStart";
 import type { LanesFound } from "../lib/shotTrack/laneFind";
 import type { TraceInput, TraceOutput } from "../lib/shotTrack/pipeline";
@@ -222,10 +223,13 @@ const done = (evidence?: Evidence) => out(TRACED, evidence);
 let pro: ProAccess = PRO_OPEN;
 const LOCKED: ProAccess = { locked: true, appStoreUrl: "https://apps.apple.com/app/id1" };
 
+/** Set to open the screen from a shot, as the scorer does (ADR-285). */
+let useForShot: ComponentProps<typeof ShotTracerView>["onUse"];
+
 function pickFile(diagnostics = true) {
   const view = render(
     <ProAccessContext.Provider value={pro}>
-      <ShotTracerView handedness="right" onBack={vi.fn()} diagnostics={diagnostics} />
+      <ShotTracerView handedness="right" onBack={vi.fn()} diagnostics={diagnostics} onUse={useForShot} />
     </ProAccessContext.Provider>
   );
   const input = document.querySelectorAll<HTMLInputElement>('input[type="file"]')[1];
@@ -301,6 +305,7 @@ describe("ShotTracerView", () => {
   beforeEach(() => {
     nativeCamera.plugin = null;
     pro = PRO_OPEN;
+    useForShot = undefined;
     localStorage.clear();
     FakeWorker.all = [];
     FakeWorker.mode = "ready";
@@ -1137,6 +1142,24 @@ describe("ShotTracerView", () => {
       expect(clicked).toHaveBeenCalledTimes(1);
       expect((clicked.mock.contexts[0] as HTMLInputElement).getAttribute("capture")).toBe("environment");
       expect(screen.getByRole("button", { name: /Choose a video/ })).toBeTruthy();
+    });
+
+    it("keeps the trace on the shot it was opened from, in place of the next shot", async () => {
+      const kept = vi.fn();
+      useForShot = kept;
+      await chooseVideo(false);
+      find()!.reply(found());
+      await waitFor(() => expect(trace()).toBeTruthy());
+      trace()!.reply(done());
+      await screen.findByText("Board 23.8");
+      expect(screen.queryByRole("button", { name: "Record the next shot" })).toBeNull();
+      expect(screen.getByRole("button", { name: "Another video" })).toBeTruthy();
+      fireEvent.click(screen.getByRole("button", { name: "Use for this shot" }));
+      expect(kept).toHaveBeenCalledTimes(1);
+      const saved = kept.mock.calls[0][0];
+      expect(saved.trace.v).toBe(1);
+      expect(saved.trace.points.length).toBeGreaterThan(1);
+      expect(Object.keys(saved.line).length).toBeGreaterThan(0);
     });
 
     it("gives a bowler without Pro one free trace, then offers Pro in place of the next", async () => {

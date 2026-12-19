@@ -5350,6 +5350,30 @@ msgstr "Titik jatuh"
 msgid "Touchdown {board}"
 msgstr "Titik jatuh {board}"
 
+#: src/components/ShotDetailBar.tsx
+msgid "Trace again"
+msgstr "Lacak lagi"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Trace from video"
+msgstr "Lacak dari video"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced from video"
+msgstr "Dilacak dari video"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {angle}° entry"
+msgstr "Dilacak: masuk {angle}°"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {speed} mph"
+msgstr "Dilacak: {speed} mph"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {speed} mph, {angle}° entry"
+msgstr "Dilacak: {speed} mph, masuk {angle}°"
+
 #: src/views/SettingsView.tsx
 msgid "Tracer diagnostics"
 msgstr "Diagnostik pelacak"
@@ -5535,6 +5559,10 @@ msgstr "Pakai tabel load dari katalog"
 #: src/components/SpareLinePickerSheet.tsx
 msgid "Use another leave's line"
 msgstr "Pakai jalur sisa pin lain"
+
+#: src/views/ShotTracerView.tsx
+msgid "Use for this shot"
+msgstr "Pakai untuk lemparan ini"
 
 #: src/views/LayoutLabView.tsx
 msgid "Use the {preset} layout?"

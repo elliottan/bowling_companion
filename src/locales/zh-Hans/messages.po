@@ -5350,6 +5350,30 @@ msgstr "落点"
 msgid "Touchdown {board}"
 msgstr "落点 {board}"
 
+#: src/components/ShotDetailBar.tsx
+msgid "Trace again"
+msgstr "重新追踪"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Trace from video"
+msgstr "从视频追踪"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced from video"
+msgstr "已从视频追踪"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {angle}° entry"
+msgstr "追踪：进球角度 {angle}°"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {speed} mph"
+msgstr "追踪：{speed} mph"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {speed} mph, {angle}° entry"
+msgstr "追踪：{speed} mph，进球角度 {angle}°"
+
 #: src/views/SettingsView.tsx
 msgid "Tracer diagnostics"
 msgstr "追踪诊断"
@@ -5535,6 +5559,10 @@ msgstr "使用目录中的油量表"
 #: src/components/SpareLinePickerSheet.tsx
 msgid "Use another leave's line"
 msgstr "使用其他残瓶的路线"
+
+#: src/views/ShotTracerView.tsx
+msgid "Use for this shot"
+msgstr "用于这一球"
 
 #: src/views/LayoutLabView.tsx
 msgid "Use the {preset} layout?"

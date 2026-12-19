@@ -5350,6 +5350,30 @@ msgstr "착지 지점"
 msgid "Touchdown {board}"
 msgstr "착지 {board}"
 
+#: src/components/ShotDetailBar.tsx
+msgid "Trace again"
+msgstr "다시 추적"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Trace from video"
+msgstr "동영상으로 추적"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced from video"
+msgstr "동영상으로 추적함"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {angle}° entry"
+msgstr "추적: 진입각 {angle}°"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {speed} mph"
+msgstr "추적: {speed} mph"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {speed} mph, {angle}° entry"
+msgstr "추적: {speed} mph, 진입각 {angle}°"
+
 #: src/views/SettingsView.tsx
 msgid "Tracer diagnostics"
 msgstr "트레이서 진단"
@@ -5535,6 +5559,10 @@ msgstr "카탈로그의 로드 테이블 사용"
 #: src/components/SpareLinePickerSheet.tsx
 msgid "Use another leave's line"
 msgstr "다른 남은 핀의 라인 사용"
+
+#: src/views/ShotTracerView.tsx
+msgid "Use for this shot"
+msgstr "이 샷에 사용"
 
 #: src/views/LayoutLabView.tsx
 msgid "Use the {preset} layout?"

@@ -5,8 +5,8 @@ import { t } from "@lingui/core/macro";
  * the note. Owns the drift-model conversions that keep stance, slide and
  * laydown in step (ADR-030, ADR-032).
  */
-import { Crosshair, Eye, Plus } from "lucide-react";
-import { useState } from "react";
+import { Crosshair, Eye, Plus, Video } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import { useProAccess } from "../lib/useProAccess";
 import { useDriftModel } from "../lib/driftModelContext";
 import {
@@ -22,7 +22,13 @@ import { isPocketLeave } from "../lib/pins";
 import { savedSpareLine } from "../lib/shotSeeding";
 import { spareLinesShown } from "../lib/spareLines";
 import { SpareLinePickerSheet } from "./SpareLinePickerSheet";
-import type { Ball, LineSpec, PinNumber, SpareLine } from "../types/bowling";
+import type { Ball, LineSpec, PinNumber, ShotTrace, SpareLine } from "../types/bowling";
+import { formatNumber } from "../lib/format";
+import { laneLineOf, traceSpeed } from "../lib/shotTrace";
+import { tracerAccess } from "../lib/tracerAccess";
+import type { LockedProAccess } from "../lib/pro";
+import { ProPill } from "./ui/ProLock";
+import { useProEntry } from "./ui/useProAction";
 import type { Manufacturer } from "../types/catalog";
 import { BallPickerSheet } from "./BallPickerSheet";
 import { CatalogBallImage } from "./CatalogBallImage";
@@ -58,6 +64,16 @@ interface ShotDetailBarProps {
   /** True while the game is locked, passed to the fields so a focus they were
    *  never granted cannot ask to edit. See LineInputProps. */
   locked?: boolean;
+  /** The trace kept on this shot, if it was traced (ADR-285). */
+  trace?: ShotTrace;
+  /**
+   * Opens the shot tracer for this shot; `use` keeps what it measured. Left
+   * out where the tracer can't be opened from here, and then the shot only
+   * shows a trace it already has.
+   */
+  onOpenTracer?: (spare: boolean, use: (saved: { trace: ShotTrace; line: LineSpec }) => void) => void;
+  /** A trace kept: its line becomes the Actual line, and the trace is kept beside it, in one write. */
+  onTraced?: (line: LineSpec, trace: ShotTrace) => void;
   /** True while the "Edit this completed game?" confirm (raised by
    *  onEditAttempt) is open, passed through to the nested LaneVisualizer so
    *  it suspends its own Escape/focus-trap while that confirm sits on top. */
@@ -81,9 +97,13 @@ export function ShotDetailBar({
   spareLines = [],
   onEditAttempt,
   locked = false,
-  editPromptOpen
+  editPromptOpen,
+  trace,
+  onOpenTracer,
+  onTraced
 }: ShotDetailBarProps) {
-  const { locked: proLocked } = useProAccess();
+  const proAccess = useProAccess();
+  const { locked: proLocked } = proAccess;
   const [showViz, setShowViz] = useState<"intended" | "actual" | null>(null);
   const [showLinePicker, setShowLinePicker] = useState(false);
   const [showBallPicker, setShowBallPicker] = useState(false);
@@ -158,6 +178,19 @@ export function ShotDetailBar({
     }
     if (merged.slide != null) delete merged.stance;
     onActualChange(merged);
+  }
+
+  /** The tracer's line comes in measured at the foul line, so its slide is derived (ADR-032), never typed. */
+  function keepTrace(saved: { trace: ShotTrace; line: LineSpec }) {
+    const line = laneLineOf(saved.line);
+    if (line.laydown != null) line.slide = deriveSlideFromLaydown(line.laydown, driftModel);
+    onTraced?.(line, saved.trace);
+  }
+
+  function openTracer() {
+    if (!onOpenTracer) return;
+    if (onEditAttempt && !onEditAttempt()) return;
+    onOpenTracer(isSpareAttempt, keepTrace);
   }
 
   // One icon control per line, sitting in that line's eyebrow row. Full-width
@@ -322,6 +355,9 @@ export function ShotDetailBar({
             )
           }
         />
+        {(trace || onOpenTracer) && (
+          <TraceRow trace={trace} access={proAccess} onOpen={onOpenTracer && onTraced ? openTracer : undefined} />
+        )}
       </div>
 
       {showLinePicker && (
@@ -393,4 +429,67 @@ export function ShotDetailBar({
       </div>
     </div>
   );
+}
+
+/**
+ * Under the Actual line: what a trace measured that a line can't hold (the
+ * speed, the entry angle), and the way to trace the shot from a video
+ * (ADR-285). Locked like the tracer's own row in Settings (ADR-282): open
+ * with Pro or the free trace, a Pro mark once that is spent, and not shown in
+ * the Android app.
+ */
+function TraceRow({ trace, access, onOpen }: { trace?: ShotTrace; access: ReturnType<typeof useProAccess>; onOpen?: () => void }) {
+  const tracer = tracerAccess(access.locked);
+  const canOpen = onOpen && tracer !== "hidden";
+  if (!trace && !canOpen) return null;
+  return (
+    <div className="mt-1 flex flex-wrap items-center gap-x-3">
+      {trace && (
+        <p data-testid="shot-trace" className="py-1 text-caption-2 font-semibold text-ink">
+          {traceLine(trace)}
+        </p>
+      )}
+      {canOpen &&
+        (tracer === "locked" && access.locked ? (
+          <LockedTraceButton access={access} again={!!trace} />
+        ) : (
+          <TraceButton again={!!trace} onClick={onOpen} />
+        ))}
+    </div>
+  );
+}
+
+function TraceButton({ again, onClick, trailing }: { again: boolean; onClick: () => void; trailing?: ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="relative flex min-h-11 min-w-0 items-center gap-1.5 text-left text-caption-2 font-bold text-accent active:opacity-60"
+    >
+      <Video size={14} aria-hidden="true" className="shrink-0" />
+      {again ? t`Trace again` : t`Trace from video`}
+      {trailing}
+    </button>
+  );
+}
+
+function LockedTraceButton({ access, again }: { access: LockedProAccess; again: boolean }) {
+  const entry = useProEntry(access);
+  return (
+    <>
+      <TraceButton again={again} onClick={entry.start} trailing={<ProPill srLabel={entry.label} />} />
+      {entry.dialog}
+    </>
+  );
+}
+
+/** A trace in one line: the speed off the hand and the entry angle, where it read them. */
+function traceLine(trace: ShotTrace): string {
+  const speed = traceSpeed(trace);
+  const angle = trace.entry_angle;
+  if (speed !== undefined && angle !== undefined)
+    return t`Traced: ${{ speed: formatNumber(speed, 1) }} mph, ${{ angle: formatNumber(angle, 1) }}° entry`;
+  if (speed !== undefined) return t`Traced: ${{ speed: formatNumber(speed, 1) }} mph`;
+  if (angle !== undefined) return t`Traced: ${{ angle: formatNumber(angle, 1) }}° entry`;
+  return t`Traced from video`;
 }

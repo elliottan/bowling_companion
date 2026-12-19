@@ -5350,6 +5350,30 @@ msgstr "着床位置"
 msgid "Touchdown {board}"
 msgstr "着床 {board}"
 
+#: src/components/ShotDetailBar.tsx
+msgid "Trace again"
+msgstr "もう一度トレース"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Trace from video"
+msgstr "動画からトレース"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced from video"
+msgstr "動画からトレース済み"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {angle}° entry"
+msgstr "トレース: 進入角 {angle}°"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {speed} mph"
+msgstr "トレース: {speed} mph"
+
+#: src/components/ShotDetailBar.tsx
+msgid "Traced: {speed} mph, {angle}° entry"
+msgstr "トレース: {speed} mph、進入角 {angle}°"
+
 #: src/views/SettingsView.tsx
 msgid "Tracer diagnostics"
 msgstr "トレーサーの診断"
@@ -5535,6 +5559,10 @@ msgstr "カタログのロードテーブルを使う"
 #: src/components/SpareLinePickerSheet.tsx
 msgid "Use another leave's line"
 msgstr "別の残りピンのラインを使う"
+
+#: src/views/ShotTracerView.tsx
+msgid "Use for this shot"
+msgstr "このショットに使う"
 
 #: src/views/LayoutLabView.tsx
 msgid "Use the {preset} layout?"
