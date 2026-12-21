@@ -2,8 +2,8 @@
 export const name = "short-sparesystems";
 export const voice = {
   hook: "Three spare systems. Pick one and stick to it.",
-  s1: "Three six nine: same target, feet three, six or nine boards right for the 2, 4 and 7.",
-  s2: "Cross lane with plastic: straight at the corner pins, from the other side.",
+  s1: "Three six nine, for a righty: feet three, six or nine boards right for the 2, 4 and 7.",
+  s2: "Cross lane with plastic, straight at the corner pin.",
   s3: "Or your own. Save each line once in Head pin, and it's there every time.",
   end: "Head pin. Your league night, logged."
 };

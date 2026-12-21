@@ -2,8 +2,8 @@
 export const name = "short-sweetheart";
 export const voice = {
   hook: { parts: [{ text: "Sweetheart doubles tonight?", tone: "question" }] },
-  card: "Make a card each when you're done: your games, your ball, your line.",
-  send: "Post them side by side. It's free.",
+  card: "Make a card each when you're done: your game, your strikes, your spares.",
+  send: "Post yours, then theirs. It's free.",
   end: "Head pin. Free on the App Store."
 };
 export const beats = ({ FULL, WIDE }) => [
@@ -11,7 +11,7 @@ export const beats = ({ FULL, WIDE }) => [
     cam: [{ at: "scorer", box: WIDE, z: 1.35, ease: 0 }, { at: "scorer+0.1", box: WIDE, z: 1.45, ease: 1.4 }] },
   { id: "card", take: "share", from: "tap-share+0.05", to: "card+0.4", caption: "A card <em>each</em>.", vo: "card", trans: "none", kicker: "free",
     cam: [{ at: "tap-share+0.05", box: FULL, z: 1, ease: 0 }, { at: "card-0.4", box: "card", z: 1.55, ease: 0.6 }] },
-  { id: "send", take: "share", from: "card+0.4", to: "card+1.6", dur: 2.4, caption: "Post them|<em>side by side</em>.", vo: "send", trans: "none", kicker: "free",
+  { id: "send", take: "share", from: "card+0.4", to: "card+1.6", dur: 2.4, caption: "Post <em>yours</em>.|Then theirs.", vo: "send", trans: "none", kicker: "free",
     cam: [{ at: "card+0.4", box: "card", z: 1.55, ease: 0 }, { at: "card+0.5", box: "card", z: 1.4, ease: 1.8 }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];
