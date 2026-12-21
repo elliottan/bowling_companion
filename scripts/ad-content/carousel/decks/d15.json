@@ -1,0 +1,56 @@
+[
+ {
+  "kicker": "Bowling world",
+  "title": "The 2027 PBA season <em>at a glance</em>",
+  "body": "Finals live on TV most Sundays from 21 February.",
+  "foot": "Swipe"
+ },
+ {
+  "kicker": "January",
+  "title": "The PBA <em>Combine</em>",
+  "body": "The preseason event comes first. Its date is still to be announced."
+ },
+ {
+  "kicker": "21 February",
+  "title": "Opening <em>Weekend</em>",
+  "body": "Los Angeles. The start of twelve straight weeks of Sunday finals on The CW."
+ },
+ {
+  "kicker": "7 March to 9 May",
+  "title": "Four of the <em>five majors</em>",
+  "rows": [
+   [
+    "US Open",
+    "7 Mar"
+   ],
+   [
+    "USBC Masters",
+    "28 Mar"
+   ],
+   [
+    "Players Championship",
+    "18 Apr"
+   ],
+   [
+    "Tournament of Champions",
+    "9 May"
+   ]
+  ]
+ },
+ {
+  "kicker": "19 June",
+  "title": "PBA World <em>Championship</em>",
+  "body": "The season's last major, on 19 June, right after the PBA Playoffs."
+ },
+ {
+  "title": "Bowl along <em>all season</em>",
+  "body": "Look up the patterns the pros bowl on in Headpin, free.",
+  "rows": [
+   [
+    "Free on iPhone",
+    "Link in bio"
+   ]
+  ],
+  "foot": "Dates: bowlersmart.com"
+ }
+]

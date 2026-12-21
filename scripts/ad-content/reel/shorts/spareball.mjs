@@ -1,0 +1,16 @@
+// Picking a spare ball: why plastic.
+export const name = "short-spareball";
+export const voice = {
+  hook: { parts: [{ text: "Which ball for spares?", tone: "question" }] },
+  plastic: "Plastic barely reacts to the oil, so it goes where you aim.",
+  line: "Pick it once for your spare lines, and it's there every time.",
+  end: "Head pin. Free on iPhone."
+};
+export const beats = ({ FULL }) => [
+  { id: "hook", take: "catalog", from: "list", to: "scroll+0.5", caption: "Which ball|for <em>spares</em>?", vo: "hook", instant: true,
+    cam: [{ at: "list", box: FULL, z: 1, ease: 0 }] },
+  { id: "plastic", take: "catalog", from: "scroll+0.5", to: "scrolled", caption: "Plastic goes|<em>where you aim</em>.", vo: "plastic", trans: "none" },
+  { id: "line", take: "spares", from: "tap-spares", to: "ten-line+0.4", caption: "Set it once|for <em>every spare</em>.", vo: "line", trans: "flip", kicker: "free",
+    cam: [{ at: "tap-spares", box: FULL, z: 1, ease: 0 }, { at: "tap-ten", box: "ten-line", z: 1.4, ease: 0.6 }] },
+  { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
+];

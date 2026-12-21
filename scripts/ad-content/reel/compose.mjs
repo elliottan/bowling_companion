@@ -26,6 +26,9 @@ const BASE = process.env.REEL_BASE ?? "http://localhost:5173";
 const OUT = resolve(process.env.REEL_OUT ?? "reel-out");
 const FPS = 30;
 const PREVIEW = process.env.REEL_PREVIEW; // "t1,t2,..." renders only those stills
+// Another edit of the same takes: a module whose `beats(helpers)` and `voice`
+// replace BEATS and VOICE below, and whose `name` names the file (shorts/).
+const EDIT = process.env.REEL_EDIT ? await import(resolve(process.env.REEL_EDIT)) : null;
 
 // --- Geometry ------------------------------------------------------------------
 
@@ -121,7 +124,7 @@ const box = (name, ref, i = 0) => markOf(name, ref).boxes[i];
 // so a beat that opens on it shows where on the screen it is before going in.
 const WIDE = { x: 0, y: 56, w: 390, h: 340 };
 
-const BEATS = [
+const BEATS = EDIT ? EDIT.beats({ box, boxesOf, WIDE, FULL }) : [
   // Hook: the line drawn over a PBA pattern's oil, captioned from frame one,
   // the lane filling the frame from the caption down.
   { id: "hook", take: "patterns", from: "tap-try+0.36", to: "tap-try+1.75", dur: 1.75, caption: "Still guessing|<em>your line</em>?", vo: "hook", instant: true,
@@ -206,7 +209,7 @@ const BEATS = [
 
 /** What the voice says, keyed by beat. Written to be heard: "Head pin" is two
  *  words so the p is not swallowed. */
-const VOICE = {
+const VOICE = EDIT ? EDIT.voice : {
   // Kokoro says this flat, like a statement: tone.py lifts the last word.
   hook: { parts: [{ text: "Still guessing your line?", tone: "question" }] },
   all: "Head pin tracks it all.",
@@ -252,7 +255,7 @@ function speak() {
   const run = (script, jobs) =>
     Object.fromEntries(
       execFileSync(python, [script], { input: JSON.stringify(jobs), encoding: "utf8", env: process.env })
-        .trim().split("\n").map((l) => JSON.parse(l)).map((r) => [r.out, r.seconds])
+        .trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)).map((r) => [r.out, r.seconds])
     );
   const seconds = run(join(HERE, "..", "voice.py"), lines.flatMap((l) => l.parts.map(({ text, speed, out }) => ({ text, speed, out }))));
   const toned = lines.filter((l) => !l.plain);
@@ -550,7 +553,7 @@ function frameAtTime(beats, t) {
 /** The pill over the caption, held across a run of beats with the same one:
  *  it comes in with the first, stays put through the cuts, and goes with the
  *  last, so the montage reads as one list. */
-const KICKERS = { free: "Free" };
+const KICKERS = { free: "Free", pro: "Pro" };
 function kickerAt(beats, i, u) {
   const kind = beats[i].kicker;
   if (!kind) return null;
@@ -641,7 +644,7 @@ await browser.close();
 const cueFile = join(OUT, "render", "cues.json");
 await writeFile(cueFile, JSON.stringify({ duration: total, cues: cues(beats, voice) }, null, 1));
 execFileSync(process.env.ADS_TTS_PYTHON, [join(HERE, "music.py"), cueFile, join(OUT, "render")], { stdio: "inherit" });
-const mp4 = join(OUT, "headpin-reel.mp4");
+const mp4 = join(OUT, `${EDIT?.name ?? "headpin-reel"}.mp4`);
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", video, "-i", join(OUT, "render", "mix.wav"),
   "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", mp4]);
 console.log("wrote", mp4);

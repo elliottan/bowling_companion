@@ -52,6 +52,31 @@ async function open() {
         ? { matches: true, media: q, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false }
         : query(q);
   });
+  // REEL_HIDE_TRACER=1 leaves the shot tracer's button off every screen, for
+  // posts made while the store build does not have the tracer yet.
+  if (process.env.REEL_HIDE_TRACER) {
+    await context.addInitScript(() => {
+      const hide = () => {
+        for (const b of document.querySelectorAll("button, a")) {
+          if (b.textContent?.trim() === "Trace from video") b.style.display = "none";
+        }
+        // The Pro page's own card for the tracer, and its "You have Pro"
+        // note, which would read oddly in a post for bowlers without it.
+        for (const h of document.querySelectorAll("h2, h3, h4")) {
+          if (h.textContent?.trim() === "Shot tracer") {
+            const card = h.closest("section, li, article, div[class*='rounded-']");
+            if (card) card.style.display = "none";
+          }
+        }
+        for (const el of document.querySelectorAll("p, div, span")) {
+          if (el.childElementCount <= 1 && el.textContent?.trim().startsWith("You have Headpin Pro")) {
+            el.style.visibility = "hidden";
+          }
+        }
+      };
+      new MutationObserver(hide).observe(document, { childList: true, subtree: true });
+    });
+  }
   const page = await context.newPage();
   // The frame must be same-site with the page around it, or the browser
   // partitions its storage and the app opens empty, without the saved bowler.
@@ -534,6 +559,84 @@ await take("stats", {
     await mark("average", average);
     await mark("trend", app.getByText("Your score per finished game.").first().locator("xpath=ancestor::*[contains(@class,'rounded-xl')][1]"));
     await wait(1600);
+  }
+});
+
+// The night's share card: a finished game, then the card it makes (shorts/).
+await take("share", {
+  async setup({ app }) {
+    await sessionToFrame8(app);
+    for (let i = 0; i < 5; i++) {
+      await click(app.getByRole("button", { name: "Strike", exact: true }));
+      await wait(250);
+    }
+    await wait(1200);
+    // The end of a game may offer the card itself; the take opens it from the header.
+    const offer = app.getByRole("button", { name: /^(Not now|Dismiss share offer)$/ }).first();
+    if (await offer.count()) await click(offer);
+    await wait(400);
+  },
+  async run({ app, tap, mark, wait }) {
+    await mark("scorer", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(600);
+    await tap(app.getByRole("button", { name: "Share this session" }).first(), "tap-share", 1400);
+    const dialog = app.getByRole("dialog", { name: "Share image" }).last();
+    await dialog.waitFor().catch(() => {});
+    await wait(800);
+    await mark("card", dialog.locator("img").first());
+    await wait(1800);
+  }
+});
+
+// The layout lab: the drilled ball, then a preset applied (shorts/).
+await take("layout", {
+  async run({ app, tap, mark, wait }) {
+    await tap(app.getByRole("button", { name: /^Layouts/ }).first(), "tap-layouts", 1800);
+    await mark("lab", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1200);
+    await tap(app.getByRole("button", { name: /^Presets/ }).first(), "tap-presets", 700);
+    await mark("menu", app.getByText("Pin down", { exact: true }).first().locator("xpath=ancestor::*[.//*[text()='Benchmark']][1]"));
+    await tap(app.getByText("Pin down", { exact: true }).first(), "tap-preset", 700);
+    const replace = app.getByRole("button", { name: "Replace", exact: true });
+    if (await replace.count()) await tap(replace.first(), "tap-replace", 900);
+    await mark("changed", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1600);
+  }
+});
+
+// The game plan across the weeks of history (shorts/).
+await take("gameplan", {
+  async setup({ page, app }) {
+    await seedHistory(page, app);
+  },
+  async run({ app, tap, mark, wait, page }) {
+    await tap(app.getByRole("button", { name: /^Game plan/ }).first(), "tap-plan", 1600);
+    await mark("plan", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(800);
+    await page.mouse.move(195 * SCALE, 500 * SCALE);
+    for (let i = 0; i < 6; i++) {
+      await page.mouse.wheel(0, 160);
+      await wait(260);
+    }
+    await mark("scrolled", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1200);
+  }
+});
+
+// The Pro page: what Pro adds (shorts/).
+await take("pro", {
+  async run({ app, tap, mark, wait, page }) {
+    await tap(app.getByRole("navigation").getByRole("button", { name: "Settings" }), "tap-settings", 900);
+    await tap(app.getByRole("button", { name: /^(Headpin Pro|Get Headpin Pro)/ }).first(), "tap-pro", 1600);
+    await mark("pro", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(700);
+    await page.mouse.move(195 * SCALE, 500 * SCALE);
+    for (let i = 0; i < 14; i++) {
+      await page.mouse.wheel(0, 180);
+      await wait(280);
+    }
+    await mark("scrolled", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1000);
   }
 });
 
