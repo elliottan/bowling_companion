@@ -11,7 +11,7 @@ export const beats = ({ FULL }) => [
     cam: [{ at: "nudge-0.6", box: FULL, z: 1, ease: 0 }] },
   { id: "nudge", take: "backup", from: "nudge", to: "tap-copy", caption: "Don't lose|<em>your season</em>.", vo: "nudge", trans: "none", kicker: "free",
     cam: [{ at: "nudge", box: "nudge", z: 1.9, ease: 0.6 }] },
-  { id: "file", take: "backup", from: "tap-copy-0.1", to: "screen+1.4", caption: "One file.|<em>No account</em>.", vo: "file", trans: "cut", kicker: "free",
-    cam: [{ at: "tap-copy-0.1", box: FULL, z: 1, ease: 0 }, { at: "screen", box: { x: 0, y: 140, w: 390, h: 340 }, z: 1.5, ease: 0.6 }] },
+  { id: "file", take: "backup", from: "tap-copy-0.1", to: "screen+1.4", caption: "One file.|<em>No account</em>.", vo: "file", trans: "cut", kicker: "free", freeze: "screen",
+    cam: [{ at: "tap-copy-0.1", box: FULL, z: 1, ease: 0 }, { at: "screen", box: { x: 0, y: 200, w: 390, h: 300 }, z: 1.5, ease: 0.6 }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];

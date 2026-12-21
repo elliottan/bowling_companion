@@ -15,7 +15,8 @@ export const beats = () => [
   { id: "dist", take: "patterns", from: "graph", to: "graph+0.4", caption: "Distance:|<em>where the oil ends</em>.", vo: "dist", trans: "none",
     cam: [{ at: "graph", box: TOP, z: 1.4, ease: 0 }, { at: "graph+0.05", box: { x: 0, y: 105, w: 195, h: 75 }, z: 2.4, ease: 0.6 }] },
   { id: "ratio", take: "patterns", from: "graph+0.4", to: "graph+0.8", caption: "Ratio:|<em>how forgiving</em>.", vo: "ratio", trans: "none",
-    cam: [{ at: "graph+0.4", box: { x: 0, y: 195, w: 195, h: 75 }, z: 2.4, ease: 0.5 }] },
+    cam: [{ at: "graph+0.4", box: { x: 0, y: 195, w: 195, h: 75 }, z: 2.4, ease: 0.5 }],
+    spots: [{ from: "graph+0.4", to: "graph+20", dim: 0.95, boxes: [{ x: 0, y: 178, w: 195, h: 64 }] }] },
   { id: "graph", take: "patterns", from: "graph+0.8", to: "tap-try-0.1", caption: "The chart:|<em>where it sits</em>.", vo: "graph", trans: "none", kicker: "free",
     cam: [{ at: "graph+0.8", box: GRAPH, z: 1.6, ease: 0.6 }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.5 }

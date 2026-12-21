@@ -2,7 +2,7 @@
 export const name = "short-nightcard";
 export const voice = {
   hook: "Your team asks what you shot.",
-  card: "Send them the night: games, ball and line, on one card.",
+  card: "Send them the night: every game, strikes and spares, on one card.",
   end: "Head pin. Making the card is free."
 };
 export const beats = ({ FULL, WIDE }) => [
