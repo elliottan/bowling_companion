@@ -37,6 +37,9 @@ Each layer's *role* and the *load-bearing* modules:
   folder has no coverage floor; the pool, the search and the faults are tested
   in Node, and the pure parts of reading are in `lib/shotTrack/marking.ts` and
   the MP4/MOV demuxer `lib/shotTrack/mp4.ts`.
+- `site/`: the website's generated pages, the guides and the oil patterns
+  (ADR-286). React rendered to static HTML by `npm run site-pages`, with the
+  app's own figures. Never imported by the app.
 - `db/bowlingDb.ts`: Dexie class + versioned schema.
   `types/bowling.ts`: shared interfaces.
 - `test/`: the vitest setup (jsdom shims for `Blob.text`, `matchMedia` and
@@ -74,6 +77,8 @@ Scorecard re-renders <──── lib/scoring.calculateGameScore ────�
 - `services/*` may import `lib/*`, `db/*`, `types/*`. No React.
 - `components/*` may import `lib/*`, `services/*`, `types/*`, other `components/*`.
 - `views/*` may import everything below.
+- `site/*` may import `lib/*`, `components/*`, `types/*`, and `services/*`
+  for types only. Nothing imports it but its generator and its tests.
 - `App.tsx` only orchestrates views.
 
 The goal: a future developer can rewrite the UI without touching scoring, and

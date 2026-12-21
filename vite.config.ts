@@ -16,8 +16,9 @@ const CLEAN_URLS: Record<string, string> = {
   "/legal": "/legal/index.html"
 };
 
-/** A shared guide link, /guides/<id>, which builds to a directory too. */
-const GUIDE_LINK = /^\/guides\/[^/?#]+$/;
+/** A page of the website, /guides, /patterns or one guide or pattern under
+ *  them, each of which is a directory with its own index.html (ADR-286). */
+const SITE_PAGE = /^\/(guides|patterns)(\/[^/?#]+)?$/;
 
 /**
  * Serve /app and /legal in dev the way the host serves them in production.
@@ -35,7 +36,7 @@ function serveCleanUrls(): Plugin {
       server.middlewares.use((req, _res, next) => {
         const url = req.url;
         const bare = url?.split(/[?#]/)[0] ?? "";
-        if (GUIDE_LINK.test(bare)) req.url = `${bare}/index.html`;
+        if (SITE_PAGE.test(bare)) req.url = `${bare}/index.html`;
         for (const [path, page] of Object.entries(CLEAN_URLS)) {
           if (url === path || url?.startsWith(`${path}#`) || url?.startsWith(`${path}?`)) {
             req.url = page + url.slice(path.length);
@@ -308,20 +309,21 @@ export default defineConfig({
         // terms" landed on the dashboard with /legal still in the address bar.
         navigateFallback: "/app/index.html",
         //
-        // /guides is denied for the same reason as /legal. A shared guide link
-        // opens a page of its own that hands the visitor to the app, and the
-        // fallback would answer it with the app shell and no guide open.
+        // /guides and /patterns are denied for the same reason as /legal: they
+        // are the website's own pages (ADR-286), and the fallback would answer
+        // them with the app shell.
         //
         // /catalog is denied because a pattern sheet PDF is opened as a page of
         // its own, so it arrives as a navigation, and the fallback would answer
         // it with the app shell instead of the PDF (ADR-136).
-        navigateFallbackDenylist: [/^\/$/, /^\/legal(\/|$)/, /^\/guides(\/|$)/, /^\/catalog\//],
+        navigateFallbackDenylist: [/^\/$/, /^\/legal(\/|$)/, /^\/guides(\/|$)/, /^\/patterns(\/|$)/, /^\/catalog\//],
         // NOTE: webp and catalog JSON are intentionally excluded from precache
         // to keep boot light. They are runtime-cached on first use instead.
         globPatterns: ["**/*.{js,css,html,svg,png,ico,webmanifest}"],
-        // The guide link pages and their preview cards are for a chat app's
-        // scraper, not for the app, so they are not worth a download here.
-        globIgnores: ["guides/**"],
+        // The website's pages, their preview cards and their stylesheet are for
+        // a reader on the web, not for the app, so they are not worth a
+        // download here (ADR-286).
+        globIgnores: ["guides/**", "patterns/**", "site.css"],
         runtimeCaching: [
           {
             // NetworkFirst (not SWR): online clients must read the *current*

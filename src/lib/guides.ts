@@ -101,11 +101,18 @@ export interface Guide {
   glossary?: boolean;
 }
 
-export type GuideTopic = "Getting started" | "Bowling terms" | "Layouts" | "Equipment";
+export type GuideTopic = "Getting started" | "The game" | "Bowling terms" | "Playing the lanes" | "Layouts" | "Equipment";
 
 /** Order the shelves appear in. The words come before the layouts, since the
  *  layout articles assume them. */
-export const GUIDE_TOPICS: readonly GuideTopic[] = ["Getting started", "Bowling terms", "Layouts", "Equipment"];
+export const GUIDE_TOPICS: readonly GuideTopic[] = [
+  "Getting started",
+  "The game",
+  "Bowling terms",
+  "Playing the lanes",
+  "Layouts",
+  "Equipment"
+];
 
 /** What the search offers before anything is typed, after the bowler's own
  *  pattern and alley: words a bowler hears in the first week of a league,
@@ -779,6 +786,335 @@ export const GUIDES: readonly Guide[] = [
         url: "https://www.bowlersmart.com/bowling-tips-coaching-education/bowling-ball-drilling-layouts/"
       }
     ]
+  },
+  {
+    id: "how-bowling-scoring-works",
+    title: "How bowling scoring works",
+    summary: "Strikes, spares, the tenth frame and fouls, with a game worked through frame by frame.",
+    topic: "The game",
+    minutes: 4,
+    body: [
+      {
+        kind: "text",
+        text: "A game is ten frames. In each of the first nine you get two balls to knock down all ten pins, unless the first ball gets them all. The score in each box is a running total, and the bonuses for strikes and spares are what make it more than a count of pins."
+      },
+      {
+        kind: "terms",
+        items: [
+          {
+            term: "Open frame",
+            text: "Pins left standing after both balls. The frame is worth the pins you knocked down, so a 7 and a 2 is 9.",
+            figure: { kind: "frames", frames: [["7", "2"]] }
+          },
+          {
+            term: "Spare",
+            text: "All ten pins in two balls. The frame is worth 10 plus the pins your next ball knocks down. It's marked with a slash.",
+            figure: { kind: "frames", frames: [["7", "/"]] }
+          },
+          {
+            term: "Strike",
+            text: "All ten pins with the first ball. The frame is worth 10 plus the pins your next two balls knock down, even when those balls are in two different frames. It's marked with an X.",
+            figure: { kind: "frames", frames: [["X"]] }
+          }
+        ]
+      },
+      { kind: "heading", text: "A game worked through" },
+      {
+        kind: "terms",
+        items: [
+          {
+            term: "Frame 1: a strike, then 7 and a spare",
+            text: "The strike waits for its next two balls, the 7 and the 3 that made the spare. So frame 1 is 10 + 7 + 3 = 20.",
+            figure: { kind: "frames", frames: [["X"], ["7", "/"]] }
+          },
+          {
+            term: "Frame 2: the spare, then 9",
+            text: "The spare waits for one ball, the 9 that opens frame 3. Frame 2 is 10 + 9 = 19, and the running total is 39.",
+            figure: { kind: "frames", frames: [["X"], ["7", "/"], ["9", "-"]] }
+          },
+          {
+            term: "Frame 3: an open 9",
+            text: "No bonus, so it adds 9 and the total is 48. The dash is a ball that knocked nothing down."
+          }
+        ]
+      },
+      {
+        kind: "text",
+        text: "That's why a box can stay empty for a frame or two: a strike or spare isn't worth anything until the balls it's waiting for are thrown."
+      },
+      { kind: "heading", text: "The tenth frame" },
+      {
+        kind: "text",
+        text: "A strike or spare in the tenth still needs its bonus balls, so you get to throw them. A strike earns two more balls and a spare earns one, for up to three balls in the frame. An open tenth ends the game after two."
+      },
+      {
+        kind: "text",
+        text: "Twelve strikes in a row, nine frames plus three in the tenth, is 300, the perfect game."
+      },
+      { kind: "heading", text: "Fouls and splits" },
+      {
+        kind: "list",
+        items: [
+          "A foul is stepping on or over the foul line during a delivery. The ball counts as thrown, but none of the pins it knocked down count. It's marked F.",
+          "After a foul on the first ball, the pins are set back up and the second ball is thrown at all ten. Getting them all is a spare.",
+          "A split is a leave where the headpin is down and the pins left have a gap between them, like the 7-10. It's scored like any other leave. A scoresheet marks it, often with a circle, because it's the hardest kind of spare."
+        ]
+      },
+      { kind: "heading", text: "Two ways of scoring" },
+      {
+        kind: "text",
+        text: "Leagues and most tournaments use the traditional scoring above. Some international events use current frame scoring instead, where a strike is simply 30 and a spare is 10 plus the first ball of the same frame. Headpin keeps traditional scores, and does the arithmetic as you tap the pins."
+      }
+    ],
+    sources: [
+      {
+        label: "Wikipedia: ten-pin bowling, scoring",
+        url: "https://en.wikipedia.org/wiki/Ten-pin_bowling#Scoring"
+      },
+      {
+        label: "USBC: basic rules",
+        url: "https://www.bowl.com/welcome/basic-rules"
+      }
+    ]
+  },
+  {
+    id: "bowling-average-and-handicap",
+    title: "Your bowling average and handicap",
+    summary: "How a league works out your average and your handicap, with the numbers worked through.",
+    topic: "The game",
+    minutes: 3,
+    body: [
+      {
+        kind: "text",
+        text: "Your average is your total pins divided by the games you've bowled, with the fraction dropped. 2,465 pins over 15 games is 164.33, so your average is 164. A league rounds down, never up."
+      },
+      { kind: "heading", text: "Handicap, so any two bowlers can compete" },
+      {
+        kind: "text",
+        text: "A handicap league adds pins to each bowler's score, so a 140 bowler and a 210 bowler start a game level. The league sets two numbers, the basis and the percentage, and your average does the rest."
+      },
+      {
+        kind: "terms",
+        items: [
+          {
+            term: "Basis",
+            text: "A score above nearly everyone's average, often 200, 210, 220 or 230. Your handicap is a share of the gap between your average and it."
+          },
+          {
+            term: "Percentage",
+            text: "How much of that gap you get, usually 80, 90 or 100 percent."
+          },
+          {
+            term: "Handicap",
+            text: "(Basis minus your average) times the percentage, with the fraction dropped. It's added to every game you bowl, so a series of three gets it three times."
+          }
+        ]
+      },
+      { kind: "heading", text: "The numbers worked through" },
+      {
+        kind: "list",
+        items: [
+          "A league with a 220 basis at 90 percent, and a bowler averaging 164: (220 - 164) x 0.9 = 50.4, so a handicap of 50 a game.",
+          "That bowler rolls 171. Their handicap score is 171 + 50 = 221.",
+          "A 225 average in the same league is over the basis, so that bowler's handicap is 0. It's never negative.",
+          "Team handicap is the same idea with the team's averages added together, or each bowler's handicap added up, depending on the league."
+        ]
+      },
+      { kind: "heading", text: "Which average the league uses" },
+      {
+        kind: "text",
+        text: "At the start of a season most leagues use your average from last season, or a set number of games before it goes on your current one. The rules differ from league to league, so ask your secretary which average is on the sheet and when it changes."
+      },
+      {
+        kind: "text",
+        text: "Headpin keeps your average from every game you score, so you know where it stands before the sheet does."
+      }
+    ],
+    sources: [
+      {
+        label: "bowlingball.com: how to calculate bowling handicap",
+        url: "https://bowlingball.com/BowlVersity/how-to-calculate-bowling-handicap"
+      },
+      {
+        label: "USBC: rules",
+        url: "https://www.bowl.com/rules"
+      }
+    ]
+  },
+  {
+    id: "reading-oil-patterns",
+    title: "Reading an oil pattern",
+    summary: "Length, volume and ratio, the rule of 31, and what to do when the lanes change.",
+    topic: "Playing the lanes",
+    minutes: 5,
+    body: [
+      {
+        kind: "text",
+        text: "Every lane is oiled by a machine before you bowl, and the oil decides where your ball can hook. Where there's oil the ball skids, and where the lane is dry it grips and turns. A pattern is the recipe the machine follows, and a pattern sheet prints it."
+      },
+      { kind: "heading", text: "The three numbers on a sheet" },
+      {
+        kind: "terms",
+        items: [
+          {
+            term: "Length",
+            text: "How far down the lane the oil goes, in feet from the foul line. Most are between about 32 and 48 feet, on a 60 foot lane. The longer the pattern, the later and the less your ball can hook, so long patterns are played straighter up the boards and further inside.",
+            figure: { kind: "lane", part: "oil" }
+          },
+          {
+            term: "Volume",
+            text: "How much oil, in millilitres, usually 20 to 30. More oil means more skid and a later hook, so heavy patterns call for a stronger, duller ball."
+          },
+          {
+            term: "Ratio",
+            text: "How much more oil is in the middle of the lane than on the outside. A house shot of 8 to 1 or more funnels a missed shot back to the pocket. A sport pattern is 3 to 1 or less, flat enough that a miss stays a miss."
+          }
+        ]
+      },
+      { kind: "heading", text: "Where to start: the rule of 31" },
+      {
+        kind: "text",
+        text: "Take the pattern's length in feet and subtract 31. The answer is roughly the board your ball should be on as it leaves the oil, near where it starts to hook. On a 41 foot pattern that's the 10 board, and on a 45 foot pattern the 14."
+      },
+      {
+        kind: "text",
+        text: "It's a starting point, not an answer. A bowler with a lot of revs will play a few boards deeper inside, and one with more speed than revs a few boards further out. Use it to pick your first line in practice, then let the ball tell you."
+      },
+      { kind: "heading", text: "House shots and sport patterns" },
+      {
+        kind: "list",
+        items: [
+          "A house shot is what most leagues bowl on. It has a crown of oil in the middle and dry boards outside, so a ball thrown a little inside skids on and one thrown a little outside hooks back.",
+          "A sport pattern spreads the oil more evenly. USBC sport leagues and the PBA bowl on them, and they reward hitting your mark.",
+          "A challenge pattern sits between the two, harder than a house shot but with some help built in."
+        ]
+      },
+      { kind: "heading", text: "When the lanes change" },
+      {
+        kind: "text",
+        text: "Oil doesn't stay where it was laid. Every ball pushes some of it further down the lane and soaks some up, so the part of the lane everyone plays dries out and the ball starts hooking earlier."
+      },
+      {
+        kind: "list",
+        items: [
+          "Ball hooking early or high: move your feet and your target left, for a right-hander, to find more oil. A common move is your feet 2 boards and your target 1, in the same direction.",
+          "Ball skidding through the break and coming in light: move right, toward the drier boards.",
+          "When moving stops working, change balls. A smoother or shinier ball gets through the dry front part of the lane."
+        ]
+      },
+      {
+        kind: "text",
+        text: "Headpin's pattern library draws each pattern's oil on the lane from its load table, and the line visualizer puts your own line over it, so you can see where you're playing before the first ball."
+      }
+    ],
+    sources: [
+      {
+        label: "USBC: understanding oil patterns",
+        url: "https://bowl.com/welcome/understanding-oil-patterns"
+      },
+      {
+        label: "USBC: sport bowling pattern calculations",
+        url: "https://bowl.com/sport-bowling/pattern-calculations"
+      },
+      {
+        label: "Wikipedia: sport bowling",
+        url: "https://en.wikipedia.org/wiki/Sport_bowling"
+      }
+    ]
+  },
+  {
+    id: "spare-systems",
+    title: "Spare systems: the 3-6-9 and cross lane",
+    summary: "A system for every single pin spare, and why most good bowlers throw them straight.",
+    topic: "Playing the lanes",
+    minutes: 4,
+    body: [
+      {
+        kind: "text",
+        text: "Most of the pins a league bowler loses are single pin spares. A system means you don't work out each one at the line: you know where to stand before you pick up the ball."
+      },
+      { kind: "heading", text: "The 3-6-9 system" },
+      {
+        kind: "text",
+        text: "Keep the target you use for your strike ball, and move only your feet. For a right-hander, the move is:"
+      },
+      {
+        kind: "terms",
+        items: [
+          {
+            term: "1 or 5 pin",
+            text: "Your strike shot, no move.",
+            figure: { kind: "leave", standing: [5] }
+          },
+          {
+            term: "2 or 8 pin",
+            text: "Feet 3 boards right.",
+            figure: { kind: "leave", standing: [2] }
+          },
+          {
+            term: "4 pin",
+            text: "Feet 6 boards right.",
+            figure: { kind: "leave", standing: [4] }
+          },
+          {
+            term: "7 pin",
+            text: "Feet 9 boards right.",
+            figure: { kind: "leave", standing: [7] }
+          },
+          {
+            term: "3 or 9 pin",
+            text: "Feet 3 boards left.",
+            figure: { kind: "leave", standing: [3] }
+          },
+          {
+            term: "6 pin",
+            text: "Feet 6 boards left.",
+            figure: { kind: "leave", standing: [6] }
+          },
+          {
+            term: "10 pin",
+            text: "Feet 9 boards left. Many coaches use 12, because a hooking ball fights its way to the 10.",
+            figure: { kind: "leave", standing: [10] }
+          }
+        ]
+      },
+      {
+        kind: "text",
+        text: "A left-hander moves the other way. The system assumes your strike ball hits the pocket, and it works best on a house shot, where the same hook carries you to every pin."
+      },
+      { kind: "heading", text: "Cross lane, and throwing it straight" },
+      {
+        kind: "text",
+        text: "For a corner pin, stand on the opposite side of the approach and throw across the lane, so the ball has the whole width to work with. A right-hander shoots the 10 from the left side and the 7 from the right."
+      },
+      {
+        kind: "text",
+        text: "Many bowlers now throw every single pin spare straight, with a plastic ball that barely hooks. The oil stops mattering, since the ball goes where it's aimed whatever the lane is doing. You pick a target board for each pin and it stays the same from week to week."
+      },
+      { kind: "heading", text: "Spares with more than one pin" },
+      {
+        kind: "text",
+        text: "Aim for the key pin, usually the one nearest you, and the rest fall behind it. Play the leave as if that pin were standing alone, then adjust a board for which side of it the ball needs to hit."
+      },
+      {
+        kind: "text",
+        text: "Save the line you shoot a spare with under Spare lines in Headpin, and the next time that leave comes up your feet and target are already filled in."
+      }
+    ],
+    sources: [
+      {
+        label: "Bowling Life: the 3-6-9 system",
+        url: "https://bowlinglife.eu/mastering-spare-shooting-pt-1-the-3-6-9-system"
+      },
+      {
+        label: "bowlingball.com: the 3-6-9 spare system",
+        url: "https://bowlingball.com/BowlVersity/bowling-3-6-9-spare-system"
+      },
+      {
+        label: "USBC: lane play (PDF)",
+        url: "https://images.bowl.com/bowl/media/legacy/internap/bowl/youthresourcecenter/usa-bowling/board/Phase2_Lane_Play.pdf"
+      }
+    ]
   }
 ];
 
@@ -815,12 +1151,13 @@ export function guideAppPath(guideId: string): string {
 /**
  * The link a shared guide carries.
  *
- * It points at a small page of the guide's own rather than at the app, because
- * a chat app builds its preview from the page behind the link, ignores the
- * `#`, and runs no script: the app's one URL could only ever preview as "the
- * app". That page (`lib/guidePage`) carries the guide's title, summary and card,
- * then sends the visitor to `guideAppPath`. `origin` comes from the running
- * page, so a link shared from a preview build opens that preview.
+ * It points at the guide's own page on the website rather than at the app,
+ * because a chat app builds its preview from the page behind the link, ignores
+ * the `#`, and runs no script: the app's one URL could only ever preview as
+ * "the app". That page (`site/guidePages`, ADR-286) is the whole article, with
+ * the guide's title, summary and card, and a link on to `guideAppPath`.
+ * `origin` comes from the running page, so a link shared from a preview build
+ * opens that preview.
  * The store app passes headpin.app instead (`shareOrigin`, ADR-155).
  */
 export function guideShareUrl(guideId: string, origin: string): string {

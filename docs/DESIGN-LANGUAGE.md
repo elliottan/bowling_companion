@@ -875,12 +875,12 @@ idea to a paragraph, and no more than two or three sentences in a row without a
 heading, a list or a figure to break them. Nothing is said to the reader as an
 instruction to a clerk ("take it to the counter"): say what to know and what to
 ask. The facts stay as sourced, and the writing around them gets shorter, not
-looser. Every article carries a share control that sends a link which opens that
-article inside the app, so a guide is a way into the app and not only something
-read once inside it. The link points at a small page of the guide's own
-(`public/guides/<id>`, from `npm run guide-pages`), because a chat app builds its
-preview from the page behind the link and ignores the `#`: that page carries the
-guide's title, summary and a card, then hands the visitor to the app.
+looser. Every article carries a share control that sends a link to that article, so
+a guide is a way into the app and not only something read once inside it. The link points at the guide's own page on the website
+(`public/guides/<id>`, from `npm run site-pages`, ADR-286), because a chat app
+builds its preview from the page behind the link and ignores the `#`: that page
+is the whole article, with the guide's title, summary and a card, and a link on
+into the app.
 
 **Bowling terms are one page, not articles** (ADR-249): a definition in a
 sentence or two, with a small drawing where the word names something seen

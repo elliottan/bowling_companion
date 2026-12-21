@@ -303,6 +303,7 @@ msgstr "{distance} ke kanan"
 #: src/components/LaneSurface.tsx
 #: src/components/LaneVisualizer.tsx
 #: src/components/OilPatternManager.tsx
+#: src/components/PatternFigures.tsx
 #: src/components/PatternFilterSheet.tsx
 #: src/components/PatternSheet.tsx
 #: src/lib/search.ts
@@ -339,7 +340,7 @@ msgstr "{flareBand, select, low {Flare rendah} medium {Flare sederhana} other {F
 msgid "{forward} / {reverse} mL"
 msgstr "{forward} / {reverse} mL"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "{from} to {to}"
 msgstr "{from} hingga {to}"
 
@@ -1253,7 +1254,7 @@ msgid "boards"
 msgstr "papan"
 
 #. Bowling term: the strips of wood across a lane; a table column heading
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Boards"
 msgstr "Papan"
 
@@ -2127,7 +2128,7 @@ msgid "Failed to update ball."
 msgstr "Gagal mengemas kini bola."
 
 #. A table column heading: distance down the lane in feet
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Feet"
 msgstr "Kaki"
 
@@ -2261,7 +2262,7 @@ msgstr "Mengikut telefon anda: {language}"
 msgid "Forward / reverse"
 msgstr "Ke hadapan / songsang"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Forward passes"
 msgstr "Pas ke hadapan"
 
@@ -3102,7 +3103,7 @@ msgid "Loading…"
 msgstr "Memuatkan…"
 
 #. Bowling term: how many times the oil machine lays a pass of oil; a table column heading
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Loads"
 msgstr "Load"
 
@@ -3588,7 +3589,7 @@ msgstr "Ofset"
 msgid "Oil on the lane"
 msgstr "Minyak pada lorong"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Oil on the lane, ending at {feet} ft"
 msgstr "Minyak pada lorong, berakhir pada {feet} ft"
 
@@ -4233,7 +4234,7 @@ msgstr "Bersarakan bola ini?"
 msgid "Retired"
 msgstr "Dibersarakan"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Reverse passes"
 msgstr "Pas songsang"
 

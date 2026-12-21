@@ -54,6 +54,12 @@ export default tseslint.config(
     }
   },
   {
+    // The website's pages are rendered to HTML by a script and never run in a
+    // browser, so fast refresh has nothing to keep (ADR-286).
+    files: ["src/site/**/*.{ts,tsx}"],
+    rules: { "react-refresh/only-export-components": "off" }
+  },
+  {
     // The shot tracer reads the same on every engine only with `detMath.ts`:
     // `Math`'s transcendental functions differ in the last bit between Node
     // and Chromium, and the lane finder and the tracer carry that bit into
