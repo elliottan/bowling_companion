@@ -7,9 +7,10 @@ export const voice = {
   end: "Head pin. Free on iPhone."
 };
 export const beats = ({ FULL }) => [
-  { id: "hook", take: "catalog", from: "list", to: "scroll+0.5", caption: "Which ball|for <em>spares</em>?", vo: "hook", instant: true,
+  { id: "hook", take: "catalog", from: "list", to: "scrolled", caption: "Which ball|for <em>spares</em>?", vo: "hook", instant: true,
     cam: [{ at: "list", box: FULL, z: 1, ease: 0 }] },
-  { id: "plastic", take: "catalog", from: "scroll+0.5", to: "scrolled", caption: "Plastic goes|<em>where you aim</em>.", vo: "plastic", trans: "none" },
+  { id: "plastic", take: "plastic", from: "tap-search", to: "results+1.4", caption: "Plastic goes|<em>where you aim</em>.", vo: "plastic", trans: "cut",
+    cam: [{ at: "tap-search", box: FULL, z: 1, ease: 0 }, { at: "results", box: { x: 0, y: 250, w: 390, h: 380 }, z: 1.4, ease: 0.6 }] },
   { id: "line", take: "spares", from: "tap-spares", to: "ten-line+0.4", caption: "Set it once|for <em>every spare</em>.", vo: "line", trans: "flip", kicker: "free",
     cam: [{ at: "tap-spares", box: FULL, z: 1, ease: 0 }, { at: "tap-ten", box: "ten-line", z: 1.4, ease: 0.6 }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }

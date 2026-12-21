@@ -884,4 +884,18 @@ await take("sparemove", {
   }
 });
 
+// Spare balls: the catalog searched for "spare", plastic and polyester first.
+await take("plastic", {
+  async run({ app, tap, type, mark, wait }) {
+    await tap(app.getByRole("button", { name: /^Ball catalog/ }), "tap-catalog", 900);
+    await mark("list", { x: 0, y: 0, w: 390, h: 844 });
+    const search = app.getByPlaceholder("Search name, brand, coverstock…");
+    await tap(search, "tap-search", 200);
+    await type("polyester", 90);
+    await wait(900);
+    await mark("results", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1600);
+  }
+});
+
 await browser.close();

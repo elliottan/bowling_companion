@@ -378,7 +378,11 @@ function words(html) {
     if (part === "<em>") em = true;
     else if (part === "</em>") em = false;
     else if (part === "|") out.push({ br: true });
-    else for (const w of part.split(/(?<= )/)) if (w.trim()) out.push({ text: w.replace(/ $/, " "), em });
+    else for (const w of part.split(/(?<= )/)) {
+      if (w.trim()) out.push({ text: w, em });
+      // A space right after </em> belongs to the lit word before it.
+      else if (out.length && !out[out.length - 1].br && !out[out.length - 1].text.endsWith(" ")) out[out.length - 1].text += " ";
+    }
   }
   return out;
 }

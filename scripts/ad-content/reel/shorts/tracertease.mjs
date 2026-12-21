@@ -6,12 +6,14 @@ export const voice = {
   soon: "The shot tracer is coming to the Head pin iPhone app. Follow so you see it first.",
   end: "Head pin. On the App Store."
 };
+const CARD = { x: 12, y: 290, w: 366, h: 292 };
+const ROWS = { x: 12, y: 395, w: 366, h: 180 };
 export const beats = () => [
-  { id: "hook", take: "protracer", from: "scrolled-0.3", to: "scrolled-0.1", dur: 1.75, caption: "Coming to|<em>the iPhone app</em>.", capSize: 72, vo: "hook", instant: true,
-    cam: [{ at: "scrolled-0.3", box: { x: 0, y: 60, w: 390, h: 300 }, z: 1.4, ease: 0 }] },
-  { id: "read", take: "protracer", from: "scrolled-0.1", to: "scrolled+0.3", caption: "Coming to|<em>the iPhone app</em>.", vo: "read", trans: "none",
-    cam: [{ at: "scrolled-0.1", box: { x: 0, y: 60, w: 390, h: 300 }, z: 1.4, ease: 0 }] },
-  { id: "soon", take: "protracer", from: "scrolled+0.3", to: "scrolled+0.7", caption: "Coming to|<em>the iPhone app</em>.", vo: "soon", trans: "none",
-    cam: [{ at: "scrolled+0.3", box: { x: 0, y: 60, w: 390, h: 300 }, z: 1.4, ease: 0 }] },
+  { id: "hook", take: "protracer", from: "scrolled-0.3", to: "scrolled-0.1", dur: 1.75, caption: "What was your ball|<em>actually doing</em>?", capSize: 72, vo: "hook", instant: true,
+    cam: [{ at: "scrolled-0.3", box: CARD, z: 1.3, ease: 0 }, { at: "scrolled-0.29", box: CARD, z: 1.42, ease: 1.75 }] },
+  { id: "read", take: "protracer", from: "scrolled-0.1", to: "scrolled+0.3", caption: "Laydown, arrows,|<em>breakpoint, speed</em>.", capSize: 72, vo: "read", trans: "none",
+    cam: [{ at: "scrolled-0.1", box: CARD, z: 1.42, ease: 0 }, { at: "scrolled-0.09", box: ROWS, z: 1.6, ease: 1.2 }] },
+  { id: "soon", take: "protracer", from: "scrolled+0.3", to: "scrolled+0.7", caption: "Coming to|<em>the iPhone app</em>.", capSize: 72, vo: "soon", trans: "none",
+    cam: [{ at: "scrolled+0.3", box: ROWS, z: 1.6, ease: 0 }, { at: "scrolled+0.31", box: CARD, z: 1.3, ease: 1.5 }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];
