@@ -640,4 +640,248 @@ await take("pro", {
   }
 });
 
+// --- Takes for days 31 to 58 (shorts/) ---------------------------------------
+
+/** Stats, from the tab, with the mouse over the list so the wheel scrolls it. */
+async function openStats(app, tap, page) {
+  await tap(app.getByRole("navigation").getByRole("button", { name: "Stats" }), "tap-stats", 1200);
+  await page.mouse.move(195 * SCALE, 500 * SCALE);
+}
+
+// Spare % by leave: every leave ranked, then the one that costs the most.
+await take("leaves", {
+  async setup({ page, app }) {
+    await seedHistory(page, app);
+  },
+  async run({ page, app, tap, mark, wait }) {
+    await openStats(app, tap, page);
+    await mark("top", { x: 0, y: 0, w: 390, h: 844 });
+    const spares = app.getByText("of makeables made").first().locator("xpath=ancestor::*[contains(@class,'rounded')][1]");
+    await reveal(spares);
+    await wait(700);
+    await mark("spares", spares);
+    await wait(900);
+    await tap(app.getByRole("button", { name: /^View all \d+ leaves/ }), "tap-all", 1300);
+    await mark("all", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1200);
+    await tap(app.getByRole("dialog").getByRole("button", { name: "Open Pin 10" }).first(), "tap-ten", 1400);
+    await mark("ten", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1600);
+  }
+});
+
+// The first ball card: pocket, carry, strike.
+await take("firstball", {
+  async setup({ page, app }) {
+    await seedHistory(page, app);
+  },
+  async run({ page, app, tap, mark, wait }) {
+    await openStats(app, tap, page);
+    await mark("top", { x: 0, y: 0, w: 390, h: 844 });
+    const card = app.getByText("First ball", { exact: true }).first().locator("xpath=ancestor::*[contains(@class,'rounded')][1]");
+    await mark("card", card);
+    await mark("pocket", app.getByText("Pocket", { exact: true }).last().locator("xpath=.."));
+    await mark("carry", app.getByText("Carry", { exact: true }).last().locator("xpath=.."));
+    await wait(1400);
+    await page.mouse.wheel(0, 900);
+    await wait(900);
+    const balls = app.getByText("Balls", { exact: true }).first().locator("xpath=ancestor::*[contains(@class,'rounded')][1]");
+    await reveal(balls);
+    await wait(700);
+    await mark("balls", balls);
+    await wait(1600);
+  }
+});
+
+// Lane notes: a note written for a lane, there the next time.
+await take("lanenotes", {
+  async run({ app, tap, type, mark, wait }) {
+    await tap(app.getByRole("button", { name: "Lane notes" }).first(), "tap-notes", 1100);
+    await mark("empty", { x: 0, y: 0, w: 390, h: 844 });
+    await tap(app.getByRole("button", { name: "Add a lane note" }), "tap-add", 1000);
+    await mark("sheet", { x: 0, y: 0, w: 390, h: 844 });
+    await tap(app.getByPlaceholder("Pinecrest Lanes"), "tap-alley", 300);
+    await type("Sunset Lanes", 60);
+    await tap(app.getByRole("dialog").getByPlaceholder("12"), "tap-lane", 300);
+    await type("11", 90);
+    await tap(app.getByPlaceholder(/How this lane plays/), "tap-text", 400);
+    await type("Dry outside 8 by game 2. Move 2 left, eyes 1.", 55);
+    await mark("typed", app.getByPlaceholder(/How this lane plays/));
+    await wait(700);
+    await tap(app.getByRole("dialog").getByRole("button", { name: "Add", exact: true }), "tap-save", 1200);
+    await mark("saved", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1600);
+  }
+});
+
+// History as a calendar, then a night reopened.
+await take("calendar", {
+  async setup({ page, app }) {
+    await seedHistory(page, app);
+  },
+  async run({ app, tap, mark, wait }) {
+    await tap(app.getByRole("navigation").getByRole("button", { name: "History" }), "tap-history", 1100);
+    await mark("list", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(800);
+    await mark("month", app.getByRole("button", { name: "Choose month" }).locator("xpath=ancestor::*[contains(@class,'rounded')][1]"));
+    await wait(900);
+    await tap(app.getByRole("button", { name: /October 14, average 201/ }), "tap-day", 1200);
+    await mark("day", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(900);
+    await tap(app.getByRole("button", { name: /^Open session: Sunset Lanes, Oct 14/ }).first(), "tap-night", 1500);
+    await mark("night", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1600);
+  }
+});
+
+/** The line visualizer, with a pattern from the catalog under the line. */
+async function sandboxOn(app, tap, type, wait, query, name) {
+  await tap(app.getByRole("button", { name: "Lane options" }), "tap-options", 900);
+  const field = app.locator("#visualizer-pattern");
+  await tap(field, "tap-pattern", 400);
+  await field.fill("");
+  await type(query, 120);
+  await wait(600);
+  await tap(app.getByRole("option").filter({ hasText: name }).first().locator("button").first(), "tap-pick", 900);
+  await tap(app.getByRole("button", { name: "Done", exact: true }).last(), "tap-done", 1100);
+}
+
+/** Laydown 31, target 23: a breakpoint near 16 at 34 ft, the rule of 31's
+ *  board for a 48 ft pattern (each press is half a board). */
+async function deepLine(app, wait) {
+  for (let i = 0; i < 22; i++) { await click(app.getByRole("button", { name: "Laydown left" })); await wait(40); }
+  for (let i = 0; i < 16; i++) { await click(app.getByRole("button", { name: "Target left" })); await wait(40); }
+  await wait(500);
+}
+
+// The sandbox, read: a line drawn over Wolf 32, then over Shark 48.
+await take("sandbox", {
+  async run({ app, tap, type, mark, wait }) {
+    await tap(app.getByRole("button", { name: "Line visualizer" }).first(), "tap-lv", 1400);
+    await deepLine(app, wait);
+    await mark("lane", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(700);
+    await sandboxOn(app, tap, type, wait, "Wolf", /Wolf 32/);
+    await mark("wolf", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1600);
+    await sandboxOn(app, tap, type, wait, "Shark", /Shark 48/);
+    await mark("shark", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1600);
+  }
+});
+
+// Guides: the bowling terms, scrolled.
+await take("guides", {
+  async run({ page, app, tap, mark, wait }) {
+    await tap(app.getByRole("button", { name: /^Guides/ }).first(), "tap-guides", 1200);
+    await mark("list", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(700);
+    await tap(app.getByRole("button", { name: /^Bowling terms/ }).first(), "tap-terms", 1300);
+    await mark("terms", { x: 0, y: 0, w: 390, h: 844 });
+    await page.mouse.move(195 * SCALE, 500 * SCALE);
+    await wait(800);
+    for (let i = 0; i < 5; i++) {
+      await page.mouse.wheel(0, 150);
+      await wait(240);
+    }
+    await mark("brooklyn", app.getByText("Brooklyn", { exact: true }).first().locator("xpath=.."));
+    await wait(1800);
+  }
+});
+
+// One search box: a pattern, a night, the catalog.
+await take("search", {
+  async setup({ page, app }) {
+    await seedHistory(page, app);
+  },
+  async run({ app, tap, type, mark, wait }) {
+    await tap(app.getByRole("button", { name: "Search" }).first(), "tap-search", 900);
+    await mark("empty", { x: 0, y: 0, w: 390, h: 844 });
+    await type("shark", 140);
+    await wait(900);
+    await mark("results", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1400);
+  }
+});
+
+// Backup: Home's nudge, then the one file.
+await take("backup", {
+  async setup({ page, app }) {
+    await seedHistory(page, app);
+    // The store app never says "this browser may clear your scores" (its
+    // database is the app's own), so the web's storage check is left unanswered.
+    const frame = page.frames().find((f) => f.url().includes("/app?pro"));
+    await frame.evaluate(() => {
+      if (navigator.storage) navigator.storage.persisted = () => new Promise(() => {});
+    });
+  },
+  async run({ page, app, tap, mark, wait }) {
+    await page.mouse.move(195 * SCALE, 500 * SCALE);
+    const nudge = app.getByRole("button", { name: "Save a copy" }).locator("xpath=ancestor::*[contains(@class,'rounded')][1]");
+    await reveal(nudge);
+    await wait(800);
+    await mark("nudge", nudge);
+    await wait(1200);
+    await tap(app.getByRole("button", { name: "Save a copy" }), "tap-copy", 1300);
+    await mark("screen", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1600);
+  }
+});
+
+// Score first, file later: Start session, straight to the scorer, a strike.
+await take("quickstart", {
+  async run({ app, tap, mark, wait }) {
+    await mark("home", { x: 0, y: 0, w: 390, h: 844 });
+    await tap(app.getByRole("button", { name: "Start session" }).first(), "tap-start", 1000);
+    await mark("sheet", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(600);
+    await tap(app.getByRole("dialog").getByRole("button", { name: "Start session" }).last(), "tap-go", 1400);
+    const lanes = app.getByRole("dialog", { name: /lanes/ }).getByRole("button", { name: "Close" });
+    if (await lanes.count()) await tap(lanes.first(), "tap-close", 800);
+    await mark("scorer", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(500);
+    await tap(app.getByRole("button", { name: "Strike", exact: true }), "tap-strike", 900);
+    await tap(app.getByRole("button", { name: "Strike", exact: true }), "tap-strike2", 900);
+    await mark("scored", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1400);
+  }
+});
+
+// A line drawn over a pattern, sent as a card (free to make and send).
+await take("lineshare", {
+  async run({ app, tap, type, mark, wait }) {
+    await tap(app.getByRole("button", { name: "Line visualizer" }).first(), "tap-lv", 1400);
+    await sandboxOn(app, tap, type, wait, "Bear", /Bear 41/);
+    await mark("bear", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(900);
+    await tap(app.getByRole("button", { name: "Share line" }), "tap-share", 1600);
+    await mark("card", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1800);
+  }
+});
+
+// A leave's strike-ball move: for the 10, feet twelve boards left of wherever
+// the strike line is, saved once (ADR-053).
+await take("sparemove", {
+  async run({ page, app, tap, mark, wait }) {
+    await tap(app.getByRole("button", { name: "Spare lines" }).first(), "tap-spares", 1100);
+    await tap(app.getByRole("button", { name: "Open spare line for pins 10" }).first(), "tap-ten", 1200);
+    await mark("sheet", { x: 0, y: 0, w: 390, h: 844 });
+    const left = app.getByRole("button", { name: "stance move left half a board" });
+    await mark("move", left.locator("xpath=ancestor::div[2]"));
+    await wait(600);
+    await tap(left, "tap-left", 120);
+    for (let i = 1; i < 24; i++) {
+      await click(left);
+      await wait(70);
+    }
+    await wait(500);
+    await mark("moved", left.locator("xpath=ancestor::div[2]"));
+    await wait(1200);
+    await tap(app.getByRole("button", { name: "Save spare line" }), "tap-save", 1200);
+    await mark("saved", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1200);
+  }
+});
+
 await browser.close();

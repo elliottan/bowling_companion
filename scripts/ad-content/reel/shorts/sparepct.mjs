@@ -2,7 +2,7 @@
 export const name = "short-sparepct";
 export const voice = {
   hook: "Under two hundred? The number that moves your average most isn't strikes.",
-  leaves: "It's spares. Headpin keeps your conversion for every leave, so you know which one to practise.",
+  leaves: "It's spares. Headpin keeps your conversion for every leave, so you know which one to practice.",
   end: "Head pin. Your league night, logged."
 };
 export const beats = ({ FULL }) => [
