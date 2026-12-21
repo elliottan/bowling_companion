@@ -11817,7 +11817,9 @@ which Headpin it is.
   and the load table (ADR-106), all read off the same load table, a few
   sentences on where to start worked out from its own numbers (the rule of
   31, its length, its tier and its volume against the library's), a link to
-  the kept sheet (ADR-136) and five similar patterns. `/patterns` lists them by
+  the sheet where it was published (not our kept copy, ADR-136, while the
+  publishers' permission in PRO-LAUNCH's content rights item is open) and
+  five similar patterns. `/patterns` lists them by
   tier. A pattern that leaves the catalog loses its page.
 - **One renderer, `src/site/`.** A new layer that may import `lib/` and
   `components/` and is never imported by the app. It renders with React to
@@ -11834,10 +11836,10 @@ which Headpin it is.
   come out (about 13 KB). The pages follow the reader's light or dark setting.
   One shared file, unlike the landing page's inline styles, because these
   pages are read one after another and the file is cached.
-- **One "Headpin" everywhere.** Every page names the same `Organization` and
-  `WebSite` (`https://headpin.app/#organization`, `#website`), which the
-  landing page now declares with the App Store page as `sameAs`, and carries
-  breadcrumbs, the Smart App Banner and the same App Store badge.
+- **One "Headpin" everywhere.** Every page writes out the same `Organization`
+  (`https://headpin.app/#organization`), which the landing page declares too
+  beside the `WebSite` and the iPhone app, and carries breadcrumbs, the Smart
+  App Banner and the same App Store badge.
 - **App Store links from the site carry a campaign**, `ct=web_guide_<id>`,
   `web_pattern_<id>`, `web_guides` or `web_patterns`, so App Analytics can say
   which page a download came from. Apple keeps a campaign only with the team's
@@ -11855,6 +11857,7 @@ without the app, with a link into it, instead of sending the visitor straight
 into the app; on an iPhone with the app installed the universal link still
 opens the app. The guides stay English (docs/I18N.md), so the website is
 English. A new guide, a changed guide or a catalog update needs `npm run
-site-pages` before the tests pass. The pages are only found once a search
+site-pages` before the tests pass, and `scripts/sync-patterns` says so after
+a promote. The pages are only found once a search
 engine crawls them: the sitemap lists them all, and Google Search Console and
 Bing Webmaster Tools are where to submit it.

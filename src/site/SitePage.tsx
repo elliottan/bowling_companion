@@ -15,6 +15,18 @@ import { absolute, appStoreCampaignUrl, guidesPath, patternsPath } from "./siteU
 export const ORGANIZATION_ID = `${absolute("/")}#organization`;
 export const WEBSITE_ID = `${absolute("/")}#website`;
 
+/** Headpin itself, written out on every page: a search engine reads each page
+ *  on its own and does not follow an `@id` to the landing page. */
+const ORGANIZATION = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": ORGANIZATION_ID,
+  name: "Headpin",
+  url: absolute("/"),
+  logo: absolute("/icons/icon-512.png"),
+  email: "hello@headpin.app"
+};
+
 export interface Crumb {
   name: string;
   /** Site path; the last crumb, the page itself, has none. */
@@ -135,7 +147,7 @@ export function renderSitePage(options: SitePageOptions): string {
   const url = absolute(options.path);
   const id = appStoreId(APP_STORE_URL);
   const shareTitle = options.shareTitle ?? options.title;
-  const jsonLd = [breadcrumbList(options.crumbs, options.path), ...(options.jsonLd ?? [])];
+  const jsonLd = [ORGANIZATION, breadcrumbList(options.crumbs, options.path), ...(options.jsonLd ?? [])];
   const body = renderToStaticMarkup(<Shell options={options} />);
 
   return `<!doctype html>

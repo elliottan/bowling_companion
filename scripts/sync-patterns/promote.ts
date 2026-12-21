@@ -165,6 +165,8 @@ function main(): void {
   mkdirSync(DATA, { recursive: true });
   writeFileSync(CATALOG, JSON.stringify(next, null, 2) + "\n");
   console.log(`Catalog now holds ${next.patterns.length} patterns.`);
+  // Every pattern has a page on the website, held to the catalog by a test (ADR-286).
+  console.log("Now run npm run site-pages, so the website's pattern pages match.");
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/^.*\//, ""))) {

@@ -855,9 +855,9 @@ export const GUIDES: readonly Guide[] = [
       {
         kind: "list",
         items: [
-          "A foul is stepping on or over the foul line during a delivery. The ball counts as thrown, but none of the pins it knocked down count. It's marked F.",
+          "A foul is touching on or past the foul line with any part of your body during a delivery. The ball counts as thrown, but none of the pins it knocked down count. It's marked F.",
           "After a foul on the first ball, the pins are set back up and the second ball is thrown at all ten. Getting them all is a spare.",
-          "A split is a leave where the headpin is down and the pins left have a gap between them, like the 7-10. It's scored like any other leave. A scoresheet marks it, often with a circle, because it's the hardest kind of spare."
+          "A split is a leave where the headpin is down and the pins left have a gap between them, like the 7-10. It's scored like any other leave. A scoresheet marks it, often with a circle, because it's usually a harder spare."
         ]
       },
       { kind: "heading", text: "Two ways of scoring" },
@@ -958,7 +958,7 @@ export const GUIDES: readonly Guide[] = [
         items: [
           {
             term: "Length",
-            text: "How far down the lane the oil goes, in feet from the foul line. Most are between about 32 and 48 feet, on a 60 foot lane. The longer the pattern, the later and the less your ball can hook, so long patterns are played straighter up the boards and further inside.",
+            text: "How far down the lane the oil goes, in feet from the foul line. Most are between about 32 and 48 feet, on a 60 foot lane. The longer the pattern, the later and the less your ball can hook, so long patterns are usually played further inside, and short ones straighter and nearer the outside.",
             figure: { kind: "lane", part: "oil" }
           },
           {
@@ -1089,7 +1089,7 @@ export const GUIDES: readonly Guide[] = [
       },
       {
         kind: "text",
-        text: "Many bowlers now throw every single pin spare straight, with a plastic ball that barely hooks. The oil stops mattering, since the ball goes where it's aimed whatever the lane is doing. You pick a target board for each pin and it stays the same from week to week."
+        text: "Many bowlers now throw every single pin spare straight, with a plastic ball that barely hooks. The oil matters much less, since the ball goes where it's aimed whatever the lane is doing. You pick a target board for each pin and it stays the same from week to week."
       },
       { kind: "heading", text: "Spares with more than one pin" },
       {

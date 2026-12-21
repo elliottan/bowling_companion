@@ -88,7 +88,10 @@ export function patternSummary(facts: PatternFacts): string {
   const { pattern, length, volumeMl, ratio, tier } = facts;
   const parts = [feet(length), ml(volumeMl)];
   if (ratio != null) parts.push(`${formatRatio(ratio, 1)}${tier ? ` (${TIER[tier]})` : ""}`);
-  return `${vendorOf(pattern)}'s ${pattern.name}: ${parts.join(", ")}. The oil drawn on the lane, the load table and where to start.`;
+  const lead = `${pattern.name}, from ${vendorOf(pattern)}'s pattern library: ${parts.join(", ")}.`;
+  const tail = " The oil drawn on the lane, the load table and where to start.";
+  // A search result cuts a description at about 160 characters.
+  return lead.length + tail.length <= 160 ? lead + tail : lead;
 }
 
 function WhereToStart({ facts, all }: { facts: PatternFacts; all: readonly PatternFacts[] }) {
@@ -98,11 +101,18 @@ function WhereToStart({ facts, all }: { facts: PatternFacts; all: readonly Patte
   const volume = volumeWord(facts, all);
   return (
     <>
-      <p>
-        The rule of 31 puts your ball near the {board} board as it leaves the oil at {feet(length)}, which is where
-        to start looking in practice. It's a starting point: more revs play deeper inside, more speed a little further
-        out.
-      </p>
+      {length >= 35 ? (
+        <p>
+          The rule of 31 puts your ball near the {board} board as it leaves the oil at {feet(length)}, which is where
+          to start looking in practice. It's a starting point: more revs play deeper inside, more speed a little
+          further out.
+        </p>
+      ) : (
+        <p>
+          On a pattern this short the rule of 31 points almost at the gutter, so it's less use here. Short patterns are
+          usually played from around the 3 to 8 board, keeping the ball near the edge of the oil.
+        </p>
+      )}
       <ul>
         <li>
           {word === "short" &&
@@ -110,12 +120,12 @@ function WhereToStart({ facts, all }: { facts: PatternFacts; all: readonly Patte
           {word === "medium" &&
             `At ${feet(length)} it's a medium length pattern, close to a typical house shot's 38 to 42 feet.`}
           {word === "long" &&
-            `At ${feet(length)} it's a long pattern. The ball has less dry lane left to hook in, so it's usually played deeper inside with more angle, and a stronger ball helps.`}
+            `At ${feet(length)} it's a long pattern. The ball has less dry lane left to hook in, so it's usually played further inside, and a stronger ball helps.`}
         </li>
         {ratio != null && tier && (
           <li>
             {tier === "sport" &&
-              `At ${formatRatio(ratio, 1)} it's a sport pattern: the outside boards carry nearly as much oil as the middle, so a missed target isn't pulled back to the pocket. Pick a line you can repeat.`}
+              `At ${formatRatio(ratio, 1)} it's a sport pattern: the outside carries far more oil than on a house shot, so a missed target isn't pulled back to the pocket. Pick a line you can repeat.`}
             {tier === "challenge" &&
               `At ${formatRatio(ratio, 1)} it's a challenge pattern: there's some help in the middle of the lane, but much less than on a house shot.`}
             {tier === "recreation" &&
@@ -149,7 +159,11 @@ export function renderPatternPage(facts: PatternFacts, all: readonly PatternFact
 
   return renderSitePage({
     path,
-    title: `${pattern.name} oil pattern: ${feet(length)}${ratioText} | Headpin`,
+    // A long name keeps the figures out of the title, so a search result shows the name whole.
+    title:
+      pattern.name.length > 40
+        ? `${pattern.name} oil pattern | Headpin`
+        : `${pattern.name} oil pattern: ${feet(length)}${ratioText} | Headpin`,
     shareTitle: `${pattern.name} oil pattern`,
     description: patternSummary(facts),
     ogType: "article",
@@ -171,12 +185,12 @@ export function renderPatternPage(facts: PatternFacts, all: readonly PatternFact
     children: (
       <article>
         <p className="meta">
-          {vendorOf(pattern)} pattern{tier ? ` · ${TIER[tier]}` : ""}
+          {vendorOf(pattern)} library{tier ? ` · ${TIER[tier]}` : ""}
         </p>
         <h1>{pattern.name} oil pattern</h1>
         <p className="lede">
-          {vendorOf(pattern)}'s {pattern.name} is a {feet(length)}
-          {tier ? ` ${TIER[tier]}` : ""} pattern with {ml(volumeMl)} of oil
+          {pattern.name} is a {feet(length)}
+          {tier ? ` ${TIER[tier]}` : ""} pattern from {vendorOf(pattern)}'s library, with {ml(volumeMl)} of oil
           {ratio != null ? ` and a ${formatRatio(ratio, 1)} ratio` : ""}.
         </p>
 
@@ -230,15 +244,17 @@ export function renderPatternPage(facts: PatternFacts, all: readonly PatternFact
           <PatternPassTable direction="forward" passes={forward} />
           {reverse.length > 0 && <PatternPassTable direction="reverse" passes={reverse} />}
         </div>
-        {pattern.sheet && (
+        {pattern.sourceUrl && (
           <p>
-            <a href={`/catalog/${pattern.sheet}`}>{vendorOf(pattern)}'s original sheet (PDF)</a>
+            <a href={pattern.sourceUrl} rel="noopener">
+              The published sheet (PDF)
+            </a>
           </p>
         )}
 
         <GetTheApp
           campaign={campaign}
-          pitch={`${pattern.name} is built into Headpin. Put it on the lane, plan your line over the oil, and keep the line of every shot you throw on it. Works offline at the alley.`}
+          pitch={`${pattern.name} is built into Headpin. Put it on the lane, see your line over the oil, and keep the line of every shot you throw on it. Works offline at the alley.`}
         />
 
         <section aria-labelledby="similar">
@@ -326,7 +342,7 @@ export function renderPatternsIndex(all: readonly PatternFacts[]): string {
         ))}
         <GetTheApp
           campaign="web_patterns"
-          pitch="Every pattern here is built into Headpin. Put one on the lane, plan your line over the oil, and keep the line of every shot you throw on it. Works offline at the alley."
+          pitch="Every pattern here is built into Headpin. Put one on the lane, see your line over the oil, and keep the line of every shot you throw on it. Works offline at the alley."
         />
       </>
     )
