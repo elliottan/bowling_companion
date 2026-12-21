@@ -10,11 +10,14 @@ export const voice = {
 export const beats = ({ FULL }) => [
   { id: "hook", take: "leaves", from: "top-0.6", to: "top", dur: 2.6, caption: "Seven weeks in:|<em>three numbers</em>.", vo: "hook", instant: true,
     cam: [{ at: "top-0.6", box: FULL, z: 1, ease: 0 }] },
-  { id: "avg", take: "leaves", from: "top", to: "top+0.4", caption: "1. Your|<em>average trend</em>.", vo: "avg", trans: "none", kicker: "free",
-    cam: [{ at: "top", box: { x: 0, y: 60, w: 390, h: 380 }, z: 1.4, ease: 0.6 }] },
+  { id: "avg", take: "leaves", from: "top", to: "top+0.4", caption: "1. Your|<em>average trend</em>.", vo: "avg", trans: "none", kicker: "free", freeze: "top",
+    cam: [{ at: "top", box: { x: 0, y: 60, w: 390, h: 380 }, z: 1.4, ease: 0.6 }],
+    spots: [{ from: "top", to: "top+20", dim: 0.92, boxes: [{ x: 8, y: 85, w: 374, h: 325 }] }] },
   { id: "pocket", take: "firstball", from: "card", to: "card+0.5", caption: "2. Your|<em>pocket %</em>.", vo: "pocket", trans: "cut", kicker: "free",
-    cam: [{ at: "card", box: { x: 12, y: 450, w: 130, h: 90 }, z: 2.4, ease: 0 }] },
+    cam: [{ at: "card", box: { x: 12, y: 450, w: 130, h: 90 }, z: 1.9, ease: 0 }],
+    spots: [{ from: "card", to: "card+20", dim: 0.92, instant: true, boxes: [{ x: 14, y: 452, w: 120, h: 86 }] }] },
   { id: "spares", take: "leaves", from: "spares", to: "spares+0.8", caption: "3. Spares,|<em>leave by leave</em>.", vo: "spares", trans: "cut", kicker: "free",
-    cam: [{ at: "spares", box: "spares", z: 1.3, ease: 0 }] },
+    cam: [{ at: "spares", box: "spares", z: 1.3, ease: 0 }],
+    spots: [{ from: "spares", to: "spares+20", dim: 0.92, instant: true, boxes: "spares" }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];

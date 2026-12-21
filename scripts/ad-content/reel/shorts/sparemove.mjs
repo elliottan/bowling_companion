@@ -3,7 +3,7 @@ export const name = "short-sparemove";
 export const voice = {
   hook: { parts: [{ text: "Shoot the ten with your strike ball?", tone: "question" }] },
   move: "Save it as a move, not as boards: twelve left of wherever your strike line is.",
-  follows: "Move your strike line during the night, and the spare move follows it.",
+  follows: "Save it once, and it stays tied to your strike line.",
   end: "Head pin. Free on the App Store."
 };
 export const beats = ({ FULL }) => [
