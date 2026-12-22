@@ -115,3 +115,30 @@ export const CAPTIONS = {
     "10-history": { h: "Setiap malam,|<em>dalam telefon anda</em>.", sub: "Sesi tanpa had. Sandarkan bila-bila masa." }
   }
 };
+
+// The next version's sets (STORE_SET in screenshots.mjs), English only until
+// they are approved and translated. What a bowler gets without paying comes
+// first: unlimited games, the line, the bag, offline with no account. The
+// tracer is fifth, and Pro last.
+export const NEXT_CAPTIONS = {
+  en: {
+    score: { h: "Score <em>every shot</em>.", sub: "Tap the pins you left. Unlimited games." },
+    line: { h: "See your line|<em>over the oil</em>.", sub: "Every shot, drawn on the lane." },
+    arsenal: { h: "Your whole|<em>arsenal</em>, in one place.", sub: "Every ball you own, with no cap on the bag." },
+    offline: { h: "Works offline|<em>at any alley</em>.", sub: "No account. Your games stay on your phone." },
+    trace: { h: "Trace a shot|<em>from video</em>.", sub: "Your laydown, arrows and breakpoint, on the lane." },
+    spares: { h: "Every spare,|<em>lined up</em>.", sub: "Your line shows up every time you leave it." },
+    stats: { h: "Know what's|<em>working</em>.", sub: "Your average, strikes and spares, over time." },
+    pattern: { h: "See the oil|<em>before you throw</em>.", sub: "Load tables and the oil drawn on the lane." },
+    catalog: { h: "Over 800 balls,|<em>one tap</em>.", sub: "Specs and photos. Build your bag from them." },
+    layout: { h: "See a layout|<em>before you drill it</em>.", sub: "Dual angle and Storm\u00a0VLS, drawn from your PAP." },
+    pro: { h: "Go deeper|with <em>Pro</em>.", sub: "Carry, strike, ball by ball, alley by alley." }
+  }
+};
+
+/** The next version's two orders: without the tracer, for a build that does
+ *  not have it, and with it, fifth, in place of the layout. */
+export const NEXT_SETS = {
+  free: ["score", "line", "arsenal", "offline", "spares", "stats", "pattern", "catalog", "layout", "pro"],
+  tracer: ["score", "line", "arsenal", "offline", "trace", "spares", "stats", "pattern", "catalog", "pro"]
+};

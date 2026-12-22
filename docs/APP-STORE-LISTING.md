@@ -311,6 +311,20 @@ Rules for the set:
   set on a simulator before submission if either difference matters; the
   captioned pass (`frame.html`) takes any 1320 by 2868 screenshot.
 
+## The next version's draft sets (2026-12-22)
+
+Drafts for the owner's review, not yet in App Store Connect. Two English sets
+from 0.130.1 in `marketing/app-store/2026-12-22/`: `en-free/`, for a build
+without the shot tracer, and `en-tracer/`, for the build that ships it. Free
+features come first (unlimited games, the line, the bag, offline with no
+account, spare lines), the tracer is fifth with the Headpin Pro badge, and Pro
+stats are last. The order and the captions are `NEXT_SETS` and
+`NEXT_CAPTIONS` in `scripts/app-store/captions.mjs`; take them with
+`STORE_SET=free` or `STORE_SET=tracer`. The tracer shot traces a fixture clip
+inside the run and shows only the line kept on the shot, never the video.
+The other languages need the new captions translated first. Once a set is
+approved, its order replaces the table above.
+
 ## Which set goes with which build
 
 App Review checks the screenshots against the build it is reviewing, and a
