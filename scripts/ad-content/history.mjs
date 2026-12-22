@@ -63,7 +63,9 @@ export async function seedHistory(target) {
           if (ch === "X" || ch === "/") standing = [];
           else if (ch !== "-") {
             const n = Number(ch);
-            if (standing.length === 10) standing = leaveOf(n, token[j + 1] === "/");
+            // A fill ball's count has no spare to shoot, so it leaves a pin
+            // the sheet won't miss rather than spend one of the turns.
+            if (standing.length === 10) standing = j === token.length - 1 && j > 0 ? ALL.filter((p) => ![1, 2, 3].includes(p)).reverse().slice(0, 10 - n) : leaveOf(n, token[j + 1] === "/");
             else standing = standing.slice(0, standing.length - n);
           }
           shots.push({ pins_standing: [...standing].sort((a, b) => a - b), ball_id: ballId });
