@@ -9,6 +9,13 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.130.1: App Store links that count their installs (2026-12-22)
+
+- The App Store links on the landing page, the guides and the oil pattern
+  pages now carry the team's provider token, so App Analytics credits each
+  download to the page it came from (`web_home`, `web_guide_...`,
+  `web_pattern_...`). Before, the App Store dropped the campaign tag.
+
 ## 0.130.0: Guides and oil patterns on the web (2026-12-21)
 
 - New: four guides, in the app and on the web: how bowling scoring works, your

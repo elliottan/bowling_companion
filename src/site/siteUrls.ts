@@ -21,9 +21,9 @@ export const absolute = (path: string): string => `${SITE}${path === "/" ? "/" :
  * the App Store drops the `ct` and App Analytics counts the download as plain
  * web referral. It is the team's, not a secret: App Store Connect, App
  * Analytics, Acquisition, Campaigns, "Generate a campaign link" shows it.
- * Null until it is copied in here.
+ * Null would drop it from every link.
  */
-export const APP_STORE_PROVIDER_TOKEN: string | null = null;
+export const APP_STORE_PROVIDER_TOKEN: string | null = "129688584";
 
 /**
  * The App Store page, tagged with where on the site the tap came from, so
