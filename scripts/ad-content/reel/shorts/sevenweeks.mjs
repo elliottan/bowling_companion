@@ -4,14 +4,14 @@ export const name = "short-sevenweeks";
 export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
 
 export const voice = {
-  hook: "Seven weeks into the second half. Three numbers to check.",
+  hook: "Average stuck since the break? Check these three numbers.",
   avg: "Your average, and which way it's going.",
   pocket: "How often you hit the pocket.",
   spares: "And your spares, leave by leave.",
   end: "Head pin. Get it on the App Store."
 };
 export const beats = ({ FULL }) => [
-  { id: "hook", take: "leaves", from: "top-0.6", to: "top", dur: 2.6, caption: "Seven weeks in:|<em>three numbers</em>.", vo: "hook", instant: true,
+  { id: "hook", take: "leaves", from: "top-0.6", to: "top", dur: 2.6, caption: "Average stuck|<em>since the break</em>?", vo: "hook", instant: true,
     cam: [{ at: "top-0.6", box: FULL, z: 1, ease: 0 }] },
   { id: "avg", take: "leaves", from: "top", to: "top+0.4", caption: "1. Your|<em>average trend</em>.", vo: "avg", trans: "none", freeze: "top",
     cam: [{ at: "top", box: { x: 0, y: 60, w: 390, h: 380 }, z: 1.4, ease: 0.6 }],

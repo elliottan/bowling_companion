@@ -9,9 +9,9 @@ export const voice = {
   end: "Head pin. Get it on the App Store."
 };
 export const beats = ({ FULL, WIDE }) => [
-  { id: "hook", take: "share", from: "scorer", to: "tap-share+0.05", dur: 1.9, caption: "\"What'd|<em>you shoot</em>?\"", vo: "hook", instant: true,
+  { id: "hook", take: "share2", from: "scorer", to: "tap-share+0.05", dur: 1.9, caption: "\"What'd|<em>you shoot</em>?\"", vo: "hook", instant: true,
     cam: [{ at: "scorer", box: WIDE, z: 1.35, ease: 0 }] },
-  { id: "card", take: "share", from: "tap-share+0.05", to: "card+1.6", caption: "Your game,|<em>on one card</em>.", vo: "card", trans: "none",
+  { id: "card", take: "share2", from: "tap-share+0.05", to: "card+1.6", caption: "Your game,|<em>on one card</em>.", vo: "card", trans: "none",
     cam: [{ at: "tap-share+0.05", box: FULL, z: 1, ease: 0 }, { at: "card-0.4", box: "card", z: 1.55, ease: 0.6 }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];

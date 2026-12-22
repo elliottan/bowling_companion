@@ -15,6 +15,6 @@ export const beats = ({ FULL }) => [
   { id: "rows", take: "firstball", from: "balls+0.2", to: "balls+0.9", caption: "Every ball,|<em>side by side</em>.", vo: "rows", trans: "none",
     cam: [{ at: "balls+0.2", box: "balls", z: 1.5, ease: 0.6 }] },
   { id: "pro", take: "firstball", from: "balls+0.9", to: "balls+1.6", caption: "Throw the one|<em>that strikes</em>.", vo: "pro", trans: "none",
-    cam: [{ at: "balls+0.9", box: { x: 0, y: 273, w: 390, h: 220 }, z: 1.8, ease: 0.6 }] },
+    cam: [{ at: "balls+0.9", box: { x: 0, y: 290, w: 390, h: 190 }, z: 1.6, ease: 0.6 }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];

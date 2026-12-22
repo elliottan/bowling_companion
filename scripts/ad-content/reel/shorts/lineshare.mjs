@@ -4,9 +4,9 @@ export const name = "short-lineshare";
 export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
 
 export const voice = {
-  hook: "Watching the pros this weekend?",
+  hook: "Watching the pros on TV?",
   draw: "Pull up a PBA pattern in Head pin, and see where a line leaves the oil.",
-  card: "Then send it as a card to the teammate who swears they'd play it straight.",
+  card: "Then send it to your team as a card.",
   end: "Head pin. Get it on the App Store."
 };
 export const beats = ({ FULL }) => [

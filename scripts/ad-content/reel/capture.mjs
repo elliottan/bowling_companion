@@ -266,7 +266,7 @@ const RECORD = /^Next( \(|$)/;
 const pinDown = (app, n) => app.locator(`button[aria-label="Pin ${n}, down"]:not([disabled])`);
 
 /** A session at Sunset Lanes with frames 1 to 7 bowled: X X 9/ X 8/ X X. */
-async function sessionToFrame8(app) {
+async function sessionToFrame8(app, frames = ["X", "X", 7, "X", 4, "X", "X"]) {
   const nav = app.getByRole("navigation");
   await click(nav.getByRole("button", { name: "Home" }));
   // Home's empty state skips the form (ADR-150): with no session yet, the
@@ -295,7 +295,7 @@ async function sessionToFrame8(app) {
     await click(app.getByRole("button", { name: RECORD }));
     await click(app.getByRole("button", { name: "Spare", exact: true }));
   };
-  for (const f of ["X", "X", 7, "X", 4, "X", "X"]) {
+  for (const f of frames) {
     if (f === "X") await strike();
     else await spare(f);
     await wait(250);
@@ -576,6 +576,31 @@ await take("share", {
     // The end of a game may offer the card itself; the take opens it from the header.
     const offer = app.getByRole("button", { name: /^(Not now|Dismiss share offer)$/ }).first();
     if (await offer.count()) await click(offer);
+    await wait(400);
+  },
+  async run({ app, tap, mark, wait }) {
+    await mark("scorer", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(600);
+    await tap(app.getByRole("button", { name: "Share this session" }).first(), "tap-share", 1400);
+    const dialog = app.getByRole("dialog", { name: "Share image" }).last();
+    await dialog.waitFor().catch(() => {});
+    await wait(800);
+    await mark("card", dialog.locator("img").first());
+    await wait(1800);
+  }
+});
+
+// The same card for an everyday league game (about 197, four strikes), for
+// posts that are not about a big night.
+await take("share2", {
+  async setup({ app }) {
+    await sessionToFrame8(app, [10, "X", 7, 10, "X", 4, 10, "X", 6, 10]);
+    await click(app.getByRole("button", { name: "Strike", exact: true }));
+    await wait(1200);
+    const offer = app.getByRole("button", { name: /^(Not now|Dismiss share offer)$/ }).first();
+    if (await offer.count()) await click(offer);
+    const line = app.getByText(/Save this as your line/).first();
+    if (await line.count()) await click(line.locator("xpath=ancestor::*[.//button][1]").getByRole("button").last());
     await wait(400);
   },
   async run({ app, tap, mark, wait }) {

@@ -11,7 +11,7 @@ export const voice = {
 export const beats = ({ FULL }) => [
   { id: "hook", take: "search", from: "tap-search-0.4", to: "empty+0.3", dur: 2.2, caption: "Where did you|<em>bowl on Shark</em>?", vo: "hook", instant: true,
     cam: [{ at: "tap-search-0.4", box: FULL, z: 1, ease: 0 }] },
-  { id: "type", take: "search", from: "empty+0.3", to: "results+1.3", caption: "One box.|<em>Everything</em>.", vo: "type", trans: "none",
+  { id: "type", take: "search", from: "empty+0.3", to: "results+1.3", caption: "One search.|<em>Nights, patterns, balls</em>.", vo: "type", trans: "none",
     cam: [{ at: "empty+0.3", box: FULL, z: 1, ease: 0 }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];
