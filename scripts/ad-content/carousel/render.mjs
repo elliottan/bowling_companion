@@ -38,7 +38,7 @@ const css = `
     background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .1); font: 600 46px Inter; }
   .row b { font-weight: 800; color: #ffd166; }
   .rows.many { gap: 14px; } .rows.many .row { padding: 20px 32px; font-size: 40px; }
-  .shot { margin-top: 56px; align-self: flex-start; max-width: 100%; border-radius: 28px; border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 30px 80px rgb(0 0 0 / .45); }
+  .shot { margin-top: 56px; align-self: center; max-width: 100%; border-radius: 28px; border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 30px 80px rgb(0 0 0 / .45); }
   .foot { position: absolute; left: 96px; right: 96px; bottom: 84px; display: flex; justify-content: space-between; align-items: center;
     font: 600 30px Inter; color: #9fb3ad; }
   .brand { display: flex; align-items: center; gap: 18px; font: 800 34px Inter; color: #f4efe6; }

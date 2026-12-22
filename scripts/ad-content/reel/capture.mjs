@@ -727,7 +727,7 @@ await take("calendar", {
     await wait(800);
     await mark("month", app.getByRole("button", { name: "Choose month" }).locator("xpath=ancestor::*[contains(@class,'rounded')][1]"));
     await wait(900);
-    await tap(app.getByRole("button", { name: /October 14, average 201/ }), "tap-day", 1200);
+    await tap(app.getByRole("button", { name: /October 14, average \d+/ }), "tap-day", 1200);
     await mark("day", { x: 0, y: 0, w: 390, h: 844 });
     await wait(900);
     await tap(app.getByRole("button", { name: /^Open session: Sunset Lanes, Oct 14/ }).first(), "tap-night", 1500);

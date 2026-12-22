@@ -4,13 +4,13 @@ export const name = "short-costlyleave";
 export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
 
 export const voice = {
-  hook: { parts: [{ text: "Which makeable spare costs you the most?", tone: "question" }] },
+  hook: { parts: [{ text: "Which spare do you miss the most?", tone: "question" }] },
   ranked: "Head pin keeps your spare percentage for every leave you've had.",
-  ten: "Here it's the ten pin. That's the one to practice.",
+  ten: "Here it's the ten pin. You've missed it more than any other, so that's the one to practice.",
   end: "Head pin. Get it on the App Store."
 };
 export const beats = ({ FULL }) => [
-  { id: "hook", take: "leaves", from: "top", to: "spares+0.6", caption: "Which spare|<em>costs you most</em>?", vo: "hook", instant: true,
+  { id: "hook", take: "leaves", from: "top", to: "spares+0.6", caption: "Which spare|<em>do you miss most</em>?", vo: "hook", instant: true,
     cam: [{ at: "top", box: FULL, z: 1, ease: 0 }, { at: "spares", box: "spares", z: 1.3, ease: 0.6 }] },
   { id: "ranked", take: "leaves", from: "tap-all+0.5", to: "tap-ten-0.2", caption: "Every leave,|<em>with your %</em>.", vo: "ranked", trans: "cut",
     cam: [{ at: "tap-all+0.5", box: { x: 0, y: 120, w: 390, h: 420 }, z: 1.35, ease: 0 }] },
