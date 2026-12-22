@@ -61,10 +61,22 @@ for (const [i, s] of deck.entries()) {
   await page.evaluate(() => document.fonts.ready);
   // A screen fills the width, unless that would make it taller than the room
   // under the words: then it is as tall as fits.
-  await page.evaluate((maxH) => Promise.all([...document.querySelectorAll(".shot")].map(async (img) => {
+  // When the words and rows leave less room than that, the screen shrinks
+  // until everything clears the footer.
+  await page.evaluate(async (maxH) => {
+    const img = document.querySelector(".shot");
+    if (!img) return;
     await img.decode();
-    img.style.width = `${Math.min(888, (maxH * img.naturalWidth) / img.naturalHeight)}px`;
-  })), H > 1500 ? 1000 : 640);
+    const ratio = img.naturalWidth / img.naturalHeight;
+    img.style.width = `${Math.min(888, maxH * ratio)}px`;
+    const kids = [...document.querySelector(".s").children];
+    const used = kids.reduce((h, k) => h + k.getBoundingClientRect().height + parseFloat(getComputedStyle(k).marginTop), 0);
+    const room = innerHeight - 340; // inside the padding, with a little air
+    if (used > room) {
+      const h = img.getBoundingClientRect().height - (used - room);
+      img.style.width = `${Math.max(200, h * ratio)}px`;
+    }
+  }, H > 1500 ? 1000 : 640);
   await page.screenshot({ path: join(out, `${String(i + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 92 });
 }
 await browser.close();
