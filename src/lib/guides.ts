@@ -739,6 +739,187 @@ export const GUIDES: readonly Guide[] = [
     ]
   },
   {
+    id: "bowling-ball-weight",
+    title: "What weight bowling ball should you use",
+    summary: "Start at about a tenth of your body weight, up to 16 pounds, then let your swing decide.",
+    topic: "Equipment",
+    minutes: 3,
+    body: [
+      {
+        kind: "text",
+        text: "Not sure what weight to pick? Start with a ball that weighs about 10% of your body weight, up to 16 pounds, the heaviest ball allowed. A 120 pound bowler starts at 12 pounds, and a 150 pound bowler at 14 or 15. Then throw a few and see how it swings."
+      },
+      { kind: "heading", text: "Where to start, by body weight" },
+      {
+        kind: "list",
+        items: [
+          "Kids: 6 to 10 pounds, by size and strength.",
+          "Under 100 pounds: 8 to 10 pounds.",
+          "100 to 130 pounds: 10 to 12 pounds.",
+          "130 to 160 pounds: 13 to 15 pounds.",
+          "Over 160 pounds: 15 or 16 pounds."
+        ]
+      },
+      { kind: "heading", text: "Signs it's too heavy" },
+      {
+        kind: "list",
+        items: [
+          "The ball feels like it's pulling your arm, so your swing is hard to control.",
+          "Your arm feels tired after a practice throw or two.",
+          "Your arm, wrist or shoulder hurts after you bowl."
+        ]
+      },
+      {
+        kind: "text",
+        text: "If any of these happen, try a ball a pound or two lighter."
+      },
+      { kind: "heading", text: "Signs it's too light" },
+      {
+        kind: "text",
+        text: "A ball that's too light is easy to throw off line, and it's harder to knock pins down with. If it feels like it flies out of your hand, try a pound heavier."
+      },
+      { kind: "heading", text: "Try a few at the alley" },
+      {
+        kind: "text",
+        text: "Pick up house balls a pound apart and throw each one a few times. Choose the heaviest one you can swing easily and still control. If a weight hurts, go lighter, whatever the 10% says."
+      },
+      {
+        kind: "text",
+        text: "When you're ready to buy, Headpin's ball catalog lets you compare up to eight balls side by side at the weight you throw."
+      }
+    ],
+    sources: [
+      {
+        label: "bowling.com: what weight bowling ball should I use?",
+        url: "https://www.bowling.com/knowledge-hub/bowling-balls/choose-a-ball-weight"
+      },
+      {
+        label: "Storm: choosing the right bowling ball weight",
+        url: "https://www.stormbowling.com/read/choosing-right-bowling-ball-weight"
+      }
+    ]
+  },
+  {
+    id: "plastic-urethane-reactive",
+    title: "Plastic, urethane or reactive: which bowling ball to buy",
+    summary: "What each kind of cover does on the lane, and which one to buy first.",
+    topic: "Equipment",
+    minutes: 3,
+    body: [
+      {
+        kind: "text",
+        text: "Not sure which ball to buy? Start with its cover, the coverstock. It decides how hard the ball grips the lane, and more grip means more hook. There are three kinds, from least grip to most."
+      },
+      {
+        kind: "terms",
+        items: [
+          {
+            term: "Plastic",
+            text: "Also called polyester. It slides through the oil and barely hooks, so it goes where you aim it. House balls are plastic, and many league bowlers keep one just for spares."
+          },
+          {
+            term: "Urethane",
+            text: "Grips more than plastic and hooks in a smooth, even arc. It's easy to control, and it works best on drier lanes and short patterns."
+          },
+          {
+            term: "Reactive resin",
+            text: "Grips the lane hardest and hooks the most. It comes as solid, pearl and hybrid covers. A solid grips earlier, a pearl skids farther and turns harder at the end, and a hybrid sits between."
+          }
+        ]
+      },
+      { kind: "heading", text: "Which one to buy first" },
+      {
+        kind: "list",
+        items: [
+          "If you throw the ball straight, or you're just starting out, buy a plastic ball. You'll keep using it for spares later.",
+          "If you're learning to hook the ball, buy an entry-level reactive ball, or urethane if your lanes are dry. Have it drilled for a fingertip grip at a pro shop.",
+          "If you already hook it and bowl a league, use a reactive ball for strikes and a plastic ball for spares."
+        ]
+      },
+      { kind: "heading", text: "Dull or shiny" },
+      {
+        kind: "text",
+        text: "A cover can be sanded dull or polished shiny. A dull ball grips sooner, for oily lanes. A shiny ball skids farther before it turns, for drier lanes. A pro shop can change the finish, so the same ball can be made to hook earlier or later."
+      },
+      { kind: "heading", text: "Reactive needs more care" },
+      {
+        kind: "text",
+        text: "A reactive cover soaks up lane oil as you bowl, and it hooks less as it fills up. Wipe it after every shot and clean it after every session. How to clean a bowling ball has the routine."
+      },
+      {
+        kind: "text",
+        text: "Headpin's ball catalog lists each ball's cover and finish, and you can compare up to eight balls side by side before you buy."
+      }
+    ],
+    sources: [
+      {
+        label: "bowling.com: plastic, urethane and reactive coverstocks",
+        url: "https://www.bowling.com/knowledge-hub/bowling-balls/the-difference-between-plastic-urethane-and-reactive-bowling-ball-coverstocks"
+      },
+      {
+        label: "bowling.com: how do I hook a bowling ball?",
+        url: "https://www.bowling.com/knowledge-hub/bowling-tips/how-do-i-hook-a-bowling-ball"
+      }
+    ]
+  },
+  {
+    id: "cleaning-a-bowling-ball",
+    title: "How to clean a bowling ball",
+    summary: "What to do after every shot, every session and every 60 to 80 games, so your ball keeps its hook.",
+    topic: "Equipment",
+    minutes: 3,
+    body: [
+      {
+        kind: "text",
+        text: "A reactive ball soaks up oil from the lane every time you throw it. As the oil builds up, the ball grips less and hooks less. Cleaning takes that oil back out."
+      },
+      { kind: "heading", text: "After every shot" },
+      {
+        kind: "text",
+        text: "Wipe the ball with a microfiber towel when it comes back, to take the oil off before it soaks in."
+      },
+      { kind: "heading", text: "After every session" },
+      {
+        kind: "text",
+        text: "Spray it with a cleaner made for bowling balls and wipe it dry. Do it right after you bowl, before the oil has time to soak in."
+      },
+      {
+        kind: "list",
+        items: [
+          "Skip rubbing alcohol and household cleaners. Use a cleaner made for bowling balls.",
+          "Skip the coin-operated ball spinners some alleys have. Some of them add a polish, which changes how your ball hooks."
+        ]
+      },
+      { kind: "heading", text: "Every 60 to 80 games: resurface" },
+      {
+        kind: "text",
+        text: "Even with cleaning, oil works deep into the cover, and the lane scuffs and polishes it unevenly. A pro shop resurface sands the ball back to the finish it came with and draws out the oil, so it hooks the way it did when it was new. Plan on one about every 60 to 80 games."
+      },
+      {
+        kind: "text",
+        text: "Between resurfaces, you can soak the ball in warm water with a little dish soap for 20 to 30 minutes, then wipe off the oil that comes to the surface. Use warm water, since hot water can crack the ball. Check what your ball's maker advises first."
+      },
+      {
+        kind: "text",
+        text: "If your ball hooks later and less than it used to, and moving doesn't fix it, it's probably due a clean or a resurface."
+      },
+      {
+        kind: "text",
+        text: "Pick the ball for each shot in Headpin, and you can compare how each ball in your bag strikes and carries."
+      }
+    ],
+    sources: [
+      {
+        label: "bowlingball.com: bowling ball maintenance",
+        url: "https://www.bowlingball.com/bowlversity/Ball-Maintenance"
+      },
+      {
+        label: "BowlerSmart: how often should I clean my bowling ball?",
+        url: "https://www.bowlersmart.com/2025/07/03/how-often-should-i-clean-my-bowling-ball/"
+      }
+    ]
+  },
+  {
     id: "picking-a-layout",
     title: "Picking a layout for your game",
     summary: "What to know and what to ask before you buy the next ball.",
@@ -942,6 +1123,71 @@ export const GUIDES: readonly Guide[] = [
     ]
   },
   {
+    id: "raise-your-bowling-average",
+    title: "How to raise your bowling average",
+    summary: "Stuck on the same average? Where your pins go, and what to practice to get them back.",
+    topic: "The game",
+    minutes: 4,
+    body: [
+      {
+        kind: "text",
+        text: "Nine and a spare in every frame, with no strikes, is a 190 game. Leave one of those spares open and that frame drops from 19 to 9. So before you chase more strikes, look at the spares you leave open."
+      },
+      { kind: "heading", text: "Make your spares" },
+      {
+        kind: "text",
+        text: "Count the spares you could have made, leaving out splits, and how many you made. Aim to make at least 75% of them."
+      },
+      {
+        kind: "text",
+        text: "Use a system, so you know where to stand for every single pin before you pick up the ball. Spare systems: the 3-6-9 and cross lane has one."
+      },
+      {
+        kind: "list",
+        items: [
+          "If your hook ball keeps missing the 10 pin, try a plastic ball thrown straight across the lane, from the left side of the approach.",
+          "If it keeps missing the 7 pin, do the same from the right side of the approach."
+        ]
+      },
+      {
+        kind: "text",
+        text: "If you miss the same spare week after week, practice only that spare. Shoot it until you make it 10 times in a row, and start again from zero when you miss."
+      },
+      { kind: "heading", text: "Hit the pocket" },
+      {
+        kind: "text",
+        text: "The pocket is between the 1 and 3 pins for a right-hander, and the 1 and 2 for a left-hander. Most strikes come from here."
+      },
+      {
+        kind: "list",
+        items: [
+          "If you keep missing the pocket, check whether the ball crosses your target on the lane. If it doesn't, work on your aim before you move.",
+          "If it crosses your target and still misses, move your feet and target together until it finds the pocket.",
+          "If you have a good pocket % but low carry %, consider trying a different ball or line."
+        ]
+      },
+      { kind: "heading", text: "Move when the lanes change" },
+      {
+        kind: "text",
+        text: "The oil moves as you bowl, so a line that worked in game one can stop working in game three. If the ball starts hooking early and coming in high, a right-hander moves feet and target a little left to find more oil, and a left-hander moves right. Reading an oil pattern has the moves."
+      },
+      {
+        kind: "text",
+        text: "Headpin shows how many of your spares you actually make, and your pocket % and carry %, from every game you score. You can see which one to work on before you bowl again."
+      }
+    ],
+    sources: [
+      {
+        label: "bowlingball.com: how to raise your bowling average",
+        url: "https://www.bowlingball.com/BowlVersity/how-to-raise-your-bowling-average"
+      },
+      {
+        label: "bowlingball.com: how can I quickly improve my spare shooting?",
+        url: "https://www.bowlingball.com/BowlVersity/how-can-i-quickly-improve-my-spare-shooting"
+      }
+    ]
+  },
+  {
     id: "reading-oil-patterns",
     title: "Reading an oil pattern",
     summary: "Length, volume and ratio, the rule of 31, and what to do when the lanes change.",
@@ -1113,6 +1359,77 @@ export const GUIDES: readonly Guide[] = [
       {
         label: "USBC: lane play (PDF)",
         url: "https://images.bowl.com/bowl/media/legacy/internap/bowl/youthresourcecenter/usa-bowling/board/Phase2_Lane_Play.pdf"
+      }
+    ]
+  },
+  {
+    id: "how-to-hook-a-bowling-ball",
+    title: "How to hook a bowling ball",
+    summary: "The grip, release and speed that make a ball hook, and what to try when it won't.",
+    topic: "Playing the lanes",
+    minutes: 4,
+    body: [
+      {
+        kind: "text",
+        text: "A ball hooks because it's spinning sideways when it reaches the dry part of the lane. The oil lets it skid for the first part of the lane, then the dry boards near the pins grab the spin and turn it. To hook it, you need a grip that lets you spin the ball, a release that puts the spin on, and a ball that grips the lane."
+      },
+      { kind: "heading", text: "The grip" },
+      {
+        kind: "text",
+        text: "Most house balls are drilled so your fingers go in to the second knuckle. That holds the ball in your palm, where it's hard to spin. A ball drilled for a fingertip grip takes your middle and ring fingers only to the first knuckle, with your thumb all the way in. Your fingers then sit under the ball when you let go, where they can turn it."
+      },
+      {
+        kind: "text",
+        text: "You can learn the release on a house ball, but the hook will be small. Pick one where your fingers reach the holes without stretching and your thumb comes out cleanly."
+      },
+      { kind: "heading", text: "The release" },
+      {
+        kind: "list",
+        items: [
+          "Let the ball swing like a pendulum, without forcing it.",
+          "Keep your hand under the ball through the bottom of the swing, palm toward the pins.",
+          "Let your thumb come out first, at the bottom of the swing.",
+          "Lift with your two fingers as they leave the ball, turning your hand toward a handshake. A right-hander turns counterclockwise, a left-hander clockwise.",
+          "Keep your arm reaching toward your target after the ball has gone."
+        ]
+      },
+      {
+        kind: "text",
+        text: "Try it at the foul line first, with no steps. Roll the ball from a standing start and watch it turn. Once it hooks every time, add your approach back."
+      },
+      { kind: "heading", text: "Speed" },
+      {
+        kind: "text",
+        text: "Throwing harder makes the hook smaller, because the ball reaches the pins before it has time to turn. A medium speed with a clean release hooks more than a fast throw with the same spin."
+      },
+      { kind: "heading", text: "The ball" },
+      {
+        kind: "text",
+        text: "A plastic ball barely hooks, however you throw it. A urethane ball hooks a little more and is easy to control. A reactive resin ball grips the lane hardest and hooks the most, so it's the usual first ball for learning to hook, drilled for a fingertip grip. Plastic, urethane or reactive: which bowling ball to buy has more on choosing."
+      },
+      { kind: "heading", text: "When it won't hook" },
+      {
+        kind: "list",
+        items: [
+          "If it goes straight, check that your thumb comes out first. If it comes out last, your fingers can't turn the ball.",
+          "If it goes straight and you throw hard, slow down a little before you change anything else.",
+          "If you grip the ball tightly, relax your hand. A tight grip stops your thumb coming out cleanly.",
+          "If your wrist hurts, turn your hand less, and check the ball isn't too heavy for you."
+        ]
+      },
+      {
+        kind: "text",
+        text: "Score your games in Headpin and watch your pocket % as your hook comes in."
+      }
+    ],
+    sources: [
+      {
+        label: "bowling.com: how do I hook a bowling ball?",
+        url: "https://www.bowling.com/knowledge-hub/bowling-tips/how-do-i-hook-a-bowling-ball"
+      },
+      {
+        label: "bowlingball.com: adjusting to a fingertip grip",
+        url: "https://www.bowlingball.com/bowlversity/how-to-adjust-to-a-bowling-fingertip-grip"
       }
     ]
   }
