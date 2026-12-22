@@ -11,8 +11,9 @@ export const voice = {
   end: "Head pin. Get it on the App Store."
 };
 export const beats = ({ box, boxesOf, WIDE }) => [
-  { id: "hook", take: "game", from: "strike-wide", to: "strike-0.2", dur: 1.75, caption: "Game 3 and|<em>nothing's working</em>?", capSize: 72, vo: "hook", instant: true,
-    cam: [{ at: "strike-wide", box: { x: 0, y: 200, w: 390, h: 300 }, z: 1.3, ease: 0 }] },
+  // Opens on last week's night in History, where game 3 fell to 151.
+  { id: "hook", take: "history", from: "list", to: "list+1.2", dur: 1.75, caption: "Game 3 and|<em>nothing's working</em>?", capSize: 72, vo: "hook", instant: true,
+    cam: [{ at: "list", box: { x: 0, y: 440, w: 390, h: 150 }, z: 1.6, ease: 0 }] },
   { id: "why", take: "game", from: "lane-open", to: "lane-held", caption: "The oil moved.|<em>Your ball reads earlier.</em>", capSize: 72, vo: "why", trans: "cut",
     cam: [{ at: "lane-open", box: { x: 0, y: 95, w: 390, h: 605 }, z: 1.42, fy: 1210, ease: 0 }] },
   { id: "move", take: "game", from: "carry+1.45", to: "moved+0.35", caption: "Move <em>with it</em>.", vo: "move", trans: "cut",

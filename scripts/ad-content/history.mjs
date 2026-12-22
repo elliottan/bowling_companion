@@ -6,12 +6,14 @@
 // three or four games a night, each on a pattern. Game 1 of each night stays as
 // bowled; the games after it are written straight to the database from these
 // cards.
+// About a 185 bowler: four or five strikes a game, a missed spare or two,
+// and a last night whose game 3 fell apart (the transition short opens on it).
 const MORE_GAMES = [
-  ["X 9/ X X 81 9/ X 7/ X X9/", "8/ X 9- X X 7/ 9/ X 81 X8/"],
-  ["X X 9/ 8/ X 9- X X 7/ 9/X", "9/ 81 X X X 9/ 7/ X 9- XXX", "X 7/ 9- X 8/ X X 9/ 81 X9/"],
-  ["9- X 8/ X 7/ X 9/ X X 9/8", "X X X 9/ X 81 X 9/ X XX8"],
-  ["7/ 9/ X 81 X X 9- 8/ X 9/X", "X 9/ 9/ X 8- X X 7/ X 81", "8/ X X 9/ 81 X 9/ X X X9/"],
-  ["X 9/ X 9- X 8/ X X 9/ X81", "9/ X X 8/ X 9- X 7/ X 9/9"]
+  ["X X 9/ 81 X 9/ 8/ X 9/ 9/8", "8/ X X 9- 9/ X 7/ 9/ X 81"],
+  ["X 9/ X X 8/ 9- X 9/ 8/ 9/X", "9/ 81 X X 7/ 9/ X 9/ 8/ X9/", "8/ X 9/ X 9- X X 9/ 81 9/8"],
+  ["9/ X 8/ X X 9- 9/ X 8/ 9/X", "X X 8/ 9/ 7- X 9/ X 9/ 81"],
+  ["7/ X X 81 9/ X 9/ 8/ X 9/9", "X 9/ 9/ X 8- X 9/ X 7/ X81", "8/ X 9/ X 81 X X 9/ 7/ 9/X"],
+  ["X 9/ 81 X X 8/ 9/ X 9/ X81", "9- 8/ 72 X 9- 8/ X 9/ X 9-"]
 ];
 const NIGHTS = [
   { date: "2026-09-16", lanes: ["3", "4"], pattern: /PBA Bear/ },
@@ -36,7 +38,7 @@ export async function seedHistory(target) {
       // get away, and splits rarely made, as a league bowler's sheet reads.
       const LEAVES = {
         made: {
-          9: [[10], [10], [7], [6], [2], [10], [4], [3], [10], [5], [6], [8], [9], [7], [10]],
+          9: [[10], [7], [6], [2], [10], [4], [3], [5], [10], [6], [8], [9], [7], [3], [2]],
           8: [[6, 10], [2, 8], [3, 10], [3, 6], [4, 7], [3, 10], [2, 4]],
           7: [[3, 6, 10], [2, 4, 7], [6, 9, 10], [1, 2, 4]]
         },

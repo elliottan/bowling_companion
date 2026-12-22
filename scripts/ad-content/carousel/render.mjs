@@ -37,6 +37,7 @@ const css = `
   .row { display: flex; justify-content: space-between; align-items: baseline; padding: 30px 36px; border-radius: 28px;
     background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .1); font: 600 46px Inter; }
   .row b { font-weight: 800; color: #ffd166; }
+  .rows.many { gap: 14px; } .rows.many .row { padding: 20px 32px; font-size: 40px; }
   .shot { margin-top: 56px; align-self: flex-start; max-width: 100%; border-radius: 28px; border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 30px 80px rgb(0 0 0 / .45); }
   .foot { position: absolute; left: 96px; right: 96px; bottom: 84px; display: flex; justify-content: space-between; align-items: center;
     font: 600 30px Inter; color: #9fb3ad; }
@@ -55,7 +56,7 @@ for (const [i, s] of deck.entries()) {
     <h1>${esc(s.title)}</h1>
     ${s.body ? `<div class="body">${esc(s.body)}</div>` : ""}
     ${s.image ? `<img class="shot" src="data:image/${s.image.endsWith(".png") ? "png" : "jpeg"};base64,${(await readFile(s.image)).toString("base64")}">` : ""}
-    ${s.rows ? `<div class="rows">${s.rows.map(([a, b]) => `<div class="row"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div>` : ""}
+    ${s.rows ? `<div class="rows${s.rows.length > 5 ? " many" : ""}">${s.rows.map(([a, b]) => `<div class="row"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div>` : ""}
   </div><div class="foot"><div class="brand"><img src="${icon}">Headpin</div><div>${esc(s.foot ?? `${i + 1} / ${deck.length}`)}</div></div></body></html>`;
   await page.setContent(html);
   await page.evaluate(() => document.fonts.ready);
