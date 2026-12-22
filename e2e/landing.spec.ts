@@ -4,7 +4,8 @@ import { expect, test } from "@playwright/test";
  * The landing page is the one page every ad and every shared link opens, and
  * it carries no bundle, so nothing else in the suite renders it.
  */
-const STORE = "https://apps.apple.com/app/id6827599111";
+// The landing page's campaign link, so App Analytics counts its downloads (siteUrls.ts).
+const STORE = "https://apps.apple.com/app/apple-store/id6827599111?pt=129688584&ct=web_home&mt=8";
 
 test("Apple's badge and every button go to the App Store", async ({ page }) => {
   await page.goto("/");
