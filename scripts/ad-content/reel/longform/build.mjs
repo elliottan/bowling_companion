@@ -61,7 +61,9 @@ await browser.close();
 // 3. Each chapter on its panel.
 for (const [i, ch] of spec.chapters.entries()) {
   ch.wide = join(work, `chapter-${i + 1}.mp4`);
-  ff(["-loop", "1", "-i", ch.panel, "-i", ch.vertical, "-loop", "1", "-i", mask,
+  // The looped stills are cut to the chapter's length, or the merge never ends.
+  const len = String(probe(ch.vertical));
+  ff(["-loop", "1", "-t", len, "-i", ch.panel, "-i", ch.vertical, "-loop", "1", "-t", len, "-i", mask,
     "-filter_complex", `[1:v]scale=${SLOT.w}:${SLOT.h}:flags=lanczos,format=rgba[v];[2:v]format=gray,scale=${SLOT.w}:${SLOT.h}[m];[v][m]alphamerge[va];[0:v][va]overlay=${SLOT.x}:0:shortest=1,format=yuv420p[o]`,
     "-map", "[o]", "-map", "1:a", "-r", "30", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", ch.wide]);
   ch.dur = probe(ch.wide);
