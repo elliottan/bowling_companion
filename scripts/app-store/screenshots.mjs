@@ -42,7 +42,7 @@ import { join, resolve } from "node:path";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
 import { seedHistory } from "../ad-content/history.mjs";
-import { CAPTIONS } from "./captions.mjs";
+import { CAPTIONS, NEXT_CAPTIONS, NEXT_SETS } from "./captions.mjs";
 import * as iphone from "./iphone.mjs";
 import * as android from "../play/android.mjs";
 
@@ -115,7 +115,15 @@ async function save(dir, name, png) {
   return file;
 }
 
-const SHOTS = [
+// STORE_SET=free or tracer takes the next version's draft order instead
+// (NEXT_SETS in captions.mjs), each file numbered by its place in that order.
+const SET = process.env.STORE_SET;
+if (SET && !NEXT_SETS[SET]) throw new Error(`STORE_SET ${SET} is not one of ${Object.keys(NEXT_SETS).join(", ")}.`);
+if (SET && !NEXT_CAPTIONS[LOCALE]) throw new Error(`STORE_LOCALE ${LOCALE} has no captions for the next version yet.`);
+const NEXT_PRO = new Set(["trace", "pro"]);
+const SHOTS = SET
+  ? NEXT_SETS[SET].map((key, i) => ({ name: `${String(i + 1).padStart(2, "0")}-${key}`, theme: "dark", pro: NEXT_PRO.has(key), ...NEXT_CAPTIONS[LOCALE][key] }))
+  : [
   { name: "01-score", theme: "dark" },
   { name: "02-line", theme: "dark" },
   { name: "03-arsenal", theme: "dark" },
@@ -129,7 +137,7 @@ const SHOTS = [
 ].map((shot) => ({ ...shot, ...CAPTIONS[LOCALE][shot.name] }))
   .slice(0, PLAY ? 8 : undefined);
 // The Play set leaves screens out, and a screen left out is not taken.
-const wanted = (name) => (!PLAY || SHOTS.some((s) => s.name.endsWith(name))) && (!ONLY || ONLY.some((o) => name.includes(o)));
+const wanted = (name) => (!(PLAY || SET) || SHOTS.some((s) => s.name.endsWith(name))) && (!ONLY || ONLY.some((o) => name.includes(o)));
 
 const browser = await chromium.launch(
   process.env.SHOTS_CHROMIUM ? { executablePath: process.env.SHOTS_CHROMIUM } : {}
@@ -276,7 +284,10 @@ if (LOCALE !== "en") {
 
 // Tonight's game, into the tenth: the card full of marks, the 10 pin left
 // standing, the ball and the line with it.
-if (wanted("score") || wanted("home")) {
+if (wanted("score") || wanted("home") || wanted("trace")) {
+  // With Pro where the set traces a shot, so the traced line's lane view has
+  // no locks over its controls.
+  if (wanted("trace")) await home(true);
   await setTheme("dark");
   const nav = page.getByRole("navigation");
   await nav.getByRole("button", { name: tr("Score"), exact: true }).click();
@@ -321,6 +332,23 @@ if (wanted("score") || wanted("home")) {
   await dismissPrompts();
   await page.mouse.click(10, 10);
   if (wanted("score")) await shoot(shot("score"));
+  // The same ball traced from a video (ADR-285): the bowler's one free trace,
+  // kept on the shot. The clip is a test fixture and is never in the picture:
+  // the shot is the scorer after "Use for this shot", the traced line and its
+  // speed and entry angle.
+  if (wanted("trace")) {
+    await page.getByRole("button", { name: tr("Trace from video") }).click();
+    await page.locator('input[type="file"]:not([capture])').setInputFiles("scripts/shot-tracker/fixtures/clips/shot-01.mp4");
+    const use = page.getByRole("button", { name: tr("Use for this shot") });
+    await use.waitFor({ state: "visible", timeout: 180000 });
+    await use.click();
+    await page.getByTestId("shot-trace").waitFor();
+    await dismissPrompts();
+    // The traced line on the lane, from the Actual line's own lane view.
+    await page.getByTitle(tr("View actual line on the lane")).click();
+    await wait(1800);
+    await shoot(shot("trace"), { bar: "#fff" });
+  }
   if (wanted("home")) {
     await nav.getByRole("button", { name: tr("Home") }).click();
     await wait(600);
@@ -426,6 +454,62 @@ if (wanted("stats") || wanted("pro")) {
 }
 
 // Every night, weeks of them, each with its pattern and its games.
+// Spare lines, from Home's card: the single-pin leaves it lines up on first
+// open, as a bowler first sees them.
+if (wanted("spares")) {
+  await setTheme("dark");
+  await page.getByRole("button", { name: tr("Spare lines"), exact: true }).click();
+  await wait(900);
+  // The screen lines up the single-pin leaves on its first open; this bowler
+  // has filled in the ones a right hander shoots most, and picked a spare ball.
+  await page.evaluate(async () => {
+    const lines = { "10": [37, 15], "7": [8, 12], "6": [32, 14], "4": [13, 13], "2": [23, 11], "3": [17, 9] };
+    const db = await new Promise((ok, fail) => {
+      const req = indexedDB.open("BowlingCompanionDB");
+      req.onsuccess = () => ok(req.result);
+      req.onerror = () => fail(req.error);
+    });
+    const all = (store) => new Promise((ok) => {
+      const req = db.transaction(store).objectStore(store).getAll();
+      req.onsuccess = () => ok(req.result);
+    });
+    const put = (store, row) => new Promise((ok) => {
+      const tx = db.transaction(store, "readwrite");
+      tx.objectStore(store).put(row);
+      tx.oncomplete = ok;
+    });
+    for (const row of await all("spare_lines")) {
+      const boards = row.pins.length === 1 ? lines[String(row.pins[0])] : null;
+      if (boards) await put("spare_lines", { ...row, line: { stance: boards[0], target: boards[1] } });
+    }
+    for (const ball of await all("balls")) {
+      if (/Hy-Road Pearl/.test(ball.name)) await put("balls", { ...ball, is_spare_ball: true });
+    }
+    db.close();
+  });
+  await home();
+  await page.getByRole("button", { name: tr("Spare lines"), exact: true }).click();
+  await wait(900);
+  // The screen's suggestions, turned down: the shot is the lines.
+  for (let i = 0; i < 40; i++) {
+    const hint = page.getByRole("button", { name: new RegExp(`^(${escape(tr("Not now"))}|${escape(tr("Not the same shot"))})$`) });
+    if (!(await hint.count())) break;
+    await hint.first().click();
+    await wait(400);
+  }
+  await shoot(shot("spares"));
+  await home();
+}
+
+// History again, for what it says about where the games are kept.
+if (wanted("offline")) {
+  await setTheme("dark");
+  await page.getByRole("navigation").getByRole("button", { name: tr("History") }).click();
+  await wait(800);
+  await shoot(shot("offline"));
+  await home();
+}
+
 if (wanted("history")) {
   await setTheme("dark");
   await page.getByRole("navigation").getByRole("button", { name: tr("History") }).click();

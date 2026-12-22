@@ -9,6 +9,12 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.130.2: Draft App Store screenshots for the next version (2026-12-22)
+
+- No change in the app. The App Store screenshot script takes the next
+  version's two draft sets, with and without the shot tracer, free features
+  first, and both English sets are in `marketing/app-store/2026-12-22/`.
+
 ## 0.130.1: App Store links that count their installs (2026-12-22)
 
 - The App Store links on the landing page, the guides and the oil pattern
