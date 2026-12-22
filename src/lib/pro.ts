@@ -66,8 +66,8 @@ export function isFreeAppPath(pathname: string): boolean {
  * headpin.app (ADR-190).
  */
 export function devProUnlock(
-  // `env` is missing outside Vite, where a script (`npm run guide-pages`)
-  // loads this module through the guides, and there it is never the dev server.
+  // `env` is missing outside Vite, where a script may load this module
+  // through the guides, and there it is never the dev server.
   dev: boolean = import.meta.env?.DEV ?? false,
   search: string = typeof window === "undefined" ? "" : window.location.search
 ): boolean {

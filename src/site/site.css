@@ -1,0 +1,148 @@
+/*
+ * The website's pages: the guides and the pattern library (ADR-286).
+ *
+ * The generator (scripts/generate-site-pages.mjs) runs this through Tailwind
+ * with the rendered pages as its only content, so the utilities the app's
+ * figures use are the only ones that come out, and writes public/site.css.
+ * Everything below the utilities is the pages' own: a reading column in the
+ * landing page's colours, following the reader's light or dark setting.
+ */
+@tailwind utilities;
+
+:root {
+  /* The app's tokens, which its figures are drawn in. Light. */
+  --type-scale: 1;
+  --color-surface: 255 255 255;
+  --color-surface-sunken: 255 248 237;
+  --color-surface-muted: 248 250 252;
+  --color-ink: 2 6 23;
+  --color-ink-strong: 51 65 85;
+  --color-ink-secondary: 100 116 139;
+  --color-ink-tertiary: 100 116 139;
+  --color-edge: 226 232 240;
+  --color-edge-strong: 203 213 225;
+  --color-accent: 27 81 72;
+  --color-accent-soft: 240 247 245;
+  --color-accent-fill: 27 81 72;
+  --color-warning-700: 120 53 15;
+
+  /* The page's own, as the landing page names them. */
+  --bg: #fff8ed;
+  --card: #ffffff;
+  --ink: #020617;
+  --ink-2: #475569;
+  --ink-3: #64748b;
+  --edge: #e2e8f0;
+  --felt: #1b5148;
+  --on-felt: #ffffff;
+  --tint: #e7f3ef;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: 30 41 59;
+    --color-surface-sunken: 15 23 42;
+    --color-surface-muted: 51 65 85;
+    --color-ink: 241 245 249;
+    --color-ink-strong: 226 232 240;
+    --color-ink-secondary: 148 163 184;
+    --color-ink-tertiary: 148 163 184;
+    --color-edge: 51 65 85;
+    --color-edge-strong: 71 85 105;
+    --color-accent: 94 214 193;
+    --color-accent-soft: 22 44 40;
+    --color-accent-fill: 45 138 120;
+    --color-warning-700: 252 211 77;
+
+    --bg: #0f172a;
+    --card: #1e293b;
+    --ink: #f1f5f9;
+    --ink-2: #cbd5e1;
+    --ink-3: #94a3b8;
+    --edge: #334155;
+    --felt: #5ed6c1;
+    --on-felt: #06231e;
+    --tint: #13302b;
+  }
+}
+
+/* Tailwind's own reset for borders, which its border utilities assume. */
+*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--felt); }
+.wrap { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+
+.topbar { border-bottom: 1px solid var(--edge); background: var(--card); }
+.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink); font-weight: 700; text-decoration: none; }
+.brand img { width: 1.75rem; height: 1.75rem; border-radius: 0.45rem; }
+.topnav { display: flex; gap: 1rem; font-size: 0.9375rem; }
+.topnav a { color: var(--ink-2); text-decoration: none; }
+.topnav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+.crumbs { margin: 1.25rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: 0.8125rem; color: var(--ink-3); }
+.crumbs li + li::before { content: "/"; margin-right: 0.35rem; }
+.crumbs a { color: var(--ink-3); }
+
+h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -0.02em; margin: 0.5rem 0 0.5rem; }
+h2 { font-size: 1.3rem; line-height: 1.25; margin: 2.25rem 0 0.5rem; }
+h3 { font-size: 1.0625rem; margin: 1.5rem 0 0.25rem; }
+.lede { color: var(--ink-2); font-size: 1.125rem; margin: 0 0 1.5rem; }
+.meta { color: var(--ink-3); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; margin: 1.5rem 0 0; }
+main { padding-bottom: 3rem; }
+main p, main li { color: var(--ink); }
+main ul { padding-left: 1.25rem; }
+/* A list the app's figures draw is laid out by its own classes, not as prose. */
+main ul[class] { list-style: none; padding-left: 0; }
+main li + li { margin-top: 0.4rem; }
+
+.terms { margin: 1rem 0; padding: 0; list-style: none; display: grid; gap: 0.75rem; }
+.term { background: var(--card); border: 1px solid var(--edge); border-radius: 0.9rem; padding: 0.85rem 1rem; }
+.term dt, .term h3 { font-weight: 700; margin: 0; font-size: 1rem; }
+.term p { margin: 0.25rem 0 0; color: var(--ink-2); font-size: 0.9875rem; }
+.term .pic { margin-top: 0.6rem; max-width: 100%; overflow-x: auto; }
+
+.guide-figure { margin: 1.25rem 0; }
+.guide-figure figure { margin: 0; }
+
+.cta-box { margin: 2.5rem 0 0; padding: 1.25rem; border-radius: 1rem; background: var(--tint); }
+.cta-box h2 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+.cta-box p { margin: 0 0 1rem; color: var(--ink-2); }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.cta-row img { display: block; height: 2.75rem; width: auto; }
+.cta-row .web { font-weight: 600; }
+
+.list { list-style: none; padding: 0; margin: 0.75rem 0 0; border: 1px solid var(--edge); border-radius: 0.9rem; background: var(--card); overflow: hidden; }
+.list li { margin: 0; border-top: 1px solid var(--edge); }
+.list li:first-child { border-top: 0; }
+.list a { display: block; padding: 0.75rem 1rem; text-decoration: none; color: var(--ink); }
+.list a strong { display: block; }
+.list a span { display: block; color: var(--ink-3); font-size: 0.875rem; }
+
+.figures { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 1rem 0; padding: 0; }
+.figures div { background: var(--card); border: 1px solid var(--edge); border-radius: 0.9rem; padding: 0.6rem 0.85rem; }
+.figures dt { font-size: 0.8125rem; color: var(--ink-3); }
+.figures dd { margin: 0; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.figures dd small { font-size: 0.75rem; color: var(--ink-2); font-weight: 600; margin-left: 0.35rem; }
+.lane-map { max-width: 22rem; margin: 0.5rem auto 0; }
+
+table.passes { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; background: var(--card); border: 1px solid var(--edge); border-radius: 0.9rem; overflow: hidden; }
+table.passes th, table.passes td { padding: 0.4rem 0.6rem; text-align: right; border-top: 1px solid var(--edge); }
+table.passes th:first-child, table.passes td:first-child { text-align: left; }
+table.passes thead th { color: var(--ink-3); font-weight: 500; border-top: 0; }
+.scroll { overflow-x: auto; }
+
+.sources { font-size: 0.9rem; }
+.sources li { color: var(--ink-2); }
+footer.site { border-top: 1px solid var(--edge); padding: 1.5rem 0 2.5rem; font-size: 0.8125rem; color: var(--ink-3); }
+footer.site a { color: var(--ink-3); }
+footer.site p { margin: 0.35rem 0; }
