@@ -457,7 +457,9 @@ await take("patterns", {
 
 // Spare lines: the leave you have most, the grid of leaves.
 await take("spares", {
-  async setup({ app }) {
+  // On the weeks of history, so the 10 pin's own rate is a real bowler's.
+  async setup({ page, app }) {
+    await seedHistory(page, app);
     await spareSystem(app);
   },
   async run({ app, tap, mark, wait }) {
