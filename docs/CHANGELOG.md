@@ -9,6 +9,12 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.131.0: Five new guides (2026-12-22)
+
+- Five new guides, in the app and on headpin.app: how to hook a bowling
+  ball, what weight ball to use, plastic, urethane or reactive, how to clean
+  a bowling ball, and how to raise your bowling average.
+
 ## 0.130.1: App Store links that count their installs (2026-12-22)
 
 - The App Store links on the landing page, the guides and the oil pattern
