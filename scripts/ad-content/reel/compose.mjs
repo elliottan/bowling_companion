@@ -299,7 +299,9 @@ function timeline(voice) {
     if (b.take) {
       b.src0 = timeOf(b.take, b.from);
       b.src1 = timeOf(b.take, b.to);
-      b.speed = clamp((b.src1 - b.src0) / b.dur, 0.25, 3);
+      // `rate` pins the playback speed (1 = real time), so a long beat over a
+      // still screen can time its camera stops in plain seconds after `from`.
+      b.speed = b.rate ?? clamp((b.src1 - b.src0) / b.dur, 0.25, 3);
     }
     t += b.dur;
   }
@@ -620,6 +622,18 @@ await page.route("**/takes/**", async (route) => {
 });
 await page.goto(`${BASE}/scripts/ad-content/reel/reel.html`);
 await page.evaluate(() => window.ready);
+// An edit can reword the end card: `endCard` maps a line (tag, cta, note) to
+// its HTML, and an empty string hides that line.
+if (EDIT?.endCard) {
+  await page.evaluate((card) => {
+    for (const [k, html] of Object.entries(card)) {
+      const el = document.querySelector(`#end .${k}`);
+      if (!el) continue;
+      el.innerHTML = html;
+      el.style.display = html ? "" : "none";
+    }
+  }, EDIT.endCard);
+}
 
 if (PREVIEW) {
   for (const t of PREVIEW.split(",").map(Number)) {

@@ -6,7 +6,8 @@
 //
 // Slides are 1080 x 1350, or 1080 x 1920 with CAROUSEL_H=1920.
 //
-// A slide is { kicker?, pill?: "free" | "pro", title, body?, rows?: [[left, right]], foot? }.
+// A slide is { kicker?, pill?: "free" | "pro", title, body?, rows?: [[left, right]], image?, foot? }.
+// `image` is a JPEG or PNG path (a crop of a real app capture), drawn under the words.
 // <em>…</em> in a title is drawn gold. The first slide is the cover.
 import { mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -36,6 +37,7 @@ const css = `
   .row { display: flex; justify-content: space-between; align-items: baseline; padding: 30px 36px; border-radius: 28px;
     background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .1); font: 600 46px Inter; }
   .row b { font-weight: 800; color: #ffd166; }
+  .shot { margin-top: 56px; align-self: flex-start; max-width: 100%; border-radius: 28px; border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 30px 80px rgb(0 0 0 / .45); }
   .foot { position: absolute; left: 96px; right: 96px; bottom: 84px; display: flex; justify-content: space-between; align-items: center;
     font: 600 30px Inter; color: #9fb3ad; }
   .brand { display: flex; align-items: center; gap: 18px; font: 800 34px Inter; color: #f4efe6; }
@@ -52,10 +54,17 @@ for (const [i, s] of deck.entries()) {
     ${s.pill ? `<div class="pill ${s.pill}">${s.pill === "pro" ? "Pro" : "Free"}</div>` : ""}
     <h1>${esc(s.title)}</h1>
     ${s.body ? `<div class="body">${esc(s.body)}</div>` : ""}
+    ${s.image ? `<img class="shot" src="data:image/${s.image.endsWith(".png") ? "png" : "jpeg"};base64,${(await readFile(s.image)).toString("base64")}">` : ""}
     ${s.rows ? `<div class="rows">${s.rows.map(([a, b]) => `<div class="row"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div>` : ""}
   </div><div class="foot"><div class="brand"><img src="${icon}">Headpin</div><div>${esc(s.foot ?? `${i + 1} / ${deck.length}`)}</div></div></body></html>`;
   await page.setContent(html);
   await page.evaluate(() => document.fonts.ready);
+  // A screen fills the width, unless that would make it taller than the room
+  // under the words: then it is as tall as fits.
+  await page.evaluate((maxH) => Promise.all([...document.querySelectorAll(".shot")].map(async (img) => {
+    await img.decode();
+    img.style.width = `${Math.min(888, (maxH * img.naturalWidth) / img.naturalHeight)}px`;
+  })), H > 1500 ? 1000 : 640);
   await page.screenshot({ path: join(out, `${String(i + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 92 });
 }
 await browser.close();
