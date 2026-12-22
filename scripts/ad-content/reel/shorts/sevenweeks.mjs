@@ -1,14 +1,14 @@
 // Seven weeks into the second half: three free numbers to check.
 export const name = "short-sevenweeks";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: "Average stuck since the break? Check these three numbers.",
   avg: "Your average, and which way it's going.",
   pocket: "How often you hit the pocket.",
   spares: "And your spares, leave by leave.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "leaves", from: "top-0.6", to: "top", dur: 2.6, caption: "Average stuck|<em>since the break</em>?", vo: "hook", instant: true,

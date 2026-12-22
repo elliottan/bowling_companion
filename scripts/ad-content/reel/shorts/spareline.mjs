@@ -1,12 +1,12 @@
 // Spare lines: set once, there every time that leave comes back.
 export const name = "short-spareline";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Forget where to stand for spares?", tone: "question" }] },
   back: "Store your spare line once. Next time you leave it, your ball and line are already set.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL, WIDE }) => [
   { id: "hook", take: "spares", from: "tap-spares", to: "ten-line+0.4", caption: "Forget where to|stand for <em>spares</em>?", vo: "hook", instant: true,

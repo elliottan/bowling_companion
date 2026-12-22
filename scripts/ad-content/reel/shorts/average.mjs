@@ -1,13 +1,13 @@
 // New year, new average: the average, and every game kept.
 export const name = "short-average";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "New year. Do you know your real average?", tone: "question" }] },
   games: "Head pin keeps every game you bowl.",
   avg: "Your average, your high game, and how many games you've bowled.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ box }) => [
   { id: "hook", take: "stats", from: "top", to: "top+1.1", dur: 1.75, caption: "Do you know your|<em>real average</em>?", vo: "hook", instant: true,

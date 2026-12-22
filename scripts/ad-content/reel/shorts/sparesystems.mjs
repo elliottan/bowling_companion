@@ -1,14 +1,14 @@
 // Three spare systems, and saving yours.
 export const name = "short-sparesystems";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Missing easy spares? Pick one system and stick to it.", tone: "question" }] },
   s1: "Three six nine, for a righty: feet three, six or nine boards right for the 2, 4 and 7.",
   s2: "Or throw plastic across the lane at the corner pin.",
   s3: "Or your own. Store each line once in Head pin, and it's there every time.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "spares", from: "tap-spares", to: "nudge", caption: "Missing|<em>easy spares</em>?", vo: "hook", instant: true,

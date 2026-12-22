@@ -1,12 +1,12 @@
 // Backup b02. Reading a layout in the lab, free.
 export const name = "short-layoutread";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Getting a ball drilled this week?", tone: "question" }] },
   read: "Look up the layout in Head pin first. It's drawn on the ball, with what it does to length and backend.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "layout", from: "tap-layouts", to: "lab", caption: "Getting a ball|<em>drilled</em>?", vo: "hook", instant: true,

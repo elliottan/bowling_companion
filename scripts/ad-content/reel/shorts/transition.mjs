@@ -1,14 +1,14 @@
 // Game 3: the lane changed, so move with it.
 export const name = "short-transition";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Game three, and nothing's working?", tone: "question" }] },
   why: "The oil's moved. Your ball's reading earlier, so it's going high.",
   move: "Move with it: feet two left, eyes one.",
   keep: "Head pin keeps the move for next week.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ box, boxesOf, WIDE }) => [
   // Opens on last week's night in History, where game 3 fell to 151.

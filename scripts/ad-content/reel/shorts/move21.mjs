@@ -2,13 +2,13 @@
 const LANE = { x: 0, y: 95, w: 390, h: 605 };
 export const name = "short-move21";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Ball going high?", tone: "question" }] },
   move: "Try a two and one move. Feet two boards left, eyes one. Lefties, go right.",
   angle: "Head pin keeps the move, so next week you know what worked.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ box, boxesOf }) => [
   { id: "hook", take: "game", from: "lane-open", to: "lane-held", caption: "Ball going|<em>high</em>?", vo: "hook", instant: true,

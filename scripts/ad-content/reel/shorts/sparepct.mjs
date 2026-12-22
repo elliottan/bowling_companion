@@ -1,12 +1,12 @@
 // Spare conversion by leave, free.
 export const name = "short-sparepct";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Under two hundred? Check your spares first.", tone: "question" }] },
   leaves: "Head pin keeps your rate for every leave, so you know which one to practice.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "spares", from: "tap-spares", to: "nudge", caption: "Under 200?|Check <em>your spares</em>.", vo: "hook", instant: true,

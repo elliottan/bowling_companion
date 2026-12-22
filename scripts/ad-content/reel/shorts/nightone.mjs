@@ -1,14 +1,14 @@
 // The second half's first night: what to log.
 export const name = "short-nightone";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: "Second half starts this week. Log night one.",
   ball: "Log the ball you're throwing.",
   line: "Then where you stand, and where you look.",
   carry: "Next week, you start with what worked.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ box, FULL, WIDE }) => [
   { id: "hook", take: "game", from: 0.1, to: "ball-1.05", caption: "Second half?|<em>Log night one</em>.", vo: "hook", instant: true,

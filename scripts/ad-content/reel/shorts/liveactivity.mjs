@@ -1,13 +1,13 @@
 // The Live Activity, from the Pro page's pictures.
 export const name = "short-liveactivity";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Want your score without opening the app?", tone: "question" }] },
   la: "On the Lock Screen, in the Dynamic Island, and on your Apple Watch. Updated with every ball.",
   pro: "Check it between frames, with your phone locked.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "pro", from: "scrolled-0.4", to: "scrolled", dur: 1.75, caption: "Your score,|<em>without opening</em> the app?", capSize: 72, vo: "hook", instant: true,

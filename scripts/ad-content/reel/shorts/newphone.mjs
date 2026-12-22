@@ -1,13 +1,13 @@
 // Backup: one file, free, no account.
 export const name = "short-newphone";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "New phone this year?", tone: "question" }] },
   nudge: "Head pin tells you when your nights aren't backed up.",
   file: "A backup is one file. Keep it wherever you like. No account needed.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "backup", from: "nudge-0.6", to: "nudge", caption: "New phone|<em>this year</em>?", vo: "hook", instant: true,

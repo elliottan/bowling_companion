@@ -1,13 +1,13 @@
 // Strike on strike: after a strike, how often the next one comes (Pro).
 export const name = "short-strikeonstrike";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "After a strike, how often do you get the next one?", tone: "question" }] },
   stat: "Head pin counts it: strike on strike, and your longest run.",
   read: "Forty two percent strikes overall, but twenty two after a strike? Your doubles are slipping away on the next ball.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "firstball", from: "top", to: "card", dur: 2.4, caption: "After a strike,|<em>the next one</em>?", vo: "hook", instant: true,

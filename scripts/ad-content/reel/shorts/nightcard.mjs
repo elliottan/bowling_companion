@@ -1,12 +1,12 @@
 // Backup b05. The night's share card, a second cut.
 export const name = "short-nightcard";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: "Your team asks what you shot.",
   card: "Send them your game: strikes and spares, on one card.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL, WIDE }) => [
   { id: "hook", take: "share2", from: "scorer", to: "tap-share+0.05", dur: 1.9, caption: "\"What'd|<em>you shoot</em>?\"", vo: "hook", instant: true,

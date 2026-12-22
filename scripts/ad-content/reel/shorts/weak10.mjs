@@ -2,14 +2,14 @@
 // the spare that is already set.
 export const name = "short-weak10";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Ten pin again?", tone: "question" }] },
   flat: "Six slid in front of the ten? Your ball came in flat.",
   move: "Try more angle. Feet two boards left, eyes one.",
   spare: "And your ten pin line is already set.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ box, boxesOf, WIDE }) => [
   { id: "hook", take: "game", from: "ten", to: "ten+0.2", dur: 1.75, caption: "10 pin|<em>again</em>?", vo: "hook", instant: true,

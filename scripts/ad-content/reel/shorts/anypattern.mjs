@@ -1,13 +1,13 @@
 // The lane sandbox: any line over any pattern (reading free, moving it Pro).
 export const name = "short-anypattern";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Bowling a pattern you've never seen? See your line on it before you get to the house.", tone: "question" }] },
   pick: "Pick any pattern from the catalog, and see where a line leaves the oil.",
   pro: "Then move the line and see what changes.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "sandbox", from: "lane-0.2", to: "tap-options", caption: "Never bowled|<em>this pattern</em>?", vo: "hook", instant: true,

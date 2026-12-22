@@ -2,13 +2,13 @@
 const LANE = { x: 0, y: 60, w: 390, h: 520 };
 export const name = "short-oilends";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Same line on a short pattern and a long one?", tone: "question" }] },
   wolf: "On Wolf thirty two, the ball leaves the oil early and turns at board fifteen.",
   shark: "On Shark forty eight, it skids about fifteen feet longer and doesn't turn till board five. If you're light on a long pattern, try moving in.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = () => [
   { id: "hook", take: "sandbox", from: "wolf-0.2", to: "wolf+0.2", dur: 2.4, caption: "Same line.|<em>32 feet</em>, then <em>48</em>.", vo: "hook", instant: true,

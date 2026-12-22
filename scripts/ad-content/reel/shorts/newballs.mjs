@@ -1,12 +1,12 @@
 // The catalog, newest releases first.
 export const name = "short-newballs";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: "Shopping for a new ball?",
   list: "Head pin lists the newest balls first, with every ball's specs.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "catalog", from: "list", to: "scroll", dur: 1.5, caption: "Shopping for|<em>a new ball</em>?", vo: "hook", instant: true,

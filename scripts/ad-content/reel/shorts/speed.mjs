@@ -2,13 +2,13 @@
 const LANE = { x: 0, y: 60, w: 390, h: 700 };
 export const name = "short-speed";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Same line, different reaction?", tone: "question" }] },
   slow: "Check your speed. Slower, and the ball reads the lane sooner and hooks earlier.",
   fast: "Faster, and it skids longer and hooks later.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = () => [
   { id: "hook", take: "sandbox", from: "lane-0.3", to: "lane+0.3", dur: 2, caption: "Same line,|<em>different reaction</em>?", vo: "hook", instant: true,

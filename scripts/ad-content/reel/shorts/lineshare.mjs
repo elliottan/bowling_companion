@@ -1,13 +1,13 @@
 // Watch the pros, then try a line on a PBA pattern and send it as a card (free).
 export const name = "short-lineshare";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: "Watching the pros on TV?",
   draw: "Pull up a PBA pattern in Head pin, and see where a line leaves the oil.",
   card: "Then send it to your team as a card.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "lineshare", from: "tap-lv-0.3", to: "tap-options", caption: "Watching|<em>the pros</em>?", vo: "hook", instant: true,

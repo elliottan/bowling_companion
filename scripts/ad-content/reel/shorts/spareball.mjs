@@ -1,13 +1,13 @@
 // Picking a spare ball: why plastic.
 export const name = "short-spareball";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Which ball for spares?", tone: "question" }] },
   plastic: "Plastic barely reacts to the oil, so it goes where you aim.",
   line: "Pick your spare ball once, and it's set for every spare.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "catalog", from: "list", to: "scrolled", caption: "Which ball|for <em>spares</em>?", vo: "hook", instant: true,

@@ -1,13 +1,13 @@
 // Game plan (Pro): what you'd average with each ball, here.
 export const name = "short-gameplan";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Which ball should you throw here?", tone: "question" }] },
   plan: "Game plan reads every night you've bowled at this house, and says what you'd average with each ball.",
   pro: "Check it before you pick a ball.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = () => [
   { id: "hook", take: "gameplan", from: "plan-0.6", to: "plan", dur: 1.75, caption: "Which ball,|<em>at this house</em>?", vo: "hook", instant: true,

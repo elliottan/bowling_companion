@@ -1,13 +1,13 @@
 // The night's share card.
 export const name = "short-sharecard";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Bowled a big game?", tone: "question" }] },
   card: "Your game, on one card.",
   send: "Send it to your team.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL, WIDE }) => [
   { id: "hook", take: "share", from: "scorer", to: "tap-share+0.05", dur: 1.75, caption: "Bowled a|<em>big game</em>?", vo: "hook", instant: true,

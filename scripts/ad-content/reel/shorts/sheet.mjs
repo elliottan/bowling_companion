@@ -3,14 +3,14 @@ export const name = "short-sheet";
 const TOP = { x: 0, y: 105, w: 390, h: 150 };
 const GRAPH = { x: 0, y: 250, w: 390, h: 330 };
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Can't read a pattern sheet?", tone: "question" }] },
   dist: "Distance is where the oil ends. Longer oil, move deeper.",
   ratio: "Ratio is how forgiving it is. Three to one or less is a sport pattern, so misses hurt more.",
   graph: "The chart shows where the oil sits, board by board.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = () => [
   { id: "hook", take: "patterns", from: "graph-0.3", to: "graph", dur: 2.0, caption: "Can't read a|<em>pattern sheet</em>?", capSize: 72, vo: "hook", instant: true,

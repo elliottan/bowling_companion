@@ -1,12 +1,12 @@
 // Live Activity, a second cut: between frames, glance down (Pro).
 export const name = "short-lockscreen";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: "Phone in your pocket between frames?",
   la: "Head pin puts the game on your Lock Screen and in the Dynamic Island, updated with every ball.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = () => [
   { id: "hook", take: "pro", from: "scrolled-0.4", to: "scrolled", dur: 1.9, caption: "Phone in your|<em>pocket</em>?", vo: "hook", instant: true,

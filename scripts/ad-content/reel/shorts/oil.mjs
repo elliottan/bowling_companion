@@ -2,13 +2,13 @@
 const LANE = { x: 0, y: 95, w: 390, h: 605 };
 export const name = "short-oil";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Where's the oil tonight?", tone: "question" }] },
   graph: "Look up any pattern and see its oil.",
   lane: "Then see your line on it.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "patterns", from: "tap-shark", to: "graph", caption: "Where's the|<em>oil</em> tonight?", vo: "hook", instant: true,

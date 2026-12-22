@@ -1,13 +1,13 @@
 // The layout lab: a drilled ball read for free, the presets with Pro.
 export const name = "short-layoutlab";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "What will this layout do?", tone: "question" }] },
   read: "See it drawn on the ball, and what it does to flare, length and backend.",
   pro: "Then try another layout before you drill.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "layout", from: "tap-layouts", to: "lab", caption: "What will|<em>this layout</em> do?", vo: "hook", instant: true,

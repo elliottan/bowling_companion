@@ -1,13 +1,13 @@
 // The catalog and the arsenal: any ball's specs in two taps.
 export const name = "short-arsenal";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Can't remember your ball's specs?", tone: "question" }] },
   balls: "Look it up. Over 800 balls.",
   arsenal: "Then add it to your bag.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "catalog", from: "tap-search", to: "ball", caption: "Can't remember|your <em>ball's specs</em>?", vo: "hook", instant: true,

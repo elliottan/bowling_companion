@@ -3,7 +3,7 @@
 // reel's (compose.mjs), with its captions and voice replaced.
 export const name = "short-d01";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Still guessing your line?", tone: "question" }] },
@@ -22,7 +22,7 @@ export const voice = {
   balls: ["Specs for over 800 balls.", 1.2],
   oil: ["The oil patterns.", 1.2],
   free: ["No account. Works offline.", 1.1],
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ box, boxesOf, WIDE, FULL }) => [
   // Hook: the line drawn over a PBA pattern's oil, captioned from frame one,

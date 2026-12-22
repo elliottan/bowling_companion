@@ -1,13 +1,13 @@
 // A leave's strike-ball move: saved as a move off your strike line (free).
 export const name = "short-sparemove";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Shoot the ten with your strike ball?", tone: "question" }] },
   move: "Store it as a move: twelve boards left of your strike line.",
   follows: "Store it once, and it stays tied to your strike line.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "sparemove", from: "tap-ten-0.2", to: "move", caption: "The 10 with your|<em>strike ball</em>?", vo: "hook", instant: true,

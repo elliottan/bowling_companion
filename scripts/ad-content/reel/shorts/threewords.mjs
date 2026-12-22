@@ -2,14 +2,14 @@
 const LANE = { x: 0, y: 95, w: 390, h: 605 };
 export const name = "short-threewords";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Not sure what laydown, target and breakpoint mean?", tone: "question" }] },
   laydown: "Laydown: the board the ball lands on.",
   target: "Target: the arrow you look at.",
   bp: "Breakpoint: where it turns for the pocket.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 export const beats = () => [
   { id: "hook", take: "game", from: "lane-open", to: "lane-open+0.4", dur: 1.5, caption: "Laydown, target,|<em>breakpoint</em>?", vo: "hook", instant: true,

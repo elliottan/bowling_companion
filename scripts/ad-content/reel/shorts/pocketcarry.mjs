@@ -1,13 +1,13 @@
 // In the pocket and no strike: pocket % is free, carry % is Pro.
 export const name = "short-pocketcarry";
 // The end card says what the voice says, with no free talk and no slogan.
-export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "In the pocket, and still no strike?", tone: "question" }] },
   pocket: "Head pin counts how often you hit the pocket.",
   carry: "And how often those pocket hits strike. Good pocket percentage, but low carry? Try a different ball or line.",
-  end: "Head pin. Get it on the App Store."
+  end: "Head pin. Get the app."
 };
 
 export const beats = ({ FULL }) => [
