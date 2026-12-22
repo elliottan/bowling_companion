@@ -303,6 +303,7 @@ msgstr "{distance} ke kanan"
 #: src/components/LaneSurface.tsx
 #: src/components/LaneVisualizer.tsx
 #: src/components/OilPatternManager.tsx
+#: src/components/PatternFigures.tsx
 #: src/components/PatternFilterSheet.tsx
 #: src/components/PatternSheet.tsx
 #: src/lib/search.ts
@@ -339,7 +340,7 @@ msgstr "{flareBand, select, low {Flare rendah} medium {Flare sedang} other {Flar
 msgid "{forward} / {reverse} mL"
 msgstr "{forward} / {reverse} mL"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "{from} to {to}"
 msgstr "{from} sampai {to}"
 
@@ -1253,7 +1254,7 @@ msgid "boards"
 msgstr "papan"
 
 #. Bowling term: the strips of wood across a lane; a table column heading
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Boards"
 msgstr "Papan"
 
@@ -2127,7 +2128,7 @@ msgid "Failed to update ball."
 msgstr "Gagal memperbarui bola."
 
 #. A table column heading: distance down the lane in feet
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Feet"
 msgstr "Kaki"
 
@@ -2261,7 +2262,7 @@ msgstr "Mengikuti ponselmu: {language}"
 msgid "Forward / reverse"
 msgstr "Maju / mundur"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Forward passes"
 msgstr "Pass maju"
 
@@ -3102,7 +3103,7 @@ msgid "Loading…"
 msgstr "Memuat…"
 
 #. Bowling term: how many times the oil machine lays a pass of oil; a table column heading
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Loads"
 msgstr "Load"
 
@@ -3588,7 +3589,7 @@ msgstr "Offset"
 msgid "Oil on the lane"
 msgstr "Minyak di lintasan"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Oil on the lane, ending at {feet} ft"
 msgstr "Minyak di lintasan, berakhir di {feet} ft"
 
@@ -4233,7 +4234,7 @@ msgstr "Pensiunkan bola ini?"
 msgid "Retired"
 msgstr "Dipensiunkan"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Reverse passes"
 msgstr "Pass mundur"
 

@@ -11789,3 +11789,75 @@ each trace saved to its shot, at practice, and seen again in History. The plan
 marks on the line's fields, and a trace's video are not part of this; the
 points are kept so the replay can come later without a new shape.
 
+
+## ADR-286: The guides and the oil patterns are pages of the website
+
+**Status.** Accepted, 2026-12-21, by the owner's decision (web search SEO for
+headpin.app, agreed 2026-12-21). Changes what a shared guide link opens
+(ADR-249's share link and the guide link pages before it).
+
+**Context.** headpin.app had two pages a search engine could list: the landing
+page and `/legal`. The guides lived only in the app, and each guide's link
+page was a `noindex` hand-off that sent the visitor into the app. The pattern
+catalog (ADR-104), 65 verified load tables, was only reachable from inside
+the app. Bowlers search for exactly these things ("how to calculate bowling
+handicap", "PBA Shark pattern", "3-6-9 spare system"), and two other apps are
+also called Headpin, so the site needs pages that are about bowling and say
+which Headpin it is.
+
+**Decision.**
+
+- **Every guide is a full article page** at `/guides/<id>`, with the whole
+  text, its figures, its sources, a link on into the app on that guide
+  (`guideAppPath`), and the App Store. Indexable, with `Article` structured
+  data (`DefinedTermSet` for the glossary, every term linkable by
+  `#term-<slug>`). `/guides` lists them by topic.
+- **Every catalog pattern is a page** at `/patterns/<id>`: the four figures
+  the pattern sheet in the app leads with, the lane drawing, the track zones
+  and the load table (ADR-106), all read off the same load table, a few
+  sentences on where to start worked out from its own numbers (the rule of
+  31, its length, its tier and its volume against the library's), a link to
+  the sheet where it was published (not our kept copy, ADR-136, while the
+  publishers' permission in PRO-LAUNCH's content rights item is open) and
+  five similar patterns. `/patterns` lists them by
+  tier. A pattern that leaves the catalog loses its page.
+- **One renderer, `src/site/`.** A new layer that may import `lib/` and
+  `components/` and is never imported by the app. It renders with React to
+  static HTML, using the app's own figures (`GuideFigure`, `TermFigure`, and
+  the pattern sheet's drawings, moved to `components/PatternFigures.tsx` so
+  both can draw them), so the website and the app cannot show different
+  things. `npm run site-pages` (`scripts/generate-site-pages.mjs`) loads it
+  through Vite, so the Lingui macros and the JSX compile as in the app, and
+  writes the pages, the guides' cards, `sitemap.xml` and `public/site.css`.
+  The output is committed, and tests hold the pages to `src/site` and the
+  stylesheet to the classes the pages use.
+- **The stylesheet** is `src/site/site.css` through Tailwind, with the
+  rendered pages as its only content, so only the utilities the figures use
+  come out (about 13 KB). The pages follow the reader's light or dark setting.
+  One shared file, unlike the landing page's inline styles, because these
+  pages are read one after another and the file is cached.
+- **One "Headpin" everywhere.** Every page writes out the same `Organization`
+  (`https://headpin.app/#organization`), which the landing page declares too
+  beside the `WebSite` and the iPhone app, and carries breadcrumbs, the Smart
+  App Banner and the same App Store badge.
+- **App Store links from the site carry a campaign**, `ct=web_guide_<id>`,
+  `web_pattern_<id>`, `web_guides` or `web_patterns`, so App Analytics can say
+  which page a download came from. Apple keeps a campaign only with the team's
+  provider token (`pt`), which is `APP_STORE_PROVIDER_TOKEN` in
+  `src/site/siteUrls.ts`, null until it is filled in.
+- **Page counts** as on the landing page (ADR-121): Vercel's and Umami's
+  scripts, cookieless. The privacy page says so.
+- **The service worker ignores the website**: `/guides` and `/patterns` are
+  denied to the app shell fallback, and their files are not precached.
+- **`www.headpin.app` and the old Vercel host redirect permanently** (308),
+  so a search engine merges them into headpin.app.
+
+**Consequences.** A shared guide link opens the article on the web, readable
+without the app, with a link into it, instead of sending the visitor straight
+into the app; on an iPhone with the app installed the universal link still
+opens the app. The guides stay English (docs/I18N.md), so the website is
+English. A new guide, a changed guide or a catalog update needs `npm run
+site-pages` before the tests pass, and `scripts/sync-patterns` says so after
+a promote. The pages are only found once a search
+engine crawls them: the sitemap lists them all, and Google Search Console and
+Bing Webmaster Tools are where to submit it.

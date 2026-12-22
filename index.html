@@ -18,7 +18,7 @@
          opaque file rather than the maskable-safe 192. -->
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
 
-    <title>Headpin, free offline bowling score keeper</title>
+    <title>Headpin: bowling score and stats app, free and offline</title>
     <meta
       name="description"
       content="A free bowling score keeper that works offline. Unlimited games, your whole arsenal, and your line drawn on the lane, with no account to make."
@@ -33,7 +33,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Headpin" />
     <meta property="og:url" content="https://headpin.app/" />
-    <meta property="og:title" content="Headpin, free offline bowling score keeper" />
+    <meta property="og:title" content="Headpin: bowling score and stats app" />
     <meta
       property="og:description"
       content="A free bowling score keeper that works offline. Unlimited games, your whole arsenal, and your line drawn on the lane, with no account to make."
@@ -43,7 +43,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="A bowling pin beside the word Headpin" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Headpin, free offline bowling score keeper" />
+    <meta name="twitter:title" content="Headpin: bowling score and stats app" />
     <meta
       name="twitter:description"
       content="A free bowling score keeper that works offline. Unlimited games, your whole arsenal, and your line drawn on the lane, with no account to make."
@@ -64,15 +64,26 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://headpin.app/#organization",
+            "name": "Headpin",
+            "url": "https://headpin.app/",
+            "logo": "https://headpin.app/icons/icon-512.png",
+            "email": "hello@headpin.app"
+          },
+          {
             "@type": "WebSite",
             "@id": "https://headpin.app/#website",
             "url": "https://headpin.app/",
             "name": "Headpin",
+            "alternateName": ["Headpin app", "Headpin: Bowling Score & Stats"],
+            "publisher": { "@id": "https://headpin.app/#organization" },
             "description": "A free bowling score keeper that works offline. Unlimited games, your whole arsenal, and your line drawn on the lane, with no account to make."
           },
           {
             "@type": "SoftwareApplication",
             "name": "Headpin",
+            "publisher": { "@id": "https://headpin.app/#organization" },
             "isPartOf": { "@id": "https://headpin.app/#website" },
             "url": "https://headpin.app/",
             "applicationCategory": "SportsApplication",
@@ -90,6 +101,8 @@
           {
             "@type": "MobileApplication",
             "name": "Headpin: Bowling Score & Stats",
+            "alternateName": "Headpin",
+            "publisher": { "@id": "https://headpin.app/#organization" },
             "isPartOf": { "@id": "https://headpin.app/#website" },
             "url": "https://apps.apple.com/app/id6827599111",
             "installUrl": "https://apps.apple.com/app/id6827599111",
@@ -772,6 +785,8 @@
     </section>
 
     <footer class="wrap">
+      <a href="/guides">Bowling guides</a> ·
+      <a href="/patterns">Oil patterns</a> ·
       <a href="/legal">Privacy and terms</a> ·
       <a href="mailto:hello@headpin.app">hello@headpin.app</a>
     </footer>

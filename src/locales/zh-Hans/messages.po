@@ -303,6 +303,7 @@ msgstr "向右 {distance}"
 #: src/components/LaneSurface.tsx
 #: src/components/LaneVisualizer.tsx
 #: src/components/OilPatternManager.tsx
+#: src/components/PatternFigures.tsx
 #: src/components/PatternFilterSheet.tsx
 #: src/components/PatternSheet.tsx
 #: src/lib/search.ts
@@ -339,7 +340,7 @@ msgstr "{flareBand, select, low {油圈小} medium {油圈中等} other {油圈�
 msgid "{forward} / {reverse} mL"
 msgstr "{forward} / {reverse} mL"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "{from} to {to}"
 msgstr "{from} 至 {to}"
 
@@ -1253,7 +1254,7 @@ msgid "boards"
 msgstr "板"
 
 #. Bowling term: the strips of wood across a lane; a table column heading
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Boards"
 msgstr "板数"
 
@@ -2127,7 +2128,7 @@ msgid "Failed to update ball."
 msgstr "无法更新球。"
 
 #. A table column heading: distance down the lane in feet
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Feet"
 msgstr "英尺"
 
@@ -2261,7 +2262,7 @@ msgstr "跟随手机：{language}"
 msgid "Forward / reverse"
 msgstr "正向 / 反向"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Forward passes"
 msgstr "正向趟数"
 
@@ -3102,7 +3103,7 @@ msgid "Loading…"
 msgstr "加载中…"
 
 #. Bowling term: how many times the oil machine lays a pass of oil; a table column heading
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Loads"
 msgstr "上油次数"
 
@@ -3588,7 +3589,7 @@ msgstr "偏移量"
 msgid "Oil on the lane"
 msgstr "球道上的油"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Oil on the lane, ending at {feet} ft"
 msgstr "球道上的油，止于 {feet} ft"
 
@@ -4233,7 +4234,7 @@ msgstr "要让这颗球退役吗？"
 msgid "Retired"
 msgstr "已退役"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Reverse passes"
 msgstr "反向趟数"
 

@@ -303,6 +303,7 @@ msgstr "{distance} a la derecha"
 #: src/components/LaneSurface.tsx
 #: src/components/LaneVisualizer.tsx
 #: src/components/OilPatternManager.tsx
+#: src/components/PatternFigures.tsx
 #: src/components/PatternFilterSheet.tsx
 #: src/components/PatternSheet.tsx
 #: src/lib/search.ts
@@ -339,7 +340,7 @@ msgstr "{flareBand, select, low {Flare bajo} medium {Flare medio} other {Flare a
 msgid "{forward} / {reverse} mL"
 msgstr "{forward} / {reverse} mL"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "{from} to {to}"
 msgstr "{from} a {to}"
 
@@ -1253,7 +1254,7 @@ msgid "boards"
 msgstr "tablas"
 
 #. Bowling term: the strips of wood across a lane; a table column heading
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Boards"
 msgstr "Tablas"
 
@@ -2127,7 +2128,7 @@ msgid "Failed to update ball."
 msgstr "No se pudo actualizar la bola."
 
 #. A table column heading: distance down the lane in feet
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Feet"
 msgstr "Pies"
 
@@ -2261,7 +2262,7 @@ msgstr "Según tu teléfono: {language}"
 msgid "Forward / reverse"
 msgstr "Adelante / atrás"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Forward passes"
 msgstr "Pasadas hacia adelante"
 
@@ -3102,7 +3103,7 @@ msgid "Loading…"
 msgstr "Cargando…"
 
 #. Bowling term: how many times the oil machine lays a pass of oil; a table column heading
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Loads"
 msgstr "Cargas"
 
@@ -3588,7 +3589,7 @@ msgstr "Desfase"
 msgid "Oil on the lane"
 msgstr "Aceite en la pista"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Oil on the lane, ending at {feet} ft"
 msgstr "Aceite en la pista, termina a {feet} ft"
 
@@ -4233,7 +4234,7 @@ msgstr "¿Retirar esta bola?"
 msgid "Retired"
 msgstr "Retirada"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Reverse passes"
 msgstr "Pasadas de regreso"
 

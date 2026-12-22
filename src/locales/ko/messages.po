@@ -303,6 +303,7 @@ msgstr "{distance} 오른쪽으로"
 #: src/components/LaneSurface.tsx
 #: src/components/LaneVisualizer.tsx
 #: src/components/OilPatternManager.tsx
+#: src/components/PatternFigures.tsx
 #: src/components/PatternFilterSheet.tsx
 #: src/components/PatternSheet.tsx
 #: src/lib/search.ts
@@ -339,7 +340,7 @@ msgstr "{flareBand, select, low {낮은 플레어} medium {중간 플레어} oth
 msgid "{forward} / {reverse} mL"
 msgstr "{forward} / {reverse} mL"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "{from} to {to}"
 msgstr "{from} ~ {to}"
 
@@ -1253,7 +1254,7 @@ msgid "boards"
 msgstr "보드"
 
 #. Bowling term: the strips of wood across a lane; a table column heading
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Boards"
 msgstr "보드"
 
@@ -2127,7 +2128,7 @@ msgid "Failed to update ball."
 msgstr "볼을 업데이트하지 못했어요."
 
 #. A table column heading: distance down the lane in feet
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Feet"
 msgstr "피트"
 
@@ -2261,7 +2262,7 @@ msgstr "휴대폰 설정 따르기: {language}"
 msgid "Forward / reverse"
 msgstr "정방향 / 역방향"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Forward passes"
 msgstr "정방향 패스"
 
@@ -3102,7 +3103,7 @@ msgid "Loading…"
 msgstr "불러오는 중…"
 
 #. Bowling term: how many times the oil machine lays a pass of oil; a table column heading
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Loads"
 msgstr "로드"
 
@@ -3588,7 +3589,7 @@ msgstr "오프셋"
 msgid "Oil on the lane"
 msgstr "레인 위의 오일"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Oil on the lane, ending at {feet} ft"
 msgstr "레인 위의 오일, {feet} ft에서 끝남"
 
@@ -4233,7 +4234,7 @@ msgstr "이 볼을 은퇴시킬까요?"
 msgid "Retired"
 msgstr "은퇴"
 
-#: src/components/PatternSheet.tsx
+#: src/components/PatternFigures.tsx
 msgid "Reverse passes"
 msgstr "역방향 패스"
 

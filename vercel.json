@@ -10,7 +10,7 @@
         }
       ],
       "destination": "https://headpin.app/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/(.*)",
@@ -21,7 +21,7 @@
         }
       ],
       "destination": "https://headpin.app/$1",
-      "permanent": false
+      "permanent": true
     },
     {
       "source": "/score",
@@ -82,8 +82,20 @@
       "destination": "/legal/index.html"
     },
     {
+      "source": "/guides",
+      "destination": "/guides/index.html"
+    },
+    {
       "source": "/guides/:id",
       "destination": "/guides/:id/index.html"
+    },
+    {
+      "source": "/patterns",
+      "destination": "/patterns/index.html"
+    },
+    {
+      "source": "/patterns/:id",
+      "destination": "/patterns/:id/index.html"
     }
   ]
 }

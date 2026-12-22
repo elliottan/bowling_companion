@@ -9,6 +9,19 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.130.0: Guides and oil patterns on the web (2026-12-21)
+
+- New: four guides, in the app and on the web: how bowling scoring works, your
+  average and handicap, reading an oil pattern, and spare systems (the 3-6-9
+  and cross lane).
+- New: every guide is a page of its own at headpin.app/guides, the whole
+  article with its pictures and sources, and a shared guide link opens it.
+- New: every oil pattern in the library has a page at headpin.app/patterns,
+  with the oil drawn on the lane, its figures, its load table and where to
+  start.
+- Changed: the privacy page says the guide and pattern pages count their
+  visits as the landing page does.
+
 ## 0.129.0: A trace kept on its shot (2026-12-18)
 
 - New: a shot has "Trace from video" under its Actual line. The tracer opens
