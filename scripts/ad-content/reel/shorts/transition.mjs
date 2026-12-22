@@ -1,11 +1,14 @@
 // Game 3: the lane changed, so move with it.
 export const name = "short-transition";
+// The end card says what the voice says, with no free talk and no slogan.
+export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+
 export const voice = {
   hook: { parts: [{ text: "Game three, and nothing's working?", tone: "question" }] },
   why: "The oil's moved. Your ball's reading earlier, so it's going high.",
   move: "Move with it: feet two left, eyes one.",
   keep: "Head pin keeps the move for next week.",
-  end: "Head pin. Free on the App Store."
+  end: "Head pin. Get it on the App Store."
 };
 export const beats = ({ box, boxesOf, WIDE }) => [
   { id: "hook", take: "game", from: "strike-wide", to: "strike-0.2", dur: 1.75, caption: "Game 3 and|<em>nothing's working</em>?", capSize: 72, vo: "hook", instant: true,
@@ -15,7 +18,7 @@ export const beats = ({ box, boxesOf, WIDE }) => [
   { id: "move", take: "game", from: "carry+1.45", to: "moved+0.35", caption: "Move <em>with it</em>.", vo: "move", trans: "cut",
     cam: [{ at: "carry+1.45", box: "carry", z: 2.0, ease: 0 }, { at: "carry+1.5", box: [box("game", "moves", 0), ...boxesOf("game", "moved")], z: 1.55, ease: 0.55 }],
     spots: [{ from: "moved", to: "moved+0.35", boxes: "moved" }] },
-  { id: "keep", take: "game", from: "moved+0.35", to: "moved+0.9", caption: "Kept for|<em>next week</em>.", vo: "keep", trans: "none", kicker: "free",
+  { id: "keep", take: "game", from: "moved+0.35", to: "moved+0.9", caption: "Kept for|<em>next week</em>.", vo: "keep", trans: "none",
     cam: [{ at: "moved+0.35", box: boxesOf("game", "moved"), z: 1.8, ease: 0 }], spots: [{ from: "moved+0.35", to: "moved+0.9", boxes: "moved" }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];

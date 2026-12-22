@@ -1,10 +1,13 @@
 // The shot tracer, coming to the iPhone app: from the Pro page's picture.
 export const name = "short-tracertease";
+// The end card says what the voice says, with no free talk and no slogan.
+export const endCard = { tag: "", cta: "Get it on the App Store", note: "For iPhone" };
+
 export const voice = {
   hook: { parts: [{ text: "What was your ball actually doing?", tone: "question" }] },
   read: "Film one shot from behind. Get your laydown, arrows, breakpoint and speed.",
-  soon: "The shot tracer is coming to the Head pin iPhone app. Follow so you see it first.",
-  end: "Head pin. On the App Store."
+  soon: "The shot tracer is coming to the Head pin iPhone app.",
+  end: "Head pin. Get it on the App Store."
 };
 const CARD = { x: 12, y: 290, w: 366, h: 292 };
 const ROWS = { x: 12, y: 395, w: 366, h: 180 };
