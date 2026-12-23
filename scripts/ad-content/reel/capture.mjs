@@ -62,6 +62,19 @@ async function open() {
     };
     if (document.head) css(); else document.addEventListener("DOMContentLoaded", css);
   });
+  // REEL_HIDE_LANE_FIELDS=1 hides the lane view's side column (the Laydown,
+  // Target and Final fields, where moving the line is Pro), for posts that
+  // show the line and not the tool.
+  if (process.env.REEL_HIDE_LANE_FIELDS) {
+    await context.addInitScript(() => {
+      const hide = () => {
+        for (const p of document.querySelectorAll("p")) {
+          if (p.textContent?.includes("Drag the lane to tilt") && p.parentElement) p.parentElement.style.visibility = "hidden";
+        }
+      };
+      new MutationObserver(hide).observe(document, { childList: true, subtree: true });
+    });
+  }
   // REEL_HIDE_TRACER=1 leaves the shot tracer's button off every screen, for
   // posts made while the store build does not have the tracer yet.
   if (process.env.REEL_HIDE_TRACER) {
