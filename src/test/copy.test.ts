@@ -71,7 +71,8 @@ const MAINTAINED_DOCS = [
   "docs/DEPLOYMENT.md",
   "docs/DESIGN-LANGUAGE.md",
   "docs/PRO-LAUNCH.md",
-  "docs/ROADMAP.md"
+  "docs/ROADMAP.md",
+  "docs/SOCIAL-STYLE.md"
 ];
 
 describe("the maintained docs", () => {
