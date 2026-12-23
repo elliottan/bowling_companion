@@ -11909,3 +11909,47 @@ that.
 - The database changed its headings from `h5` to `h2` in December 2026, which
   silently cost the parser the core and cover names. It now takes either, and
   a run should check that parsed balls have a core before promoting.
+
+## ADR-288: A maker's own page outranks the database a ball was first read from
+
+**Status.** Accepted, 2026-12-23. The owner asked for the brands' own sites
+first and the database (bowwwl.com) only as a last resort, and for clean photos.
+Extends ADR-043 (trust), ADR-142 (photos) and ADR-287, whose 1,376 balls came
+almost all from the database.
+
+**Context.** The sites of Brunswick, Hammer, Track, Ebonite, Columbia 300, DV8,
+Radical, Swag and Storm all open in an ordinary browser, retired balls included
+except at Storm. `fill-from-seed` only fills gaps, so nothing could put a
+maker's number over a database's.
+
+**Decision.**
+
+- **`parse-brand-page` reads all nine sites by label**, and `readSheet` reads
+  the spec PDF a page links. A reading is official, as MOTIV's and Pyramid's
+  are.
+- **`apply-brand-pages` replaces.** The maker's number wins, and the old weight
+  table goes with the old number. A number that is only the row's own rounded
+  to two places counts as agreement, so precision is not lost. An id never
+  changes, and a date in another year is not taken, since the id is made from
+  it.
+- **The database stays cited only while a field still rests on it.**
+- **Retired Storm family balls use Storm's printed catalogs and tech sheets**,
+  not the hidden fields of its web pages, which give 16 lb figures.
+- **A wrong page is worse than no page.** Track sells "Heat" three times over
+  and Hammer's Big Blue and Big Blue Spare share a page name. Matches were
+  checked on cover, core, numbers and the photo together, and a page with an
+  evident typo (an RG of 0.48) gives way to its own spec sheet.
+- **A photo is used only when it shows the ball and nothing else.** Makers stamp
+  RETIRED over a ball, lay a cutaway core or a warranty badge on it, or show it
+  in a banner. Such a photo is passed over for another from the same page, then
+  the database's, then the placeholder. Nothing is ever painted out.
+
+**Consequences.**
+
+- 883 of the 1,376 now rest on their maker. 74 had a number the maker states
+  differently, most of them older Brunswick and Swag balls.
+- 493 stay on the database, 347 of them Storm, Roto Grip and 900 Global balls
+  their makers no longer list. HANDOUT has the count by brand.
+- Photos were replaced under the same file name, since the ones they replace
+  had been live for hours. A later replacement goes through `set-ball-image`,
+  which gives a new name.
