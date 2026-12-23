@@ -14,7 +14,7 @@ export const beats = ({ FULL }) => [
     cam: [{ at: "balls-0.2", box: { x: 0, y: 273, w: 390, h: 475 }, z: 1.3, ease: 0 }] },
   { id: "pick", take: "lanefilter", from: "tap-filters", to: "picked+0.4", caption: "Pick your house,|then <em>lane 8</em>.", vo: "pick", trans: "flip",
     cam: [{ at: "tap-filters", box: FULL, z: 1, ease: 0 }, { at: "alley", box: { x: 0, y: 380, w: 390, h: 464 }, z: 1.35, ease: 0.6 }] },
-  { id: "rows", take: "lanefilter", from: "chips", to: "balls+1.4", caption: "Pick your house,|then <em>lane 8</em>.", vo: "rows", trans: "none",
+  { id: "rows", take: "lanefilter", from: "chips", to: "balls+1.4", caption: "See how often each|ball strikes <em>there</em>.", vo: "rows", trans: "none",
     cam: [{ at: "chips", box: FULL, z: 1, ease: 0 }, { at: "balls", box: "balls", z: 1.5, ease: 0.6 }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];

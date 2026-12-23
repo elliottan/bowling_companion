@@ -13,7 +13,7 @@ export const voice = {
 export const beats = ({ FULL }) => [
   { id: "hook", take: "spares", from: "tap-spares", to: "nudge", caption: "Missing|<em>easy spares</em>?", vo: "hook", instant: true,
     cam: [{ at: "tap-spares", box: FULL, z: 1, ease: 0 }] },
-  { id: "s1", take: "spares", from: "nudge", to: "nudge+0.4", caption: "<em>3-6-9</em>:|move your feet.", vo: "s1", trans: "none",
+  { id: "s1", take: "spares", from: "nudge", to: "nudge+0.4", caption: "Try <em>3-6-9</em> and|move your feet.", vo: "s1", trans: "none",
     cam: [{ at: "nudge", box: { x: 0, y: 60, w: 390, h: 420 }, z: 1.35, ease: 0.8 }] },
   { id: "s2", take: "spares", from: "nudge+0.4", to: "tap-ten", caption: "Or go <em>cross-lane</em>|with plastic.", vo: "s2", trans: "none",
     cam: [{ at: "nudge+0.4", box: { x: 0, y: 60, w: 390, h: 420 }, z: 1.35, ease: 0 }] },
