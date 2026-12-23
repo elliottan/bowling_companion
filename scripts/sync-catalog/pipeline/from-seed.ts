@@ -31,6 +31,7 @@ type StagedBall = RawBall & { _imageUrl?: string | null; _discontinued?: boolean
 const PARSER_BY_FILE: Record<string, string> = {
   "bowwwl-seed.json": "parse-bowwwl",
   "motiv-seed.json": "parse-motiv",
+  "pyramid-seed.json": "parse-pyramid",
   "single-balls-seed.json": "parse-ball",
   "spi-2022-seed.json": "parse-catalog-pdf",
   "spi-2023-seed.json": "parse-catalog-pdf",
@@ -42,6 +43,7 @@ const PARSER_BY_FILE: Record<string, string> = {
 const OFFICIAL_PARSERS = new Set([
   "parse-ball",
   "parse-motiv",
+  "parse-pyramid",
   "parse-catalog-pdf",
   "parse-catalog-2024",
   "parse-catalog-columnar",

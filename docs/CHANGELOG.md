@@ -9,6 +9,19 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.131.0: 1,376 more balls in the catalog (2026-12-23)
+
+- The ball catalog has 2,224 balls, up from 848, so the ball you already own
+  is far more likely to be there. New are the US releases since 2015, overseas
+  releases since 2020, and well-known older balls such as the first Hammer
+  Black Widow, Storm Crux and Roto Grip Cell. Each has its specs, and all but one
+  has a photo.
+- The latest releases are in: 900 Global Reality Magenta, Brunswick Danger Zone
+  Steel Blue, DV8 Egomaniac, MOTIV Jackal Warpath, Pyramid Guardian and Prime
+  Hybrid, Roto Grip Unit and Gremlin STP, Storm EOS and Pitch Black 78, Track
+  Blazing Heat and Synthesis Prime. Some go on sale in January 2027.
+- New brand: Swag, with 99 balls. Pyramid grows from 3 balls to 49.
+
 ## 0.130.1: App Store links that count their installs (2026-12-22)
 
 - The App Store links on the landing page, the guides and the oil pattern

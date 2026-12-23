@@ -6,6 +6,41 @@ access (ADR-137). It replaces the earlier handout, which described a run done
 from web search summaries alone (ADR-135); everything that run found has since
 been re-read against the real pages.
 
+## 2026-12-23: every ball a new user might own (ADR-287)
+
+- **1,376 added, now 2,224 balls.** 1,354 from bowwwl pages, 22 from Pyramid's
+  own site with the new `parse-pyramid`. New brand: Swag (99).
+- **How the list was made:** bowwwl's own sitemap
+  (`sitemap.xml?page=1..3`) against `balls.json`, not the USBC index. It
+  finds everything routing misses by guessing slugs. Its listing page
+  (`/bowling-ball-database?weight=15&page=N`) omits about a third of the balls,
+  so do not diff against that.
+- **What was taken:** US releases from 2015, overseas from 2020, all US
+  releases from 2008 for Track, Radical, DV8, MOTIV and Pyramid, and well-known
+  older balls by name. **About 340 older or overseas balls were read and
+  left out**; rerun the sitemap diff to list them.
+- **`Fury` was the 2007 ball.** Brunswick's 2026 Fury is sold as five balls and
+  they are now in under their own names. The 2026-11-05 note below that calls
+  them colourways of the catalog row is wrong.
+- **Held back:** Radical The Fix and Quick Fix, and Pyramid Scarab (all
+  asymmetric, with no mass bias printed); Roto Grip SD-73, Classic and Pearl
+  (differential 0.073, over the range check); Brunswick Black Beauty and
+  Ebonite Tornado (rubber); Pyramid Blunt Force, Dark Path Hybrid, Path Origin
+  and Chosen Path (no cover named, or colourways); eleven colourways.
+- **Approved but with no page yet:** Storm Code Burst, Bizarro, Superman, Motor
+  Twin Turbo, The Code Black; Roto Grip Attention The Way, Exit The Black,
+  Idol Star; 900 Global Rev Matrix III, Zen Blue Label; Hammer King Spawn,
+  Gauntlet Vintage, Black Widow 3.0 Ruby, Pure Effect; Ebonite The One
+  Overload; Radical The Hitter Teal; Brunswick Vaporize X, LT-48 Pro Obsidian.
+- **From a cloud session** motivbowling.com answered 403 to the whole address,
+  and rotogrip.com and 900global.com did not connect. Every MOTIV ball here
+  came from bowwwl. Jackal Warpath and TR2 link to MOTIV's page. The other
+  eight have no link yet, which MOTIV's licence asks for where a page exists:
+  run `npm run link-motiv-pages -- --write` from a machine the site answers.
+- **Brunswick Viz-A-Ball has no photo.** The source's picture is a blank white
+  ball, standing for many designs. Every other new ball has one, and all were
+  looked at on a labelled sheet.
+
 ## 2026-11-05: the autumn 2026 releases
 
 - `usbc-index` rebuilt (5,124 rows). `select-balls -- --since 2026-06-01`

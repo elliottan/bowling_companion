@@ -11861,3 +11861,51 @@ site-pages` before the tests pass, and `scripts/sync-patterns` says so after
 a promote. The pages are only found once a search
 engine crawls them: the sitemap lists them all, and Google Search Console and
 Bing Webmaster Tools are where to submit it.
+
+## ADR-287: The catalog aims at any ball a new bowler might own, and Swag joins it
+
+**Status.** Accepted, 2026-12-23. The owner asked for the latest releases and
+for "common balls that might still be missing", so that a new user is likely to
+find their ball. Extends ADR-135 (which brands) and ADR-142 (photos).
+
+**Context.** The catalog held 848 balls. It covered 2022 onward well and
+almost nothing before, except MOTIV's line: 28 rows from 2015 to 2021 for the
+whole Brunswick family. Hammer Web, Rip'D and the first Black Widow, Storm
+Phaze, Crux and Code Red, Roto Grip Hyper Cell and MVP were all missing. League
+bowlers keep a ball for years, so this is where a new user's bag fell through.
+Nothing publishes how many of each ball are in use. A retailer's best seller
+list exists, but its site refuses automated readers, and we did not go around
+that.
+
+**Decision.**
+
+- **Coverage is a rule, not a pick.** With no popularity figures, the run took
+  every ball in the source database that was a US release from 2015 on, every
+  overseas release from 2020 on, and every US release from 2008 on by Track,
+  Radical, DV8, MOTIV and Pyramid. Before 2015, the other brands' balls were
+  chosen by name for being well known, which is a judgement and the first place
+  to look when a user reports a gap.
+- **Swag joins `Manufacturer`**, with a placeholder colour. It sells direct to
+  league bowlers and had 99 balls in the source database.
+- **Pyramid's own site is a parsed source** (`parse-pyramid`), official as
+  MOTIV's is: every spec on its pages is a labelled table row. It fills in the
+  Pyramid balls the database lacks.
+- **A colourway is still not a ball.** An overseas row whose core, numbers and
+  cover match a catalog ball whose name it extends is left out.
+- **A year in a name is kept when it separates two balls.** The database writes
+  "Scream (2012)" only where another Scream exists, so `cleanName` keeps the
+  year. It dropped it before, which would have merged them.
+- **A year-only release date is read as a year.** The database files those under
+  1 January, and ADR-134 says not to print a January nobody stated.
+- **Photos** follow ADR-142: each ball takes its source page's photo.
+
+**Consequences.**
+
+- 1,376 balls added, 2,224 in all. `catalog.json` is 2.5 MB, about 150 KB
+  compressed, and is fetched only when its hash changes. The photos are fetched
+  one at a time as they are looked at, and are not in the app bundle.
+- The rights position on photos is ADR-142's, wider again. Asking the brands
+  for their dealer media is still the way to settle it.
+- The database changed its headings from `h5` to `h2` in December 2026, which
+  silently cost the parser the core and cover names. It now takes either, and
+  a run should check that parsed balls have a core before promoting.

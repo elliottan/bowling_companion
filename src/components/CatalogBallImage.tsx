@@ -18,6 +18,7 @@ const BRAND_COLORS: Record<Manufacturer, { bg: string; accent: string }> = {
   "Radical":    { bg: "#2b2d42", accent: "#80ed99" },   // Radical slate + green
   "DV8":        { bg: "#3a0ca3", accent: "#f72585" },   // DV8 violet + pink
   "Columbia 300": { bg: "#5c0f14", accent: "#f4d35e" }, // Columbia maroon + gold
+  "Swag":       { bg: "#111827", accent: "#22d3ee" },   // Swag black + cyan
 };
 
 interface CatalogBallImageProps {
