@@ -8,7 +8,7 @@
 //
 // A slide is { kicker?, pill?: "free" | "pro", title, body?, rows?: [[left, right]], image?, bleed?, foot? }.
 // `image` is a JPEG or PNG path (a crop of a real app capture), drawn under the words.
-// `brand: "big"` puts the App Store icon and name large above the words (the
+// `brand: "big"` puts the App Store icon and name large at the foot (the
 // first and last slides, so nobody takes the post for another app's), and
 // `story: true` keeps the lower part clear for an Instagram link sticker.
 // `bleed: true` draws a whole phone screen big, starting under the words and
@@ -52,9 +52,11 @@ const css = `
     font: 600 30px Inter; color: #9fb3ad; }
   .brand { display: flex; align-items: center; gap: 22px; font: 800 48px Inter; color: #f4efe6; }
   .brand img { width: 84px; height: 84px; border-radius: 20px; }
-  .bigbrand { display: flex; align-items: center; gap: 36px; margin-bottom: 72px; font: 900 112px Inter; letter-spacing: -.02em; color: #f4efe6; }
+  .bigbrand { display: flex; align-items: center; gap: 36px; font: 900 112px Inter; letter-spacing: -.02em; color: #f4efe6; }
   .bigbrand img { width: 200px; height: 200px; border-radius: 46px; box-shadow: 0 20px 60px rgb(0 0 0 / .45); }
+  .big .s { padding-bottom: 380px; }
   .story .s { padding-top: 300px; padding-bottom: 700px; }
+  .story .foot { bottom: 260px; }
 `;
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/&lt;(\/?)em>/g, "<$1em>").replace(/\n/g, "<br>");
 // The App Store icon itself, so the slides match what bowlers see in the store.
@@ -63,15 +65,14 @@ const icon = `data:image/png;base64,${(await readFile(new URL("../../../ios/App/
 const browser = await chromium.launch(process.env.SHOTS_CHROMIUM ? { executablePath: process.env.SHOTS_CHROMIUM } : {});
 const page = await browser.newPage({ viewport: { width: 1080, height: H } });
 for (const [i, s] of deck.entries()) {
-  const html = `<!doctype html><html><head><style>${css}</style></head><body class="${i === 0 ? "cover" : ""}${s.bleed ? " bleed" : ""}${s.story ? " story" : ""}"><div class="s">
-    ${s.brand === "big" ? `<div class="bigbrand"><img src="${icon}">Headpin</div>` : ""}
+  const html = `<!doctype html><html><head><style>${css}</style></head><body class="${i === 0 ? "cover" : ""}${s.bleed ? " bleed" : ""}${s.story ? " story" : ""}${s.brand === "big" ? " big" : ""}"><div class="s">
     ${s.kicker ? `<div class="kicker">${esc(s.kicker)}</div>` : ""}
     ${s.pill ? `<div class="pill ${s.pill}">${s.pill === "pro" ? "Pro" : "Free"}</div>` : ""}
     <h1>${esc(s.title)}</h1>
     ${s.body ? `<div class="body">${esc(s.body)}</div>` : ""}
     ${s.image ? `<img class="shot" src="data:image/${s.image.endsWith(".png") ? "png" : "jpeg"};base64,${(await readFile(s.image)).toString("base64")}">` : ""}
     ${s.rows ? `<div class="rows${s.rows.length > 5 ? " many" : ""}">${s.rows.map(([a, b]) => `<div class="row"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div>` : ""}
-  </div><div class="foot"><div class="brand">${s.brand === "big" ? "" : `<img src="${icon}">Headpin`}</div><div>${esc(s.foot ?? `${i + 1} / ${deck.length}`)}</div></div></body></html>`;
+  </div><div class="foot">${s.brand === "big" ? `<div class="bigbrand"><img src="${icon}">Headpin</div>` : `<div class="brand"><img src="${icon}">Headpin</div>`}<div>${esc(s.foot ?? `${i + 1} / ${deck.length}`)}</div></div></body></html>`;
   await page.setContent(html);
   await page.evaluate(() => document.fonts.ready);
   // A screen fills the width, unless that would make it taller than the room
