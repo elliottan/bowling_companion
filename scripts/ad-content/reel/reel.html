@@ -63,6 +63,9 @@
 
       #flash { position: absolute; inset: 0; background: #fff; pointer-events: none; }
 
+      #brand { position: absolute; left: 0; right: 0; top: 120px; display: none; align-items: center; justify-content: center; gap: 26px;
+        font-size: 84px; font-weight: 900; letter-spacing: -0.04em; text-shadow: 0 6px 30px rgb(0 0 0 / 0.55); }
+      #brand img { width: 128px; height: 128px; border-radius: 30px; box-shadow: 0 16px 50px rgb(0 0 0 / 0.5); }
       #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding-bottom: 380px; }
       #end img { width: 230px; height: 230px; border-radius: 56px; box-shadow: 0 30px 90px rgb(94 214 193 / 0.35); }
       #end .name { font-size: 140px; font-weight: 900; letter-spacing: -0.045em; line-height: 1; }
@@ -91,6 +94,7 @@
     <div id="taps"></div>
     <div id="finger-clip"><div id="finger"></div></div>
     <div id="kicker"></div>
+    <div id="brand"><img src="/icons/icon-512.png" alt="" />Headpin</div>
     <div id="cap"></div>
     <div id="end">
       <img src="/icons/icon-512.png" alt="" />
@@ -147,6 +151,7 @@
 
       /** Draw one frame. Every field is optional; what is absent is hidden. */
       window.draw = async (f) => {
+        $("brand").style.display = f.brand ? "flex" : "none";
         const waits = [];
         // Background drift.
         $("g1").style.transform = `translate(${f.bg.g1[0]}px, ${f.bg.g1[1]}px)`;

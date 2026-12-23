@@ -1,6 +1,8 @@
 // Week 1 d42: thinking of a new ball, look up its specs, then see a layout on the ball. All free.
 export const name = "short-newball";
 // The end card says what the voice says, with no free talk and no slogan.
+// The App Store icon and name over the hook (Elliot, 23 Dec).
+export const brandOpen = true;
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {

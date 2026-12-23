@@ -539,6 +539,9 @@ function frameAtTime(beats, t) {
   const cap = captionAt(beats, i, u);
   f.caption = cap;
   f.kicker = kickerAt(beats, i, u);
+  // `brandOpen` puts the App Store icon and name over the opening beat, so the
+  // first second already says whose app this is.
+  f.brand = i === 0 && !b.end && !!EDIT?.brandOpen;
   if (f.kicker && f.caption) f.caption.top = 372;
   // Two lines under the pill run lower: the solid band behind them does too.
   f.scrim = f.kicker && f.caption?.words.some((w) => w.br) ? 700 : 610;

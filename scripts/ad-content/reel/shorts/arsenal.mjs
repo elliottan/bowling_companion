@@ -1,6 +1,8 @@
 // The catalog and the arsenal: any ball's specs in two taps.
 export const name = "short-arsenal";
 // The end card says what the voice says, with no free talk and no slogan.
+// The App Store icon and name over the hook (Elliot, 23 Dec).
+export const brandOpen = true;
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
