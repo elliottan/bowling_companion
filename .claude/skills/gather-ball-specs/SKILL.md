@@ -65,6 +65,7 @@ and needs no quotes from you:
 npm run parse-ball -- "<tech-data-pdf-url>"        # routed pdf
 npm run parse-motiv -- "<page-url>" [<page-url>…]  # routed motiv
 npm run parse-bowwwl -- "<page-url>" [<page-url>…] # routed bowwwl
+npm run parse-pyramid -- "<page-url>" [<page-url>…] # Pyramid's own site
 npm run seed-to-candidates -- bowwwl-seed.json     # staged output to candidates
 npm run seed-to-candidates -- motiv-seed.json
 npm run seed-to-candidates -- single-balls-seed.json
