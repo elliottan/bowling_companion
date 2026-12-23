@@ -72,7 +72,7 @@ for (const [i, s] of deck.entries()) {
     ${s.body ? `<div class="body">${esc(s.body)}</div>` : ""}
     ${s.image ? `<img class="shot" src="data:image/${s.image.endsWith(".png") ? "png" : "jpeg"};base64,${(await readFile(s.image)).toString("base64")}">` : ""}
     ${s.rows ? `<div class="rows${s.rows.length > 5 ? " many" : ""}">${s.rows.map(([a, b]) => `<div class="row"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div>` : ""}
-  </div><div class="foot">${s.brand === "big" ? `<div class="bigbrand"><img src="${icon}">Headpin</div>` : `<div class="brand"><img src="${icon}">Headpin</div>`}<div>${esc(s.foot ?? `${i + 1} / ${deck.length}`)}</div></div></body></html>`;
+  </div><div class="foot">${s.brand === "big" ? `<div class="bigbrand"><img src="${icon}">Headpin</div>` : `<div class="brand"><img src="${icon}">Headpin</div>`}<div>${esc(s.foot ?? "")}</div></div></body></html>`;
   await page.setContent(html);
   await page.evaluate(() => document.fonts.ready);
   // A screen fills the width, unless that would make it taller than the room
