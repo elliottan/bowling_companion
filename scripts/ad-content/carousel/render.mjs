@@ -11,6 +11,9 @@
 // `brand: "big"` puts the App Store icon and name large at the foot (the
 // first and last slides, so nobody takes the post for another app's), and
 // `story: true` keeps the lower part clear for an Instagram link sticker.
+// `tree: true` draws a Christmas tree above the words: the ten pins of a
+// rack as baubles, gold star on top (drawn here, so no AI label is needed).
+// `width` sets a bleed screen's width, to fit more of a long list.
 // `bleed: true` draws a whole phone screen big, starting under the words and
 // running off the bottom of the slide, with the footer faded over it.
 // <em>…</em> in a title is drawn gold. The first slide is the cover.
@@ -47,7 +50,7 @@ const css = `
   .bleed .s { justify-content: flex-start; padding-bottom: 0; }
   .bleed .shot { flex-shrink: 0; max-width: none; border-radius: 40px 40px 0 0; }
   ${H < 1500 ? ".bleed .s { padding-top: 96px; } .bleed h1 { font-size: 90px; } .bleed .body { margin-top: 28px; font-size: 44px; } .bleed .shot { margin-top: 40px; }" : ""}
-  .bleed .foot { left: 0; right: 0; bottom: 0; padding: ${H < 1500 ? "110px 96px 60px" : "120px 96px 84px"}; background: linear-gradient(180deg, rgb(11 18 33 / 0), #0b1221 45%); }
+  .bleed .foot { left: 0; right: 0; bottom: 0; padding: ${H < 1500 ? "110px 96px 60px" : "120px 96px 240px"}; background: linear-gradient(180deg, rgb(11 18 33 / 0), #0b1221 45%); }
   .foot { position: absolute; left: 96px; right: 96px; bottom: 84px; display: flex; justify-content: space-between; align-items: center;
     font: 600 30px Inter; color: #9fb3ad; }
   .brand { display: flex; align-items: center; gap: 22px; font: 800 48px Inter; color: #f4efe6; }
@@ -55,9 +58,29 @@ const css = `
   .bigbrand { display: flex; align-items: center; gap: 36px; font: 900 112px Inter; letter-spacing: -.02em; color: #f4efe6; }
   .bigbrand img { width: 200px; height: 200px; border-radius: 46px; box-shadow: 0 20px 60px rgb(0 0 0 / .45); }
   .big .s { padding-bottom: 380px; }
+  .tree { height: ${H < 1500 ? 250 : 380}px; width: auto; display: block; align-self: flex-start; margin-bottom: ${H < 1500 ? 24 : 56}px; filter: drop-shadow(0 20px 40px rgb(0 0 0 / .45)); }
+  ${H < 1500 ? ".big .s { padding-top: 90px; padding-bottom: 330px; }" : ""}
+  .foot { align-items: flex-end; }
+  ${H >= 1500 ? ".foot { bottom: 240px; } .big .s { padding-bottom: 520px; }" : ""}
   .story .s { padding-top: 300px; padding-bottom: 700px; }
   .story .foot { bottom: 260px; }
 `;
+// The rack as a tree: rows of 1, 2, 3, 4 from the top, like the app's pin deck.
+const tree = (() => {
+  const fills = ["#5ed6c1", "#2fa58f", "#ffd166", "#2fa58f", "#e5484d", "#5ed6c1", "#2fa58f", "#ffd166", "#e5484d", "#5ed6c1"];
+  let k = 0, dots = "";
+  for (let r = 0; r < 4; r++) for (let c = 0; c <= r; c++) {
+    const x = 150 + (c - r / 2) * 74, y = 96 + r * 66, f = fills[k++];
+    dots += `<circle cx="${x}" cy="${y}" r="30" fill="${f}"/><circle cx="${x - 9}" cy="${y - 10}" r="8" fill="#fff" opacity=".35"/>`;
+  }
+  const star = (cx, cy, R, r) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, d = i % 2 ? r : R; return `${(cx + d * Math.cos(a)).toFixed(1)},${(cy + d * Math.sin(a)).toFixed(1)}`; }).join(" ");
+  return `<svg class="tree" viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg">
+    <path d="M150 52 L280 330 L20 330 Z" fill="#17423b" opacity=".9"/>
+    <rect x="128" y="330" width="44" height="30" rx="6" fill="#8a5a2b"/>
+    ${dots}
+    <polygon points="${star(150, 40, 34, 14)}" fill="#ffd166"/>
+  </svg>`;
+})();
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/&lt;(\/?)em>/g, "<$1em>").replace(/\n/g, "<br>");
 // The App Store icon itself, so the slides match what bowlers see in the store.
 const icon = `data:image/png;base64,${(await readFile(new URL("../../../ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png", import.meta.url))).toString("base64")}`;
@@ -66,11 +89,12 @@ const browser = await chromium.launch(process.env.SHOTS_CHROMIUM ? { executableP
 const page = await browser.newPage({ viewport: { width: 1080, height: H } });
 for (const [i, s] of deck.entries()) {
   const html = `<!doctype html><html><head><style>${css}</style></head><body class="${i === 0 ? "cover" : ""}${s.bleed ? " bleed" : ""}${s.story ? " story" : ""}${s.brand === "big" ? " big" : ""}"><div class="s">
+    ${s.tree ? tree : ""}
     ${s.kicker ? `<div class="kicker">${esc(s.kicker)}</div>` : ""}
     ${s.pill ? `<div class="pill ${s.pill}">${s.pill === "pro" ? "Pro" : "Free"}</div>` : ""}
     <h1>${esc(s.title)}</h1>
     ${s.body ? `<div class="body">${esc(s.body)}</div>` : ""}
-    ${s.image ? `<img class="shot" src="data:image/${s.image.endsWith(".png") ? "png" : "jpeg"};base64,${(await readFile(s.image)).toString("base64")}">` : ""}
+    ${s.image ? `<img class="shot"${s.width ? ` data-w="${s.width}"` : ""} src="data:image/${s.image.endsWith(".png") ? "png" : "jpeg"};base64,${(await readFile(s.image)).toString("base64")}">` : ""}
     ${s.rows ? `<div class="rows${s.rows.length > 5 ? " many" : ""}">${s.rows.map(([a, b]) => `<div class="row"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div>` : ""}
   </div><div class="foot">${s.brand === "big" ? `<div class="bigbrand"><img src="${icon}">Headpin</div>` : `<div class="brand"><img src="${icon}">Headpin</div>`}<div>${esc(s.foot ?? "")}</div></div></body></html>`;
   await page.setContent(html);
@@ -84,7 +108,7 @@ for (const [i, s] of deck.entries()) {
     if (!img) return;
     await img.decode();
     if (document.body.classList.contains("bleed")) {
-      img.style.width = `${bleedW}px`;
+      img.style.width = `${Number(img.dataset.w) || bleedW}px`;
       return;
     }
     const ratio = img.naturalWidth / img.naturalHeight;
