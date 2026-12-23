@@ -346,7 +346,7 @@ function cameraAt(beat, u) {
     p = { cx: lerp(p.cx, q.cx, k), cy: lerp(p.cy, q.cy, k), z: lerp(p.z, q.z, k), fy: lerp(p.fy, q.fy, k) };
   }
   // A slow push the whole beat long, so no shot is ever quite still.
-  const z = p.z * (1 + 0.025 * (u / beat.dur));
+  const z = p.z * (beat.zFix ?? 1) * (1 + 0.025 * (u / beat.dur));
   const s = S_FULL * z;
   const k = smooth(clamp((z - 1.04) / 0.3));
   // x, y is the app's own top left; the device's edges are BEZEL (and BAR)
@@ -364,7 +364,7 @@ function cameraAt(beat, u) {
     if (top > FULL_TOP) y -= top - FULL_TOP;
     else if (bottom < 1920) y += Math.min(1920 - bottom, FULL_TOP - top);
   }
-  return { s, x, y };
+  return { s, x, y: y + (beat.dyFix ?? 0) };
 }
 const toCanvas = (cam, b, pad = 0) => ({
   x: cam.x + cam.s * b.x - pad,
@@ -484,7 +484,7 @@ function beatFrame(beats, i, u) {
     const pad = joinedIn || sp.instant ? 10 : 10 + (1 - easeOut(clamp((u - a) / 0.25))) * 26;
     f.spot = {
       alpha: (sp.dim ?? 0.64) * k,
-      rim: k,
+      rim: sp.rim === false ? 0 : k,
       holes: boxesOf(b.take, sp.boxes).map((bx) => ({ ...toCanvas(cam, bx, pad), r: 22 }))
     };
   });
@@ -551,7 +551,10 @@ function frameAtTime(beats, t) {
   if (nb && b.dur - u < T && nb.trans !== "cut" && nb.trans !== "none") {
     const k = 1 - (b.dur - u) / T;
     for (const p of f.phones) applyOut(p, nb.trans, k);
-    f.spot = null; f.circles = []; f.finger = null; f.ripples = [];
+    // A lit box goes on the way out, but the dimming stays, so what it hid
+    // (a Pro number, say) never shows in the blur of the cut.
+    if (f.spot) f.spot = { ...f.spot, holes: [], rim: 0 };
+    f.circles = []; f.finger = null; f.ripples = [];
   }
   // In.
   if (u < T && b.trans !== "cut" && b.trans !== "none" && i > 0) {
@@ -624,10 +627,71 @@ function cues(beats, voice) {
   return out.filter((c) => c.t >= 0);
 }
 
+// A lit box or a drawn ring never rises into the caption: where one would,
+// the camera for that whole beat sits lower by just enough, so the words
+// never cross a highlight (d42's layout beat once did).
+const CAP_TOP = 300;
+const CAP_LINE = 86 * 1.04;
+const CAP_GAP = 34;
+function capBottom(beats, i) {
+  const b = beats[i];
+  if (!b.caption && !b.captionKey) return 0;
+  const key = b.captionKey ?? b.id;
+  const html = beats.find((x) => (x.captionKey ?? x.id) === key).caption ?? "";
+  return (b.kicker ? 372 : CAP_TOP) + html.split("|").length * CAP_LINE + CAP_GAP;
+}
+function litTops(b, u, cam) {
+  const local = (ref) => (timeOf(b.take, ref) - b.src0) / b.speed;
+  const tops = [];
+  for (const sp of b.spots ?? []) {
+    // A spot with no rim only masks the screen around what it leaves lit.
+    if (sp.rim === false) continue;
+    if (u < local(sp.from) || u > local(sp.to)) continue;
+    for (const bx of boxesOf(b.take, sp.boxes)) { const r = toCanvas(cam, bx, 10); tops.push([r.y, r.y + r.h, r.x, r.x + r.w]); }
+  }
+  for (const c of b.circles ?? []) {
+    const a = local(c.at);
+    if (u < a || u > a + (c.dur ?? 0.6) + 0.5) continue;
+    const r = toCanvas(cam, union(boxesOf(b.take, c.box)));
+    tops.push([r.y - 24, r.y + r.h + 24, r.x - 24, r.x + r.w + 24]);
+  }
+  return tops;
+}
+function clearCaption(beats) {
+  // The apps' own caption strip and side buttons: a lit box stays above the
+  // first, and clear of the second where they sit.
+  const fits = (b, floor) => {
+    let top = Infinity, ok = true;
+    for (let u = 0; u <= b.dur; u += 0.04) for (const [y0, y1, , x1] of litTops(b, u, cameraAt(b, u))) {
+      top = Math.min(top, y0);
+      if (y1 > 1560 || (x1 > 960 && y1 > 1180)) ok = false;
+    }
+    return { top, ok };
+  };
+  beats.forEach((b, i) => {
+    if (b.end || b.fan || !b.take || (!b.spots && !b.circles)) return;
+    const floor = capBottom(beats, i) || 0;
+    // Zoom out a step at a time until the lit boxes fit between the words
+    // and the apps' buttons; the camera then sits just low enough.
+    for (let z = 1; z >= 0.6; z -= 0.05) {
+      b.zFix = z === 1 ? undefined : z;
+      b.dyFix = undefined;
+      const { top } = fits(b, floor);
+      if (top < floor) b.dyFix = Math.ceil(floor - top);
+      if (fits(b, floor).ok) return;
+    }
+    b.zFix = undefined;
+    b.dyFix = undefined;
+    const { top } = fits(b, floor);
+    if (top < floor) b.dyFix = Math.ceil(floor - top);
+  });
+}
+
 // --- Render --------------------------------------------------------------------------
 
 const voice = speak();
 const beats = timeline(voice);
+clearCaption(beats);
 const total = beats.reduce((a, b) => a + b.dur, 0);
 console.log(beats.map((b) => `${b.id} ${b.start.toFixed(2)}+${b.dur.toFixed(2)}${b.speed ? ` x${b.speed.toFixed(2)}` : ""}`).join("\n"));
 console.log("total", total.toFixed(2), "s");
@@ -654,6 +718,42 @@ if (EDIT?.endCard) {
       el.style.display = html ? "" : "none";
     }
   }, EDIT.endCard);
+}
+
+if (process.env.REEL_QC) {
+  // Geometry check, no video: the caption's drawn box against every lit box
+  // and ring, the screen edges, and the apps' own buttons and caption strip.
+  const issues = [];
+  for (let n = 0; n < Math.round(total * 10); n++) {
+    const t = n / 10;
+    const f = frameAtTime(beats, t);
+    await page.evaluate((fr) => window.draw(fr), f);
+    const cap = await page.evaluate(() => {
+      const ws = [...document.querySelectorAll("#cap .w")].filter((w) => +getComputedStyle(w).opacity > 0.3 && w.textContent.trim());
+      if (!ws.length) return null;
+      const rs = ws.map((w) => w.getBoundingClientRect());
+      return { x0: Math.min(...rs.map((r) => r.left)), x1: Math.max(...rs.map((r) => r.right)), y0: Math.min(...rs.map((r) => r.top)), y1: Math.max(...rs.map((r) => r.bottom)) };
+    });
+    const i = beats.findIndex((b) => t < b.start + b.dur);
+    const b = beats[i < 0 ? beats.length - 1 : i];
+    const lit = b.take && !b.end && !b.fan && (f.spot || f.circles.length) ? litTops(b, t - b.start, cameraAt(b, t - b.start)) : [];
+    if (cap) {
+      if (cap.x0 < 40 || cap.x1 > 1040) issues.push(`${t.toFixed(1)} ${b.id}: caption runs to the edge`);
+      if (cap.y1 > 1400) issues.push(`${t.toFixed(1)} ${b.id}: caption low (${cap.y1.toFixed(0)})`);
+      for (const [y0, y1] of lit) if (y0 < cap.y1 + 8 && y1 > cap.y0) issues.push(`${t.toFixed(1)} ${b.id}: caption (to ${cap.y1.toFixed(0)}) meets a highlight (from ${y0.toFixed(0)})`);
+    }
+    // Reels and TikTok lay their caption over the bottom fifth, and their
+    // like and share buttons down the right side from about two thirds up.
+    for (const [, y1, , x1] of lit) {
+      if (y1 > 1560) issues.push(`${t.toFixed(1)} ${b.id}: highlight in the apps' caption strip (to ${y1.toFixed(0)})`);
+      else if (x1 > 960 && y1 > 1180) issues.push(`${t.toFixed(1)} ${b.id}: highlight under the apps' side buttons (x ${x1.toFixed(0)}, y ${y1.toFixed(0)})`);
+    }
+  }
+  const seen = new Set();
+  for (const s of issues) { const k = s.replace(/^\S+ /, "").replace(/\(.*\)/, ""); if (seen.has(k)) continue; seen.add(k); console.log("QC", s); }
+  console.log("QC done", EDIT?.name, issues.length, "frames flagged", beats.filter((b) => b.dyFix || b.zFix).map((b) => `${b.id}+${b.dyFix ?? 0}${b.zFix ? ` z${b.zFix.toFixed(2)}` : ""}`).join(" "));
+  await browser.close();
+  process.exit(0);
 }
 
 if (PREVIEW) {

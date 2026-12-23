@@ -52,6 +52,16 @@ async function open() {
         ? { matches: true, media: q, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false }
         : query(q);
   });
+  // No blinking text cursor in a filmed field: a preset tap leaves the
+  // stance box focused, and the caret reads as a typo in a still.
+  await context.addInitScript(() => {
+    const css = () => {
+      const st = document.createElement("style");
+      st.textContent = "input, textarea { caret-color: transparent !important; }";
+      document.head.appendChild(st);
+    };
+    if (document.head) css(); else document.addEventListener("DOMContentLoaded", css);
+  });
   // REEL_HIDE_TRACER=1 leaves the shot tracer's button off every screen, for
   // posts made while the store build does not have the tracer yet.
   if (process.env.REEL_HIDE_TRACER) {
@@ -983,5 +993,97 @@ await take("plastic", {
     await wait(1600);
   }
 });
+
+// The common moves (d03): a 2-1 in from the score entry presets, the line on
+// the lane before and after, then each move in the menu, in and out. Every
+// tap is in score entry, which is free; the lane view only shows the line.
+async function movesSetup(page, app) {
+  await sessionToFrame8(app);
+  await wait(600);
+  await click(app.getByRole("button", { name: /^Ball: / }));
+  await wait(500);
+  await click(app.getByRole("dialog", { name: "Ball" }).getByRole("button", { name: /Phaze Crimson/i }).first());
+  await wait(600);
+}
+const lineFields = (app) => [
+  app.locator('input[title="Stance board"]').first(),
+  app.locator('input[title="Target board (arrows)"]').first()
+];
+async function setLine(app, stanceBoard, targetBoard) {
+  const [stance, target] = lineFields(app);
+  await stance.fill(String(stanceBoard));
+  await target.fill(String(targetBoard));
+  await target.blur();
+  await wait(300);
+}
+await take("moves", {
+  async setup({ page, app }) {
+    await movesSetup(page, app);
+    await setLine(app, 20, 10);
+  },
+  async run({ app, tap, mark, wait }) {
+    const [stance, target] = lineFields(app);
+    const eye = app.getByRole("button", { name: "View intended line" });
+    const lane = () => app.getByRole("dialog", { name: /visualizer/i });
+    await mark("intended", stance.locator("xpath=ancestor::div[./div[contains(@class,'mb-1.5')]][1]"));
+    await mark("deck", app.locator('button[aria-label="Pin 1, down"]').first().locator("xpath=ancestor::div[contains(@class,'space-y-2')][1]"));
+    await wait(900);
+    await tap(stance, "tap-stance", 450);
+    const move = (m, dir = "in") => app.getByRole("button", { name: `Move ${m} ${dir}` });
+    await mark("presets", [move("1-1"), move("2-1"), stance, target]);
+    await wait(500);
+    await tap(move("2-1"), "tap-21", 700);
+    await mark("moved", [stance, target]);
+    await wait(700);
+    await stance.blur();
+    await wait(400);
+    await tap(eye, "tap-eye", 300);
+    await mark("lane", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1800);
+    await tap(lane().getByRole("button", { name: "Close" }), "tap-close", 600);
+    // The menu: each move as the voice names it.
+    await tap(stance, "tap-stance2", 450);
+    await mark("menu", [move("1-1"), move("2-1"), stance, target]);
+    await wait(500);
+    for (const [m, d, label] of [["1-1", "in", "m11"], ["1.5-1", "in", "m151"], ["2-1", "in", "m21"], ["2-1", "out", "m21out"]]) {
+      await tap(move(m, d), label, 900);
+      await mark(`${label}-done`, [stance, target]);
+    }
+    await wait(800);
+  }
+});
+
+// The line on the lane, drawn by the app at each step of a 2-1 in, so the
+// reel can move it smoothly between the real before and after: one still a
+// step, twenty steps, from feet 20 and target 10 to feet 22 and target 11.
+if (!ONLY || ONLY.includes("lanemorph")) {
+  const dir = join(OUT, "lanemorph");
+  await rm(dir, { recursive: true, force: true });
+  await mkdir(join(dir, "frames"), { recursive: true });
+  const { context, page, app } = await open();
+  await movesSetup(page, app);
+  const frames = [];
+  const steps = 20;
+  for (let k = 0; k <= steps; k++) {
+    await setLine(app, Math.round((20 + (2 * k) / steps) * 10) / 10, Math.round((10 + k / steps) * 10) / 10);
+    await click(app.getByRole("button", { name: "View intended line" }));
+    await wait(1500);
+    // The side column's fields are where moving the line is Pro; a post
+    // about the line shows the line alone.
+    await app.getByText("Drag the lane to tilt").first()
+      .evaluate((hint) => { hint.closest("p").parentElement.style.visibility = "hidden"; }).catch(() => {});
+    await wait(100);
+    const file = `f${String(k).padStart(5, "0")}.jpg`;
+    await page.screenshot({ path: join(dir, "frames", file), type: "jpeg", quality: 90 });
+    frames.push({ file, t: k / steps });
+    await click(app.getByRole("dialog", { name: /visualizer/i }).getByRole("button", { name: "Close" }));
+    await wait(500);
+  }
+  await context.close();
+  const all = { x: 0, y: 0, w: 390, h: 844 };
+  await writeFile(join(dir, "take.json"), JSON.stringify({ name: "lanemorph", scale: SCALE, width: W, height: H, frames,
+    marks: [{ label: "before", t: 0, boxes: [all] }, { label: "after", t: 1, boxes: [all] }] }, null, 1));
+  console.log(`take lanemorph: ${frames.length} stills`);
+}
 
 await browser.close();

@@ -50,7 +50,7 @@ const css = `
   .bleed .s { justify-content: flex-start; padding-bottom: 0; }
   .bleed .shot { flex-shrink: 0; max-width: none; border-radius: 40px 40px 0 0; }
   ${H < 1500 ? ".bleed .s { padding-top: 96px; } .bleed h1 { font-size: 90px; } .bleed .body { margin-top: 28px; font-size: 44px; } .bleed .shot { margin-top: 40px; }" : ""}
-  .bleed .foot { left: 0; right: 0; bottom: 0; padding: ${H < 1500 ? "110px 96px 60px" : "120px 96px 240px"}; background: linear-gradient(180deg, rgb(11 18 33 / 0), #0b1221 45%); }
+  .bleed .foot { left: 0; right: 0; bottom: 0; padding: ${H < 1500 ? "110px 96px 60px" : "120px 96px 240px"}; }
   .foot { position: absolute; left: 96px; right: 96px; bottom: 84px; display: flex; justify-content: space-between; align-items: center;
     font: 600 30px Inter; color: #9fb3ad; }
   .brand { display: flex; align-items: center; gap: 22px; font: 800 48px Inter; color: #f4efe6; }
@@ -109,6 +109,18 @@ for (const [i, s] of deck.entries()) {
     await img.decode();
     if (document.body.classList.contains("bleed")) {
       img.style.width = `${Number(img.dataset.w) || bleedW}px`;
+      // The screen stops short of the footer and fades out there, so the
+      // Headpin icon and name never sit over the app.
+      const brand = document.querySelector(".foot .brand, .foot .bigbrand");
+      const stop = brand.getBoundingClientRect().top - 48 - img.getBoundingClientRect().top;
+      if (img.getBoundingClientRect().height > stop) {
+        img.style.height = `${stop}px`;
+        img.style.objectFit = "cover";
+        img.style.objectPosition = "top";
+      }
+      // Faded at the foot either way, so a screen that ends short of the
+      // footer never stops on a hard square edge.
+      img.style.webkitMaskImage = img.style.maskImage = "linear-gradient(180deg, #000 calc(100% - 140px), transparent)";
       return;
     }
     const ratio = img.naturalWidth / img.naturalHeight;
@@ -118,6 +130,14 @@ for (const [i, s] of deck.entries()) {
     const room = innerHeight - 340; // inside the padding, with a little air
     if (used > room) {
       const h = img.getBoundingClientRect().height - (used - room);
+      img.style.width = `${Math.max(200, h * ratio)}px`;
+    }
+    // And whatever sits under the screen stops short of the Headpin footer.
+    const brand = document.querySelector(".foot .brand, .foot .bigbrand");
+    const last = Math.max(...kids.map((k) => k.getBoundingClientRect().bottom));
+    const over = last - (brand.getBoundingClientRect().top - 48);
+    if (over > 0) {
+      const h = img.getBoundingClientRect().height - over;
       img.style.width = `${Math.max(200, h * ratio)}px`;
     }
   }, H > 1500 ? [1000, 570] : [640, 520]);
