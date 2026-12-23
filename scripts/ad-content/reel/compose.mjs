@@ -239,14 +239,23 @@ function speak() {
   if (!python || !process.env.ADS_TTS_MODELS) throw new Error("ADS_TTS_PYTHON and ADS_TTS_MODELS must be set (see ../voice.py).");
   const dir = join(OUT, "voice");
   execFileSync("mkdir", ["-p", dir]);
-  const base = Number(process.env.ADS_TTS_SPEED ?? "1.08");
+  const base = Number(process.env.ADS_TTS_SPEED ?? "1.0");
   const voiceName = process.env.ADS_TTS_VOICE ?? "af_heart";
   const hash = (s) => createHash("sha1").update(s).digest("hex").slice(0, 12);
-  // A line is a string, [text, speed], or { parts: [{ text, speed, tone }], gap }.
-  const lines = Object.entries(VOICE).map(([key, line]) => {
+  // A line is a string, [text, speed], { parts: [{ text, speed, tone }], gap },
+  // or { flow: [[key, text], ...] }: one breath, said once and cut at its
+  // pauses, one clip to each key's beat, so a sentence that runs over several
+  // shots keeps the shape a person gives it instead of restarting on every cut.
+  const flows = Object.entries(VOICE).filter(([, line]) => line.flow).map(([, line]) => {
+    const speed = line.speed ?? base;
+    const text = line.flow.map(([, t]) => t).join(" ");
+    const id = hash(`v2:${voiceName}@${speed}\n${text}`);
+    return { text, speed, phrases: line.flow.map(([, t]) => t), keys: line.flow.map(([k]) => k), outs: line.flow.map(([k]) => join(dir, `${k}-${id}-flow.wav`)) };
+  });
+  const lines = Object.entries(VOICE).filter(([, line]) => !line.flow).map(([key, line]) => {
     const parts = (line.parts ?? [{ text: [line].flat()[0], speed: [line].flat()[1] }]).map((p) => {
       const speed = p.speed ?? base;
-      return { ...p, speed, out: join(dir, `${key}-${hash(`${voiceName}@${speed}\n${p.text}`)}.wav`) };
+      return { ...p, speed, out: join(dir, `${key}-${hash(`v2:${voiceName}@${speed}\n${p.text}`)}.wav`) };
     });
     const plain = parts.length === 1 && !parts[0].tone;
     const out = plain ? parts[0].out : join(dir, `${key}-${hash(JSON.stringify([parts, line.gap ?? 0.15]))}-toned.wav`);
@@ -257,10 +266,16 @@ function speak() {
       execFileSync(python, [script], { input: JSON.stringify(jobs), encoding: "utf8", env: process.env })
         .trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)).map((r) => [r.out, r.seconds])
     );
-  const seconds = run(join(HERE, "..", "voice.py"), lines.flatMap((l) => l.parts.map(({ text, speed, out }) => ({ text, speed, out }))));
+  const seconds = run(join(HERE, "..", "voice.py"), [
+    ...lines.flatMap((l) => l.parts.map(({ text, speed, out }) => ({ text, speed, out }))),
+    ...flows.map(({ text, speed, outs, phrases }) => ({ text, speed, outs, phrases }))
+  ]);
   const toned = lines.filter((l) => !l.plain);
   Object.assign(seconds, run(join(HERE, "tone.py"), toned.map((l) => ({ parts: l.parts.map((p) => ({ in: p.out, tone: p.tone ?? null })), gap: l.gap, out: l.out }))));
-  return Object.fromEntries(lines.map((l) => [l.key, { file: l.out, seconds: seconds[l.out] }]));
+  return Object.fromEntries([
+    ...lines.map((l) => [l.key, { file: l.out, seconds: seconds[l.out] }]),
+    ...flows.flatMap((f) => f.keys.map((k, i) => [k, { file: f.outs[i], seconds: seconds[f.outs[i]] }]))
+  ]);
 }
 
 // --- Timeline ------------------------------------------------------------------------
@@ -271,13 +286,16 @@ const GRID = 0.25;
 function timeline(voice) {
   const out = BEATS.map((b0) => {
     const b = { ...b0 };
-    const line = b.vo && !b.captionKey ? voice[b.vo].seconds + (b.pad ?? 0.15) : 0;
+    // The clip carries no silence of its own, so the pad is the whole pause.
+    const line = b.vo && !b.captionKey ? voice[b.vo].seconds + (b.pad ?? 0.3) : 0;
     let natural;
     if (b.end) natural = Math.max(b.min ?? 3, voice[b.vo].seconds + 0.7);
     else if (b.fan) natural = Math.max(b.min ?? 1, line);
     else {
       const span = timeOf(b.take, b.to) - timeOf(b.take, b.from);
-      natural = Math.max(b.dur ?? Math.max(span / 1.6, 0.9), line);
+      // `rate` lets a beat play its take faster than the usual 1.6, so the
+      // picture keeps up with a voice that no longer waits for it.
+      natural = Math.max(b.dur ?? Math.max(span / (b.rate ?? 1.6), 0.9), line);
     }
     b.dur = Math.ceil(natural / GRID - 1e-6) * GRID;
     return b;

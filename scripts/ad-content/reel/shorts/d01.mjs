@@ -5,23 +5,19 @@ export const name = "short-d01";
 // The end card says what the voice says, with no free talk and no slogan.
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
+// Said the way a person says it (voice review, 23 Dec 2026): runs of short
+// commands are one breath over several shots, and only the yes or no
+// questions lift.
 export const voice = {
   hook: { parts: [{ text: "Still guessing your line?", tone: "question" }] },
-  all: "Head pin keeps every shot.",
-  ball: "Pick your ball.",
-  line: "Set your line.",
-  lane: "See it on the lane.",
-  strike: "Strike.",
-  carry: "Your line stays set for the next shot.",
-  move: "Going high? Move two and one, with one tap.",
-  spare: { parts: [{ text: "Ten pin again?", tone: "question" }, { text: "Your spare line is already set." }], gap: 0.12 },
+  all: { flow: [["all", "Head pin keeps every shot."], ["ball", "Pick your ball,"], ["line", "set your line,"], ["lane", "and see it on the lane."]] },
+  strike: "Strike!",
+  carry: "And your line stays set for the next shot.",
+  move: { parts: [{ text: "Going high?", tone: "question" }, { text: "Move two and one, with one tap." }], gap: 0.15 },
+  spare: { parts: [{ text: "Ten pin again?", tone: "question" }, { text: "Your spare line's already set." }], gap: 0.15 },
   tenth: "Strike out the tenth.",
-  games: ["Every game.", 1.2],
-  average: ["Your average.", 1.2],
-  arsenal: ["Your bowling balls.", 1.2],
-  balls: ["Specs for over 800 balls.", 1.2],
-  oil: ["The oil patterns.", 1.2],
-  free: ["No account. Works offline.", 1.1],
+  games: { flow: [["games", "It keeps every game,"], ["average", "your average,"], ["arsenal", "your whole bag,"], ["balls", "specs for over eight hundred balls,"], ["oil", "and the oil patterns."]] },
+  free: "No account, and it works offline.",
   end: "Head pin. Get the app."
 };
 export const beats = ({ box, boxesOf, WIDE, FULL }) => [
@@ -36,7 +32,7 @@ export const beats = ({ box, boxesOf, WIDE, FULL }) => [
 
   // The game, frames 8 to 10. Each beat opens wide enough to see where on the
   // scorer it is, then goes in on the one thing it is about.
-  { id: "ball", take: "game", from: "ball-1.05", to: "tap-pick+0.4", dur: 2.5, freeze: "tap-pick+0.03", caption: "Pick <em>your ball</em>.", vo: "ball", trans: "none",
+  { id: "ball", pad: 0.05, rate: 2.6, take: "game", from: "ball-1.05", to: "tap-pick+0.4", freeze: "tap-pick+0.03", caption: "Pick <em>your ball</em>.", vo: "ball", trans: "none",
     cam: [{ at: "ball-1.05", box: FULL, z: 1.025, ease: 0 },
           { at: "ball-0.35", box: "ball", z: 2.1, ease: 0.5 },
           { at: "tap-ball-0.12", box: "picker", z: 1.12, ease: 0.28 }],
@@ -45,14 +41,14 @@ export const beats = ({ box, boxesOf, WIDE, FULL }) => [
     spots: [{ from: "ball+0.1", to: "tap-ball+0.15", boxes: "ball" },
             { from: "pick", to: "tap-pick+0.4", boxes: "pick" }] },
   // The line typed in, then the eye beside it lit and tapped.
-  { id: "line", take: "game", from: "tap-pick+0.45", to: "tap-eye+0.1", dur: 2.25, caption: "Set <em>your line</em>.", vo: "line", trans: "cut",
+  { id: "line", pad: 0.05, rate: 2.4, take: "game", from: "tap-pick+0.45", to: "tap-eye+0.1", caption: "Set <em>your line</em>.", vo: "line", trans: "cut",
     cam: [{ at: "tap-pick+0.45", box: FULL, z: 1, ease: 0 }, { at: "tap-stance", box: "intended", z: 2.3, ease: 0.45 }],
     spots: [{ from: "eye", to: "tap-eye+0.1", boxes: "eye" }] },
   // The visualizer opening from that tap, the camera pulling back to the lane.
   { id: "lane", take: "game", from: "tap-eye+0.1", to: "lane-held", caption: "See it <em>on the lane</em>.", vo: "lane", trans: "none",
     cam: [{ at: "tap-eye+0.1", box: "intended", z: 2.36, ease: 0 },
           { at: "tap-eye+0.2", box: { x: 0, y: 95, w: 390, h: 605 }, z: 1.42, fy: 1210, ease: 0.6 }] },
-  { id: "strike", take: "game", from: "strike-wide", to: "frame8+0.45", dur: 2.0, caption: "<em>Strike</em>.", vo: "strike", trans: "zoom",
+  { id: "strike", rate: 2.2, take: "game", from: "strike-wide", to: "frame8+0.45", caption: "<em>Strike</em>.", vo: "strike", trans: "zoom",
     cam: [{ at: "strike-wide", box: WIDE, z: 1.3, ease: 0 },
           { at: "strike-0.2", box: box("game", "strike", 0), z: 2.2, ease: 0.45 },
           { at: "tap-strike+0.12", box: box("game", "frame8"), z: 2.6, ease: 0.3 }],
@@ -97,7 +93,7 @@ export const beats = ({ box, boxesOf, WIDE, FULL }) => [
     // The light stays on the free numbers, and the card under them, which is
     // Pro, goes dark: the reel shows only what the free app has.
     spots: [{ from: "top", to: "top+1.1", dim: 1, instant: true, boxes: [box("stats", "average"), box("stats", "trend")] }] },
-  { id: "arsenal", pad: 0.02, take: "arsenal", from: "list", to: "list+1.2", caption: "Your <em>bowling balls</em>.", vo: "arsenal", trans: "cut" },
+  { id: "arsenal", pad: 0.02, take: "arsenal", from: "list", to: "list+1.2", caption: "Your <em>whole bag</em>.", vo: "arsenal", trans: "cut" },
   { id: "balls", pad: 0.02, take: "catalog", from: "scroll", to: "scrolled-0.2", dur: 1.25, caption: "Specs for <em>800+ balls</em>.", vo: "balls", trans: "flip" },
   { id: "oil", pad: 0.02, take: "patterns", from: "graph-0.2", to: "graph+0.6", caption: "The <em>oil patterns</em>.", vo: "oil", trans: "whip" },
   { id: "free", caption: "No account.|<em>Works offline</em>.", vo: "free", trans: "zoom", min: 1.75, pad: 0.15,
