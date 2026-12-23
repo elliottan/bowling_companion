@@ -4,7 +4,7 @@ export const name = "short-costlyleave";
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
-  hook: { parts: [{ text: "Which spare do you miss the most?", tone: "question" }] },
+  hook: "Which spare do you miss the most?", // a wh-question falls, so no lift
   ranked: "Head pin keeps your spare percentage for every leave you've had.",
   ten: "Here it's the ten pin. You've missed it more than any other, so that's the one to practice.",
   end: "Head pin. Get the app."

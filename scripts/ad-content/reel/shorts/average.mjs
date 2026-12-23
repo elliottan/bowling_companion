@@ -4,7 +4,7 @@ export const name = "short-average";
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
-  hook: { parts: [{ text: "New year. Do you know your real average?", tone: "question" }] },
+  hook: { parts: [{ text: "New year." }, { text: "Do you know your real average?", tone: "question" }], gap: 0.25 },
   games: "Head pin keeps every game you bowl.",
   avg: "Your average, your high game, and how many games you've bowled.",
   end: "Head pin. Get the app."

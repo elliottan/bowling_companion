@@ -4,7 +4,7 @@ export const name = "short-searchnight";
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
-  hook: { parts: [{ text: "Where did you bowl on Shark this season?", tone: "question" }] },
+  hook: "Where did you bowl on Shark this season?", // a wh-question falls, so no lift
   type: "Type it once. Head pin finds your nights on that pattern, the pattern itself, and balls from the catalog.",
   end: "Head pin. Get the app."
 };

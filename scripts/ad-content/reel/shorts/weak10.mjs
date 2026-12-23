@@ -12,7 +12,7 @@ export const voice = {
   end: "Head pin. Get the app."
 };
 export const beats = ({ box, boxesOf, WIDE }) => [
-  { id: "hook", take: "game", from: "ten", to: "ten+0.2", dur: 1.75, caption: "10 pin|<em>again</em>?", vo: "hook", instant: true,
+  { id: "hook", take: "game", from: "ten", to: "ten+0.2", dur: 1.25, caption: "10 pin|<em>again</em>?", vo: "hook", instant: true,
     cam: [{ at: "ten", box: "deck", z: 1.85, ease: 0 }],
     circles: [{ at: "ten+0.05", box: "ten", dur: 0.4 }] },
   { id: "flat", take: "game", from: "ten+0.2", to: "tap-next", caption: "The 6 slid in front?|<em>You came in flat.</em>", capSize: 72, vo: "flat", trans: "none",

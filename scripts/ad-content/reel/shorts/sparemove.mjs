@@ -12,7 +12,7 @@ export const voice = {
 export const beats = ({ FULL }) => [
   { id: "hook", take: "sparemove", from: "tap-ten-0.2", to: "move", caption: "The 10 with your|<em>strike ball</em>?", vo: "hook", instant: true,
     cam: [{ at: "tap-ten-0.2", box: FULL, z: 1, ease: 0 }] },
-  { id: "move", take: "sparemove", from: "move", to: "moved+0.6", caption: "Store it|<em>as a move</em>.", vo: "move", trans: "none",
+  { id: "move", rate: 2.6, take: "sparemove", from: "move", to: "moved+0.6", caption: "Store it|<em>as a move</em>.", vo: "move", trans: "none",
     cam: [{ at: "move", box: { x: 0, y: 540, w: 390, h: 240 }, z: 1.6, ease: 0.6 }] },
   { id: "follows", take: "sparemove", from: "tap-save-0.1", to: "saved+1.1", caption: "It follows|<em>your line</em>.", vo: "follows", trans: "cut",
     cam: [{ at: "tap-save-0.1", box: FULL, z: 1, ease: 0 }, { at: "saved", box: { x: 0, y: 180, w: 390, h: 300 }, z: 1.5, ease: 0.6 }] },

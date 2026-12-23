@@ -4,7 +4,7 @@ export const name = "short-lockscreen";
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
-  hook: "Phone in your pocket between frames?",
+  hook: { parts: [{ text: "Phone in your pocket between frames?", tone: "question" }] },
   la: "Head pin puts the game on your Lock Screen and in the Dynamic Island, updated with every ball.",
   end: "Head pin. Get the app."
 };

@@ -4,7 +4,7 @@ export const name = "short-spareball";
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
-  hook: { parts: [{ text: "Which ball for spares?", tone: "question" }] },
+  hook: "Which ball for spares?", // a wh-question falls, so no lift
   plastic: "Plastic barely reacts to the oil, so it goes where you aim.",
   line: "Pick your spare ball once, and it's set for every spare.",
   end: "Head pin. Get the app."

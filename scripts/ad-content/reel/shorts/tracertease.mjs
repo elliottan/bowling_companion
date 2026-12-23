@@ -4,7 +4,7 @@ export const name = "short-tracertease";
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
-  hook: { parts: [{ text: "What was your ball actually doing?", tone: "question" }] },
+  hook: "What was your ball actually doing?", // a wh-question falls, so no lift
   read: "Film one shot from behind. Get your laydown, arrows, breakpoint and speed.",
   soon: "The shot tracer is coming to the Head pin app.",
   end: "Head pin. Get the app."

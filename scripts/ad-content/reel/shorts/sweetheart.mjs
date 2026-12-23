@@ -14,7 +14,7 @@ export const beats = ({ FULL, WIDE }) => [
     cam: [{ at: "scorer", box: WIDE, z: 1.35, ease: 0 }, { at: "scorer+0.1", box: WIDE, z: 1.45, ease: 1.4 }] },
   { id: "card", take: "share2", from: "tap-share+0.05", to: "card+0.4", caption: "A card <em>each</em>.", vo: "card", trans: "none",
     cam: [{ at: "tap-share+0.05", box: FULL, z: 1, ease: 0 }, { at: "card-0.4", box: "card", z: 1.55, ease: 0.6 }] },
-  { id: "send", take: "share2", from: "card+0.4", to: "card+1.6", dur: 2.4, caption: "Post <em>yours</em>.|Then theirs.", vo: "send", trans: "none",
+  { id: "send", take: "share2", from: "card+0.4", to: "card+1.6", dur: 2.0, caption: "Post <em>yours</em>.|Then theirs.", vo: "send", trans: "none",
     cam: [{ at: "card+0.4", box: "card", z: 1.55, ease: 0 }, { at: "card+0.5", box: "card", z: 1.4, ease: 1.8 }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];

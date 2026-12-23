@@ -4,7 +4,7 @@ export const name = "short-layoutlab";
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
-  hook: { parts: [{ text: "What will this layout do?", tone: "question" }] },
+  hook: "What will this layout do?", // a wh-question falls, so no lift
   read: "See it drawn on the ball, and what it does to flare, length and backend.",
   pro: "Then try another layout before you drill.",
   end: "Head pin. Get the app."

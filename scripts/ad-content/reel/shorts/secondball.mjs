@@ -4,7 +4,7 @@ export const name = "short-secondball";
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
-  hook: { parts: [{ text: "What does your second ball actually do for you?", tone: "question" }] },
+  hook: "What does your second ball actually do for you?", // a wh-question falls, so no lift
   rows: "Head pin reads every ball: pocket, carry, strike rate and first ball count. Side by side.",
   end: "Head pin. Get the app."
 };

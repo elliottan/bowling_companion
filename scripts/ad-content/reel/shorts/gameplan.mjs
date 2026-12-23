@@ -4,7 +4,7 @@ export const name = "short-gameplan";
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
-  hook: { parts: [{ text: "Which ball should you throw here?", tone: "question" }] },
+  hook: "Which ball should you throw here?", // a wh-question falls, so no lift
   plan: "Game plan reads every night you've bowled at this house, and says what you'd average with each ball.",
   pro: "Check it before you pick a ball.",
   end: "Head pin. Get the app."

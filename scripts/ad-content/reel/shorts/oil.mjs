@@ -5,7 +5,7 @@ export const name = "short-oil";
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
-  hook: { parts: [{ text: "Where's the oil tonight?", tone: "question" }] },
+  hook: "Where's the oil tonight?", // a wh-question falls, so no lift
   graph: "Look up any pattern and see its oil.",
   lane: "Then see your line on it.",
   end: "Head pin. Get the app."

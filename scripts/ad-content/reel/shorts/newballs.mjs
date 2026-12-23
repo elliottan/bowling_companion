@@ -4,7 +4,7 @@ export const name = "short-newballs";
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
-  hook: "Shopping for a new ball?",
+  hook: { parts: [{ text: "Shopping for a new ball?", tone: "question" }] },
   list: "Head pin lists the newest balls first, with every ball's specs.",
   end: "Head pin. Get the app."
 };

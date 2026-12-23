@@ -4,7 +4,7 @@ export const name = "short-strikeonstrike";
 export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
-  hook: { parts: [{ text: "After a strike, how often do you get the next one?", tone: "question" }] },
+  hook: "After a strike, how often do you get the next one?", // a wh-question falls, so no lift
   stat: "Head pin counts it: strike on strike, and your longest run.",
   read: "Forty two percent strikes overall, but twenty two after a strike? Your doubles are slipping away on the next ball.",
   end: "Head pin. Get the app."
