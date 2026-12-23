@@ -30,6 +30,7 @@ type StagedBall = RawBall & { _imageUrl?: string | null; _discontinued?: boolean
 /** Which parser wrote which seed file, so the provenance is not guesswork. */
 const PARSER_BY_FILE: Record<string, string> = {
   "bowwwl-seed.json": "parse-bowwwl",
+  "brand-new-seed.json": "parse-brand-page",
   "motiv-seed.json": "parse-motiv",
   "pyramid-seed.json": "parse-pyramid",
   "single-balls-seed.json": "parse-ball",
@@ -39,9 +40,10 @@ const PARSER_BY_FILE: Record<string, string> = {
   "spi-2025-seed.json": "parse-catalog-columnar",
 };
 
-/** An SPI catalog or tech sheet, or MOTIV's own page, is the manufacturer's own. */
+/** An SPI catalog or tech sheet, or a maker's own page, is the manufacturer's own. */
 const OFFICIAL_PARSERS = new Set([
   "parse-ball",
+  "parse-brand-page",
   "parse-motiv",
   "parse-pyramid",
   "parse-catalog-pdf",

@@ -6,6 +6,34 @@ access (ADR-137). It replaces the earlier handout, which described a run done
 from web search summaries alone (ADR-135); everything that run found has since
 been re-read against the real pages.
 
+## 2026-12-23, later: the makers' own pages (ADR-288)
+
+- **883 of the 1,376 below now rest on their maker**, 82 more were added from
+  the makers' pages, and the catalog has **2,306 balls**. Readings are in
+  `data/seed/brand-pages-seed.json` (rows already in) and
+  `brand-new-seed.json` (new rows). Rerun with `npm run apply-brand-pages`.
+- **493 still rest on bowwwl alone**, because their maker lists no page for
+  them: Storm 146, Roto Grip 120, 900 Global 81, Hammer 41, Pyramid 24,
+  Brunswick 22, Ebonite 20, Swag 19, Track 11, Columbia 300 7, Radical 1,
+  Motiv 1 (Propel). Mostly retired Storm family balls and overseas colours.
+- **The 848 older rows were not part of this.** 568 of them cite only bowwwl,
+  and many Brunswick family ones have a page at their maker. The same two
+  commands would do it.
+- **How to read the sites:** a browser, one page at a time. Storm's
+  `/spi-downloads` has the 2016 to 2025 catalogs as PDFs. rotogrip.com and
+  900global.com have broken certificates; Storm's site carries their current
+  balls.
+- **Photos:** Brunswick's and DV8's `og:image` of a retired ball is stamped
+  RETIRED; the page's own gallery has the same shot unstamped (the `1400w`
+  file). Hammer, Columbia 300 and Swag sometimes have only a stamped one, and
+  those rows keep the bowwwl photo. All were looked at on labelled sheets.
+- **No photo:** Storm PhysiX Burst, Brunswick Viz-A-Ball, Columbia 300 Rival and
+  World Beater (the only picture has a core laid over the ball).
+- **Not added:** Radical The Fix and Quick Fix (the maker names no cover), Track
+  Rule, Phenom, Super Freak and Untamed Animal (the page prints the lane
+  condition where the cover belongs), Ebonite Signals, and colourways of rows
+  already in.
+
 ## 2026-12-23: every ball a new user might own (ADR-287)
 
 - **1,376 added, now 2,224 balls.** 1,354 from bowwwl pages, 22 from Pyramid's
