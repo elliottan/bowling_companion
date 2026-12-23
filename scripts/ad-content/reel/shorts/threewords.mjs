@@ -12,7 +12,7 @@ export const voice = {
   end: "Head pin. Get the app."
 };
 export const beats = () => [
-  { id: "hook", take: "game", from: "lane-open", to: "lane-open+0.4", dur: 1.5, caption: "Not sure what these|<em>three words</em> mean?", vo: "hook", instant: true,
+  { id: "hook", take: "game", from: "lane-open", to: "lane-open+0.4", dur: 1.5, caption: "Not sure what|laydown, target and|<em>breakpoint</em> mean?", vo: "hook", instant: true,
     cam: [{ at: "lane-open", box: LANE, z: 1.42, fy: 1210, ease: 0 }] },
   { id: "laydown", take: "game", from: "lane-open+0.4", to: "lane-open+0.9", caption: "<em>Laydown</em> is where|the ball lands.", vo: "laydown", trans: "none",
     cam: [{ at: "lane-open+0.4", box: { x: 0, y: 540, w: 390, h: 170 }, z: 2.2, fy: 1100, ease: 0.6 }] },
