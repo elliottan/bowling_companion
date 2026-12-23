@@ -5,8 +5,8 @@ export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Back at a house you've bowled before?", tone: "question" }] },
-  best: "Game plan reads your nights there and says what you'd average with your best ball.",
-  pro: "And with every other ball in your bag.",
+  best: "Game plan looks at your nights at this house. Your Phaze would average about one eighty six here.",
+  pro: "And what every other ball in your bag would average.",
   end: "Head pin. Get the app."
 };
 export const beats = () => [

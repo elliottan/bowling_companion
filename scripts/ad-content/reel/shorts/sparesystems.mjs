@@ -15,9 +15,9 @@ export const beats = ({ FULL }) => [
     cam: [{ at: "tap-spares", box: FULL, z: 1, ease: 0 }] },
   { id: "s1", take: "spares", from: "nudge", to: "nudge+0.4", caption: "<em>3-6-9</em>:|move your feet.", vo: "s1", trans: "none",
     cam: [{ at: "nudge", box: { x: 0, y: 60, w: 390, h: 420 }, z: 1.35, ease: 0.8 }] },
-  { id: "s2", take: "spares", from: "nudge+0.4", to: "tap-ten", caption: "<em>Cross-lane</em>,|with plastic.", vo: "s2", trans: "none",
+  { id: "s2", take: "spares", from: "nudge+0.4", to: "tap-ten", caption: "Or go <em>cross-lane</em>|with plastic.", vo: "s2", trans: "none",
     cam: [{ at: "nudge+0.4", box: { x: 0, y: 60, w: 390, h: 420 }, z: 1.35, ease: 0 }] },
-  { id: "s3", take: "spares", from: "tap-ten", to: "ten-line+0.4", caption: "Or yours,|<em>stored once</em>.", vo: "s3", trans: "none",
+  { id: "s3", take: "spares", from: "tap-ten", to: "ten-line+0.4", caption: "Or store your own|<em>line once</em>.", vo: "s3", trans: "none",
     cam: [{ at: "tap-ten", box: "ten-line", z: 1.4, ease: 0.6 }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];

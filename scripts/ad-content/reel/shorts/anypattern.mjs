@@ -12,9 +12,9 @@ export const voice = {
 export const beats = ({ FULL }) => [
   { id: "hook", take: "sandbox", from: "lane-0.2", to: "tap-options", caption: "Never bowled|<em>this pattern</em>?", vo: "hook", instant: true,
     cam: [{ at: "lane-0.2", box: FULL, z: 1, ease: 0 }] },
-  { id: "pick", take: "sandbox", from: "tap-options", to: "wolf+1.2", caption: "Any pattern|<em>from the catalog</em>.", vo: "pick", trans: "none",
+  { id: "pick", take: "sandbox", from: "tap-options", to: "wolf+1.2", caption: "Pick any pattern|<em>from the catalog</em>.", vo: "pick", trans: "none",
     cam: [{ at: "tap-options", box: FULL, z: 1, ease: 0 }, { at: "wolf", box: { x: 0, y: 60, w: 390, h: 520 }, z: 1.3, ease: 0.6 }] },
-  { id: "pro", take: "sandbox", from: "wolf+1.2", to: "wolf+1.5", caption: "Move it,|<em>see what changes</em>.", vo: "pro", trans: "none",
+  { id: "pro", take: "sandbox", from: "wolf+1.2", to: "wolf+1.5", caption: "Move your line and|<em>see what changes</em>.", vo: "pro", trans: "none",
     cam: [{ at: "wolf+1.2", box: { x: 0, y: 60, w: 390, h: 520 }, z: 1.3, ease: 0 }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];

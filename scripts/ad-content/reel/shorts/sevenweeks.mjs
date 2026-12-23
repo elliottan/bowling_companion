@@ -19,7 +19,7 @@ export const beats = ({ FULL }) => [
   { id: "pocket", take: "firstball", from: "card", to: "card+0.5", caption: "2. Your|<em>pocket %</em>.", vo: "pocket", trans: "cut",
     cam: [{ at: "card", box: { x: 12, y: 450, w: 130, h: 90 }, z: 1.9, ease: 0 }],
     spots: [{ from: "card", to: "card+20", dim: 0.92, instant: true, boxes: [{ x: 14, y: 452, w: 120, h: 86 }] }] },
-  { id: "spares", take: "leaves", from: "spares", to: "spares+0.8", caption: "3. Spares,|<em>leave by leave</em>.", vo: "spares", trans: "cut",
+  { id: "spares", take: "leaves", from: "spares", to: "spares+0.8", caption: "3. Which spares you|make <em>and miss</em>.", vo: "spares", trans: "cut",
     cam: [{ at: "spares", box: "spares", z: 1.3, ease: 0 }],
     spots: [{ from: "spares", to: "spares+20", dim: 0.92, instant: true, boxes: "spares" }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }

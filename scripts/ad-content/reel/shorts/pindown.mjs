@@ -14,7 +14,7 @@ export const beats = () => [
     cam: [{ at: "lab-0.4", box: { x: 0, y: 55, w: 390, h: 300 }, z: 1.5, ease: 0 }] },
   { id: "before", take: "layout", from: "lab", to: "tap-presets", caption: "Benchmark:|<em>45 x 4 1/2 x 45</em>.", vo: "before", trans: "none",
     cam: [{ at: "lab", box: { x: 0, y: 55, w: 390, h: 420 }, z: 1.3, ease: 0.5 }] },
-  { id: "after", take: "layout", from: "tap-preset", to: "changed+0.6", caption: "Pin down:|<em>longer, smoother</em>.", vo: "after", trans: "cut",
+  { id: "after", take: "layout", from: "tap-preset", to: "changed+0.6", caption: "Pin down goes longer|<em>and smoother</em>.", vo: "after", trans: "cut",
     cam: [{ at: "tap-preset", box: { x: 0, y: 55, w: 390, h: 420 }, z: 1.3, ease: 0 }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];

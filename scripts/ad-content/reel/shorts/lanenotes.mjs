@@ -14,7 +14,7 @@ export const beats = ({ FULL }) => [
     cam: [{ at: "tap-notes-0.3", box: FULL, z: 1, ease: 0 }] },
   { id: "write", take: "lanenotes", from: "tap-text-0.2", to: "typed+0.3", caption: "Write down|<em>how it played</em>.", vo: "write", trans: "cut",
     cam: [{ at: "tap-text-0.2", box: { x: 0, y: 420, w: 390, h: 400 }, z: 1.45, ease: 0 }] },
-  { id: "kept", take: "lanenotes", from: "saved-0.2", to: "saved+1.4", caption: "There|<em>next time</em>.", vo: "kept", trans: "cut",
+  { id: "kept", take: "lanenotes", from: "saved-0.2", to: "saved+1.4", caption: "It's there|<em>next time</em>.", vo: "kept", trans: "cut",
     cam: [{ at: "saved-0.2", box: { x: 0, y: 70, w: 390, h: 280 }, z: 1.45, ease: 0 }] },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];

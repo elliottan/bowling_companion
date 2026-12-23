@@ -12,7 +12,7 @@ export const voice = {
 export const beats = ({ FULL }) => [
   { id: "hook", take: "layout", from: "tap-layouts", to: "lab", caption: "What will|<em>this layout</em> do?", vo: "hook", instant: true,
     cam: [{ at: "tap-layouts", box: FULL, z: 1, ease: 0 }] },
-  { id: "read", take: "layout", from: "lab", to: "tap-presets", caption: "Drawn on|<em>the ball</em>.", vo: "read", trans: "none",
+  { id: "read", take: "layout", from: "lab", to: "tap-presets", caption: "See it drawn|<em>on the ball</em>.", vo: "read", trans: "none",
     cam: [{ at: "lab", box: { x: 0, y: 55, w: 390, h: 300 }, z: 1.5, ease: 0.6 }] },
   { id: "pro", take: "layout", from: "tap-presets", to: "changed+0.6", caption: "Try one|<em>before you drill</em>.", vo: "pro", trans: "cut",
     cam: [{ at: "tap-presets", box: { x: 0, y: 55, w: 390, h: 600 }, z: 1.15, ease: 0 }] },

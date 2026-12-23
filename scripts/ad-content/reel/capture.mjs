@@ -720,6 +720,65 @@ await take("firstball", {
   }
 });
 
+// Per lane: pick the house, then lane 8, and the ball rows count only that lane.
+await take("lanefilter", {
+  async setup({ page, app }) {
+    // The night on lanes 7 and 8 was bowled with one ball; give each game
+    // its own ball from the bag, so lane 8 has a row per ball to compare.
+    const frame = page.frames().find((f) => f.url().includes("/app?pro"));
+    await writeHistory(frame);
+    await frame.evaluate(async () => {
+      const { db } = await import("/src/db/bowlingDb.ts");
+      const bag = (await db.balls.toArray()).filter((b) => !b.is_spare_ball).map((b) => b.id);
+      const games = (await db.games.toArray()).filter((g) => (g.lanes ?? []).includes("8"));
+      for (const [k, g] of games.sort((a, b) => a.game_number - b.game_number).entries()) {
+        const ball = bag[k % bag.length];
+        for (const fr of await db.frames.where("game_id").equals(g.id).toArray())
+          await db.frames.update(fr.id, { shots: fr.shots.map((s, j) => (j === 0 || s.pins_standing.length === 0 && j === 0 ? { ...s, ball_id: ball } : s)) });
+      }
+    });
+    await frame.evaluate(() => location.reload());
+    await wait(1500);
+    await app.getByRole("navigation").first().waitFor();
+    await wait(800);
+  },
+  async run({ page, app, tap, mark, wait }) {
+    await openStats(app, tap, page);
+    await mark("top", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(600);
+    await tap(app.getByRole("button", { name: /^Filters/ }).first(), "tap-filters", 900);
+    await mark("sheet", { x: 0, y: 0, w: 390, h: 844 });
+    // The alley list is a native select, which the screencast never shows,
+    // so the house that has lane 8 goes straight into the field.
+    const house = await page.frames().find((f) => f.url().includes("/app?pro")).evaluate(async () => {
+      const { db } = await import("/src/db/bowlingDb.ts");
+      const g = (await db.games.toArray()).find((x) => (x.lanes ?? []).includes("8"));
+      return (await db.sessions.get(g.session_id)).alley_name;
+    });
+    const field = app.locator("#filter-alley");
+    await mark("alley", field);
+    await tap(field, "tap-alley", 500);
+    await field.selectOption({ label: house });
+    await wait(900);
+    const eight = app.getByRole("dialog").getByRole("button", { name: "8", exact: true });
+    await reveal(eight);
+    await wait(400);
+    await mark("lanes", eight.locator("xpath=.."));
+    await tap(eight, "tap-eight", 900);
+    await mark("picked", eight.locator("xpath=.."));
+    await tap(app.getByRole("button", { name: "Done" }).last(), "tap-done", 1200);
+    await mark("chips", { x: 0, y: 0, w: 390, h: 300 });
+    await wait(600);
+    await page.mouse.wheel(0, 900);
+    await wait(900);
+    const balls = app.getByText("Balls", { exact: true }).first().locator("xpath=ancestor::*[contains(@class,'rounded')][1]");
+    await reveal(balls);
+    await wait(700);
+    await mark("balls", balls);
+    await wait(1800);
+  }
+});
+
 // Lane notes: a note written for a lane, there the next time.
 await take("lanenotes", {
   async run({ app, tap, type, mark, wait }) {

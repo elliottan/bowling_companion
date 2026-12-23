@@ -11,7 +11,7 @@ export const voice = {
 };
 
 export const beats = ({ FULL }) => [
-  { id: "hook", take: "firstball", from: "top", to: "card", dur: 1.9, caption: "In the pocket,|<em>no strike</em>?", vo: "hook", instant: true,
+  { id: "hook", take: "firstball", from: "top", to: "card", dur: 1.9, caption: "Hit the pocket and|still <em>no strike</em>?", vo: "hook", instant: true,
     cam: [{ at: "top", box: FULL, z: 1, ease: 0 }] },
   { id: "pocket", take: "firstball", from: "card", to: "card+0.6", caption: "Pocket %:|<em>how often you hit it</em>.", vo: "pocket", trans: "none",
     cam: [{ at: "card", box: { x: 12, y: 450, w: 130, h: 90 }, z: 1.9, ease: 0.6 }],

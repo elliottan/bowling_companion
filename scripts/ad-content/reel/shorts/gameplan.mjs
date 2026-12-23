@@ -10,7 +10,7 @@ export const voice = {
   end: "Head pin. Get the app."
 };
 export const beats = () => [
-  { id: "hook", take: "gameplan", from: "plan-0.6", to: "plan", dur: 1.75, caption: "Which ball,|<em>at this house</em>?", vo: "hook", instant: true,
+  { id: "hook", take: "gameplan", from: "plan-0.6", to: "plan", dur: 1.75, caption: "Which ball works at|<em>this house</em>?", vo: "hook", instant: true,
     cam: [{ at: "plan-0.6", box: { x: 0, y: 30, w: 390, h: 320 }, z: 1.45, ease: 0 }] },
   { id: "plan", take: "gameplan", from: "plan", to: "plan+0.6", caption: "What you'd average|<em>with each ball</em>.", capSize: 72, vo: "plan", trans: "none",
     cam: [{ at: "plan", box: { x: 0, y: 30, w: 390, h: 320 }, z: 1.45, ease: 0 }, { at: "plan+0.1", box: { x: 0, y: 330, w: 390, h: 300 }, z: 1.55, ease: 1.5 }] },

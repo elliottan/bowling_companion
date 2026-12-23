@@ -12,7 +12,7 @@ export const voice = {
 export const beats = ({ FULL }) => [
   { id: "hook", take: "catalog", from: "tap-search", to: "ball", caption: "Can't remember|your <em>ball's specs</em>?", vo: "hook", instant: true,
     cam: [{ at: "tap-search", box: FULL, z: 1, ease: 0 }] },
-  { id: "balls", take: "catalog", from: "scroll", to: "scrolled", caption: "Over <em>800 balls</em>.", vo: "balls", trans: "flip" },
+  { id: "balls", take: "catalog", from: "scroll", to: "scrolled", caption: "Look up any of|<em>800+ balls</em>.", vo: "balls", trans: "flip" },
   { id: "arsenal", take: "arsenal", from: "tap-arsenal", to: "list+0.6", caption: "Add it to <em>your bag</em>.", vo: "arsenal", trans: "flip" },
   { id: "end", end: true, vo: "end", trans: "zoom", min: 2.25 }
 ];
