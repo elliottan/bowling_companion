@@ -76,6 +76,14 @@ in August 2026 (ADR-061), so its readings count as official. It records what the
 page states even where that reads oddly, and it does not repair a malformed
 number: promote's range check is what catches those.
 
+**The maker's page comes before bowwwl** (ADR-288). For Brunswick, Hammer,
+Track, Ebonite, Columbia 300, DV8, Radical, Swag and Storm, open the ball's page
+in a browser, save its HTML and read it with `parseBrandPage`
+(`catalog/parse-brand-page.ts`). A new ball goes in `data/seed/brand-new-seed.json`
+and through `seed-to-candidates`; a ball already in goes in
+`data/seed/brand-pages-seed.json` and through `npm run apply-brand-pages`. Use
+bowwwl for what the maker does not list.
+
 Never re-read a page yourself that a parser already handled. That is the whole
 point of the routing pass.
 

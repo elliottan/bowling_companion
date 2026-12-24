@@ -1,0 +1,108 @@
+import { describe, expect, it } from "vitest";
+
+import type { RawBall } from "../types.js";
+import { applyReading, cleanCore, coreFor, coverDiffers, finishDiffers, isRounding } from "./apply-brand-pages.js";
+
+const DB = "https://database.test/ball";
+const MAKER = "https://maker.test/ball";
+
+const row: RawBall = {
+  brand: "Hammer",
+  name: "Web",
+  releaseDate: "2018-09",
+  coverstockRaw: "Semtex Solid Reactive",
+  factoryFinish: "500, 2000 Abralon",
+  coreName: "Spheroid",
+  rg: 2.501,
+  diff: 0.046,
+  mbDiff: null,
+  sourceUrls: [DB],
+  weights: [
+    { weight: 15, rg: 2.501, diff: 0.046, mbDiff: null },
+    { weight: 14, rg: 2.52, diff: 0.044, mbDiff: null },
+  ],
+};
+const page = {
+  brand: "Hammer" as const,
+  name: "Web",
+  releaseDate: null,
+  coverstockRaw: null,
+  factoryFinish: null,
+  coreName: null,
+  rg: null,
+  diff: null,
+  mbDiff: null,
+  sourceUrls: [MAKER],
+  productUrl: MAKER,
+};
+
+describe("applyReading", () => {
+  it("takes the maker's number and drops the weights that belonged to the old one", () => {
+    const { row: out, corrected } = applyReading(row, { ...page, diff: 0.056 });
+    expect(out.diff).toBe(0.056);
+    expect(out.weights).toBeUndefined();
+    expect(corrected).toEqual(["diff 0.046 to 0.056"]);
+  });
+
+  it("does not trade a number for its rounding", () => {
+    const { row: out, corrected } = applyReading(row, { ...page, rg: 2.5 });
+    expect(out.rg).toBe(2.501);
+    expect(corrected).toEqual([]);
+    expect(out.weights).toHaveLength(2);
+  });
+
+  it("does not take a mass bias of .001 from a symmetric ball", () => {
+    expect(applyReading(row, { ...page, mbDiff: 0.001 }).row.mbDiff).toBeNull();
+  });
+
+  it("keeps the old source only while a field still rests on it", () => {
+    expect(applyReading(row, page).row.sourceUrls).toEqual([MAKER, DB]);
+    const full = {
+      ...page,
+      releaseDate: "2018-09-18",
+      coverstockRaw: "Semtex Solid Reactive",
+      factoryFinish: "500, 2000 Abralon",
+      coreName: "Spheroid Core",
+      rg: 2.501,
+      diff: 0.046,
+      weights: row.weights,
+    };
+    const { row: out } = applyReading(row, full);
+    expect(out.sourceUrls).toEqual([MAKER]);
+    expect(out.releaseDate).toBe("2018-09-18");
+    expect(out.coreName).toBe("Spheroid");
+  });
+
+  it("leaves a date from another year alone, since the id is made from it", () => {
+    expect(applyReading(row, { ...page, releaseDate: "2020-01-01" }).row.releaseDate).toBe("2018-09");
+  });
+});
+
+describe("what counts as different", () => {
+  it("numbers", () => {
+    expect(isRounding(2.557, 2.55)).toBe(true);
+    expect(isRounding(2.557, 2.56)).toBe(true);
+    expect(isRounding(2.557, 2.555)).toBe(false);
+  });
+
+  it("covers", () => {
+    expect(coverDiffers("AR300 Solid Reactive", "AR300 Solid")).toBe(false);
+    expect(coverDiffers("Semtex Solid", "Semtex Pearl")).toBe(true);
+    expect(coverDiffers("Cohesion Solid Reactive", "HK22 - Cohesion Solid Reactive")).toBe(true);
+  });
+
+  it("finishes", () => {
+    expect(finishDiffers("500/2000 Abralon", "500, 2,000 Siaair")).toBe(false);
+    expect(finishDiffers("500/2000 Abralon", "500, 1000 Siaair")).toBe(true);
+    expect(finishDiffers("500/2000 Abralon", "Factory")).toBe(false);
+  });
+
+  it("cores", () => {
+    expect(cleanCore("Hammer", "Hammer Gas Mask Core (Asymmetric)")).toBe("Gas Mask");
+    expect(cleanCore("Track", "I-Core (Dual Density)")).toBe("I-Core");
+    expect(cleanCore("Track", "Core 2 Technology")).toBe("Core 2");
+    expect(cleanCore("DV8", "Low RG Asymmetric")).toBeNull();
+    expect(coreFor("Resurgence (2007 - 2019)", "Resurgence")).toBe("Resurgence");
+    expect(coreFor("Spheroid", "Gas Mask")).toBe("Gas Mask");
+  });
+});

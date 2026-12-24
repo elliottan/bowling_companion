@@ -11148,5 +11148,405 @@
     "imageThumb": "/catalog/img/pyramid-supermoon-2021-thumb.webp",
     "imageFull": "/catalog/img/pyramid-supermoon-2021-full.webp",
     "normaliser": 2
+  },
+  "swag-lord-field-black-blizzard": {
+    "imageThumb": "/catalog/img/swag-lord-field-black-blizzard-thumb.webp",
+    "imageFull": "/catalog/img/swag-lord-field-black-blizzard-full.webp",
+    "normaliser": 2
+  },
+  "swag-lord-field-blizzard-blast": {
+    "imageThumb": "/catalog/img/swag-lord-field-blizzard-blast-thumb.webp",
+    "imageFull": "/catalog/img/swag-lord-field-blizzard-blast-full.webp",
+    "normaliser": 2
+  },
+  "swag-lord-field-blizzard-hellfire": {
+    "imageThumb": "/catalog/img/swag-lord-field-blizzard-hellfire-thumb.webp",
+    "imageFull": "/catalog/img/swag-lord-field-blizzard-hellfire-full.webp",
+    "normaliser": 2
+  },
+  "swag-lord-field-blizzard-meltdown": {
+    "imageThumb": "/catalog/img/swag-lord-field-blizzard-meltdown-thumb.webp",
+    "imageFull": "/catalog/img/swag-lord-field-blizzard-meltdown-full.webp",
+    "normaliser": 2
+  },
+  "swag-lord-field-blizzard-rush": {
+    "imageThumb": "/catalog/img/swag-lord-field-blizzard-rush-thumb.webp",
+    "imageFull": "/catalog/img/swag-lord-field-blizzard-rush-full.webp",
+    "normaliser": 2
+  },
+  "swag-lord-field-blizzard-shock": {
+    "imageThumb": "/catalog/img/swag-lord-field-blizzard-shock-thumb.webp",
+    "imageFull": "/catalog/img/swag-lord-field-blizzard-shock-full.webp",
+    "normaliser": 2
+  },
+  "swag-lord-field-blizzard-whiteout": {
+    "imageThumb": "/catalog/img/swag-lord-field-blizzard-whiteout-thumb.webp",
+    "imageFull": "/catalog/img/swag-lord-field-blizzard-whiteout-full.webp",
+    "normaliser": 2
+  },
+  "swag-lord-field-frozen-blizzard": {
+    "imageThumb": "/catalog/img/swag-lord-field-frozen-blizzard-thumb.webp",
+    "imageFull": "/catalog/img/swag-lord-field-frozen-blizzard-full.webp",
+    "normaliser": 2
+  },
+  "swag-big-bro-burn-up-le": {
+    "imageThumb": "/catalog/img/swag-big-bro-burn-up-le-thumb.webp",
+    "imageFull": "/catalog/img/swag-big-bro-burn-up-le-full.webp",
+    "normaliser": 2
+  },
+  "swag-black-pearl-abyss": {
+    "imageThumb": "/catalog/img/swag-black-pearl-abyss-thumb.webp",
+    "imageFull": "/catalog/img/swag-black-pearl-abyss-full.webp",
+    "normaliser": 2
+  },
+  "swag-fantasy": {
+    "imageThumb": "/catalog/img/swag-fantasy-thumb.webp",
+    "imageFull": "/catalog/img/swag-fantasy-full.webp",
+    "normaliser": 2
+  },
+  "swag-swagger": {
+    "imageThumb": "/catalog/img/swag-swagger-thumb.webp",
+    "imageFull": "/catalog/img/swag-swagger-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-boom": {
+    "imageThumb": "/catalog/img/ebonite-boom-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-boom-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-bash": {
+    "imageThumb": "/catalog/img/ebonite-bash-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-bash-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-clash": {
+    "imageThumb": "/catalog/img/ebonite-clash-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-clash-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-curve-ball": {
+    "imageThumb": "/catalog/img/ebonite-curve-ball-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-curve-ball-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-hard-ball": {
+    "imageThumb": "/catalog/img/ebonite-hard-ball-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-hard-ball-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-endure": {
+    "imageThumb": "/catalog/img/ebonite-endure-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-endure-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-exceed": {
+    "imageThumb": "/catalog/img/ebonite-exceed-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-exceed-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-game-breaker-2-gold": {
+    "imageThumb": "/catalog/img/ebonite-game-breaker-2-gold-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-game-breaker-2-gold-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-game-on": {
+    "imageThumb": "/catalog/img/ebonite-game-on-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-game-on-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-game-plan": {
+    "imageThumb": "/catalog/img/ebonite-game-plan-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-game-plan-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-honor": {
+    "imageThumb": "/catalog/img/ebonite-honor-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-honor-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-magic-action": {
+    "imageThumb": "/catalog/img/ebonite-magic-action-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-magic-action-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-magic-touch": {
+    "imageThumb": "/catalog/img/ebonite-magic-touch-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-magic-touch-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-salute": {
+    "imageThumb": "/catalog/img/ebonite-salute-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-salute-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-smash": {
+    "imageThumb": "/catalog/img/ebonite-smash-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-smash-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-vital-sign": {
+    "imageThumb": "/catalog/img/ebonite-vital-sign-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-vital-sign-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-tornado": {
+    "imageThumb": "/catalog/img/ebonite-tornado-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-tornado-full.webp",
+    "normaliser": 2
+  },
+  "columbia-300-complete-bedlam": {
+    "imageThumb": "/catalog/img/columbia-300-complete-bedlam-thumb.webp",
+    "imageFull": "/catalog/img/columbia-300-complete-bedlam-full.webp",
+    "normaliser": 2
+  },
+  "columbia-300-total-bedlam": {
+    "imageThumb": "/catalog/img/columbia-300-total-bedlam-thumb.webp",
+    "imageFull": "/catalog/img/columbia-300-total-bedlam-full.webp",
+    "normaliser": 2
+  },
+  "columbia-300-momentum-swing": {
+    "imageThumb": "/catalog/img/columbia-300-momentum-swing-thumb.webp",
+    "imageFull": "/catalog/img/columbia-300-momentum-swing-full.webp",
+    "normaliser": 2
+  },
+  "track-animal": {
+    "imageThumb": "/catalog/img/track-animal-thumb.webp",
+    "imageFull": "/catalog/img/track-animal-full.webp",
+    "normaliser": 2
+  },
+  "track-arsenal-angular": {
+    "imageThumb": "/catalog/img/track-arsenal-angular-thumb.webp",
+    "imageFull": "/catalog/img/track-arsenal-angular-full.webp",
+    "normaliser": 2
+  },
+  "track-arsenal-aggressive": {
+    "imageThumb": "/catalog/img/track-arsenal-aggressive-thumb.webp",
+    "imageFull": "/catalog/img/track-arsenal-aggressive-full.webp",
+    "normaliser": 2
+  },
+  "columbia-300-the-classic-u2": {
+    "imageThumb": "/catalog/img/columbia-300-the-classic-u2-thumb.webp",
+    "imageFull": "/catalog/img/columbia-300-the-classic-u2-full.webp",
+    "normaliser": 2
+  },
+  "track-blue-heat": {
+    "imageThumb": "/catalog/img/track-blue-heat-thumb.webp",
+    "imageFull": "/catalog/img/track-blue-heat-full.webp",
+    "normaliser": 2
+  },
+  "track-crunch": {
+    "imageThumb": "/catalog/img/track-crunch-thumb.webp",
+    "imageFull": "/catalog/img/track-crunch-full.webp",
+    "normaliser": 2
+  },
+  "track-crunch-time": {
+    "imageThumb": "/catalog/img/track-crunch-time-thumb.webp",
+    "imageFull": "/catalog/img/track-crunch-time-full.webp",
+    "normaliser": 2
+  },
+  "track-desert-heat": {
+    "imageThumb": "/catalog/img/track-desert-heat-thumb.webp",
+    "imageFull": "/catalog/img/track-desert-heat-full.webp",
+    "normaliser": 2
+  },
+  "track-dry-heat": {
+    "imageThumb": "/catalog/img/track-dry-heat-thumb.webp",
+    "imageFull": "/catalog/img/track-dry-heat-full.webp",
+    "normaliser": 2
+  },
+  "track-freak": {
+    "imageThumb": "/catalog/img/track-freak-thumb.webp",
+    "imageFull": "/catalog/img/track-freak-full.webp",
+    "normaliser": 2
+  },
+  "track-freak-out": {
+    "imageThumb": "/catalog/img/track-freak-out-thumb.webp",
+    "imageFull": "/catalog/img/track-freak-out-full.webp",
+    "normaliser": 2
+  },
+  "track-freak-a-zoid": {
+    "imageThumb": "/catalog/img/track-freak-a-zoid-thumb.webp",
+    "imageFull": "/catalog/img/track-freak-a-zoid-full.webp",
+    "normaliser": 2
+  },
+  "track-havoc": {
+    "imageThumb": "/catalog/img/track-havoc-thumb.webp",
+    "imageFull": "/catalog/img/track-havoc-full.webp",
+    "normaliser": 2
+  },
+  "track-hx05": {
+    "imageThumb": "/catalog/img/track-hx05-thumb.webp",
+    "imageFull": "/catalog/img/track-hx05-full.webp",
+    "normaliser": 2
+  },
+  "track-kinetic-pearl": {
+    "imageThumb": "/catalog/img/track-kinetic-pearl-thumb.webp",
+    "imageFull": "/catalog/img/track-kinetic-pearl-full.webp",
+    "normaliser": 2
+  },
+  "track-lx16": {
+    "imageThumb": "/catalog/img/track-lx16-thumb.webp",
+    "imageFull": "/catalog/img/track-lx16-full.webp",
+    "normaliser": 2
+  },
+  "track-inertia": {
+    "imageThumb": "/catalog/img/track-inertia-thumb.webp",
+    "imageFull": "/catalog/img/track-inertia-full.webp",
+    "normaliser": 2
+  },
+  "track-mean-machine": {
+    "imageThumb": "/catalog/img/track-mean-machine-thumb.webp",
+    "imageFull": "/catalog/img/track-mean-machine-full.webp",
+    "normaliser": 2
+  },
+  "track-mutant": {
+    "imageThumb": "/catalog/img/track-mutant-thumb.webp",
+    "imageFull": "/catalog/img/track-mutant-full.webp",
+    "normaliser": 2
+  },
+  "track-phenom-unleashed": {
+    "imageThumb": "/catalog/img/track-phenom-unleashed-thumb.webp",
+    "imageFull": "/catalog/img/track-phenom-unleashed-full.webp",
+    "normaliser": 2
+  },
+  "track-rev-master": {
+    "imageThumb": "/catalog/img/track-rev-master-thumb.webp",
+    "imageFull": "/catalog/img/track-rev-master-full.webp",
+    "normaliser": 2
+  },
+  "track-the-rising": {
+    "imageThumb": "/catalog/img/track-the-rising-thumb.webp",
+    "imageFull": "/catalog/img/track-the-rising-full.webp",
+    "normaliser": 2
+  },
+  "track-rising-special-edition": {
+    "imageThumb": "/catalog/img/track-rising-special-edition-thumb.webp",
+    "imageFull": "/catalog/img/track-rising-special-edition-full.webp",
+    "normaliser": 2
+  },
+  "track-robo-rule": {
+    "imageThumb": "/catalog/img/track-robo-rule-thumb.webp",
+    "imageFull": "/catalog/img/track-robo-rule-full.webp",
+    "normaliser": 2
+  },
+  "track-rule-delta": {
+    "imageThumb": "/catalog/img/track-rule-delta-thumb.webp",
+    "imageFull": "/catalog/img/track-rule-delta-full.webp",
+    "normaliser": 2
+  },
+  "track-rule-gp2": {
+    "imageThumb": "/catalog/img/track-rule-gp2-thumb.webp",
+    "imageFull": "/catalog/img/track-rule-gp2-full.webp",
+    "normaliser": 2
+  },
+  "track-solution-power-plus": {
+    "imageThumb": "/catalog/img/track-solution-power-plus-thumb.webp",
+    "imageFull": "/catalog/img/track-solution-power-plus-full.webp",
+    "normaliser": 2
+  },
+  "track-solution-power-plus-ex": {
+    "imageThumb": "/catalog/img/track-solution-power-plus-ex-thumb.webp",
+    "imageFull": "/catalog/img/track-solution-power-plus-ex-full.webp",
+    "normaliser": 2
+  },
+  "track-temper": {
+    "imageThumb": "/catalog/img/track-temper-thumb.webp",
+    "imageFull": "/catalog/img/track-temper-full.webp",
+    "normaliser": 2
+  },
+  "track-thrash": {
+    "imageThumb": "/catalog/img/track-thrash-thumb.webp",
+    "imageFull": "/catalog/img/track-thrash-full.webp",
+    "normaliser": 2
+  },
+  "track-threat": {
+    "imageThumb": "/catalog/img/track-threat-thumb.webp",
+    "imageFull": "/catalog/img/track-threat-full.webp",
+    "normaliser": 2
+  },
+  "track-triple-threat": {
+    "imageThumb": "/catalog/img/track-triple-threat-thumb.webp",
+    "imageFull": "/catalog/img/track-triple-threat-full.webp",
+    "normaliser": 2
+  },
+  "track-xception": {
+    "imageThumb": "/catalog/img/track-xception-thumb.webp",
+    "imageFull": "/catalog/img/track-xception-full.webp",
+    "normaliser": 2
+  },
+  "track-xception-5-0": {
+    "imageThumb": "/catalog/img/track-xception-5-0-thumb.webp",
+    "imageFull": "/catalog/img/track-xception-5-0-full.webp",
+    "normaliser": 2
+  },
+  "hammer-black-widow-death-blow": {
+    "imageThumb": "/catalog/img/hammer-black-widow-death-blow-thumb.webp",
+    "imageFull": "/catalog/img/hammer-black-widow-death-blow-full.webp",
+    "normaliser": 2
+  },
+  "hammer-hardcore-hammer-brawl": {
+    "imageThumb": "/catalog/img/hammer-hardcore-hammer-brawl-thumb.webp",
+    "imageFull": "/catalog/img/hammer-hardcore-hammer-brawl-full.webp",
+    "normaliser": 2
+  },
+  "hammer-hardcore-hammer-grind": {
+    "imageThumb": "/catalog/img/hammer-hardcore-hammer-grind-thumb.webp",
+    "imageFull": "/catalog/img/hammer-hardcore-hammer-grind-full.webp",
+    "normaliser": 2
+  },
+  "hammer-sling-blade": {
+    "imageThumb": "/catalog/img/hammer-sling-blade-thumb.webp",
+    "imageFull": "/catalog/img/hammer-sling-blade-full.webp",
+    "normaliser": 2
+  },
+  "hammer-tnba-chalk": {
+    "imageThumb": "/catalog/img/hammer-tnba-chalk-thumb.webp",
+    "imageFull": "/catalog/img/hammer-tnba-chalk-full.webp",
+    "normaliser": 2
+  },
+  "hammer-razyr": {
+    "imageThumb": "/catalog/img/hammer-razyr-thumb.webp",
+    "imageFull": "/catalog/img/hammer-razyr-full.webp",
+    "normaliser": 2
+  },
+  "brunswick-c-system-2-5": {
+    "imageThumb": "/catalog/img/brunswick-c-system-2-5-thumb.webp",
+    "imageFull": "/catalog/img/brunswick-c-system-2-5-full.webp",
+    "normaliser": 2
+  },
+  "brunswick-c-system-3-5": {
+    "imageThumb": "/catalog/img/brunswick-c-system-3-5-thumb.webp",
+    "imageFull": "/catalog/img/brunswick-c-system-3-5-full.webp",
+    "normaliser": 2
+  },
+  "brunswick-c-system-4-5": {
+    "imageThumb": "/catalog/img/brunswick-c-system-4-5-thumb.webp",
+    "imageFull": "/catalog/img/brunswick-c-system-4-5-full.webp",
+    "normaliser": 2
+  },
+  "brunswick-maxxx-zone": {
+    "imageThumb": "/catalog/img/brunswick-maxxx-zone-thumb.webp",
+    "imageFull": "/catalog/img/brunswick-maxxx-zone-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-evolve": {
+    "imageThumb": "/catalog/img/ebonite-evolve-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-evolve-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-lane-breaker": {
+    "imageThumb": "/catalog/img/ebonite-lane-breaker-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-lane-breaker-full.webp",
+    "normaliser": 2
+  },
+  "ebonite-rxs300": {
+    "imageThumb": "/catalog/img/ebonite-rxs300-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-rxs300-full.webp",
+    "normaliser": 2
+  },
+  "track-heat-red": {
+    "imageThumb": "/catalog/img/track-heat-red-thumb.webp",
+    "imageFull": "/catalog/img/track-heat-red-full.webp",
+    "normaliser": 2
   }
 }
