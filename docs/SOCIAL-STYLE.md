@@ -105,13 +105,18 @@ Pixels to keep clear of words on 1080 x 1920:
 - Something changes every 2 to 3 seconds. [opinion]
 - Text stays up a third of a second per word, 1.2 seconds at least. [data]
 - Show the whole phone, edge to edge. No small cards floating on black. [Elliot]
+- Make each point once. Do not show the same move in score entry and then again on
+  the lane: that is what "too overlappy" meant. [Elliot]
 - The words sit above the phone and stay off it. Labels never touch a line, a pin
-  or each other. [Elliot]
+  or each other. [opinion]
 - Start from a number that makes the change obvious, like a breakpoint on board
   8, and leave the old line dashed beside the new one. [Elliot]
 - Show the finger on the button before the screen changes. [Elliot]
 - On stats, make something happen, like scores filling in or a chart climbing,
-  and end on one big number. A still page of graphs is not enough. [Elliot]
+  and end on one big number. A still page of graphs is not enough. The old stats
+  screens felt wrong because they were cut out of the phone. [Elliot]
+- The shot tracer is "coming to the Headpin app" in every post, and no screen
+  shows its link. [Elliot]
 - When one number matters, lift its card out of the phone until the number is
   120 px tall or more. Do not dim the rest of the screen to black.
 - 8 to 15 seconds, the answer on screen for 2 seconds or more, the end card for
@@ -122,6 +127,7 @@ Pixels to keep clear of words on 1080 x 1920:
 - The voice quotes only numbers that are on screen, and ends "Headpin. Get the
   app." [Elliot]
 - AI video never shows a bowler throwing. [Elliot]
+- No "AI voice" line on the video itself: "not for now", December 24. [Elliot]
 - The AI label is on for every post with an AI voice. Instagram requires it
   [platform] ([help page](https://help.instagram.com/761121959519495)), and since
   December 2, 2026 it does not recommend realistic AI posts without one
