@@ -4,7 +4,10 @@
 //
 //   node scripts/ad-content/carousel/render.mjs slides.json out-dir/
 //
-// Slides are 1080 x 1350, or 1080 x 1920 with CAROUSEL_H=1920.
+// Slides are 1080 x 1350, or 1080 x 1920 with CAROUSEL_H=1920, or square
+// with CAROUSEL_H=1080 (YouTube posts show 1:1). Square slides put the words
+// on the left and the phone screen on the right, running off the bottom, so a
+// tall screen stays big; the Christmas tree sits on the right too.
 //
 // A slide is { kicker?, pill?: "free" | "pro", title, body?, rows?: [[left, right]], image?, bleed?, foot? }.
 // `image` is a JPEG or PNG path (a crop of a real app capture), drawn under the words.
@@ -24,6 +27,7 @@ import { chromium } from "@playwright/test";
 const [src, out] = process.argv.slice(2);
 // CAROUSEL_H=1920 draws the same slides at 9:16, for TikTok's photo mode.
 const H = Number(process.env.CAROUSEL_H ?? 1350);
+const SQ = H <= 1100;
 const deck = JSON.parse(await readFile(src, "utf8"));
 await mkdir(out, { recursive: true });
 
@@ -64,6 +68,25 @@ const css = `
   ${H >= 1500 ? ".foot { bottom: 240px; } .big .s { padding-bottom: 520px; }" : ""}
   .story .s { padding-top: 300px; padding-bottom: 700px; }
   .story .foot { bottom: 260px; }
+  ${SQ ? `
+  .s { padding: 90px 90px 230px; }
+  h1 { font-size: 80px; letter-spacing: -.03em; } .cover h1 { font-size: 74px; } .cover .body { font-size: 36px; }
+  .body { margin-top: 32px; font-size: 40px; }
+  .rows { margin-top: 40px; } .row { font-size: 40px; padding: 24px 32px; }
+  .foot { bottom: 70px; left: 90px; right: 90px; }
+  .bigbrand { font-size: 84px; gap: 28px; } .bigbrand img { width: 150px; height: 150px; border-radius: 34px; }
+  .big .s { padding-top: 80px; padding-bottom: 260px; }
+  .bleed .s, .tree-right .s { padding: 0 500px 200px 80px; justify-content: center; }
+  .bleed h1 { font-size: 70px; } .bleed .body { font-size: 36px; margin-top: 28px; }
+  .bleed .shot { position: absolute; right: 64px; top: 70px; width: 410px; height: auto; margin: 0;
+    object-fit: cover; object-position: top; border-radius: 40px 40px 0 0; }
+  .bleed .foot { left: 90px; right: auto; bottom: 70px; padding: 0; }
+  .bleed .row { font-size: 32px; padding: 20px 26px; white-space: nowrap; gap: 24px; }
+  .tree-right .tree { position: absolute; right: 80px; top: 50%; transform: translateY(-60%); height: 400px; margin: 0; }
+  .shot.plain { margin-top: 36px; } .big.hasimg .bigbrand { font-size: 72px; gap: 24px; } .big.hasimg .bigbrand img { width: 128px; height: 128px; border-radius: 30px; } .big.hasimg .s { padding-bottom: 200px; } .big.hasimg .row { padding: 18px 30px; } .big .rows { margin-top: 28px; }
+  .plain { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+  .side .s { padding-right: 560px; } .side .shot { position: absolute; right: 70px; top: 50%; transform: translateY(-50%); margin: 0; }
+  .tree-right .s { padding-right: 440px; } .tree-right .row { font-size: 36px; white-space: nowrap; gap: 28px; }` : ""}
 `;
 // The rack as a tree: rows of 1, 2, 3, 4 from the top, like the app's pin deck.
 const tree = (() => {
@@ -88,13 +111,13 @@ const icon = `data:image/png;base64,${(await readFile(new URL("../../../ios/App/
 const browser = await chromium.launch(process.env.SHOTS_CHROMIUM ? { executablePath: process.env.SHOTS_CHROMIUM } : {});
 const page = await browser.newPage({ viewport: { width: 1080, height: H } });
 for (const [i, s] of deck.entries()) {
-  const html = `<!doctype html><html><head><style>${css}</style></head><body class="${i === 0 ? "cover" : ""}${s.bleed ? " bleed" : ""}${s.story ? " story" : ""}${s.brand === "big" ? " big" : ""}"><div class="s">
+  const html = `<!doctype html><html><head><style>${css}</style></head><body class="${i === 0 ? "cover" : ""}${s.bleed ? " bleed" : ""}${s.story ? " story" : ""}${s.brand === "big" ? " big" : ""}${SQ && s.tree ? " tree-right" : ""}${SQ && s.side ? " side" : ""}${SQ && s.image && s.rows ? " hasimg" : ""}"><div class="s">
     ${s.tree ? tree : ""}
     ${s.kicker ? `<div class="kicker">${esc(s.kicker)}</div>` : ""}
     ${s.pill ? `<div class="pill ${s.pill}">${s.pill === "pro" ? "Pro" : "Free"}</div>` : ""}
     <h1>${esc(s.title)}</h1>
     ${s.body ? `<div class="body">${esc(s.body)}</div>` : ""}
-    ${s.image ? `<img class="shot"${s.width ? ` data-w="${s.width}"` : ""} src="data:image/${s.image.endsWith(".png") ? "png" : "jpeg"};base64,${(await readFile(s.image)).toString("base64")}">` : ""}
+    ${s.image ? `<img class="shot${s.plain ? " plain" : ""}"${s.width ? ` data-w="${s.width}"` : ""} src="data:image/${s.image.endsWith(".png") ? "png" : "jpeg"};base64,${(await readFile(s.image)).toString("base64")}">` : ""}
     ${s.rows ? `<div class="rows${s.rows.length > 5 ? " many" : ""}">${s.rows.map(([a, b]) => `<div class="row"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div>` : ""}
   </div><div class="foot">${s.brand === "big" ? `<div class="bigbrand"><img src="${icon}">Headpin</div>` : `<div class="brand"><img src="${icon}">Headpin</div>`}<div>${esc(s.foot ?? "")}</div></div></body></html>`;
   await page.setContent(html);
@@ -107,6 +130,14 @@ for (const [i, s] of deck.entries()) {
     const img = document.querySelector(".shot");
     if (!img) return;
     await img.decode();
+    if (document.body.classList.contains("bleed") && innerHeight <= 1100) {
+      // As tall as the slide allows, cut at the foot only, never at the sides.
+      if (img.getBoundingClientRect().height > 940) img.style.height = "940px";
+      // A short picture sits in the middle of the slide, not stuck to the top.
+      else { img.style.top = `${Math.max(70, (innerHeight - img.getBoundingClientRect().height) / 2 - 30)}px`; img.style.borderRadius = "28px"; img.style.webkitMaskImage = img.style.maskImage = "none"; return; }
+      img.style.webkitMaskImage = img.style.maskImage = "linear-gradient(180deg, #000 calc(100% - 160px), transparent)";
+      return;
+    }
     if (document.body.classList.contains("bleed")) {
       img.style.width = `${Number(img.dataset.w) || bleedW}px`;
       // The screen stops short of the footer and fades out there, so the
@@ -124,10 +155,11 @@ for (const [i, s] of deck.entries()) {
       return;
     }
     const ratio = img.naturalWidth / img.naturalHeight;
-    img.style.width = `${Math.min(888, maxH * ratio)}px`;
+    if (document.body.classList.contains("side")) { img.style.width = `${Math.min(460, 900 * ratio)}px`; return; }
+    img.style.width = `${Math.min(innerHeight <= 1100 ? 900 : 888, maxH * ratio)}px`;
     const kids = [...document.querySelector(".s").children];
     const used = kids.reduce((h, k) => h + k.getBoundingClientRect().height + parseFloat(getComputedStyle(k).marginTop), 0);
-    const room = innerHeight - 340; // inside the padding, with a little air
+    const room = innerHeight - (innerHeight <= 1100 ? 250 : 340); // inside the padding, with a little air
     if (used > room) {
       const h = img.getBoundingClientRect().height - (used - room);
       img.style.width = `${Math.max(200, h * ratio)}px`;
@@ -140,7 +172,7 @@ for (const [i, s] of deck.entries()) {
       const h = img.getBoundingClientRect().height - over;
       img.style.width = `${Math.max(200, h * ratio)}px`;
     }
-  }, H > 1500 ? [1000, 570] : [640, 520]);
+  }, H > 1500 ? [1000, 570] : SQ ? [760, 410] : [640, 520]);
   await page.screenshot({ path: join(out, `${String(i + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 92 });
 }
 await browser.close();

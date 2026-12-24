@@ -235,6 +235,18 @@ const VOICE = EDIT ? EDIT.voice : {
 // --- Voice -----------------------------------------------------------------------
 
 function speak() {
+  // A recorded voice (EDIT.recorded: { file, clips: { key: [from, to] } }) is
+  // cut into one clip per beat, in place of Kokoro.
+  if (EDIT?.recorded) {
+    const dir = join(OUT, "voice");
+    execFileSync("mkdir", ["-p", dir]);
+    const { file, clips } = EDIT.recorded;
+    return Object.fromEntries(Object.entries(clips).map(([key, [from, to]]) => {
+      const out = join(dir, `${key}-rec-${createHash("sha1").update(`${file}@${from}-${to}`).digest("hex").slice(0, 12)}.wav`);
+      execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", file, "-ss", String(from), "-to", String(to), "-ac", "1", "-ar", "24000", out]);
+      return [key, { file: out, seconds: to - from }];
+    }));
+  }
   const python = process.env.ADS_TTS_PYTHON;
   if (!python || !process.env.ADS_TTS_MODELS) throw new Error("ADS_TTS_PYTHON and ADS_TTS_MODELS must be set (see ../voice.py).");
   const dir = join(OUT, "voice");
@@ -499,7 +511,7 @@ function beatFrame(beats, i, u) {
   // Finger and ripples for the taps in range.
   const taps = take(b.take).marks.filter((m) => m.tap && m.t >= b.src0 - 0.02 && m.t <= b.src1);
   if (taps.length) {
-    const ts = taps.map((m) => ({ u: (m.t - b.src0) / b.speed, x: m.tap.x, y: m.tap.y }));
+    const ts = taps.map((m) => ({ u: (m.t - b.src0) / b.speed, x: m.tap.x, y: m.tap.y, drag: !!m.drag }));
     const first = ts[0];
     const last = ts[ts.length - 1];
     if (u >= first.u - LEAD - 0.15 && u <= last.u + 0.35) {
@@ -509,16 +521,21 @@ function beatFrame(beats, i, u) {
       for (let j = 0; j < ts.length; j++) {
         const tp = ts[j];
         const prev = j ? { x: ts[j - 1].x, y: ts[j - 1].y } : { x: first.x, y: first.y + 160 };
-        if (u < tp.u - LEAD) { pos = prev; break; }
-        if (u < tp.u) { const k = easeInOut((u - (tp.u - LEAD)) / LEAD); pos = { x: lerp(prev.x, tp.x, k), y: lerp(prev.y, tp.y, k) }; break; }
+        // A drag step follows the one before it as it happened, held down.
+        const lead = tp.drag && j ? Math.max(0.001, tp.u - ts[j - 1].u) : LEAD;
+        if (u < tp.u - lead) { pos = prev; break; }
+        if (u < tp.u) { const k = tp.drag ? (u - (tp.u - lead)) / lead : easeInOut((u - (tp.u - lead)) / lead); pos = { x: lerp(prev.x, tp.x, k), y: lerp(prev.y, tp.y, k) }; if (tp.drag && j && ts[j - 1].drag) press = 1; break; }
         pos = { x: tp.x, y: tp.y };
-        if (u < tp.u + 0.18) press = Math.sin(((u - tp.u) / 0.18) * Math.PI);
+        const next = ts[j + 1];
+        if (tp.drag && next?.drag && u < next.u) press = 1;
+        else if (u < tp.u + 0.18) press = Math.sin(((u - tp.u) / 0.18) * Math.PI);
       }
       const c = toCanvas(cam, { x: pos.x, y: pos.y, w: 0, h: 0 });
       const vis = Math.min(clamp((u - (first.u - LEAD - 0.15)) / 0.15), clamp((last.u + 0.35 - u) / 0.15));
       f.finger = { x: c.x + 18, y: c.y + 22, opacity: 0.95 * vis, scale: 1 - 0.22 * press };
     }
-    for (const tp of ts) {
+    for (const [j, tp] of ts.entries()) {
+      if (tp.drag && j && ts[j - 1].drag) continue;
       if (u < tp.u || u > tp.u + RIPPLE) continue;
       const k = (u - tp.u) / RIPPLE;
       const c = toCanvas(cam, { x: tp.x, y: tp.y, w: 0, h: 0 });
@@ -616,7 +633,7 @@ function cues(beats, voice) {
     if (b.vo && voice[b.vo]) out.push({ t: b.start + 0.06, kind: "vo", file: voice[b.vo].file });
     if (b.end) out.push({ t: b.start, kind: "impact" }, { t: b.start - 1.6, kind: "riser" });
     if (!b.take) continue;
-    for (const m of take(b.take).marks.filter((m) => m.tap && m.t >= b.src0 && m.t <= b.src1)) out.push({ t: b.start + (m.t - b.src0) / b.speed, kind: "tick" });
+    for (const m of take(b.take).marks.filter((m) => m.tap && !m.dragging && m.t >= b.src0 && m.t <= b.src1)) out.push({ t: b.start + (m.t - b.src0) / b.speed, kind: "tick" });
     // A pop when a spotlight comes on, not when one takes over from another.
     (b.spots ?? []).forEach((sp, j, all) => {
       if (j > 0 && Math.abs(timeOf(b.take, all[j - 1].to) - timeOf(b.take, sp.from)) < 0.12) return;

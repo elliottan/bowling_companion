@@ -199,11 +199,62 @@ async function take(name, { setup, run }) {
     await page.mouse.click(x * SCALE, y * SCALE);
     await wait(pause);
   }
+  // Drag a range slider's thumb to a value, a mark at each step so the
+  // finger follows it (drag marks draw no ripple and tick only at the start).
+  async function drag(slider, to, label = "drag", steps = 30, stepMs = 60) {
+    await reveal(slider);
+    const b = await boxOf(slider);
+    const min = Number(await slider.first().getAttribute("min"));
+    const max = Number(await slider.first().getAttribute("max"));
+    const from = Number(await slider.first().inputValue());
+    const thumb = 11;
+    const at = (v) => b.x + thumb + (b.w - 2 * thumb) * ((v - min) / (max - min));
+    const y = b.y + b.h / 2;
+    const x0 = at(from);
+    marks.push({ label: `${label}-down`, t: now() - t0, boxes: [b], tap: { x: x0, y }, drag: true });
+    await page.mouse.move(x0 * SCALE, y * SCALE);
+    await page.mouse.down();
+    await wait(120);
+    for (let k = 1; k <= steps; k++) {
+      const e = k / steps;
+      const x = x0 + (at(to) - x0) * (e < 0.5 ? 2 * e * e : 1 - (-2 * e + 2) ** 2 / 2);
+      await page.mouse.move(x * SCALE, y * SCALE);
+      marks.push({ label: `${label}-${k}`, t: now() - t0, boxes: [b], tap: { x, y }, drag: true, dragging: true });
+      await wait(stepMs);
+    }
+    await page.mouse.up();
+    marks.push({ label: `${label}-up`, t: now() - t0, boxes: [b] });
+    await wait(150);
+  }
+  // A finger slid across several pins in one stroke (PinGrid's drag gesture),
+  // a mark at each step so the finger follows it.
+  async function swipe(locators, label = "swipe", stepsEach = 10, stepMs = 40) {
+    const pts = [];
+    for (const l of locators) { const b = await boxOf(l); pts.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, b }); }
+    marks.push({ label: `${label}-down`, t: now() - t0, boxes: pts.map((p) => p.b), tap: { x: pts[0].x, y: pts[0].y }, drag: true });
+    await page.mouse.move(pts[0].x * SCALE, pts[0].y * SCALE);
+    await page.mouse.down();
+    await wait(140);
+    let k = 0;
+    for (let i = 1; i < pts.length; i++) {
+      for (let j = 1; j <= stepsEach; j++) {
+        const e = j / stepsEach;
+        const x = pts[i - 1].x + (pts[i].x - pts[i - 1].x) * e;
+        const y = pts[i - 1].y + (pts[i].y - pts[i - 1].y) * e;
+        await page.mouse.move(x * SCALE, y * SCALE);
+        marks.push({ label: `${label}-${++k}`, t: now() - t0, boxes: pts.map((p) => p.b), tap: { x, y }, drag: true, dragging: true });
+        await wait(stepMs);
+      }
+    }
+    await page.mouse.up();
+    marks.push({ label: `${label}-up`, t: now() - t0, boxes: pts.map((p) => p.b) });
+    await wait(150);
+  }
   async function type(text, delay = 110) {
     await page.keyboard.type(text, { delay });
   }
 
-  await run({ page, app, tap, type, mark, wait }).catch(failed);
+  await run({ page, app, tap, type, mark, wait, drag, swipe }).catch(failed);
   await wait(400);
   await cdp.send("Page.stopScreencast");
   await Promise.all(writes);
@@ -251,7 +302,7 @@ async function back(app, n = 1) {
  * right-hander. The 10 sits on board 3.1 at 62.6 ft; laid down on 30 (stance
  * 36) over 23.5 at the arrows, a straight ball reaches about board 3.
  */
-async function spareSystem(app) {
+async function spareSystem(app, { line = true } = {}) {
   await click(app.getByRole("button", { name: /^Ball catalog/ }));
   // The saved bowler's catalog can be older than the app's: let it sync first.
   await wait(500);
@@ -266,6 +317,10 @@ async function spareSystem(app) {
   await click(app.getByText("Choose one"));
   await click(app.getByRole("dialog").last().getByRole("button", { name: /TZone/ }));
   await wait(400);
+  if (!line) {
+    await back(app);
+    return;
+  }
   await click(app.getByRole("button", { name: "Open spare line for pins 10" }).first());
   const sheet = app.getByRole("dialog").last();
   // A seeded leave opens to read; the pencil makes it a form.
@@ -495,6 +550,65 @@ await take("spares", {
   }
 });
 
+// A spare line typed in for the 10 pin, then one added for the 4-7, on the weeks
+// of history (shorts/d06ten.mjs, d07spares.mjs).
+await take("spareset", {
+  async setup({ page, app }) {
+    await seedHistory(page, app);
+    await spareSystem(app, { line: false });
+  },
+  async run({ app, tap, type, mark, wait, swipe }) {
+    await tap(app.getByRole("button", { name: "Spare lines", exact: true }), "tap-spares", 1000);
+    await mark("list", { x: 0, y: 0, w: 390, h: 844 });
+    for (const [pin, stance, target] of [[10, "36", "23.5"], ["4, 7", "13", "11"]]) {
+      const key = String(pin).replace(", ", "-");
+      const sheet = app.getByRole("dialog").last();
+      if (String(pin).includes(",")) {
+        // A leave with no line yet: Add spare line, then the pins slid in.
+        await tap(app.getByRole("button", { name: "Add spare line" }).first(), `tap-${key}`, 1100);
+        await mark(`pins-${key}`, { x: 0, y: 0, w: 390, h: 844 });
+        // Tapped one by one: a drag up the sheet would pull the sheet itself.
+        for (const n of String(pin).split(", ")) await tap(sheet.locator(`button[aria-label="Pin ${n}, down"]`), `pin-${n}`, 450);
+        await wait(400);
+      } else {
+        await tap(app.getByRole("button", { name: `Open spare line for pins ${pin}` }).first(), `tap-${key}`, 1100);
+      }
+      const edit = sheet.getByRole("button", { name: "Edit spare line" });
+      if (await edit.count()) await tap(edit, `edit-${key}`, 800);
+      await mark(`sheet-${key}`, { x: 0, y: 300, w: 390, h: 544 });
+      const boards = sheet.locator('input[type="number"]');
+      await tap(boards.nth(0), `stance-${key}`, 200);
+      await boards.nth(0).fill("");
+      await type(stance, 160);
+      await wait(300);
+      await tap(boards.nth(1), `target-${key}`, 200);
+      await boards.nth(1).fill("");
+      await type(target, 160);
+      await boards.nth(1).blur();
+      await mark(`typed-${key}`, { x: 0, y: 300, w: 390, h: 544 });
+      await wait(900);
+      await tap(sheet.getByRole("button", { name: "Save spare line" }), `save-${key}`, 1000);
+      await mark(`saved-${key}`, { x: 0, y: 300, w: 390, h: 544 });
+      await wait(900);
+      const close = app.getByRole("dialog").last().getByRole("button", { name: "Close" });
+      if (await close.count()) await tap(close, `close-${key}`, 900);
+    }
+    await mark("done", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1200);
+    // Then a game where the 4-7 is left: its line fills in on its own.
+    await back(app);
+    await sessionToFrame8(app, []);
+    await wait(800);
+    await mark("game", { x: 0, y: 0, w: 390, h: 844 });
+    await mark("lineset", app.locator('input[title="Stance board"]').first().locator("xpath=ancestor::div[./div[contains(@class,'mb-1.5')]][1]"));
+    await swipe([pinDown(app, 4), pinDown(app, 7)], "slide");
+    await wait(700);
+    await tap(app.getByRole("button", { name: RECORD }), "tap-next", 1400);
+    await mark("filled", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1800);
+  }
+});
+
 // The ball catalog: search, a ball's page.
 await take("catalog", {
   async run({ page, app, tap, type, mark, wait }) {
@@ -651,6 +765,110 @@ await take("layout", {
     if (await replace.count()) await tap(replace.first(), "tap-replace", 900);
     await mark("changed", { x: 0, y: 0, w: 390, h: 844 });
     await wait(1600);
+  }
+});
+
+// The layout lab's sliders dragged by a finger, so the ball and its bars
+// change with each number (shorts/newball.mjs).
+await take("layoutdrag", {
+  async run({ page, app, tap, mark, wait, drag }) {
+    await tap(app.getByRole("button", { name: /^Layouts/ }).first(), "tap-layouts", 1800);
+    await mark("lab", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(900);
+    await drag(app.getByLabel("Drill angle", { exact: true }), 70, "drill");
+    await wait(500);
+    await drag(app.getByLabel("Pin to PAP", { exact: true }), 4, "pin");
+    await wait(500);
+    await drag(app.getByLabel("VAL angle", { exact: true }), 35, "val");
+    await mark("dragged", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1600);
+  }
+});
+
+// A ball's layout typed in on its own page (free), then the ball graph
+// (shorts/d02.mjs).
+await take("ballgraph", {
+  // The saved bowler's catalog can be older than the app's: let it sync once
+  // first, so the catalog opens on its list and not on "Loading catalog".
+  async setup({ app }) {
+    await click(app.getByRole("button", { name: /^Ball catalog/ }));
+    await wait(500);
+    await app.getByText(/Syncing catalog|Loading catalog/).first().waitFor({ state: "hidden", timeout: 60000 }).catch(() => {});
+    await app.getByPlaceholder("Search name, brand, coverstock…").first().waitFor({ timeout: 30000 });
+    await wait(800);
+    await back(app);
+    await wait(600);
+  },
+  async run({ page, app, tap, type, mark, wait, drag }) {
+    await tap(app.getByRole("button", { name: /^Arsenal/ }).first(), "tap-arsenal", 900);
+    await mark("list", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(600);
+    await tap(app.getByRole("button", { name: "Add ball" }), "tap-add", 1000);
+    await tap(app.getByRole("button", { name: /Link to catalog/ }), "tap-link", 1000);
+    await tap(app.getByPlaceholder("Search name, brand, coverstock…").last(), "tap-search", 200);
+    await type("Hy-Road", 90);
+    await wait(1100);
+    await mark("found", { x: 0, y: 0, w: 390, h: 844 });
+    await tap(app.getByRole("button", { name: /Hy-Road/ }).first(), "tap-ball", 1100);
+    await mark("linked", { x: 0, y: 0, w: 390, h: 844 });
+    await tap(app.getByRole("button", { name: /^Add layout/ }), "tap-add-layout", 1000);
+    await mark("layout", { x: 0, y: 0, w: 390, h: 844 });
+    await drag(app.getByLabel("Drill angle", { exact: true }).last(), 70, "drill");
+    await wait(400);
+    await drag(app.getByLabel("Pin to PAP", { exact: true }).last(), 5.5, "pin");
+    await wait(400);
+    await drag(app.getByLabel("VAL angle", { exact: true }).last(), 40, "val");
+    await mark("typed", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1000);
+    await tap(app.getByRole("dialog").last().getByRole("button", { name: "Add", exact: true }), "tap-save", 1200);
+    await mark("saved", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(800);
+    await tap(app.getByRole("button", { name: "Ball graph" }), "tap-graph", 1500);
+    await mark("graph", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(2000);
+  }
+});
+
+// Scoring a few frames from a fresh game, the quick way: Strike, a finger
+// slid over the pins left standing, Next, Spare (shorts/quickscore.mjs).
+await take("quickscore", {
+  async setup({ app }) {
+    await sessionToFrame8(app, []);
+    await wait(600);
+    // A ball picked first, as a bowler does at the start of a game.
+    await click(app.getByRole("button", { name: /^Ball: / }));
+    await click(app.getByRole("dialog").last().getByRole("button", { name: /Phaze Crimson/ }).first());
+    await wait(600);
+  },
+  async run({ app, tap, mark, wait, swipe }) {
+    const strike = app.getByRole("button", { name: "Strike", exact: true });
+    const spareBtn = app.getByRole("button", { name: "Spare", exact: true });
+    const next = app.getByRole("button", { name: RECORD });
+    const pin = (n) => pinDown(app, n);
+    await mark("scorer", { x: 0, y: 0, w: 390, h: 640 });
+    await mark("sheet", app.locator('button[aria-label^="Frame 1, shot"], button[aria-label="Go to live entry frame 1"]').first().locator("xpath=ancestor::div[contains(@class,'overflow-hidden')][1]"));
+    await mark("deck", app.locator('button[aria-label="Pin 1, down"]').first().locator("xpath=ancestor::div[contains(@class,'space-y-2')][1]"));
+    await wait(1500);
+    // Frame 1: a strike.
+    await tap(strike, "strike1", 1300);
+    // Frame 2: the 3-6-10 left, one slide of the finger, then the spare.
+    await mark("f2", { x: 0, y: 0, w: 390, h: 640 });
+    await swipe([pin(3), pin(6), pin(10)], "slide");
+    await wait(700);
+    await tap(next, "next2", 1000);
+    await tap(spareBtn, "spare2", 1300);
+    // Frame 3: a 10 pin, one tap, then the spare.
+    await tap(pin(10), "pin10", 600);
+    await tap(next, "next3", 1000);
+    await tap(spareBtn, "spare3", 1300);
+    // Frame 4: a strike. Frame 5: the 4-7 slid, then the spare.
+    await tap(strike, "strike4", 1300);
+    await swipe([pin(4), pin(7)], "slide5");
+    await wait(600);
+    await tap(next, "next5", 1000);
+    await tap(spareBtn, "spare5", 1300);
+    await mark("end", { x: 0, y: 0, w: 390, h: 640 });
+    await wait(1800);
   }
 });
 
@@ -820,6 +1038,36 @@ await take("lanenotes", {
     await tap(app.getByRole("dialog").getByRole("button", { name: "Add", exact: true }), "tap-save", 1200);
     await mark("saved", { x: 0, y: 0, w: 390, h: 844 });
     await wait(1600);
+  }
+});
+
+// A lane note written, then a new session at that house opening its notes
+// from the scorer (shorts/housenotes.mjs, d08).
+await take("lanenotes2", {
+  async run({ app, tap, type, mark, wait }) {
+    await tap(app.getByRole("button", { name: "Lane notes" }).first(), "tap-notes", 1100);
+    await mark("empty", { x: 0, y: 0, w: 390, h: 844 });
+    await tap(app.getByRole("button", { name: "Add a lane note" }), "tap-add", 1000);
+    await mark("sheet", { x: 0, y: 0, w: 390, h: 844 });
+    await tap(app.getByPlaceholder("Pinecrest Lanes"), "tap-alley", 300);
+    await type("Sunset Lanes", 60);
+    await tap(app.getByRole("dialog").getByPlaceholder("12"), "tap-lane", 300);
+    await type("11", 90);
+    await tap(app.getByPlaceholder(/How this lane plays/), "tap-text", 400);
+    await type("Dry outside 8 by game 2. Moved 2 left.", 55);
+    await mark("typed", app.getByPlaceholder(/How this lane plays/));
+    await wait(700);
+    await tap(app.getByRole("dialog").getByRole("button", { name: "Add", exact: true }), "tap-save", 1200);
+    await mark("saved", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1200);
+    await back(app);
+    await sessionToFrame8(app, []);
+    await mark("session", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1200);
+    await tap(app.getByRole("button", { name: "Open session sheet and lane notes" }), "tap-sheet", 1000);
+    await tap(app.getByText("Lanes", { exact: true }).first(), "tap-lanes", 1000);
+    await mark("panel", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(2000);
   }
 });
 
