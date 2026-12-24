@@ -1,7 +1,7 @@
 {
   "name": "bowling-companion",
   "private": true,
-  "version": "0.132.0",
+  "version": "0.133.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -49,6 +49,8 @@
     "sync-patterns": "cp scripts/sync-patterns/data/patterns.json public/catalog/patterns.json",
     "rerender-images": "tsx scripts/sync-catalog/pipeline/rerender-images.ts",
     "apply-brand-pages": "tsx scripts/sync-catalog/pipeline/apply-brand-pages.ts",
+    "apply-distributors": "tsx scripts/sync-catalog/pipeline/apply-distributors.ts",
+    "catalog-sources": "tsx scripts/sync-catalog/pipeline/catalog-sources.ts",
     "fill-from-seed": "tsx scripts/sync-catalog/pipeline/fill-from-seed.ts",
     "fetch-seed-images": "tsx scripts/sync-catalog/pipeline/fetch-seed-images.ts",
     "set-ball-image": "tsx scripts/sync-catalog/pipeline/set-ball-image.ts"

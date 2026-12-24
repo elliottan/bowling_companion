@@ -37,6 +37,30 @@ const page = {
 };
 
 describe("applyReading", () => {
+  it("takes a printed release date from another year, and writes the id down first", () => {
+    const { row: out, backed } = applyReading(row, { ...page, releaseDate: "2016-10-04", readAt: { releaseDate: MAKER } });
+    expect(out.releaseDate).toBe("2016-10-04");
+    expect(out.id).toBe("hammer-web-2018");
+    expect(backed.has("releaseDate")).toBe(true);
+  });
+
+  it("does not trust the day a shop page went up over the row's year", () => {
+    const { row: out, backed } = applyReading(row, { ...page, releaseDate: "2021-05-20" });
+    expect(out.releaseDate).toBe("2018-09");
+    expect(out.id).toBeUndefined();
+    expect(backed.has("releaseDate")).toBe(false);
+  });
+
+  it("drops a mass bias that belonged to another ball's numbers", () => {
+    const wrong = { ...row, rg: 2.47, diff: 0.035, mbDiff: 0.014 };
+    const table = [{ weight: 15, rg: 2.59, diff: 0.027, mbDiff: null }];
+    const { row: out } = applyReading(wrong, { ...page, rg: 2.59, diff: 0.027, weights: table });
+    expect(out.mbDiff).toBeNull();
+    // The same silence changes nothing when the other numbers agree.
+    const kept = applyReading({ ...row, mbDiff: 0.014 }, { ...page, rg: 2.501, diff: 0.046, weights: [{ weight: 15, rg: 2.501, diff: 0.046, mbDiff: null }] });
+    expect(kept.row.mbDiff).toBe(0.014);
+  });
+
   it("takes the maker's number and drops the weights that belonged to the old one", () => {
     const { row: out, corrected } = applyReading(row, { ...page, diff: 0.056 });
     expect(out.diff).toBe(0.056);

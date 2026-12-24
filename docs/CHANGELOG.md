@@ -9,13 +9,24 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.133.0: More ball specs and photos from the brands (2026-12-24)
+
+- 1,288 balls now carry their maker's own specs, up from 864, read from the
+  brands' pages, info sheets, tech sheets and printed catalogs. For 253 more,
+  the brand's official distributor in Japan confirms the numbers.
+- Fixed 17 balls that had a wrong RG, differential or mass bias. Twelve are
+  Storm balls: Level, Typhoon, Summit, Summit Peak, The Road, Absolute, DNA,
+  Fate, Phaze V, Revenant, Hy-Road Pearl and Electrify Pearl.
+- 346 more ball photos are the brand's own.
+- Full weight tables (12 to 16 lb) for more Brunswick, DV8 and Radical balls.
+
 ## 0.132.0: Ball specs and photos from the brands themselves (2026-12-23)
 
 - 883 of the balls added in 0.131.0 now carry their maker's own specs, read from
   the brand's site, spec sheet or printed catalog, and "View on" opens the
   brand's page. 74 of them had an RG or differential the maker states
   differently, and now show the maker's.
-- 776 ball photos are replaced with the brand's own, sharper ones.
+- 764 ball photos are replaced with the brand's own, sharper ones.
 - 82 more balls, 2,306 in all: older Track, Ebonite and Columbia 300 favorites
   such as the Track Triple Threat, Freak and Rule GP2, Ebonite Tornado and Game
   Breaker 2 Gold, Hammer Black Widow Death Blow, and Swag's Lord Field line.
