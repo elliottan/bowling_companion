@@ -11953,3 +11953,52 @@ maker's number over a database's.
 - Photos were replaced under the same file name, since the ones they replace
   had been live for hours. A later replacement goes through `set-ball-image`,
   which gives a new name.
+
+## ADR-289: Every fact says where it came from, and distributors stand in for a maker who no longer lists a ball
+
+**Status.** Accepted, 2026-12-24. The owner asked for all data and photos to come
+from the brands as far as possible, and for another permitted source, not
+bowwwl.com, where a brand has none. Extends ADR-288.
+
+**Context.** After ADR-288 the 848 balls that were in before 0.131.0 had still
+never been checked against their makers, and a row's `sourceUrls` said which
+pages it used without saying which page gave which field. Photos recorded no
+source at all. Storm, Roto Grip and 900 Global take retired balls off their
+site, so for most of those the only maker's word left is in old catalogs.
+
+**Decision.**
+
+- **The maker's own files count as its page.** Storm's printed catalogs (2016 to
+  2025), its tech data PDFs, and the info sheets Brunswick, DV8, Radical,
+  Hammer, Track, Ebonite and Columbia 300 link from a ball's page. A field read
+  somewhere other than the page itself names that file in `readAt`.
+- **A release date counts across years only when the maker prints it as one**
+  (`readAt.releaseDate`). The day a shop page went up can be years late. The
+  row's id is written down before its year moves (ADR-137).
+- **Official distributors come second.** ABS (900 Global, MOTIV), Sunbridge
+  (Brunswick, DV8, Radical and their sister brands) and HI-SP (Storm, Roto Grip) sell these balls
+  in Japan and keep the retired ones listed. `apply-distributors` uses their
+  numbers to confirm a number no maker's page backs, or to fill one that is
+  missing. It never overrules: where they disagree the row stays and the ball is
+  printed. Only numbers are taken. Their wording and photos are their own, and
+  Sunbridge's terms say so in as many words.
+- **Sites that forbid automated reading are not read that way**, and a bot check
+  is a no. Those balls go on a list for a person.
+- **Sources are derived, not stored.** `npm run catalog-sources` works out the
+  source of each field from the seeds and the row, so there is no second record
+  to drift. A photo cannot be derived, so `images.json` holds its `source`, and
+  `set-ball-image` refuses a photo without one. It is null for the 336 older
+  photos nobody wrote down.
+- **A photo is the brand's own file or it is left alone.** Where Storm's website
+  shot has a badge over the ball, the same shot without it was taken from the
+  printed catalog. Old catalog pictures under about 420 pixels were passed over,
+  since the photo already in is sharper.
+
+**Consequences.**
+
+- Twelve Storm balls had numbers from a neighbouring line of an old catalog
+  parse: Level, Typhoon, Summit, Summit Peak, The Road, Absolute, DNA, Fate,
+  Phaze V, Revenant, Hy-Road Pearl and Electrify Pearl. They are corrected, and
+  the `spi-202x` seeds they came from must not be promoted again.
+- The database is still the only source for a good part of the older Storm
+  family and overseas balls, and for most release dates. HANDOUT has the count.

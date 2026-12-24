@@ -81,8 +81,11 @@ Track, Ebonite, Columbia 300, DV8, Radical, Swag and Storm, open the ball's page
 in a browser, save its HTML and read it with `parseBrandPage`
 (`catalog/parse-brand-page.ts`). A new ball goes in `data/seed/brand-new-seed.json`
 and through `seed-to-candidates`; a ball already in goes in
-`data/seed/brand-pages-seed.json` and through `npm run apply-brand-pages`. Use
-bowwwl for what the maker does not list.
+`data/seed/brand-pages-seed.json` and through `npm run apply-brand-pages`. What
+the maker does not list may still be with its distributor in Japan: numbers only,
+in `data/seed/distributor-seed.json`, through `npm run apply-distributors`
+(ADR-289). bowwwl comes last. `npm run catalog-sources` shows what each field of
+the catalog rests on.
 
 Never re-read a page yourself that a parser already handled. That is the whole
 point of the routing pass.

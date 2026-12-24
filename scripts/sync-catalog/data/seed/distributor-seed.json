@@ -1,0 +1,5188 @@
+[
+  {
+    "brand": "Roto Grip",
+    "name": "Idol",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/idol/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Halo",
+    "rg": 2.49,
+    "diff": 0.05,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/halo/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Reality",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://www.absbowling.co.jp/product/reality/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.032,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 12,
+        "rg": 2.59,
+        "diff": 0.029,
+        "mbDiff": 0.008
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Altered Reality",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://www.absbowling.co.jp/product/altered-reality/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.032,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 12,
+        "rg": 2.59,
+        "diff": 0.029,
+        "mbDiff": 0.008
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Venom Shock",
+    "rg": 2.48,
+    "diff": 0.034,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-1114/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Forge",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/forge/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.055,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.054,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Storm",
+    "name": "PhysiX Genesis",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/physix_genesis/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Code Crush",
+    "rg": 2.49,
+    "diff": 0.058,
+    "mbDiff": 0.021,
+    "sourceUrl": "https://hi-sp.co.jp/product/code_crush/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Ghost Lock SE",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/ghost_lock_se/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Raging Bite",
+    "rg": 2.46,
+    "diff": 0.059,
+    "mbDiff": 0.029,
+    "sourceUrl": "https://hi-sp.co.jp/product/raging_bite/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Level Up",
+    "rg": 2.59,
+    "diff": 0.027,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/level_up/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Wolverine",
+    "rg": 2.54,
+    "diff": 0.053,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/wolverine/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.53,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.54,
+        "diff": 0.053,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.052,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.59,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.65,
+        "diff": 0.035,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Zen Master",
+    "rg": 2.49,
+    "diff": 0.051,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/zen-master/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.59,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.65,
+        "diff": 0.035,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Halo Pearl",
+    "rg": 2.49,
+    "diff": 0.05,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/halo-pearl/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Code Green",
+    "rg": 2.5,
+    "diff": 0.058,
+    "mbDiff": 0.02,
+    "sourceUrl": "https://hi-sp.co.jp/product/code-green/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Phaze Crimson",
+    "rg": 2.47,
+    "diff": 0.053,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/phaze_crimson/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Attention",
+    "rg": 2.5,
+    "diff": 0.053,
+    "mbDiff": 0.011,
+    "sourceUrl": "https://hi-sp.co.jp/product/attention/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Perfect Reality",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.019,
+    "sourceUrl": "https://www.absbowling.co.jp/product/perfect-reality/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": 0.019
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": 0.019
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.054,
+        "mbDiff": 0.019
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.58,
+        "diff": 0.031,
+        "mbDiff": 0.009
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Frenzy",
+    "rg": 2.55,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/frenzy/",
+    "weights": [
+      {
+        "weight": 15,
+        "rg": 2.55,
+        "diff": 0.03,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.57,
+        "diff": 0.03,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.6,
+        "diff": 0.031,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.64,
+        "diff": 0.026,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Black Venom",
+    "rg": 2.47,
+    "diff": 0.036,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-1108/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.032,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.036,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.033,
+        "mbDiff": 0.012
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.033,
+        "mbDiff": 0.009
+      },
+      {
+        "weight": 12,
+        "rg": 2.63,
+        "diff": 0.028,
+        "mbDiff": 0.007
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Hyper Venom",
+    "rg": 2.48,
+    "diff": 0.034,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-1084/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.031,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.034,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.029,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.58,
+        "diff": 0.023,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.65,
+        "diff": 0.016,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Primal Ghost",
+    "rg": 2.55,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-578/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.55,
+        "diff": 0.05,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.56,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.6,
+        "diff": 0.055,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.67,
+        "diff": 0.04,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Supra Clutch",
+    "rg": 2.55,
+    "diff": 0.043,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-774/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.54,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.55,
+        "diff": 0.043,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.56,
+        "diff": 0.043,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.58,
+        "diff": 0.047,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.58,
+        "diff": 0.05,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Jackal Onyx",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-1037/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.047,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.049,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.04,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.64,
+        "diff": 0.03,
+        "mbDiff": 0.01
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Pride",
+    "rg": 2.5,
+    "diff": 0.042,
+    "mbDiff": 0.01,
+    "sourceUrl": "https://www.absbowling.co.jp/product/pride/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.041,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 15,
+        "rg": 2.5,
+        "diff": 0.042,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.043,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.039,
+        "mbDiff": 0.009
+      },
+      {
+        "weight": 12,
+        "rg": 2.63,
+        "diff": 0.028,
+        "mbDiff": 0.007
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Blue Tank",
+    "rg": 2.59,
+    "diff": 0.023,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/blue-tank/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.58,
+        "diff": 0.023,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.59,
+        "diff": 0.023,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.61,
+        "diff": 0.023,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Crimson Jackal",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrl": "https://www.absbowling.co.jp/product/crimson-jackal/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.047,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.049,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.04,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.64,
+        "diff": 0.03,
+        "mbDiff": 0.01
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Evoke",
+    "rg": 2.48,
+    "diff": 0.05,
+    "mbDiff": 0.015,
+    "sourceUrl": "https://www.absbowling.co.jp/product/evoke/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.045,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.05,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.045,
+        "mbDiff": 0.015
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Iron Forge",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/iron-forge/",
+    "weights": [
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.055,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.55,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.62,
+        "diff": 0.032,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Jackal Ambush",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrl": "https://www.absbowling.co.jp/product/jackal-ambush/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.047,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.049,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.04,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.64,
+        "diff": 0.03,
+        "mbDiff": 0.01
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Nuclear Forge",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/nuclear-forge/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.055,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.55,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.62,
+        "diff": 0.032,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Pride Dynasty",
+    "rg": 2.5,
+    "diff": 0.042,
+    "mbDiff": 0.01,
+    "sourceUrl": "https://www.absbowling.co.jp/product/pride-dynasty/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.041,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 15,
+        "rg": 2.5,
+        "diff": 0.042,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.043,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.039,
+        "mbDiff": 0.009
+      },
+      {
+        "weight": 12,
+        "rg": 2.63,
+        "diff": 0.028,
+        "mbDiff": 0.007
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Pride Liberty",
+    "rg": 2.5,
+    "diff": 0.042,
+    "mbDiff": 0.01,
+    "sourceUrl": "https://www.absbowling.co.jp/product/pride-liberty/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.041,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 15,
+        "rg": 2.5,
+        "diff": 0.042,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.043,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.039,
+        "mbDiff": 0.009
+      },
+      {
+        "weight": 12,
+        "rg": 2.63,
+        "diff": 0.028,
+        "mbDiff": 0.007
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Primal Rage Evolution",
+    "rg": 2.55,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/primal-rage-evolution/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.55,
+        "diff": 0.05,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.56,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.6,
+        "diff": 0.055,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.67,
+        "diff": 0.04,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Primal Shock",
+    "rg": 2.55,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/primal-shock/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.55,
+        "diff": 0.05,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.56,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.6,
+        "diff": 0.055,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.67,
+        "diff": 0.04,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Raptor Fury",
+    "rg": 2.48,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/raptor-fury/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.053,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.055,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.053,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Raptor Rush",
+    "rg": 2.48,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/raptor-rush/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.053,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.055,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.053,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.64,
+        "diff": 0.029,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Ripcord Launch",
+    "rg": 2.51,
+    "diff": 0.048,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/ripcord-launch/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.048,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.51,
+        "diff": 0.048,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.53,
+        "diff": 0.048,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Subzero Forge",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/subzero-forge/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.055,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.55,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.62,
+        "diff": 0.032,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Supra GT",
+    "rg": 2.57,
+    "diff": 0.04,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/supra-gt/",
+    "weights": [
+      {
+        "weight": 15,
+        "rg": 2.57,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.59,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.61,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.64,
+        "diff": 0.04,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Supra Rally",
+    "rg": 2.57,
+    "diff": 0.04,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/supra-rally/",
+    "weights": [
+      {
+        "weight": 15,
+        "rg": 2.57,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.59,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.61,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.64,
+        "diff": 0.04,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Tank Rampage Pearl",
+    "rg": 2.55,
+    "diff": 0.02,
+    "mbDiff": 0.015,
+    "sourceUrl": "https://www.absbowling.co.jp/product/tank-rampage-pearl/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.54,
+        "diff": 0.02,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 15,
+        "rg": 2.55,
+        "diff": 0.02,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 14,
+        "rg": 2.56,
+        "diff": 0.02,
+        "mbDiff": 0.015
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Venom EXJ",
+    "rg": 2.48,
+    "diff": 0.034,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/venom-exj/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.031,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.034,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.029,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "VIP ExJ Sigma",
+    "rg": 2.47,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/vip-exj-sigma/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.041,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.047,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.044,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Alpha Jackal",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrl": "https://www.absbowling.co.jp/product/alpha-jackal/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.047,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.049,
+        "mbDiff": 0.014
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Carbide Tank",
+    "rg": 2.48,
+    "diff": 0.034,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/carbide-tank/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.031,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.034,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.029,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Combat Tank",
+    "rg": 2.59,
+    "diff": 0.025,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/combat-tank/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Desert Tank",
+    "rg": 2.57,
+    "diff": 0.015,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/desert-tank/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.57,
+        "diff": 0.013,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.57,
+        "diff": 0.015,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.57,
+        "diff": 0.018,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Forge Ember",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/forge-ember/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.055,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.55,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.62,
+        "diff": 0.032,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Forge Fire",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/forge-fire/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.055,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.054,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Forge Flare",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/forge-flare/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.055,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.054,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Golden Jackal",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": 0.019,
+    "sourceUrl": "https://www.absbowling.co.jp/product/golden-jackal/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Jackal Flash",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrl": "https://www.absbowling.co.jp/product/jackal-flash/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.047,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.049,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.04,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.64,
+        "diff": 0.03,
+        "mbDiff": 0.01
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Jackal Legacy",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrl": "https://www.absbowling.co.jp/product/jackal-legacy/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.047,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.049,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.04,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.64,
+        "diff": 0.03,
+        "mbDiff": 0.01
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Mythic Jackal",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrl": "https://www.absbowling.co.jp/product/mythic-jackal/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.047,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.049,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.04,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.64,
+        "diff": 0.03,
+        "mbDiff": 0.01
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Pride Empire",
+    "rg": 2.5,
+    "diff": 0.042,
+    "mbDiff": 0.01,
+    "sourceUrl": "https://www.absbowling.co.jp/product/pride-empire/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.041,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 15,
+        "rg": 2.5,
+        "diff": 0.042,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.043,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.039,
+        "mbDiff": 0.009
+      },
+      {
+        "weight": 12,
+        "rg": 2.63,
+        "diff": 0.028,
+        "mbDiff": 0.007
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Purple Tank",
+    "rg": 2.59,
+    "diff": 0.023,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/purple-tank/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.58,
+        "diff": 0.023,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.59,
+        "diff": 0.023,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.61,
+        "diff": 0.023,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Ripcord Flight",
+    "rg": 2.53,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/ripcord-flight/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.53,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.53,
+        "diff": 0.047,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.048,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Ripcord Velocity",
+    "rg": 2.53,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/ripcord-velocity/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.53,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.53,
+        "diff": 0.047,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.048,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.6,
+        "diff": 0.038,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.56,
+        "diff": 0.028,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Sky Raptor",
+    "rg": 2.48,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/sky-raptor/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.053,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.055,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.053,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Supra",
+    "rg": 2.57,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/supra/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.56,
+        "diff": 0.047,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.57,
+        "diff": 0.05,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.6,
+        "diff": 0.048,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.62,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.66,
+        "diff": 0.045,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Supra Enzo",
+    "rg": 2.57,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/supra-enzo/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.56,
+        "diff": 0.047,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.57,
+        "diff": 0.05,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.6,
+        "diff": 0.048,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.62,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.66,
+        "diff": 0.045,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Trident Horizon",
+    "rg": 2.52,
+    "diff": 0.049,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://www.absbowling.co.jp/product/trident-horizon/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.049,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 15,
+        "rg": 2.52,
+        "diff": 0.049,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.049,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.051,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 12,
+        "rg": 2.63,
+        "diff": 0.036,
+        "mbDiff": 0.01
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Trident Nemesis",
+    "rg": 2.52,
+    "diff": 0.049,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://www.absbowling.co.jp/product/trident-nemesis/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.049,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 15,
+        "rg": 2.52,
+        "diff": 0.049,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.049,
+        "mbDiff": 0.013
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Trident Odyssey",
+    "rg": 2.49,
+    "diff": 0.054,
+    "mbDiff": 0.017,
+    "sourceUrl": "https://www.absbowling.co.jp/product/trident-odyssey/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.051,
+        "mbDiff": 0.016
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.054,
+        "mbDiff": 0.017
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.054,
+        "mbDiff": 0.017
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.042,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 12,
+        "rg": 2.64,
+        "diff": 0.029,
+        "mbDiff": 0.009
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Fatal Venom",
+    "rg": 2.48,
+    "diff": 0.034,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/fatal-venom/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.031,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.034,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.029,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.58,
+        "diff": 0.023,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.65,
+        "diff": 0.016,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Forza SS",
+    "rg": 2.47,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/forza-ss/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Freestyle Rush",
+    "rg": 2.6,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/freestyle-rush/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "King Venom",
+    "rg": 2.47,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-553/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.041,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.047,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.044,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.58,
+        "diff": 0.023,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.65,
+        "diff": 0.016,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Lethal Paranoia",
+    "rg": 2.53,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/lethal-paranoia/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Rising Venom",
+    "rg": 2.47,
+    "diff": 0.036,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-780/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.032,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.036,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.033,
+        "mbDiff": 0.012
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.028,
+        "mbDiff": 0.009
+      },
+      {
+        "weight": 12,
+        "rg": 2.63,
+        "diff": 0.02,
+        "mbDiff": 0.007
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "T10 - Limited Edition",
+    "rg": 2.54,
+    "diff": 0.052,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/t10-limited-edition/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Venom Shock Pearl",
+    "rg": 2.47,
+    "diff": 0.034,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/venom-shock/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Covert Revolt",
+    "rg": 2.47,
+    "diff": 0.056,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/covert-revolt/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.46,
+        "diff": 0.057,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.056,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.056,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.044,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.63,
+        "diff": 0.03,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Hydra",
+    "rg": 2.55,
+    "diff": 0.037,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/hydra/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Jackal EXJ",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-809/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.047,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.049,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.04,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.64,
+        "diff": 0.03,
+        "mbDiff": 0.01
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Rogue Assassin",
+    "rg": 2.47,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/rogue-assassin/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Royal Revolt",
+    "rg": 2.47,
+    "diff": 0.056,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/royal-revolt/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.46,
+        "diff": 0.057,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.056,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.056,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.044,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.63,
+        "diff": 0.03,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Venom Recoil",
+    "rg": 2.47,
+    "diff": 0.036,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://www.absbowling.co.jp/product/venom-recoil/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Villain",
+    "rg": 2.54,
+    "diff": 0.051,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://www.absbowling.co.jp/product/villain/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Black Jackal",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": 0.019,
+    "sourceUrl": "https://www.absbowling.co.jp/product/black-jackal/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Blue Coral Venom",
+    "rg": 2.47,
+    "diff": 0.036,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://www.absbowling.co.jp/product/blue-coral-venom/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.032,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.036,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.033,
+        "mbDiff": 0.012
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.033,
+        "mbDiff": 0.009
+      },
+      {
+        "weight": 12,
+        "rg": 2.63,
+        "diff": 0.028,
+        "mbDiff": 0.007
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Covert Tank",
+    "rg": 2.5,
+    "diff": 0.051,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/covert-tank/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Jackal Magic",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrl": "https://www.absbowling.co.jp/product/jackal-magic/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.047,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.049,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.04,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.64,
+        "diff": 0.03,
+        "mbDiff": 0.01
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Jackal Rising",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": 0.019,
+    "sourceUrl": "https://www.absbowling.co.jp/product/jackal-rising/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Ripcord",
+    "rg": 2.53,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/ripcord/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Rogue Blade",
+    "rg": 2.47,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/rogue-blade/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Tag Cannon",
+    "rg": 2.55,
+    "diff": 0.037,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/tag-cannon/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Tank Blitz",
+    "rg": 2.48,
+    "diff": 0.034,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/tank-blitz/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Tank Yellowjacket",
+    "rg": 2.57,
+    "diff": 0.015,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/tank-yellowjacket/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.57,
+        "diff": 0.013,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.57,
+        "diff": 0.015,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.57,
+        "diff": 0.018,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Trident Abyss",
+    "rg": 2.49,
+    "diff": 0.054,
+    "mbDiff": 0.017,
+    "sourceUrl": "https://www.absbowling.co.jp/product/trident-abyss/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Trident Quest",
+    "rg": 2.49,
+    "diff": 0.054,
+    "mbDiff": 0.017,
+    "sourceUrl": "https://www.absbowling.co.jp/product/trident-quest/"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Villain Scorn",
+    "rg": 2.54,
+    "diff": 0.051,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://www.absbowling.co.jp/product/villain-scorn/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Cove",
+    "rg": 2.49,
+    "diff": 0.044,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-763/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.043,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.044,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.043,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.58,
+        "diff": 0.047,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Ember",
+    "rg": 2.49,
+    "diff": 0.044,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-770/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.043,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.044,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.043,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.58,
+        "diff": 0.047,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Idol Helios",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/idol-helios/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Idol Pearl",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/idol-pearl/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Rockstar Amped",
+    "rg": 2.48,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/rockstar_amped/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Super Nova",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.019,
+    "sourceUrl": "https://hi-sp.co.jp/product/super-nova/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Dream On",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.024,
+    "sourceUrl": "https://www.absbowling.co.jp/product/dream-on/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": 0.021
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": 0.024
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.054,
+        "mbDiff": 0.02
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.032,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 12,
+        "rg": 2.59,
+        "diff": 0.029,
+        "mbDiff": 0.008
+      }
+    ]
+  },
+  {
+    "brand": "Storm",
+    "name": "PhysiX",
+    "rg": 2.48,
+    "diff": 0.053,
+    "mbDiff": 0.017,
+    "sourceUrl": "https://hi-sp.co.jp/product/physix/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Mach Cruise",
+    "rg": 2.48,
+    "diff": 0.056,
+    "mbDiff": 0.03,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-729/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.056,
+        "mbDiff": 0.03
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.056,
+        "mbDiff": 0.03
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.056,
+        "mbDiff": 0.03
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.58,
+        "diff": 0.031,
+        "mbDiff": 0.009
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Rev Matrix",
+    "rg": 2.48,
+    "diff": 0.052,
+    "mbDiff": 0.017,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-1031/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.05,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.052,
+        "mbDiff": 0.017
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.05,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.032,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 12,
+        "rg": 2.59,
+        "diff": 0.029,
+        "mbDiff": 0.008
+      }
+    ]
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Attention Edge",
+    "rg": 2.48,
+    "diff": 0.049,
+    "mbDiff": 0.017,
+    "sourceUrl": "https://hi-sp.co.jp/product/attention_edge/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Attention Power",
+    "rg": 2.48,
+    "diff": 0.049,
+    "mbDiff": 0.017,
+    "sourceUrl": "https://hi-sp.co.jp/product/attention-power/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Gem Black Diamond",
+    "rg": 2.47,
+    "diff": 0.053,
+    "mbDiff": 0.016,
+    "sourceUrl": "https://hi-sp.co.jp/product/gem_black_diamond/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Optimum Idol Solid",
+    "rg": 2.47,
+    "diff": 0.056,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/optimum-idol-solid/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Code Impact",
+    "rg": 2.5,
+    "diff": 0.058,
+    "mbDiff": 0.02,
+    "sourceUrl": "https://hi-sp.co.jp/product/code_impact/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Lock-On",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/lock-on/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Marvel Flame",
+    "rg": 2.47,
+    "diff": 0.053,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/marvel_flame/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Marvel Maxx Silver",
+    "rg": 2.47,
+    "diff": 0.053,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/marvel-maxx-silver/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Marvel Scale",
+    "rg": 2.47,
+    "diff": 0.053,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/marvel_scale/"
+  },
+  {
+    "brand": "Storm",
+    "name": "PhysiX Era",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/physix_era/"
+  },
+  {
+    "brand": "Storm",
+    "name": "PhysiX Grandeur",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/physix_grandeur/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Prime Gate",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.019,
+    "sourceUrl": "https://hi-sp.co.jp/product/prime_gate/"
+  },
+  {
+    "brand": "Storm",
+    "name": "!Q Spear",
+    "rg": 2.48,
+    "diff": 0.031,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/iq_spear/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Summit Tune",
+    "rg": 2.46,
+    "diff": 0.056,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/summit-tune/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Summit World",
+    "rg": 2.46,
+    "diff": 0.056,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/summit_world/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Virtual Gravity Blaze",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.021,
+    "sourceUrl": "https://hi-sp.co.jp/product/virtual-gravity-blaze/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Virtual Gravity Destino",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.021,
+    "sourceUrl": "https://hi-sp.co.jp/product/virtual_gravity_destino/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Eternity Pi",
+    "rg": 2.49,
+    "diff": 0.05,
+    "mbDiff": 0.014,
+    "sourceUrl": "https://www.absbowling.co.jp/product/eternity-pi/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.052,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.044,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.032,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 12,
+        "rg": 2.59,
+        "diff": 0.029,
+        "mbDiff": 0.008
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Sublime",
+    "rg": 2.47,
+    "diff": 0.056,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/sublime/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.056,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.59,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.65,
+        "diff": 0.035,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Rubicon UC3",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.011,
+    "sourceUrl": "https://hi-sp.co.jp/product/rubicon-uc3/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "UFO",
+    "rg": 2.52,
+    "diff": 0.054,
+    "mbDiff": 0.016,
+    "sourceUrl": "https://hi-sp.co.jp/product/ufo/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Vintage Gem",
+    "rg": 2.47,
+    "diff": 0.053,
+    "mbDiff": 0.016,
+    "sourceUrl": "https://hi-sp.co.jp/product/vintage-gem/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Marvel Maxx",
+    "rg": 2.48,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/marvel-maxx/"
+  },
+  {
+    "brand": "Storm",
+    "name": "!Q Tour Nano",
+    "rg": 2.49,
+    "diff": 0.029,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/iq-tour-nano/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Spectre",
+    "rg": 2.54,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/spectre/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Star Road",
+    "rg": 2.57,
+    "diff": 0.046,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/star-road/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Cruise Black Night",
+    "rg": 2.49,
+    "diff": 0.054,
+    "mbDiff": 0.029,
+    "sourceUrl": "https://www.absbowling.co.jp/product/cruise-black-night/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": 0.029
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.054,
+        "mbDiff": 0.029
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.054,
+        "mbDiff": 0.029
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.032,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 12,
+        "rg": 2.59,
+        "diff": 0.029,
+        "mbDiff": 0.008
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Cruise GPT",
+    "rg": 2.48,
+    "diff": 0.056,
+    "mbDiff": 0.03,
+    "sourceUrl": "https://www.absbowling.co.jp/product/cruise-gpt/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.056,
+        "mbDiff": 0.03
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.056,
+        "mbDiff": 0.03
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.056,
+        "mbDiff": 0.03
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.58,
+        "diff": 0.031,
+        "mbDiff": 0.009
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Cruise Sapphire",
+    "rg": 2.49,
+    "diff": 0.054,
+    "mbDiff": 0.029,
+    "sourceUrl": "https://www.absbowling.co.jp/product/cruise-sapphire/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": 0.029
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.054,
+        "mbDiff": 0.029
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.054,
+        "mbDiff": 0.029
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.032,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 12,
+        "rg": 2.59,
+        "diff": 0.029,
+        "mbDiff": 0.008
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Dream Shift",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.024,
+    "sourceUrl": "https://www.absbowling.co.jp/product/dream-shift/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": 0.021
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": 0.024
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.054,
+        "mbDiff": 0.02
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.032,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 12,
+        "rg": 2.59,
+        "diff": 0.029,
+        "mbDiff": 0.008
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Dream Shift 77",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.024,
+    "sourceUrl": "https://www.absbowling.co.jp/product/dream-shift-77/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": 0.021
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": 0.024
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.054,
+        "mbDiff": 0.02
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.032,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 12,
+        "rg": 2.59,
+        "diff": 0.029,
+        "mbDiff": 0.008
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Eternity",
+    "rg": 2.49,
+    "diff": 0.05,
+    "mbDiff": 0.014,
+    "sourceUrl": "https://www.absbowling.co.jp/product/eternity/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.052,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.044,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.032,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 12,
+        "rg": 2.59,
+        "diff": 0.029,
+        "mbDiff": 0.008
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Gear 300 Formula",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.024,
+    "sourceUrl": "https://www.absbowling.co.jp/product/gear-300-formula/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": 0.021
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": 0.024
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.054,
+        "mbDiff": 0.02
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.032,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 12,
+        "rg": 2.59,
+        "diff": 0.029,
+        "mbDiff": 0.008
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Harsh Reality",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.019,
+    "sourceUrl": "https://www.absbowling.co.jp/product/harsh-reality/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": 0.019
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": 0.019
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.054,
+        "mbDiff": 0.019
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.58,
+        "diff": 0.031,
+        "mbDiff": 0.009
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Harsh Reality Pearl",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.019,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-1068/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": 0.019
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": 0.019
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.054,
+        "mbDiff": 0.019
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.58,
+        "diff": 0.031,
+        "mbDiff": 0.009
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Reality GPT",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.019,
+    "sourceUrl": "https://www.absbowling.co.jp/product/reality-gpt/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": 0.019
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": 0.019
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.054,
+        "mbDiff": 0.019
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.58,
+        "diff": 0.031,
+        "mbDiff": 0.009
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Tough Reality",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://www.absbowling.co.jp/product/tough-reality/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.032,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 12,
+        "rg": 2.59,
+        "diff": 0.029,
+        "mbDiff": 0.008
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Wolverine Strike",
+    "rg": 2.54,
+    "diff": 0.053,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/wolverine-strike/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.53,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.54,
+        "diff": 0.053,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.052,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "XPonent",
+    "rg": 2.48,
+    "diff": 0.042,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/xponent/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.041,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.042,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.042,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.59,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.65,
+        "diff": 0.035,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Xponent Pearl",
+    "rg": 2.48,
+    "diff": 0.042,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/xponent-pearl/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.041,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.042,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.042,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.59,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.65,
+        "diff": 0.035,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Zen Gold Label",
+    "rg": 2.49,
+    "diff": 0.051,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/zen-gold-label/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.59,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.65,
+        "diff": 0.035,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Zen GPT",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/zen-gpt/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.47,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.48,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.59,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.65,
+        "diff": 0.035,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Zen Mode",
+    "rg": 2.49,
+    "diff": 0.051,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/zen-mode/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.59,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.65,
+        "diff": 0.035,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Zen Spirit",
+    "rg": 2.49,
+    "diff": 0.051,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/zen-spirit/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.59,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.65,
+        "diff": 0.035,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Brunswick",
+    "name": "Defender Aegis",
+    "rg": 2.473,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrl": "https://www.sunbridge-group.com/product/ball/all-balls/defender-aegis/"
+  },
+  {
+    "brand": "Radical",
+    "name": "Bigfoot Hybrid",
+    "rg": 2.468,
+    "diff": 0.053,
+    "mbDiff": null,
+    "sourceUrl": "https://www.sunbridge-group.com/product/ball/all-balls/bigfoot-hybrid/"
+  },
+  {
+    "brand": "Radical",
+    "name": "Innovator",
+    "rg": 2.477,
+    "diff": 0.053,
+    "mbDiff": 0.012,
+    "sourceUrl": "https://www.sunbridge-group.com/product/ball/all-balls/innovator/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Attention M",
+    "rg": 2.5,
+    "diff": 0.053,
+    "mbDiff": 0.011,
+    "sourceUrl": "https://hi-sp.co.jp/product/attention_m/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Attention Red Pearl",
+    "rg": 2.5,
+    "diff": 0.053,
+    "mbDiff": 0.011,
+    "sourceUrl": "https://hi-sp.co.jp/product/attention-red-pearl/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Attention-S",
+    "rg": 2.5,
+    "diff": 0.053,
+    "mbDiff": 0.011,
+    "sourceUrl": "https://hi-sp.co.jp/product/attention-s/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Attention Spot",
+    "rg": 2.5,
+    "diff": 0.053,
+    "mbDiff": 0.011,
+    "sourceUrl": "https://hi-sp.co.jp/product/attention_spot/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Attention X",
+    "rg": 2.5,
+    "diff": 0.053,
+    "mbDiff": 0.011,
+    "sourceUrl": "https://hi-sp.co.jp/product/attention_x/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Gem Crystal",
+    "rg": 2.47,
+    "diff": 0.053,
+    "mbDiff": 0.016,
+    "sourceUrl": "https://hi-sp.co.jp/product/gem-crystal/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Gem Garnet",
+    "rg": 2.47,
+    "diff": 0.053,
+    "mbDiff": 0.016,
+    "sourceUrl": "https://hi-sp.co.jp/product/gem-garnet/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Gem Hybrid",
+    "rg": 2.47,
+    "diff": 0.053,
+    "mbDiff": 0.016,
+    "sourceUrl": "https://hi-sp.co.jp/product/gem-hybrid/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Gem Pearl",
+    "rg": 2.47,
+    "diff": 0.053,
+    "mbDiff": 0.016,
+    "sourceUrl": "https://hi-sp.co.jp/product/gem-pearl/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hustler Navy",
+    "rg": 2.53,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hustler-navy/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hyped Super Pearl",
+    "rg": 2.52,
+    "diff": 0.036,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hyped_super_pearl_2/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hyper Attention",
+    "rg": 2.5,
+    "diff": 0.053,
+    "mbDiff": 0.011,
+    "sourceUrl": "https://hi-sp.co.jp/product/hyper-attention/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Idol Gold Pearl",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/idol-gold-pearl/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "IDOL Ultra Black",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/idol-ultra-black/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Purple Gem",
+    "rg": 2.47,
+    "diff": 0.053,
+    "mbDiff": 0.016,
+    "sourceUrl": "https://hi-sp.co.jp/product/purple-gem/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "RST X-3",
+    "rg": 2.53,
+    "diff": 0.053,
+    "mbDiff": 0.016,
+    "sourceUrl": "https://hi-sp.co.jp/product/rst-x-3/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "RST X-4",
+    "rg": 2.53,
+    "diff": 0.053,
+    "mbDiff": 0.016,
+    "sourceUrl": "https://hi-sp.co.jp/product/rst-x-4/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Rubicon UC3 Trax",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.011,
+    "sourceUrl": "https://hi-sp.co.jp/product/rubicon_uc_3trax/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Absolute Pearl",
+    "rg": 2.48,
+    "diff": 0.05,
+    "mbDiff": 0.021,
+    "sourceUrl": "https://hi-sp.co.jp/product/absolute_pearl/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Bite Frost",
+    "rg": 2.47,
+    "diff": 0.058,
+    "mbDiff": 0.028,
+    "sourceUrl": "https://hi-sp.co.jp/product/bite_frost/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Bite Panic X",
+    "rg": 2.47,
+    "diff": 0.058,
+    "mbDiff": 0.028,
+    "sourceUrl": "https://hi-sp.co.jp/product/bite_panic_x/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Code Master",
+    "rg": 2.5,
+    "diff": 0.058,
+    "mbDiff": 0.02,
+    "sourceUrl": "https://hi-sp.co.jp/product/code-master/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Code Supreme",
+    "rg": 2.5,
+    "diff": 0.058,
+    "mbDiff": 0.02,
+    "sourceUrl": "https://hi-sp.co.jp/product/code-supreme/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Dark PhysiX",
+    "rg": 2.48,
+    "diff": 0.053,
+    "mbDiff": 0.017,
+    "sourceUrl": "https://hi-sp.co.jp/product/dark-physix/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Ghost Lock II",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/ghost_lock_ii/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Ghost Lock",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/ghost-lock/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Hy-Road Punch",
+    "rg": 2.55,
+    "diff": 0.045,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hy_road_punch/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Iconic Code",
+    "rg": 2.5,
+    "diff": 0.058,
+    "mbDiff": 0.02,
+    "sourceUrl": "https://hi-sp.co.jp/product/iconic_code/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Incite X",
+    "rg": 2.5,
+    "diff": 0.053,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://hi-sp.co.jp/product/incite-x/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Journey",
+    "rg": 2.52,
+    "diff": 0.053,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/journey/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Lightning Blackout",
+    "rg": 2.53,
+    "diff": 0.029,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/lightning_blackout/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Lock It",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/lock_it/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Marvel Maxx Pink",
+    "rg": 2.48,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/marvel_maxx_pink/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Marvel Maxx Tour",
+    "rg": 2.48,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/marvel-maxx-tour/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Marvel Smash",
+    "rg": 2.47,
+    "diff": 0.053,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/marvel-smash/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Night Road SE",
+    "rg": 2.57,
+    "diff": 0.046,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/night-road-se/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Phaze Ruby",
+    "rg": 2.48,
+    "diff": 0.051,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/phaze-ruby/"
+  },
+  {
+    "brand": "Storm",
+    "name": "PhysiX Power Elite IV",
+    "rg": 2.48,
+    "diff": 0.053,
+    "mbDiff": 0.017,
+    "sourceUrl": "https://hi-sp.co.jp/product/physix_power_elite_iv/"
+  },
+  {
+    "brand": "Storm",
+    "name": "PhysiX Tour",
+    "rg": 2.48,
+    "diff": 0.053,
+    "mbDiff": 0.017,
+    "sourceUrl": "https://hi-sp.co.jp/product/physix_tour/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Pure Physix",
+    "rg": 2.48,
+    "diff": 0.053,
+    "mbDiff": 0.017,
+    "sourceUrl": "https://hi-sp.co.jp/product/pure-physix/"
+  },
+  {
+    "brand": "Storm",
+    "name": "!Q Super G",
+    "rg": 2.49,
+    "diff": 0.029,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/iq_super_g/"
+  },
+  {
+    "brand": "Storm",
+    "name": "!Q Tour Blue",
+    "rg": 2.49,
+    "diff": 0.029,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/iq-tour-blue/"
+  },
+  {
+    "brand": "Storm",
+    "name": "!Q Tour Dark Green",
+    "rg": 2.49,
+    "diff": 0.029,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/iq-tour-dark-green/"
+  },
+  {
+    "brand": "Storm",
+    "name": "!Q Tour Purple",
+    "rg": 2.49,
+    "diff": 0.029,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/iq_tour_purple/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Real Absolute",
+    "rg": 2.48,
+    "diff": 0.05,
+    "mbDiff": 0.021,
+    "sourceUrl": "https://hi-sp.co.jp/product/real_absolute/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Shadow Lock",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/shadow-lock/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Shadow Lock Red",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/shadow_lock_red/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Solid Lock",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/solid_lock/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Solution Black",
+    "rg": 2.52,
+    "diff": 0.051,
+    "mbDiff": 0.014,
+    "sourceUrl": "https://hi-sp.co.jp/product/solution_black/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Star Gate",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.019,
+    "sourceUrl": "https://hi-sp.co.jp/product/star-gate/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Summit Pearl",
+    "rg": 2.46,
+    "diff": 0.056,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/summit_pearl/"
+  },
+  {
+    "brand": "Storm",
+    "name": "The Code",
+    "rg": 2.5,
+    "diff": 0.058,
+    "mbDiff": 0.02,
+    "sourceUrl": "https://hi-sp.co.jp/product/the_code/"
+  },
+  {
+    "brand": "Storm",
+    "name": "The Road S",
+    "rg": 2.55,
+    "diff": 0.045,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/the_road_s/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Ultra Bite",
+    "rg": 2.47,
+    "diff": 0.058,
+    "mbDiff": 0.028,
+    "sourceUrl": "https://hi-sp.co.jp/product/ultra-bite/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Virtual Energy Blackout",
+    "rg": 2.48,
+    "diff": 0.052,
+    "mbDiff": 0.02,
+    "sourceUrl": "https://hi-sp.co.jp/product/virtual-energy-blackout/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Virtual Gravity Pro X3",
+    "rg": 2.48,
+    "diff": 0.052,
+    "mbDiff": 0.02,
+    "sourceUrl": "https://hi-sp.co.jp/product/virtual-gravity-pro-x-3/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Wild Absolute",
+    "rg": 2.48,
+    "diff": 0.05,
+    "mbDiff": 0.021,
+    "sourceUrl": "https://hi-sp.co.jp/product/wild_absolute/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Badger",
+    "rg": 2.57,
+    "diff": 0.041,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/badger/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Dare Devil",
+    "rg": 2.48,
+    "diff": 0.041,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/daredevil/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hot Cell",
+    "rg": 2.52,
+    "diff": 0.056,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/hot-cell/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Nuclear Cell",
+    "rg": 2.52,
+    "diff": 0.056,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/nuclear-cell/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Ion Max Veil",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": 0.014,
+    "sourceUrl": "https://hi-sp.co.jp/product/ion_max_veil/"
+  },
+  {
+    "brand": "Storm",
+    "name": "PhysiX Ignition",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/physix_ignition/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Badger Infused",
+    "rg": 2.57,
+    "diff": 0.041,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/badger-infused/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Badger Pink Fury",
+    "rg": 2.57,
+    "diff": 0.041,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/badger-pink-fury/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.054,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.57,
+        "diff": 0.041,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.64,
+        "diff": 0.023,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.58,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.6,
+        "diff": 0.04,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Covert Ops",
+    "rg": 2.48,
+    "diff": 0.058,
+    "mbDiff": 0.021,
+    "sourceUrl": "https://www.absbowling.co.jp/product/covert-ops/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Desert Ops",
+    "rg": 2.57,
+    "diff": 0.03,
+    "mbDiff": 0.011,
+    "sourceUrl": "https://www.absbowling.co.jp/product/desert-ops/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Eon",
+    "rg": 2.5,
+    "diff": 0.049,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/eon/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Eon Infinite",
+    "rg": 2.5,
+    "diff": 0.049,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/eon-infinite/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Equillibrium",
+    "rg": 2.49,
+    "diff": 0.045,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/equilibrium/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.045,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Flux",
+    "rg": 2.55,
+    "diff": 0.048,
+    "mbDiff": 0.014,
+    "sourceUrl": "https://www.absbowling.co.jp/product/flux-pearl-2/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.05,
+        "mbDiff": 0.02
+      },
+      {
+        "weight": 15,
+        "rg": 2.55,
+        "diff": 0.048,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 14,
+        "rg": 2.62,
+        "diff": 0.022,
+        "mbDiff": 0.008
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Honey Badger",
+    "rg": 2.57,
+    "diff": 0.041,
+    "mbDiff": 0.008,
+    "sourceUrl": "https://www.absbowling.co.jp/product/honey-badger/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Honey Badger Black Edition",
+    "rg": 2.53,
+    "diff": 0.05,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-744/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.047,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 15,
+        "rg": 2.53,
+        "diff": 0.05,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.58,
+        "diff": 0.031,
+        "mbDiff": 0.009
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Honey Badger Darkout",
+    "rg": 2.53,
+    "diff": 0.05,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://www.absbowling.co.jp/product/honey-badger-darkout/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.047,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 15,
+        "rg": 2.53,
+        "diff": 0.05,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.58,
+        "diff": 0.031,
+        "mbDiff": 0.009
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Honey Badger Extreme 2022",
+    "rg": 2.53,
+    "diff": 0.05,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://www.absbowling.co.jp/product/honey-badger-extreme-2022/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.047,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 15,
+        "rg": 2.53,
+        "diff": 0.05,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.58,
+        "diff": 0.031,
+        "mbDiff": 0.009
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Honey Badger Extreme 2024",
+    "rg": 2.53,
+    "diff": 0.05,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://www.absbowling.co.jp/product/honey-badger-extreme-2024/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.047,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 15,
+        "rg": 2.53,
+        "diff": 0.05,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.58,
+        "diff": 0.031,
+        "mbDiff": 0.009
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Honey Badger Extreme Tour Edition",
+    "rg": 2.54,
+    "diff": 0.048,
+    "mbDiff": 0.012,
+    "sourceUrl": "https://www.absbowling.co.jp/product/honey-badger-extreme-tour-edition/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.53,
+        "diff": 0.045,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 15,
+        "rg": 2.54,
+        "diff": 0.048,
+        "mbDiff": 0.012
+      },
+      {
+        "weight": 14,
+        "rg": 2.55,
+        "diff": 0.047,
+        "mbDiff": 0.012
+      },
+      {
+        "weight": 13,
+        "rg": 2.57,
+        "diff": 0.032,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 12,
+        "rg": 2.59,
+        "diff": 0.029,
+        "mbDiff": 0.008
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Honey Badger Renewal",
+    "rg": 2.53,
+    "diff": 0.05,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://www.absbowling.co.jp/product/honey-badger-renewal/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.047,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 15,
+        "rg": 2.53,
+        "diff": 0.05,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.58,
+        "diff": 0.031,
+        "mbDiff": 0.009
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Honey Badger Ruddy",
+    "rg": 2.53,
+    "diff": 0.05,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://www.absbowling.co.jp/product/honey-badger-ruddy/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.047,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 15,
+        "rg": 2.53,
+        "diff": 0.05,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 13,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.58,
+        "diff": 0.031,
+        "mbDiff": 0.009
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Honey Badger U78",
+    "rg": 2.53,
+    "diff": 0.05,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://www.absbowling.co.jp/product/product-455/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.047,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 15,
+        "rg": 2.53,
+        "diff": 0.05,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": 0.013
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Inception DCT",
+    "rg": 2.48,
+    "diff": 0.055,
+    "mbDiff": 0.024,
+    "sourceUrl": "https://www.absbowling.co.jp/product/inception-dct/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Inception DCT Pearl",
+    "rg": 2.48,
+    "diff": 0.055,
+    "mbDiff": 0.024,
+    "sourceUrl": "https://www.absbowling.co.jp/product/inception-dct-pearl/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Money Badger Tour",
+    "rg": 2.57,
+    "diff": 0.044,
+    "mbDiff": 0.008,
+    "sourceUrl": "https://www.absbowling.co.jp/product/money-badger-tour/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Ordnance C4",
+    "rg": 2.48,
+    "diff": 0.042,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/ordnance-c4/",
+    "weights": [
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.042,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.042,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.58,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.6,
+        "diff": 0.04,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Ordnance Pearl",
+    "rg": 2.54,
+    "diff": 0.054,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/ordnance-pearl/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Space Time Continuum",
+    "rg": 2.53,
+    "diff": 0.042,
+    "mbDiff": 0.02,
+    "sourceUrl": "https://www.absbowling.co.jp/product/space-time-continuum/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Truth Tour",
+    "rg": 2.53,
+    "diff": 0.038,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/truth-tour/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Volatility",
+    "rg": 2.49,
+    "diff": 0.05,
+    "mbDiff": 0.014,
+    "sourceUrl": "https://www.absbowling.co.jp/product/volatility/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.05,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.05,
+        "mbDiff": 0.014
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Volt",
+    "rg": 2.56,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/volt/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.049,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.56,
+        "diff": 0.047,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.64,
+        "diff": 0.023,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "White Hot Badger",
+    "rg": 2.57,
+    "diff": 0.041,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/white-hot-badger/"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Wolverine Mutant",
+    "rg": 2.54,
+    "diff": 0.053,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/wolverine-mutant/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.53,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.54,
+        "diff": 0.053,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.052,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.59,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.65,
+        "diff": 0.035,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Zen/U",
+    "rg": 2.56,
+    "diff": 0.027,
+    "mbDiff": null,
+    "sourceUrl": "https://www.absbowling.co.jp/product/zen-u/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.54,
+        "diff": 0.027,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.56,
+        "diff": 0.027,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.58,
+        "diff": 0.027,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "brand": "Brunswick",
+    "name": "Zodiac Aries",
+    "rg": 2.481,
+    "diff": 0.05,
+    "mbDiff": 0.016,
+    "sourceUrl": "https://www.sunbridge-group.com/product/ball/all-balls/zodiac-aries/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Attention Black Pearl",
+    "rg": 2.5,
+    "diff": 0.053,
+    "mbDiff": 0.011,
+    "sourceUrl": "https://hi-sp.co.jp/product/attention-blackpearl/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Attention Grip",
+    "rg": 2.5,
+    "diff": 0.053,
+    "mbDiff": 0.011,
+    "sourceUrl": "https://hi-sp.co.jp/product/attention-grip/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Critical",
+    "rg": 2.49,
+    "diff": 0.058,
+    "mbDiff": 0.013,
+    "sourceUrl": "https://hi-sp.co.jp/product/critical/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Dare Devil Danger",
+    "rg": 2.48,
+    "diff": 0.041,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/daredevil-danger/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Dare Devil Trick",
+    "rg": 2.48,
+    "diff": 0.041,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/daredevil-trick/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Halo Vision",
+    "rg": 2.49,
+    "diff": 0.05,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/halo-vision/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Haywire",
+    "rg": 2.5,
+    "diff": 0.043,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/haywire/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hectic",
+    "rg": 2.56,
+    "diff": 0.034,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hectic/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hustle 3TP",
+    "rg": 2.53,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hustle_3tp/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hustle Au",
+    "rg": 2.53,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hustle_au/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hustle HSB",
+    "rg": 2.53,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hustle-hsb/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hustle HYB",
+    "rg": 2.53,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hustle-hyb/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hustle POW",
+    "rg": 2.53,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hustle-pow/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hy-Wire",
+    "rg": 2.5,
+    "diff": 0.043,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hy-wire/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hyper Cell Fused",
+    "rg": 2.52,
+    "diff": 0.056,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/hypercell-fused/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hyper Cell Skid",
+    "rg": 2.52,
+    "diff": 0.056,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/hypercell-skid/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hysteria",
+    "rg": 2.58,
+    "diff": 0.049,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hysteria/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "IDOL Pro",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/idol-pro/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "IDOL Splash",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/idol-splash/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Loco Pearl",
+    "rg": 2.57,
+    "diff": 0.025,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/loco-pearl/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Loco Solid",
+    "rg": 2.57,
+    "diff": 0.025,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/loco-solid/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Menace",
+    "rg": 2.52,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrl": "https://hi-sp.co.jp/product/menace/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "MVP",
+    "rg": 2.55,
+    "diff": 0.04,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/mvp/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "No Rules EXIST",
+    "rg": 2.51,
+    "diff": 0.053,
+    "mbDiff": 0.018,
+    "sourceUrl": "https://hi-sp.co.jp/product/no-rules-exist/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Outcry",
+    "rg": 2.55,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/outcry/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "RST X-1 Squad",
+    "rg": 2.53,
+    "diff": 0.053,
+    "mbDiff": 0.016,
+    "sourceUrl": "https://hi-sp.co.jp/product/rst-x-1-squad/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Rubicon EX",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.011,
+    "sourceUrl": "https://hi-sp.co.jp/product/rubicon-ex/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Rubicon GT",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.011,
+    "sourceUrl": "https://hi-sp.co.jp/product/rubicon-gt/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Show Off",
+    "rg": 2.55,
+    "diff": 0.045,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/show-off/"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Sinister",
+    "rg": 2.52,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrl": "https://hi-sp.co.jp/product/sinister/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Critical Code",
+    "rg": 2.5,
+    "diff": 0.058,
+    "mbDiff": 0.02,
+    "sourceUrl": "https://hi-sp.co.jp/product/critical-code/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Hy-Road Gold Pearl",
+    "rg": 2.57,
+    "diff": 0.046,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hyroad-gold-pearl/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Hy-Road Rush",
+    "rg": 2.57,
+    "diff": 0.046,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hyroad-rush/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Hy-Road Solid",
+    "rg": 2.57,
+    "diff": 0.046,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hy-road-solid/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Hy-Road Wave",
+    "rg": 2.57,
+    "diff": 0.046,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/hy-road-wave/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Marvel Maxx Attack",
+    "rg": 2.48,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/marvel-maxx-attack/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Marvel Maxx Black",
+    "rg": 2.48,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/marvel-maxx-black/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Marvel Maxx Future",
+    "rg": 2.48,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/marvel-maxx-future/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Marvel Maxx Impact",
+    "rg": 2.48,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/marvel-maxx-impact/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Marvel Maxx World",
+    "rg": 2.48,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/marvel-maxx-world/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Marvel Pearl A.I.",
+    "rg": 2.47,
+    "diff": 0.053,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/marvel_pearl_a_i/"
+  },
+  {
+    "brand": "Storm",
+    "name": "PhysiX Power Elite",
+    "rg": 2.48,
+    "diff": 0.053,
+    "mbDiff": 0.017,
+    "sourceUrl": "https://hi-sp.co.jp/product/physix-power-elite/"
+  },
+  {
+    "brand": "Storm",
+    "name": "!Q Tour Nano Purple",
+    "rg": 2.49,
+    "diff": 0.029,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/iq-tour-nano-purple/"
+  },
+  {
+    "brand": "Storm",
+    "name": "Rocket",
+    "rg": 2.54,
+    "diff": 0.046,
+    "mbDiff": null,
+    "sourceUrl": "https://hi-sp.co.jp/product/rocket/"
+  }
+]
