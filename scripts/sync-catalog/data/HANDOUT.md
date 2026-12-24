@@ -6,6 +6,39 @@ access (ADR-137). It replaces the earlier handout, which described a run done
 from web search summaries alone (ADR-135); everything that run found has since
 been re-read against the real pages.
 
+## 2026-12-24: the older rows, distributors, and a source for everything (ADR-289)
+
+- **`npm run catalog-sources`** prints what each field rests on;
+  `-- --database` lists what is left, `-- "Storm:Phaze V"` shows one ball. On
+  this day the RG came from the maker for 1,382 balls, a distributor for 252 and
+  a database for 664. Photos: 1,401 from the brand, 565 from bowwwl, 336 nobody
+  wrote down.
+- **RG still on a database:** Storm 183, Roto Grip 113, Hammer 87, 900 Global
+  75, Ebonite 65, Brunswick 30, Columbia 300 30, Pyramid 27, Swag 19, Motiv 18,
+  Track 13, DV8 3, Radical 3. Mostly overseas balls and retired Storm family
+  ones. **1,779 release dates** are the database's, since makers rarely print
+  one.
+- **Storm's files:** a ball's page on stormbowling.com links its tech data PDF
+  (every weight) and a clean photo. Retired balls' website photos are still at
+  `assets.1.commercebuild.com/<site>/contents/BBM<SKU>/BBM<SKU>.png`, but balls
+  with an A.I. core have a badge laid over them; the 2022 to 2025 printed
+  catalogs embed the same shots clean at about 850 pixels.
+- **Distributors in Japan:** ABS (absbowling.co.jp, 900 Global and MOTIV),
+  Sunbridge (sunbridge-group.com, Brunswick family), HI-SP (hi-sp.co.jp, Storm
+  and Roto Grip, slow). Numbers only. Their release months are Japan's, so they
+  are not used.
+- **A distributor disagrees** and the maker has not settled it: Storm Code
+  Crush; MOTIV Frenzy, Purple Tank, Tank Rampage Pearl; 900 Global Zen GPT,
+  Honey Badger Extreme 2022 and 2024, Ordnance Pearl.
+- **Do not promote `spi-2022` to `spi-2025` seeds again:** their weight rows are
+  shifted by a line for some balls.
+- **Not read by machine:** swagbowling.com (its terms forbid it),
+  motivbowling.com (403 from a cloud session), bowlingthismonth.com,
+  bowlingball.com and bowlersmart.com (bot checks). web.archive.org is blocked
+  by the session's network policy.
+- **At the maker but not in the catalog:** Roto Grip Hustle VP and RG Jester
+  Clear Polyester.
+
 ## 2026-12-23, later: the makers' own pages (ADR-288)
 
 - **883 of the 1,376 below now rest on their maker**, 82 more were added from

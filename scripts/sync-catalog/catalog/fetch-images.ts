@@ -121,7 +121,7 @@ async function main(): Promise<void> {
       continue;
     }
 
-    images[id] = entry;
+    images[id] = { ...entry, source: pdfUrl };
     hits++;
     console.log(`  ✓ ${ball.brand} ${ball.name}`);
   }
