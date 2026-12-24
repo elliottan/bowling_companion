@@ -9,6 +9,11 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.133.1: iPhone app builds on Xcode Cloud again (2026-12-24)
+
+- The iPhone app's builds failed from 0.131.0 on, while setting up Node through
+  Homebrew. The setup script now uses the official Node build instead.
+
 ## 0.133.0: More ball specs and photos from the brands (2026-12-24)
 
 - 1,288 balls now carry their maker's own specs, up from 864, read from the
