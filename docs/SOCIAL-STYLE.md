@@ -68,7 +68,7 @@ Each rule carries a mark for how well it is supported, checked December 2026:
   picture, 48 px between picture and logo.
 - Five layouts, three or more of them in one post: **cover** (hook, picture, big
   logo), **lesson** (one line, one large drawing), **number** (200 px or more,
-  with its target), **app screen** (runs off the bottom with a fade), **end** (a
+  with its target), **app screen** (a whole card, ended between rows), **end** (a
   real screen, "Get the app", big logo).
 - The icon and name sit at the bottom of every slide, large on the first and
   last. No slide numbers. [Elliot]
@@ -104,8 +104,16 @@ Pixels to keep clear of words on 1080 x 1920:
 - The icon and name sit low on the first frame. [Elliot]
 - Something changes every 2 to 3 seconds. [opinion]
 - Text stays up a third of a second per word, 1.2 seconds at least. [data]
-- When one number matters, zoom until it is 120 px tall or more. Do not dim the
-  rest of the screen to black.
+- Show the whole phone, edge to edge. No small cards floating on black. [Elliot]
+- The words sit above the phone and stay off it. Labels never touch a line, a pin
+  or each other. [Elliot]
+- Start from a number that makes the change obvious, like a breakpoint on board
+  8, and leave the old line dashed beside the new one. [Elliot]
+- Show the finger on the button before the screen changes. [Elliot]
+- On stats, make something happen, like scores filling in or a chart climbing,
+  and end on one big number. A still page of graphs is not enough. [Elliot]
+- When one number matters, lift its card out of the phone until the number is
+  120 px tall or more. Do not dim the rest of the screen to black.
 - 8 to 15 seconds, the answer on screen for 2 seconds or more, the end card for
   1.5 to 2.
 - Full 1080 x 1920, no borders, no other app's watermark, never muted.
@@ -125,8 +133,8 @@ Pixels to keep clear of words on 1080 x 1920:
   75% of makeable spares, 70% on the 10 pin. [Elliot]
 - Hide the backup warning and "Unnamed session". The clock reads 9:41, and
   signal and battery show in full.
-- Crop between rows, never through a button, a name or a number. Round the
-  corners once, with nothing square behind them.
+- Crop between rows, never through a card, a ball, a button, a name or a number.
+  Round the corners once, with nothing square behind them.
 - Samples are large enough to mean something: 30 first balls or more per ball
   before you compare balls.
 - Scores add up, and a drawn line agrees with the lesson beside it. On a 48-foot
@@ -198,3 +206,10 @@ One of these proves nothing. Several on every post do. [opinion]
 - [ ] Voice, screen, caption and the TikTok set say the same thing.
 - [ ] It never mentions Pro or calls a Pro feature free.
 - [ ] Three to five hashtags, alt text on every slide, the AI label on.
+
+## 11. How the owner's notes become rules
+
+- When the reason for a note is not clear, ask, and write the answer beside the
+  rule. Never write a guess as the owner's reason. [Elliot]
+- Open questions go on the review board with answers to tap, not in the chat.
+  [Elliot]
