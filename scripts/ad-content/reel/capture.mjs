@@ -609,6 +609,119 @@ await take("spareset", {
   }
 });
 
+// The lane view's side column (Laydown, Target, Final, where moving the
+// line is Pro) hidden from the frame, the Break label too so the Exit label
+// reads alone.
+async function laneClean(app) {
+  await app.locator("body").evaluate(() => {
+    for (const p of document.querySelectorAll("p")) {
+      if (!p.textContent?.includes("Drag the lane to tilt")) continue;
+      let el = p;
+      while (el.parentElement && el.getBoundingClientRect().height < 200) el = el.parentElement;
+      el.style.visibility = "hidden";
+    }
+    // The breakpoint's dot sits over the Exit label's board number: its whole
+    // group (dot and label) goes.
+    for (const t of document.querySelectorAll("text")) if (t.textContent?.startsWith("Break")) (t.parentElement ?? t).style.display = "none";
+  });
+}
+
+// High Street V2 (a common house pattern): its sheet, then a line in the
+// visualizer and where it leaves the oil (shorts/d09oil.mjs, d10sheet.mjs).
+await take("highstreet", {
+  async run({ app, tap, type, mark, wait }) {
+    await tap(app.getByRole("button", { name: /Oil patterns/ }).first(), "tap-patterns", 800);
+    await mark("list", { x: 0, y: 0, w: 390, h: 844 });
+    const search = app.getByRole("searchbox").or(app.getByPlaceholder(/search/i)).first();
+    await tap(search, "tap-search", 200);
+    await type("High Street", 90);
+    await wait(700);
+    await mark("found", { x: 0, y: 0, w: 390, h: 844 });
+    await tap(app.getByText(/High Street V2/).first(), "tap-pattern", 1300);
+    await mark("sheet", { x: 0, y: 0, w: 390, h: 844 });
+    await mark("dist", { x: 12, y: 112, w: 178, h: 60 });
+    await mark("ratio", { x: 12, y: 182, w: 178, h: 60 });
+    await mark("chart", { x: 12, y: 258, w: 366, h: 440 });
+    await wait(2500);
+    await tap(app.getByRole("button", { name: "Try in the line visualizer" }), "tap-try", 1800);
+    for (const [l, v] of [["Laydown", "24"], ["Target", "19.5"], ["Final", "17.5"]]) {
+      await app.locator(`input[aria-label="${l}"]`).evaluate((el, v) => {
+        const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+        el.focus(); set.call(el, v);
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+        el.blur();
+      }, v);
+    }
+    await wait(300);
+    await laneClean(app);
+    await wait(900);
+    await mark("lane", { x: 0, y: 0, w: 390, h: 844 });
+    await mark("exit", { x: 120, y: 160, w: 240, h: 140 });
+    await wait(2200);
+    await tap(app.getByRole("button", { name: "Top-down" }), "tap-td", 1200);
+    await laneClean(app);
+    await mark("td", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(2200);
+  }
+});
+
+// The 2-4-6 spare system from the 10 pin line: the 10, 6 and 3 pin lines
+// typed with the feet kept at 36 and only the target moved, each seen on the
+// lane (shorts/spare246.mjs).
+await take("spare246", {
+  async setup({ page, app }) {
+    await seedHistory(page, app);
+    await spareSystem(app, { line: false });
+  },
+  async run({ app, tap, type, mark, wait }) {
+    await tap(app.getByRole("button", { name: "Spare lines", exact: true }), "tap-spares", 1000);
+    for (const [pin, target] of [[10, "23.5"], [6, "25.5"], [3, "27.5"]]) {
+      await tap(app.getByRole("button", { name: `Open spare line for pins ${pin}` }).first(), `tap-${pin}`, 1100);
+      const sheet = app.getByRole("dialog").last();
+      const edit = sheet.getByRole("button", { name: "Edit spare line" });
+      if (await edit.count()) await tap(edit, `edit-${pin}`, 800);
+      await mark(`sheet-${pin}`, { x: 0, y: 300, w: 390, h: 544 });
+      const boards = sheet.locator('input[type="number"]');
+      await tap(boards.nth(0), `stance-${pin}`, 200);
+      await boards.nth(0).fill("");
+      await type("36", 160);
+      await wait(250);
+      await tap(boards.nth(1), `target-${pin}`, 200);
+      await boards.nth(1).fill("");
+      await type(target, 160);
+      await boards.nth(1).blur();
+      await mark(`typed-${pin}`, { x: 0, y: 300, w: 390, h: 544 });
+      await wait(800);
+      await tap(sheet.getByRole("button", { name: "View line on the lane" }), `tap-eye-${pin}`, 1500);
+      const view = app.getByRole("button", { name: "Top-down" });
+      if (await view.count()) { await view.click(); await wait(1000); }
+      await laneClean(app);
+      await wait(300);
+      await mark(`lane-${pin}`, { x: 0, y: 0, w: 390, h: 844 });
+      await wait(2200);
+      await app.locator("body").press("Escape");
+      await wait(900);
+      await tap(app.getByRole("dialog").last().getByRole("button", { name: "Save spare line" }), `save-${pin}`, 1000);
+      await wait(600);
+      const close = app.getByRole("dialog").last().getByRole("button", { name: "Close" });
+      if (await close.count()) await tap(close, `close-${pin}`, 900);
+    }
+    await mark("done", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1500);
+    // Then a game where the 6 pin is left: its line fills in on its own.
+    await back(app);
+    await sessionToFrame8(app, []);
+    await wait(800);
+    await mark("game", { x: 0, y: 0, w: 390, h: 844 });
+    await mark("lineset", app.locator('input[title="Stance board"]').first().locator("xpath=ancestor::div[./div[contains(@class,'mb-1.5')]][1]"));
+    await tap(pinDown(app, 6), "pin-6", 700);
+    await tap(app.getByRole("button", { name: RECORD }), "tap-next", 1400);
+    await mark("filled", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1800);
+  }
+});
+
 // The ball catalog: search, a ball's page.
 await take("catalog", {
   async run({ page, app, tap, type, mark, wait }) {
@@ -840,7 +953,7 @@ await take("quickscore", {
     await click(app.getByRole("dialog").last().getByRole("button", { name: /Phaze Crimson/ }).first());
     await wait(600);
   },
-  async run({ app, tap, mark, wait, swipe }) {
+  async run({ app, tap, type, mark, wait, swipe }) {
     const strike = app.getByRole("button", { name: "Strike", exact: true });
     const spareBtn = app.getByRole("button", { name: "Spare", exact: true });
     const next = app.getByRole("button", { name: RECORD });
@@ -869,6 +982,21 @@ await take("quickscore", {
     await tap(spareBtn, "spare5", 1300);
     await mark("end", { x: 0, y: 0, w: 390, h: 640 });
     await wait(1800);
+    // Frame 6: the line typed once, then a strike; frame 7, same lane and the
+    // same ball, opens with that line already in the box (ADR-113).
+    const stance = app.locator('input[title="Stance board"]').first();
+    const target = app.locator('input[title="Target board (arrows)"]').first();
+    await mark("intended", stance.locator("xpath=ancestor::div[./div[contains(@class,'mb-1.5')]][1]"));
+    await tap(stance, "tap-stance", 200);
+    await type("18", 180);
+    await tap(target, "tap-target", 200);
+    await type("12", 180);
+    await target.blur();
+    await mark("lineset", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1000);
+    await tap(strike, "strike6", 1200);
+    await mark("carried", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(2200);
   }
 });
 
