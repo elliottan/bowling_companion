@@ -797,6 +797,9 @@ most one trailing action. The arsenal adds from there.
 
 ## 8. Copy
 
+Posts on Instagram, TikTok and YouTube have their own rules for layout, voice
+and captions, in [SOCIAL-STYLE.md](./SOCIAL-STYLE.md).
+
 No em dashes, anywhere. A comma, a colon, or a full stop always works, and the
 em dash is the clearest tell of text nobody wrote by hand.
 `src/test/copy.test.ts` fails the build on one, and on the other words this

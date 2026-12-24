@@ -9,6 +9,11 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.132.1: A style guide for social posts (2026-12-24)
+
+- Nothing changes in the app. `docs/SOCIAL-STYLE.md` sets how Headpin's posts
+  look and sound, and the agent guides point to it.
+
 ## 0.132.0: Ball specs and photos from the brands themselves (2026-12-23)
 
 - 883 of the balls added in 0.131.0 now carry their maker's own specs, read from
