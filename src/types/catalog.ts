@@ -3,12 +3,13 @@ export type CoreType = "Symmetric" | "Asymmetric";
 export type Manufacturer =
   | "Storm" | "Roto Grip" | "900 Global" | "Motiv" | "Pyramid"
   // The Brunswick family (ADR-135)
-  | "Brunswick" | "Hammer" | "Ebonite" | "Track" | "Radical" | "DV8" | "Columbia 300";
+  | "Brunswick" | "Hammer" | "Ebonite" | "Track" | "Radical" | "DV8" | "Columbia 300"
+  | "Swag"; // ADR-287
 
 /** Every brand, in the order the catalog's brand filter lists them. */
 export const MANUFACTURERS: readonly Manufacturer[] = [
   "Storm", "Roto Grip", "900 Global", "Motiv", "Brunswick", "Hammer", "Ebonite",
-  "Track", "Radical", "DV8", "Columbia 300", "Pyramid"
+  "Track", "Radical", "DV8", "Columbia 300", "Pyramid", "Swag"
 ];
 
 export interface WeightSpec {

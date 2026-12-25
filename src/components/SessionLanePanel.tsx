@@ -12,6 +12,7 @@ import {
   calculateStats
 } from "../lib/stats";
 import { useHandedness } from "../lib/handednessContext";
+import { useCopyDetails } from "./useCopyDetails";
 import { useOverlay } from "../lib/useOverlay";
 import { useSheetDismiss } from "../lib/useSheetDismiss";
 import { getBalls } from "../services/ballRepository";
@@ -313,6 +314,7 @@ function StatsTab({
     [scoped, handedness]
   );
   const leaves = useMemo(() => calculateCommonLeaves([scoped]), [scoped]);
+  const ballDetails = useCopyDetails(balls);
   const ballPerformance = useMemo(
     () => calculateBallPerformance([scoped], balls, undefined, handedness),
     [scoped, balls, handedness]
@@ -341,6 +343,7 @@ function StatsTab({
       stats={stats}
       leaves={leaves}
       ballPerformance={ballPerformance}
+      ballDetails={ballDetails}
       memoryKey="session"
       onOpenGame={onGoToGame && ((_sessionId, id, ballId) => onGoToGame(id, ballId))}
       // A game picked off the score line: show me that game.

@@ -1,0 +1,2572 @@
+[
+ {
+  "brand": "Hammer",
+  "name": "Black Widow Death Blow",
+  "releaseDate": null,
+  "coverstockRaw": "Aggression Solid CFI",
+  "factoryFinish": "500/2000 Abralon",
+  "coreName": "Gas Mask",
+  "rg": 2.5,
+  "diff": 0.058,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://hammerbowling.com/products/black-widow-death-blow"
+  ],
+  "productUrl": "https://hammerbowling.com/products/black-widow-death-blow",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.51,
+    "diff": 0.048,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.5,
+    "diff": 0.058,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.5,
+    "diff": 0.056,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.56,
+    "diff": 0.03,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://hammerbowling.com/cdn/shop/files/Black_Widow_Death_Blow_1600x1707_website.png?v=1756406622"
+ },
+ {
+  "brand": "Hammer",
+  "name": "Hardcore Hammer Brawl",
+  "releaseDate": null,
+  "coverstockRaw": "Violent Flip Reactive",
+  "factoryFinish": "800/1000/2000/2000",
+  "coreName": "Bullet",
+  "rg": 2.56,
+  "diff": 0.045,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://hammerbowling.com/products/hardcore-hammer-brawl"
+  ],
+  "productUrl": "https://hammerbowling.com/products/hardcore-hammer-brawl",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.57,
+    "diff": 0.029,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.56,
+    "diff": 0.045,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.58,
+    "diff": 0.047,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.53,
+    "diff": 0.055,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.6,
+    "diff": 0.039,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.62,
+    "diff": 0.031,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.72,
+    "diff": 0.031,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://hammerbowling.com/cdn/shop/files/Hardcore_Hammer_Brawl_1600x1707_website.png?v=1721937921"
+ },
+ {
+  "brand": "Hammer",
+  "name": "Hardcore Hammer Grind",
+  "releaseDate": null,
+  "coverstockRaw": "Violent Reactive",
+  "factoryFinish": "800-800-1000-1000-Polish",
+  "coreName": "Bullet",
+  "rg": 2.56,
+  "diff": 0.045,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://hammerbowling.com/products/hardcore-hammer-grind"
+  ],
+  "productUrl": "https://hammerbowling.com/products/hardcore-hammer-grind",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.57,
+    "diff": 0.029,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.56,
+    "diff": 0.045,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.58,
+    "diff": 0.047,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.53,
+    "diff": 0.055,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.6,
+    "diff": 0.039,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.62,
+    "diff": 0.031,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.72,
+    "diff": 0.031,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://hammerbowling.com/cdn/shop/files/Hardcore_Hammer_Grind_1600x1707_website.png?v=1721937968"
+ },
+ {
+  "brand": "Hammer",
+  "name": "Sling Blade",
+  "releaseDate": null,
+  "coverstockRaw": "Reactive Pearl",
+  "factoryFinish": "Polished",
+  "coreName": null,
+  "rg": 2.48,
+  "diff": 0.039,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://hammerbowling.com/products/sling-blade"
+  ],
+  "productUrl": "https://hammerbowling.com/products/sling-blade",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.49,
+    "diff": 0.037,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.48,
+    "diff": 0.039,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.48,
+    "diff": 0.049,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.53,
+    "diff": 0.056,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.59,
+    "diff": 0.044,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.62,
+    "diff": 0.032,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.72,
+    "diff": 0.031,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://hammerbowling.com/cdn/shop/files/Sling_Blade_1600x1707_website.png?v=1755543878"
+ },
+ {
+  "brand": "Hammer",
+  "name": "TNBA Chalk",
+  "releaseDate": null,
+  "coverstockRaw": "GTR Pearl",
+  "factoryFinish": "500-1000-2000-Factory Finish Polish",
+  "coreName": "Raw Hammer Assault",
+  "rg": 2.48,
+  "diff": 0.056,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://hammerbowling.com/products/tnba-chalk"
+  ],
+  "productUrl": "https://hammerbowling.com/products/tnba-chalk",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.49,
+    "diff": 0.051,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.48,
+    "diff": 0.056,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.51,
+    "diff": 0.055,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.53,
+    "diff": 0.055,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 0.039,
+    "diff": 2.6,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.62,
+    "diff": 0.031,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.72,
+    "diff": 0.031,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://hammerbowling.com/cdn/shop/files/TNBA_The_Chalk_1600x1707_website.png?v=1755614780"
+ },
+ {
+  "brand": "Hammer",
+  "name": "Razyr",
+  "releaseDate": null,
+  "coverstockRaw": "Recoil Reactive",
+  "factoryFinish": "4000 Grit Abralon / Polished with Powerhouse Factory Finish",
+  "coreName": null,
+  "rg": 2.65,
+  "diff": 0.02,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://hammerbowling.com/products/razyr-black-red"
+  ],
+  "productUrl": "https://hammerbowling.com/products/razyr-black-red",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.64,
+    "diff": 0.02,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.65,
+    "diff": 0.02,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.69,
+    "diff": 0.02,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.72,
+    "diff": 0.02,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.75,
+    "diff": 0.02,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.77,
+    "diff": 0.02,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.81,
+    "diff": 0.02,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://hammerbowling.com/cdn/shop/files/Razyr_Black_Red_1600x1707_website.png?v=1755197182"
+ },
+ {
+  "brand": "Track",
+  "name": "Animal",
+  "releaseDate": null,
+  "coverstockRaw": "Mega Fang",
+  "factoryFinish": null,
+  "coreName": "Morpheus 2.0",
+  "rg": 2.53,
+  "diff": 0.055,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/animal"
+  ],
+  "productUrl": "https://trackbowling.com/products/animal",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Animal_1600x1600_7889d775-3078-45d6-acb3-c7e5cd21c62f.png?v=1663959192"
+ },
+ {
+  "brand": "Track",
+  "name": "Arsenal Angular",
+  "releaseDate": null,
+  "coverstockRaw": "Peak Particle",
+  "factoryFinish": null,
+  "coreName": "Morpheus Radical",
+  "rg": 2.51,
+  "diff": 0.048,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/arsenal-angular"
+  ],
+  "productUrl": "https://trackbowling.com/products/arsenal-angular",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Arsenal_Angular_1600x1600_fb3123af-04a0-4fd7-867d-1bf54670aa6d.png?v=1663958186"
+ },
+ {
+  "brand": "Track",
+  "name": "Arsenal Aggressive",
+  "releaseDate": null,
+  "coverstockRaw": "Peak Particle",
+  "factoryFinish": null,
+  "coreName": "Morpheus Radical",
+  "rg": 2.51,
+  "diff": 0.052,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/arsenal-aggressive"
+  ],
+  "productUrl": "https://trackbowling.com/products/arsenal-aggressive",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Arsenal_Aggressive_1600x1600_83e6f0bf-b848-42f1-a631-e484a11e7c88.png?v=1663958586"
+ },
+ {
+  "brand": "Track",
+  "name": "Blue Heat",
+  "releaseDate": null,
+  "coverstockRaw": "Wow II Medium Load Particle",
+  "factoryFinish": "1500 Smooth Sanded",
+  "coreName": "Power Rev",
+  "rg": 2.54,
+  "diff": 0.052,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/blue-heat"
+  ],
+  "productUrl": "https://trackbowling.com/products/blue-heat",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Blue_Heat_1600x1600_07069665-dfde-4b02-9bec-69a43a2753c8.png?v=1663948122"
+ },
+ {
+  "brand": "Track",
+  "name": "Crunch",
+  "releaseDate": null,
+  "coverstockRaw": "Power Plus Solid",
+  "factoryFinish": null,
+  "coreName": "Multi-Density",
+  "rg": 2.53,
+  "diff": 0.046,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/crunch"
+  ],
+  "productUrl": "https://trackbowling.com/products/crunch",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Crunch_1600x1600_f16e71ad-ca81-403c-959d-110509bf29da.png?v=1663947550"
+ },
+ {
+  "brand": "Track",
+  "name": "Crunch Time",
+  "releaseDate": null,
+  "coverstockRaw": "Power Plus EX Reactive",
+  "factoryFinish": "Polished (Magic Shine)",
+  "coreName": "Core 2",
+  "rg": 2.52,
+  "diff": 0.047,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/crunch-time"
+  ],
+  "productUrl": "https://trackbowling.com/products/crunch-time",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Crunch_Time_1600x1600_f64d2a15-1616-46a1-8c5a-762f7e4f256d.png?v=1663946917"
+ },
+ {
+  "brand": "Track",
+  "name": "Desert Heat",
+  "releaseDate": null,
+  "coverstockRaw": "Power Plus EX Reactive",
+  "factoryFinish": "High Luster Polish",
+  "coreName": "Modified Tri-Core",
+  "rg": 2.57,
+  "diff": 0.02,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/desert-heat"
+  ],
+  "productUrl": "https://trackbowling.com/products/desert-heat",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Desert_Heat_1600x1600_e4fa3a98-1648-4402-9d21-24639611b07c.png?v=1663940233"
+ },
+ {
+  "brand": "Track",
+  "name": "Dry Heat",
+  "releaseDate": null,
+  "coverstockRaw": "Power Plus Solid",
+  "factoryFinish": null,
+  "coreName": "Modified Tri-Core",
+  "rg": 2.52,
+  "diff": 0.026,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/dry-heat"
+  ],
+  "productUrl": "https://trackbowling.com/products/dry-heat",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Dry_Heat_1600x1600_cd8e4739-ad12-4e1b-a95d-6e3f13d3090e.png?v=1663880301"
+ },
+ {
+  "brand": "Track",
+  "name": "Freak",
+  "releaseDate": null,
+  "coverstockRaw": "Wow II Particle",
+  "factoryFinish": "1200 Fine",
+  "coreName": "Morpheus High Revving",
+  "rg": 2.54,
+  "diff": 0.054,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/freak"
+  ],
+  "productUrl": "https://trackbowling.com/products/freak",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Freak_1600x1600_fdfc0f81-9649-459a-8d13-0b8c846bd6b8.png?v=1663878564"
+ },
+ {
+  "brand": "Track",
+  "name": "Freak Out",
+  "releaseDate": null,
+  "coverstockRaw": "Wow 2 Particle",
+  "factoryFinish": null,
+  "coreName": "Morpheus High Revving",
+  "rg": 2.52,
+  "diff": 0.046,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/freak-out"
+  ],
+  "productUrl": "https://trackbowling.com/products/freak-out",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Freak_Out_1600x1600_5f3f7523-4a11-4fe4-b60c-431f0848b16b.png?v=1663877331"
+ },
+ {
+  "brand": "Track",
+  "name": "Freak-A-Zoid",
+  "releaseDate": null,
+  "coverstockRaw": "Power Plus Reactive",
+  "factoryFinish": null,
+  "coreName": "Morpheus Radical",
+  "rg": 2.46,
+  "diff": 0.048,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/freak-a-zoid"
+  ],
+  "productUrl": "https://trackbowling.com/products/freak-a-zoid",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Freak-A-Zoid_1600x1600_8e5685c4-2032-4836-b684-b351fa50a798.png?v=1663878110"
+ },
+ {
+  "brand": "Track",
+  "name": "Havoc",
+  "releaseDate": null,
+  "coverstockRaw": "Power Plus Solid",
+  "factoryFinish": "1500 Smooth Sanded",
+  "coreName": "Horizontally Biased Plate",
+  "rg": 2.5,
+  "diff": 0.043,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/havoc"
+  ],
+  "productUrl": "https://trackbowling.com/products/havoc",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Havoc_1600x1600_35721157-1e39-4a75-8ae9-5d12dda19c3d.png?v=1663876852"
+ },
+ {
+  "brand": "Track",
+  "name": "Heat Red",
+  "releaseDate": null,
+  "coverstockRaw": "Power Plus With Mica",
+  "factoryFinish": null,
+  "coreName": "Tri-Core",
+  "rg": 2.56,
+  "diff": 0.037,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/heat-1"
+  ],
+  "productUrl": "https://trackbowling.com/products/heat-1",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Heat_Red_1600x1600_03ff4e3d-0537-4e93-9282-647192802804.png?v=1663868143"
+ },
+ {
+  "brand": "Track",
+  "name": "HX05",
+  "releaseDate": null,
+  "coverstockRaw": "DR-4 Pearl",
+  "factoryFinish": "500, 1000 Grit Abralon Polished with Power House Factor Finish Polish",
+  "coreName": "Modified Kinetic",
+  "rg": 2.49,
+  "diff": 0.038,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/hx05"
+  ],
+  "productUrl": "https://trackbowling.com/products/hx05",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.51,
+    "diff": 0.036,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.49,
+    "diff": 0.038,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.48,
+    "diff": 0.041,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.53,
+    "diff": 0.055,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.6,
+    "diff": 0.039,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/HX05_1600x1600_4da3b489-c6ed-4f83-9613-8b3e6307adb8.png?v=1658854407"
+ },
+ {
+  "brand": "Track",
+  "name": "Kinetic Pearl",
+  "releaseDate": null,
+  "coverstockRaw": "UMP Gen 2 Pearl",
+  "factoryFinish": null,
+  "coreName": "Shuttle",
+  "rg": 2.46,
+  "diff": 0.044,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/kinetic-pearl"
+  ],
+  "productUrl": "https://trackbowling.com/products/kinetic-pearl",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.49,
+    "diff": 0.042,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.46,
+    "diff": 0.044,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.46,
+    "diff": 0.046,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Kinetic_Pearl_1600x1600_360c4c02-be17-46d0-87fa-4b65a8845ef4.png?v=1658512598"
+ },
+ {
+  "brand": "Track",
+  "name": "LX16",
+  "releaseDate": null,
+  "coverstockRaw": "QR-8 Pearl",
+  "factoryFinish": "800, 1000, 2000, 3000 Abralon",
+  "coreName": "I-Core",
+  "rg": 2.49,
+  "diff": 0.053,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/lx16"
+  ],
+  "productUrl": "https://trackbowling.com/products/lx16",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.5,
+    "diff": 0.047,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.49,
+    "diff": 0.053,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.52,
+    "diff": 0.052,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.53,
+    "diff": 0.055,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.6,
+    "diff": 0.039,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/LX16_1600x1600_90d77f51-63de-422a-a262-2b2734fa169b.png?v=1658421689"
+ },
+ {
+  "brand": "Track",
+  "name": "Inertia",
+  "releaseDate": null,
+  "coverstockRaw": "Power Peak Particle",
+  "factoryFinish": "Polished (Magic Shine)",
+  "coreName": "Clam Shell",
+  "rg": 2.51,
+  "diff": 0.051,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/inertia"
+  ],
+  "productUrl": "https://trackbowling.com/products/inertia",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Inertia_1600x1600_b13c8d04-e8fc-4cf9-9d19-fc728e7a773d.png?v=1658849301"
+ },
+ {
+  "brand": "Track",
+  "name": "Mean Machine",
+  "releaseDate": null,
+  "coverstockRaw": "Fang LS Control",
+  "factoryFinish": "Smooth",
+  "coreName": null,
+  "rg": 2.54,
+  "diff": 0.05,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/mean-machine"
+  ],
+  "productUrl": "https://trackbowling.com/products/mean-machine",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Mean_Machine_1600x1600_c3b5e62f-f02e-4fc6-91c5-a3b82b4a892c.png?v=1658417805"
+ },
+ {
+  "brand": "Track",
+  "name": "Mutant",
+  "releaseDate": null,
+  "coverstockRaw": "Wow 2 Particle",
+  "factoryFinish": "1500 Smooth Sanded",
+  "coreName": "Morpheus High Revving",
+  "rg": 2.5,
+  "diff": 0.056,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/mutant"
+  ],
+  "productUrl": "https://trackbowling.com/products/mutant",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Mutant_1600x1600_85f393db-f0f7-42d9-b6b7-f335b0d3cc5b.png?v=1658417434"
+ },
+ {
+  "brand": "Track",
+  "name": "Phenom Unleashed",
+  "releaseDate": null,
+  "coverstockRaw": "Fang Particle RF",
+  "factoryFinish": null,
+  "coreName": null,
+  "rg": 2.53,
+  "diff": 0.047,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/phenom-unleashed"
+  ],
+  "productUrl": "https://trackbowling.com/products/phenom-unleashed",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Phenom_Unleashed_1600x1600_ff0b5b4a-a58a-4ef4-a00c-240eedc976db.png?v=1658346071"
+ },
+ {
+  "brand": "Track",
+  "name": "Rev Master",
+  "releaseDate": null,
+  "coverstockRaw": "Power Plus Reactive with Mica",
+  "factoryFinish": null,
+  "coreName": "Multi-Density 4 Piece",
+  "rg": 2.46,
+  "diff": 0.059,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/rev-master"
+  ],
+  "productUrl": "https://trackbowling.com/products/rev-master",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Rev_Master_1600x1600_187f5549-48d7-4d18-b25a-3a3ae43d0c70.png?v=1658331450"
+ },
+ {
+  "brand": "Track",
+  "name": "The Rising",
+  "releaseDate": null,
+  "coverstockRaw": "HP Gen 1 Reactive",
+  "factoryFinish": "4000",
+  "coreName": "Mega Tron",
+  "rg": 2.5,
+  "diff": 0.055,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/the-rising"
+  ],
+  "productUrl": "https://trackbowling.com/products/the-rising",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.5,
+    "diff": 0.048,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.5,
+    "diff": 0.055,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.51,
+    "diff": 0.053,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/The_Rising_1600x1600_ed79a493-b05b-469a-bd28-bf4e008b984a.png?v=1658255030"
+ },
+ {
+  "brand": "Track",
+  "name": "Rising Special Edition",
+  "releaseDate": null,
+  "coverstockRaw": "GEN 2 Reactive Pearl",
+  "factoryFinish": "4000 Unpolished",
+  "coreName": "Mega Tron",
+  "rg": 2.49,
+  "diff": 0.057,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/rising-special-edition"
+  ],
+  "productUrl": "https://trackbowling.com/products/rising-special-edition",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.48,
+    "diff": 0.055,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.49,
+    "diff": 0.057,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.49,
+    "diff": 0.055,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Rising-SE_1600x1600_ba3a99d1-aa36-4d6a-94a5-63d4592342e4.png?v=1658322012"
+ },
+ {
+  "brand": "Track",
+  "name": "Robo Rule",
+  "releaseDate": null,
+  "coverstockRaw": "Light Load Version of GP2 Particle",
+  "factoryFinish": "800 Grit",
+  "coreName": "Robocore",
+  "rg": 2.52,
+  "diff": 0.052,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/robo-rule"
+  ],
+  "productUrl": "https://trackbowling.com/products/robo-rule",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Robo_Rule_1600x1600_62c2943a-6dcb-4945-872b-737f1c3c53d1.png?v=1658321464"
+ },
+ {
+  "brand": "Track",
+  "name": "Rule Delta",
+  "releaseDate": null,
+  "coverstockRaw": "Goo LS Reactive",
+  "factoryFinish": "900 Grit Sanded",
+  "coreName": "Delta 1",
+  "rg": 2.53,
+  "diff": 0.05,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/rule-delta"
+  ],
+  "productUrl": "https://trackbowling.com/products/rule-delta",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Rule_Delta_1600x1600_714dfaaa-de2e-45f4-9c41-b372df591bf6.png?v=1658320650"
+ },
+ {
+  "brand": "Track",
+  "name": "Rule GP2",
+  "releaseDate": null,
+  "coverstockRaw": "Goo Particle",
+  "factoryFinish": "Ultra-Smooth",
+  "coreName": "Morpheus Rev-Lever",
+  "rg": 2.57,
+  "diff": 0.052,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/rule-gp2"
+  ],
+  "productUrl": "https://trackbowling.com/products/rule-gp2",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Rule_GP2_1600x1600_b91536ae-7bb6-4173-82c0-1d823b669f4e.png?v=1658320146"
+ },
+ {
+  "brand": "Track",
+  "name": "Solution Power Plus",
+  "releaseDate": null,
+  "coverstockRaw": "Power Plus Reactive",
+  "factoryFinish": "900 Grit Sanded",
+  "coreName": "Core 2",
+  "rg": 2.5,
+  "diff": 0.04,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/solution-power-plus"
+  ],
+  "productUrl": "https://trackbowling.com/products/solution-power-plus",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Solution_Power_Plus_1600x1600_7c7177a6-5968-499d-985a-8051922c0831.png?v=1658319294"
+ },
+ {
+  "brand": "Track",
+  "name": "Solution Power Plus EX",
+  "releaseDate": null,
+  "coverstockRaw": "Power Plus EX Reactive",
+  "factoryFinish": "High Luster Polish",
+  "coreName": "Core 2",
+  "rg": 2.5,
+  "diff": 0.04,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/solution-power-plus-ex"
+  ],
+  "productUrl": "https://trackbowling.com/products/solution-power-plus-ex",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Solution_Power_Plus_EX_1600x1600_a938fb53-3a16-44e4-8168-2211aa5a4e08.png?v=1658318906"
+ },
+ {
+  "brand": "Track",
+  "name": "Temper",
+  "releaseDate": null,
+  "coverstockRaw": "MP Gen 1 Reactive",
+  "factoryFinish": "2000 Polished",
+  "coreName": "Legion",
+  "rg": 2.46,
+  "diff": 0.041,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/temper"
+  ],
+  "productUrl": "https://trackbowling.com/products/temper",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.46,
+    "diff": 0.039,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.46,
+    "diff": 0.041,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.51,
+    "diff": 0.037,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Temper_1600x1600_f3eeecc5-d4da-482e-ae5e-b8f0a4e8656e.png?v=1658257498"
+ },
+ {
+  "brand": "Track",
+  "name": "Thrash",
+  "releaseDate": null,
+  "coverstockRaw": "WOW II Pearl",
+  "factoryFinish": null,
+  "coreName": null,
+  "rg": 2.5,
+  "diff": 0.045,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/thrash"
+  ],
+  "productUrl": "https://trackbowling.com/products/thrash",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Thrash_1600x1600_ac1bfa2c-c455-4f8b-ae26-508c856704a7.png?v=1658254330"
+ },
+ {
+  "brand": "Track",
+  "name": "Threat",
+  "releaseDate": null,
+  "coverstockRaw": "WOW 2 Pearl",
+  "factoryFinish": "Polished",
+  "coreName": "Modified Tri-Core",
+  "rg": 2.5,
+  "diff": 0.042,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/threat"
+  ],
+  "productUrl": "https://trackbowling.com/products/threat",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Threat_1600x1600_53afde5c-c432-4af9-b977-ec25a3ff6404.png?v=1658236183"
+ },
+ {
+  "brand": "Track",
+  "name": "Triple Threat",
+  "releaseDate": null,
+  "coverstockRaw": "WOW II Ultra",
+  "factoryFinish": null,
+  "coreName": "Modified Tri-Core",
+  "rg": 2.5,
+  "diff": 0.042,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/triple-threat"
+  ],
+  "productUrl": "https://trackbowling.com/products/triple-threat",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Triple_Threat_1600x1600_14e18ed0-343c-426e-a040-77a0e0f7127a.png?v=1658233036"
+ },
+ {
+  "brand": "Track",
+  "name": "Xception",
+  "releaseDate": null,
+  "coverstockRaw": "Goo-LS",
+  "factoryFinish": null,
+  "coreName": "Morpheus Rev-Lever",
+  "rg": 2.53,
+  "diff": 0.047,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/xception"
+  ],
+  "productUrl": "https://trackbowling.com/products/xception",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Xception_1600x1600_75925982-ef34-4b80-ae11-0e0dbe93020c.png?v=1658168637"
+ },
+ {
+  "brand": "Track",
+  "name": "Xception 5.0",
+  "releaseDate": null,
+  "coverstockRaw": "Fang LS Particle",
+  "factoryFinish": "1000 Grit Compound Polish",
+  "coreName": "Morpheus 2.0",
+  "rg": 2.53,
+  "diff": 0.047,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://trackbowling.com/products/xception-5-0"
+  ],
+  "productUrl": "https://trackbowling.com/products/xception-5-0",
+  "_imageUrl": "https://trackbowling.com/cdn/shop/products/Xception_5_0_1600x1600_d7b43e24-c4f4-4645-8976-b58dcf71a257.png?v=1658167942"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Boom",
+  "releaseDate": null,
+  "coverstockRaw": "Big Bang XL Reactive",
+  "factoryFinish": null,
+  "coreName": "Sphere",
+  "rg": 2.54,
+  "diff": 0.042,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/boom"
+  ],
+  "productUrl": "https://ebonite.com/products/boom",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.54,
+    "diff": 0.041,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.54,
+    "diff": 0.042,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.56,
+    "diff": 0.044,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.62,
+    "diff": 0.032,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.72,
+    "diff": 0.031,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Boom_1600x1600_3edc3f33-9608-4cfa-bbaf-2e68ee9d7ca0.png?v=1657569592"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Bash",
+  "releaseDate": null,
+  "coverstockRaw": "Big Bang XL Reactive",
+  "factoryFinish": null,
+  "coreName": "Modified",
+  "rg": 2.55,
+  "diff": 0.025,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/bash-black-red"
+  ],
+  "productUrl": "https://ebonite.com/products/bash-black-red",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.55,
+    "diff": 0.022,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.55,
+    "diff": 0.025,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.56,
+    "diff": 0.028,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.5,
+    "diff": 0.03,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.57,
+    "diff": 0.032,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.62,
+    "diff": 0.032,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.72,
+    "diff": 0.031,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Bash_Black_Red_1600x1600_c8b31d06-afcc-496b-bea7-1f4ec72ce80a.png?v=1657573098"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Clash",
+  "releaseDate": null,
+  "coverstockRaw": "Modified Phazed Bomber Reactive",
+  "factoryFinish": null,
+  "coreName": "Predator",
+  "rg": 2.47,
+  "diff": 0.045,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/clash-blue-yellow"
+  ],
+  "productUrl": "https://ebonite.com/products/clash-blue-yellow",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.49,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.47,
+    "diff": 0.045,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.51,
+    "diff": 0.05,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.5,
+    "diff": 0.03,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.57,
+    "diff": 0.032,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.62,
+    "diff": 0.032,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.72,
+    "diff": 0.031,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Clash_Blue_Yellow_1600x1600_c624ae13-6673-4ab3-a389-b9547e6c88b3.png?v=1657564315"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Curve Ball",
+  "releaseDate": null,
+  "coverstockRaw": "GB 11.7",
+  "factoryFinish": null,
+  "coreName": "Light Bulb",
+  "rg": 2.52,
+  "diff": 0.04,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/curve-ball"
+  ],
+  "productUrl": "https://ebonite.com/products/curve-ball",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.53,
+    "diff": 0.038,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.52,
+    "diff": 0.04,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.52,
+    "diff": 0.042,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.62,
+    "diff": 0.032,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.72,
+    "diff": 0.031,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Curve_Ball_1600x1600_e5cdefbf-9f4e-4db7-8632-951ff05ffa11.png?v=1657560832"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Hard Ball",
+  "releaseDate": null,
+  "coverstockRaw": "GB 10.7",
+  "factoryFinish": null,
+  "coreName": "Lightbulb",
+  "rg": 2.52,
+  "diff": 0.04,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/hard-ball"
+  ],
+  "productUrl": "https://ebonite.com/products/hard-ball",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.53,
+    "diff": 0.038,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.52,
+    "diff": 0.04,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.52,
+    "diff": 0.042,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.62,
+    "diff": 0.032,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.72,
+    "diff": 0.031,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Hard_Ball_1600x1600_a5e7fe27-a74e-438f-bdb6-22bd7297ea70.png?v=1656622021"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Endure",
+  "releaseDate": null,
+  "coverstockRaw": "Traxion Reactive Hybrid 0.039",
+  "factoryFinish": "3000 Abralon and Power House Factory Finish Polish",
+  "coreName": "V5",
+  "rg": 2.5,
+  "diff": 0.051,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/endure"
+  ],
+  "productUrl": "https://ebonite.com/products/endure",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.51,
+    "diff": 0.046,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.5,
+    "diff": 0.051,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.53,
+    "diff": 0.047,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.046,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.62,
+    "diff": 0.032,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.72,
+    "diff": 0.031,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Endure_1600x1600_27fa5941-cd1e-4f28-94ce-49673fb84880.png?v=1657135685"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Evolve",
+  "releaseDate": null,
+  "coverstockRaw": "XL 1000",
+  "factoryFinish": null,
+  "coreName": "Evolve 1.0",
+  "rg": 2.57,
+  "diff": 0.057,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/evolve"
+  ],
+  "productUrl": "https://ebonite.com/products/evolve",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.55,
+    "diff": 0.052,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.57,
+    "diff": 0.057,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.57,
+    "diff": 0.057,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Evolve_1600x1600_345ce809-9aa5-4d3b-bd55-abb663dc7308.png?v=1657134190"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Exceed",
+  "releaseDate": null,
+  "coverstockRaw": "HTR 3.0 Hybrid",
+  "factoryFinish": "3000 Abralon",
+  "coreName": "Verve",
+  "rg": 2.49,
+  "diff": 0.046,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/exceed"
+  ],
+  "productUrl": "https://ebonite.com/products/exceed",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.49,
+    "diff": 0.041,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.49,
+    "diff": 0.046,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.49,
+    "diff": 0.05,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Exceed_1600x1600_868ce5a5-02b3-452a-9ed9-4dc23b0d9a44.png?v=1657129489"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Game Breaker 2 Gold",
+  "releaseDate": null,
+  "coverstockRaw": "GB 10.7 Pearl",
+  "factoryFinish": "500, 1000 Abralon Polished w/Power House Factory Finish Polish",
+  "coreName": "Enhanced V2",
+  "rg": 2.48,
+  "diff": 0.048,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/game-breaker-2-gold"
+  ],
+  "productUrl": "https://ebonite.com/products/game-breaker-2-gold",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.49,
+    "diff": 0.041,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.48,
+    "diff": 0.048,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.49,
+    "diff": 0.048,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.69,
+    "diff": 0.02,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.75,
+    "diff": 0.017,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Game_Breaker_2_Gold_1600x1600_177ab3c2-7711-408f-88d8-4e46bf562851.png?v=1657124715"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Game On",
+  "releaseDate": null,
+  "coverstockRaw": "Traxion Reactive .042",
+  "factoryFinish": null,
+  "coreName": "EMP-1",
+  "rg": 2.51,
+  "diff": 0.058,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/game-on"
+  ],
+  "productUrl": "https://ebonite.com/products/game-on",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.51,
+    "diff": 0.055,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.51,
+    "diff": 0.058,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.53,
+    "diff": 0.052,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.046,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.62,
+    "diff": 0.032,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.72,
+    "diff": 0.031,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Game_On_1600x1600_bef06d71-705e-47f8-b562-369acb2abab8.png?v=1657025754"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Game Plan",
+  "releaseDate": null,
+  "coverstockRaw": "Traxion Reactive .039",
+  "factoryFinish": null,
+  "coreName": "EMP-1",
+  "rg": 2.51,
+  "diff": 0.058,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/game-plan"
+  ],
+  "productUrl": "https://ebonite.com/products/game-plan",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.51,
+    "diff": 0.055,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.51,
+    "diff": 0.058,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.53,
+    "diff": 0.052,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.046,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.62,
+    "diff": 0.032,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.72,
+    "diff": 0.031,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Game_Plan_1600x1600_f988b4b5-150b-4935-a077-cf0c5e187dec.png?v=1657025041"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Honor",
+  "releaseDate": null,
+  "coverstockRaw": "RCH 5.0",
+  "factoryFinish": "500, 500, 500, 1000 Abralon W/ Factory Finish",
+  "coreName": "CB-2",
+  "rg": 2.48,
+  "diff": 0.049,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/honor"
+  ],
+  "productUrl": "https://ebonite.com/products/honor",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.49,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.48,
+    "diff": 0.049,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Honor_1600x1600_2d6560f5-fbce-4242-adb6-84cb703b5aba.png?v=1656621437"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Lane Breaker",
+  "releaseDate": null,
+  "coverstockRaw": "Traxion Reactive 0.48",
+  "factoryFinish": null,
+  "coreName": "EMP-1",
+  "rg": 2.51,
+  "diff": 0.058,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/lane-breaker"
+  ],
+  "productUrl": "https://ebonite.com/products/lane-breaker",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.51,
+    "diff": 0.055,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.51,
+    "diff": 0.058,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.53,
+    "diff": 0.052,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.62,
+    "diff": 0.032,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.72,
+    "diff": 0.031,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Lane_Breaker_1600x1600_f94cf45e-df09-418a-8308-774d89d768fa.png?v=1656617996"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Magic Action",
+  "releaseDate": null,
+  "coverstockRaw": "Flexol Super Plus Reactive",
+  "factoryFinish": null,
+  "coreName": "Magic Mass Bias",
+  "rg": 2.52,
+  "diff": 0.051,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/magic-action"
+  ],
+  "productUrl": "https://ebonite.com/products/magic-action",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.51,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.52,
+    "diff": 0.051,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.49,
+    "diff": 0.039,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Magic_Action_1600x1600_82aea181-4321-440b-9d6f-77c92175830a.png?v=1656614781"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Magic Touch",
+  "releaseDate": null,
+  "coverstockRaw": "Flexol Plus Reactive",
+  "factoryFinish": null,
+  "coreName": "Magic Mass Bias",
+  "rg": 2.51,
+  "diff": 0.051,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/magic-touch"
+  ],
+  "productUrl": "https://ebonite.com/products/magic-touch",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.51,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.51,
+    "diff": 0.051,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.53,
+    "diff": 0.039,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.04,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Magic_Touch_1600x1600_a1c65422-5bfe-4b85-a55e-36d59d1e4034.png?v=1656614062"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "RXS300",
+  "releaseDate": null,
+  "coverstockRaw": "GB 11.2",
+  "factoryFinish": null,
+  "coreName": "SR Bias",
+  "rg": 2.58,
+  "diff": 0.038,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/rxs300"
+  ],
+  "productUrl": "https://ebonite.com/products/rxs300",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.58,
+    "diff": 0.032,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.58,
+    "diff": 0.038,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.58,
+    "diff": 0.046,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/RXS300_1600x1600_103f8ff5-75c1-4841-9866-2f8af1c0dfce.png?v=1656336579"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Salute",
+  "releaseDate": null,
+  "coverstockRaw": "Big Time Hybrid 80/20",
+  "factoryFinish": "500, 1000 Abralon with Power House Factory Finish",
+  "coreName": "Adrenaline",
+  "rg": 2.5,
+  "diff": 0.056,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/salute"
+  ],
+  "productUrl": "https://ebonite.com/products/salute",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.51,
+    "diff": 0.048,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.5,
+    "diff": 0.056,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.51,
+    "diff": 0.047,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Salute_1600x1600_099f0340-5052-4266-bfbe-0a8ceafba1d0.png?v=1656334401"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Smash",
+  "releaseDate": null,
+  "coverstockRaw": "Phazed Bomber Reactive",
+  "factoryFinish": null,
+  "coreName": "Cylinder",
+  "rg": 2.55,
+  "diff": 0.041,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/smash"
+  ],
+  "productUrl": "https://ebonite.com/products/smash",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.55,
+    "diff": 0.042,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.55,
+    "diff": 0.041,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.56,
+    "diff": 0.044,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   },
+   {
+    "weight": 11,
+    "rg": 2.62,
+    "diff": 0.032,
+    "mbDiff": null
+   },
+   {
+    "weight": 10,
+    "rg": 2.72,
+    "diff": 0.031,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Smash_1600x1600_a43b5ec9-32f9-4c04-b0c5-02047b999844.png?v=1656332966"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Vital Sign",
+  "releaseDate": null,
+  "coverstockRaw": "Flexol Super Plus Reactive",
+  "factoryFinish": null,
+  "coreName": "Vital",
+  "rg": 2.48,
+  "diff": 0.055,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/vital-sign"
+  ],
+  "productUrl": "https://ebonite.com/products/vital-sign",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.48,
+    "diff": 0.055,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.47,
+    "diff": 0.058,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.59,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.62,
+    "diff": 0.046,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Vital_Sign_1600x1600_49822a5f-0f71-4eb2-8c3b-f8c46261aa8c.png?v=1655912529"
+ },
+ {
+  "brand": "Ebonite",
+  "name": "Tornado",
+  "releaseDate": null,
+  "coverstockRaw": "F5 Reactive",
+  "factoryFinish": null,
+  "coreName": null,
+  "rg": 2.65,
+  "diff": 0.04,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://ebonite.com/products/tornado-black-purple-silver"
+  ],
+  "productUrl": "https://ebonite.com/products/tornado-black-purple-silver",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.64,
+    "diff": 0.034,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.65,
+    "diff": 0.04,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.67,
+    "diff": 0.045,
+    "mbDiff": null
+   },
+   {
+    "weight": 13,
+    "rg": 2.7,
+    "diff": 0.034,
+    "mbDiff": null
+   },
+   {
+    "weight": 12,
+    "rg": 2.73,
+    "diff": 0.036,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://ebonite.com/cdn/shop/products/Tornado_Black_Purple_Silver_1600x1600_38b9b54d-c91b-4bf2-b7f4-ce5d470feb86.png?v=1656010135"
+ },
+ {
+  "brand": "Columbia 300",
+  "name": "Complete Bedlam",
+  "releaseDate": null,
+  "coverstockRaw": "Full Tilt 5.0 Reactive",
+  "factoryFinish": null,
+  "coreName": "Bedlam V2.0",
+  "rg": 2.53,
+  "diff": 0.055,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://columbia300.com/products/complete-bedlam"
+  ],
+  "productUrl": "https://columbia300.com/products/complete-bedlam",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.54,
+    "diff": 0.052,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.53,
+    "diff": 0.055,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.49,
+    "diff": 0.054,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://columbia300.com/cdn/shop/files/Complete_Bedlam_1600x1707_website.png?v=1700242637"
+ },
+ {
+  "brand": "Columbia 300",
+  "name": "Total Bedlam",
+  "releaseDate": null,
+  "coverstockRaw": "Full Tilt 6.0",
+  "factoryFinish": "500, 500, 500, 4000 Abralon",
+  "coreName": "Bedlam V.2.0",
+  "rg": 2.53,
+  "diff": 0.055,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://columbia300.com/products/total-bedlam"
+  ],
+  "productUrl": "https://columbia300.com/products/total-bedlam",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.54,
+    "diff": 0.052,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.53,
+    "diff": 0.055,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.49,
+    "diff": 0.054,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://columbia300.com/cdn/shop/files/Total_Bedlam_1600x1707_website.png?v=1755720314"
+ },
+ {
+  "brand": "Columbia 300",
+  "name": "Momentum Swing",
+  "releaseDate": null,
+  "coverstockRaw": "NE2MaXX",
+  "factoryFinish": "2000 Abralon",
+  "coreName": "Resurgence",
+  "rg": 2.46,
+  "diff": 0.043,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://columbia300.com/products/momentum-swing"
+  ],
+  "productUrl": "https://columbia300.com/products/momentum-swing",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.47,
+    "diff": 0.04,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.46,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.5,
+    "diff": 0.038,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://columbia300.com/cdn/shop/files/Momentum_Swing_1600x1707_website.png?v=1700515665"
+ },
+ {
+  "brand": "Columbia 300",
+  "name": "Rival",
+  "releaseDate": null,
+  "coverstockRaw": "\"300\" Reactive",
+  "factoryFinish": "4000 grit Abralon",
+  "coreName": "Spinner",
+  "rg": 2.47,
+  "diff": 0.045,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://columbia300.com/products/rival-1"
+  ],
+  "productUrl": "https://columbia300.com/products/rival-1",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.49,
+    "diff": 0.04,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.47,
+    "diff": 0.045,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.52,
+    "diff": 0.047,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://columbia300.com/cdn/shop/files/Rival_1600x1707_website.png?v=1756140308"
+ },
+ {
+  "brand": "Columbia 300",
+  "name": "World Beater",
+  "releaseDate": null,
+  "coverstockRaw": "Super Tilt Solid",
+  "factoryFinish": "800 Abranet, 1000, 2000, 2000 Abralon",
+  "coreName": "Arrowhead",
+  "rg": 2.54,
+  "diff": 0.055,
+  "mbDiff": 0.017,
+  "sourceUrls": [
+   "https://columbia300.com/products/world-beater-1"
+  ],
+  "productUrl": "https://columbia300.com/products/world-beater-1",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.55,
+    "diff": 0.048,
+    "mbDiff": 0.017
+   },
+   {
+    "weight": 15,
+    "rg": 2.54,
+    "diff": 0.055,
+    "mbDiff": 0.017
+   },
+   {
+    "weight": 14,
+    "rg": 2.55,
+    "diff": 0.057,
+    "mbDiff": 0.017
+   }
+  ],
+  "_imageUrl": "https://columbia300.com/cdn/shop/files/World_Beater_1600x1707_website.png?v=1756141297"
+ },
+ {
+  "brand": "Columbia 300",
+  "name": "The Classic U2",
+  "releaseDate": null,
+  "coverstockRaw": "Urethane",
+  "factoryFinish": "2000 Abralon",
+  "coreName": "Resurgence",
+  "rg": 2.46,
+  "diff": 0.043,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://columbia300.com/products/the-classic-u2"
+  ],
+  "productUrl": "https://columbia300.com/products/the-classic-u2",
+  "weights": [
+   {
+    "weight": 16,
+    "rg": 2.47,
+    "diff": 0.04,
+    "mbDiff": null
+   },
+   {
+    "weight": 15,
+    "rg": 2.46,
+    "diff": 0.043,
+    "mbDiff": null
+   },
+   {
+    "weight": 14,
+    "rg": 2.5,
+    "diff": 0.038,
+    "mbDiff": null
+   }
+  ],
+  "_imageUrl": "https://columbia300.com/cdn/shop/files/The_Classic_U2_1600x1707_website.png?v=1755712328"
+ },
+ {
+  "brand": "Brunswick",
+  "name": "C•(System) 2.5",
+  "releaseDate": null,
+  "coverstockRaw": "CFT 2.5 Reactive",
+  "factoryFinish": "500, 4000 Siaair Micro Pad",
+  "coreName": "I-Block",
+  "rg": 2.52,
+  "diff": 0.05,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://brunswickbowling.com/products/balls/retired/c-system-2-5"
+  ],
+  "productUrl": "https://brunswickbowling.com/products/balls/retired/c-system-2-5",
+  "_imageUrl": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/Retired/retired_c-system_2-5_1600x1600.png"
+ },
+ {
+  "brand": "Brunswick",
+  "name": "C•(System) 3.5",
+  "releaseDate": null,
+  "coverstockRaw": "CFT 3.5 Reactive",
+  "factoryFinish": "4000 Siaair Micro Pad",
+  "coreName": "I-Block",
+  "rg": 2.535,
+  "diff": 0.05,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://brunswickbowling.com/products/balls/retired/c-system-3-5"
+  ],
+  "productUrl": "https://brunswickbowling.com/products/balls/retired/c-system-3-5",
+  "_imageUrl": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/Retired/retired_c-system_3-5_1600x1600.png"
+ },
+ {
+  "brand": "Brunswick",
+  "name": "C•(System) 4.5",
+  "releaseDate": null,
+  "coverstockRaw": "CFT v4.5",
+  "factoryFinish": "500 Siaair, Rough Buff",
+  "coreName": "I-Block",
+  "rg": 2.57,
+  "diff": 0.053,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://brunswickbowling.com/products/balls/retired/c-system-4-5"
+  ],
+  "productUrl": "https://brunswickbowling.com/products/balls/retired/c-system-4-5",
+  "_imageUrl": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/Retired/retired_c-system_4-5_1600x1600.png"
+ },
+ {
+  "brand": "Brunswick",
+  "name": "Maxxx Zone",
+  "releaseDate": null,
+  "coverstockRaw": "PlaZma Reactive Solid",
+  "factoryFinish": "600 - Wet Sand",
+  "coreName": "Maxxx Zone",
+  "rg": 2.48,
+  "diff": 0.042,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://brunswickbowling.com/products/balls/retired/maxxx-zone"
+  ],
+  "productUrl": "https://brunswickbowling.com/products/balls/retired/maxxx-zone",
+  "_imageUrl": "https://brunswickbowling.nyc3.cdn.digitaloceanspaces.com/production/bowler_products/Products/Balls/Retired/retired_maxxx_zone_1600x1600.png"
+ },
+ {
+  "brand": "Swag",
+  "name": "Lord Field Black Blizzard",
+  "releaseDate": null,
+  "coverstockRaw": "Lord Field Super Micro X7 Smart Pearl Reactive",
+  "factoryFinish": "2000 Grit",
+  "coreName": "Blizzard",
+  "rg": 2.49,
+  "diff": 0.047,
+  "mbDiff": 0.022,
+  "sourceUrls": [
+   "https://www.swagbowling.com/product/lord-field-black-blizzard-bowling-ball/"
+  ],
+  "productUrl": "https://www.swagbowling.com/product/lord-field-black-blizzard-bowling-ball/",
+  "_imageUrl": "https://www.swagbowling.com/wp-content/uploads/2024/07/lordfieldalblizzardblackball__95087-1.jpg"
+ },
+ {
+  "brand": "Swag",
+  "name": "Lord Field Blizzard Blast",
+  "releaseDate": null,
+  "coverstockRaw": "Lord Field Super Micro X9 Reactive",
+  "factoryFinish": "2000 Grit",
+  "coreName": "Lord Field Korrupt HD",
+  "rg": 2.48,
+  "diff": 0.052,
+  "mbDiff": 0.024,
+  "sourceUrls": [
+   "https://www.swagbowling.com/product/lord-field-blizzard-blast-bowling-ball/"
+  ],
+  "productUrl": "https://www.swagbowling.com/product/lord-field-blizzard-blast-bowling-ball/",
+  "_imageUrl": "https://www.swagbowling.com/wp-content/uploads/2024/09/lord-field-blizzard-blast.webp"
+ },
+ {
+  "brand": "Swag",
+  "name": "Lord Field Blizzard Hellfire",
+  "releaseDate": null,
+  "coverstockRaw": "Lord Field Micro X8 Pearl Reactive",
+  "factoryFinish": "2000 Grit",
+  "coreName": "Lord Field Korrupt HD",
+  "rg": 2.48,
+  "diff": 0.052,
+  "mbDiff": 0.024,
+  "sourceUrls": [
+   "https://www.swagbowling.com/product/lord-field-blizzard-hellfire-bowling-ball/"
+  ],
+  "productUrl": "https://www.swagbowling.com/product/lord-field-blizzard-hellfire-bowling-ball/",
+  "_imageUrl": "https://www.swagbowling.com/wp-content/uploads/2024/09/lord-field-blizzard-hellfire.webp"
+ },
+ {
+  "brand": "Swag",
+  "name": "Lord Field Blizzard Meltdown",
+  "releaseDate": null,
+  "coverstockRaw": "Reverie 3 Pearl Reactive",
+  "factoryFinish": "4000 Grit",
+  "coreName": "Blizzard",
+  "rg": 2.49,
+  "diff": 0.05,
+  "mbDiff": 0.032,
+  "sourceUrls": [
+   "https://www.swagbowling.com/product/lord-field-blizzard-meltdown-bowling-ball/"
+  ],
+  "productUrl": "https://www.swagbowling.com/product/lord-field-blizzard-meltdown-bowling-ball/",
+  "_imageUrl": "https://www.swagbowling.com/wp-content/uploads/2024/10/BLIZZARD-MELTDOWN-max-370x492-1.png"
+ },
+ {
+  "brand": "Swag",
+  "name": "Lord Field Blizzard Rush",
+  "releaseDate": null,
+  "coverstockRaw": "Reverie 3 Pearl Reactive",
+  "factoryFinish": "1000 Grit Polished",
+  "coreName": "Blizzard",
+  "rg": 2.49,
+  "diff": 0.052,
+  "mbDiff": 0.03,
+  "sourceUrls": [
+   "https://www.swagbowling.com/product/lord-field-blizzard-rush-bowling-ball/"
+  ],
+  "productUrl": "https://www.swagbowling.com/product/lord-field-blizzard-rush-bowling-ball/",
+  "_imageUrl": "https://www.swagbowling.com/wp-content/uploads/2024/09/Rush.jpg"
+ },
+ {
+  "brand": "Swag",
+  "name": "Lord Field Blizzard Shock",
+  "releaseDate": null,
+  "coverstockRaw": "Lord Field Micro X9 Hybrid Reactive",
+  "factoryFinish": "2000 Grit",
+  "coreName": "Lord Field Korrupt HD",
+  "rg": 2.48,
+  "diff": 0.052,
+  "mbDiff": 0.024,
+  "sourceUrls": [
+   "https://www.swagbowling.com/product/lord-field-blizzard-shock-bowling-ball/"
+  ],
+  "productUrl": "https://www.swagbowling.com/product/lord-field-blizzard-shock-bowling-ball/",
+  "_imageUrl": "https://www.swagbowling.com/wp-content/uploads/2024/09/lord-field-blizzard-shock.webp"
+ },
+ {
+  "brand": "Swag",
+  "name": "Lord Field Blizzard Whiteout",
+  "releaseDate": null,
+  "coverstockRaw": "Reverie 3 Pearl Reactive",
+  "factoryFinish": "4000 Grit",
+  "coreName": "Blizzard",
+  "rg": 2.5,
+  "diff": 0.051,
+  "mbDiff": 0.03,
+  "sourceUrls": [
+   "https://www.swagbowling.com/product/lord-field-blizzard-whiteout-bowling-ball/"
+  ],
+  "productUrl": "https://www.swagbowling.com/product/lord-field-blizzard-whiteout-bowling-ball/",
+  "_imageUrl": "https://www.swagbowling.com/wp-content/uploads/2024/09/lord-field-blizzard-whiteout-1.webp"
+ },
+ {
+  "brand": "Swag",
+  "name": "Lord Field Frozen Blizzard",
+  "releaseDate": null,
+  "coverstockRaw": "Lord Field ANT-IVI 4 Reactive",
+  "factoryFinish": "4000 Grit",
+  "coreName": "Blizzard",
+  "rg": 2.48,
+  "diff": 0.05,
+  "mbDiff": 0.035,
+  "sourceUrls": [
+   "https://www.swagbowling.com/product/lord-field-frozen-blizzard-bowling-ball/"
+  ],
+  "productUrl": "https://www.swagbowling.com/product/lord-field-frozen-blizzard-bowling-ball/",
+  "_imageUrl": "https://www.swagbowling.com/wp-content/uploads/2024/09/lord-field-frozen-blizzard-bowling-ball-e1605125494305.png"
+ },
+ {
+  "brand": "Swag",
+  "name": "Big Bro Burn-Up LE",
+  "releaseDate": null,
+  "coverstockRaw": "RVR Urethane Solid",
+  "factoryFinish": "1000 Grit",
+  "coreName": "Dominance",
+  "rg": 2.51,
+  "diff": 0.053,
+  "mbDiff": 0.018,
+  "sourceUrls": [
+   "https://www.swagbowling.com/product/swag-big-bro-burn-up-le-bowling-ball/"
+  ],
+  "productUrl": "https://www.swagbowling.com/product/swag-big-bro-burn-up-le-bowling-ball/",
+  "_imageUrl": "https://www.swagbowling.com/wp-content/uploads/2024/09/KakaoTalk_20230207_111221762-max-370x492-1.png"
+ },
+ {
+  "brand": "Swag",
+  "name": "Black Pearl Abyss",
+  "releaseDate": null,
+  "coverstockRaw": "XRT 621 Reactive",
+  "factoryFinish": "2000 Grit",
+  "coreName": "Objet",
+  "rg": 2.55,
+  "diff": 0.055,
+  "mbDiff": 0.011,
+  "sourceUrls": [
+   "https://www.swagbowling.com/product/swag-black-pearl-abyss-bowling-ball/"
+  ],
+  "productUrl": "https://www.swagbowling.com/product/swag-black-pearl-abyss-bowling-ball/",
+  "_imageUrl": "https://www.swagbowling.com/wp-content/uploads/2024/10/Abyss-max-370x492-1.png"
+ },
+ {
+  "brand": "Swag",
+  "name": "Fantasy",
+  "releaseDate": null,
+  "coverstockRaw": "Reverie 1 Reactive",
+  "factoryFinish": "2000 Grit",
+  "coreName": "Mushroom",
+  "rg": 2.48,
+  "diff": 0.052,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://www.swagbowling.com/product/swag-fantasy-bowling-ball/"
+  ],
+  "productUrl": "https://www.swagbowling.com/product/swag-fantasy-bowling-ball/",
+  "_imageUrl": "https://www.swagbowling.com/wp-content/uploads/2024/09/swag-fantasy-bowling-ball.webp"
+ },
+ {
+  "brand": "Swag",
+  "name": "Swagger",
+  "releaseDate": null,
+  "coverstockRaw": "Bragger 1 Reactive",
+  "factoryFinish": "2000 Grit",
+  "coreName": "Crank3r",
+  "rg": 2.55,
+  "diff": 0.048,
+  "mbDiff": null,
+  "sourceUrls": [
+   "https://www.swagbowling.com/product/swag-swagger-bowling-ball/"
+  ],
+  "productUrl": "https://www.swagbowling.com/product/swag-swagger-bowling-ball/",
+  "_imageUrl": "https://www.swagbowling.com/wp-content/uploads/2024/10/Swagger-Bowling-Ball.jpg"
+ }
+]

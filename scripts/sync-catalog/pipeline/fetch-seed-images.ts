@@ -94,7 +94,7 @@ async function main(): Promise<void> {
     try {
       const res = await fetch(t.url, { headers: { "user-agent": "Mozilla/5.0" } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      images[t.id] = await renderBallPair(Buffer.from(await res.arrayBuffer()), t.id, IMG_DIR);
+      images[t.id] = { ...(await renderBallPair(Buffer.from(await res.arrayBuffer()), t.id, IMG_DIR)), source: t.url };
       done++;
       console.log(`✓ ${t.label}`);
     } catch (err) {

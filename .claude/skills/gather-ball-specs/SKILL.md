@@ -65,6 +65,7 @@ and needs no quotes from you:
 npm run parse-ball -- "<tech-data-pdf-url>"        # routed pdf
 npm run parse-motiv -- "<page-url>" [<page-url>…]  # routed motiv
 npm run parse-bowwwl -- "<page-url>" [<page-url>…] # routed bowwwl
+npm run parse-pyramid -- "<page-url>" [<page-url>…] # Pyramid's own site
 npm run seed-to-candidates -- bowwwl-seed.json     # staged output to candidates
 npm run seed-to-candidates -- motiv-seed.json
 npm run seed-to-candidates -- single-balls-seed.json
@@ -74,6 +75,17 @@ npm run seed-to-candidates -- single-balls-seed.json
 in August 2026 (ADR-061), so its readings count as official. It records what the
 page states even where that reads oddly, and it does not repair a malformed
 number: promote's range check is what catches those.
+
+**The maker's page comes before bowwwl** (ADR-288). For Brunswick, Hammer,
+Track, Ebonite, Columbia 300, DV8, Radical, Swag and Storm, open the ball's page
+in a browser, save its HTML and read it with `parseBrandPage`
+(`catalog/parse-brand-page.ts`). A new ball goes in `data/seed/brand-new-seed.json`
+and through `seed-to-candidates`; a ball already in goes in
+`data/seed/brand-pages-seed.json` and through `npm run apply-brand-pages`. What
+the maker does not list may still be with its distributor in Japan: numbers only,
+in `data/seed/distributor-seed.json`, through `npm run apply-distributors`
+(ADR-289). bowwwl comes last. `npm run catalog-sources` shows what each field of
+the catalog rests on.
 
 Never re-read a page yourself that a parser already handled. That is the whole
 point of the routing pass.

@@ -774,7 +774,9 @@ function KinRow({
                 {/* Wrapped, never cut: a third of a phone at the largest
                     text size is narrower than "900 Global". */}
                 <span className="block break-words text-caption-2 font-semibold uppercase tracking-wide text-ink-secondary">{kin.brand}</span>
-                <span className="block break-words text-footnote font-semibold leading-tight text-ink">{kin.name}</span>
+                {/* A colour pair ("Blue/Silver") may break after its slash, so a
+                    narrow tile never splits one of the words. */}
+                <span className="block break-words text-footnote font-semibold leading-tight text-ink">{kin.name.replace(/\//g, "/\u200B")}</span>
               </span>
             </button>
           </li>

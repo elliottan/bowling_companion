@@ -10,7 +10,7 @@ reasoning and invariants the code cannot express.
 |---|---|
 | Change scoring or the frame state machine | [DECISIONS.md](./DECISIONS.md) ADR-001, ADR-005, ADR-017 |
 | Change the schema, types or migrations | [DATA_MODEL.md](./DATA_MODEL.md) |
-| Change what a shot opens with, or the line rules | [DECISIONS.md](./DECISIONS.md) ADR-052, ADR-053, ADR-054, ADR-113 |
+| Change what a shot opens with, or the line rules | [DECISIONS.md](./DECISIONS.md) ADR-052, ADR-053, ADR-054, ADR-113, ADR-291 (where a spare ball is laid down) |
 | Add or restructure a module | [ARCHITECTURE.md](./ARCHITECTURE.md) |
 | Build any UI | [DESIGN-LANGUAGE.md](./DESIGN-LANGUAGE.md) |
 | Write user-facing text, format a number or date, or add a language | [I18N.md](./I18N.md) |

@@ -657,6 +657,7 @@ msgstr "{weeks, plural, other {마지막 백업 #주 전}}"
 #: src/components/BallFormDialog.tsx
 #: src/components/BallGraph.tsx
 #: src/components/BallPeek.tsx
+#: src/lib/arsenal.ts
 #: src/views/ArsenalView.tsx
 #: src/views/BowlingProfileView.tsx
 #: src/views/CatalogView.tsx
@@ -3628,6 +3629,11 @@ msgstr "오일: {patterns}"
 #: src/views/SettingsView.tsx
 msgid "On"
 msgstr "켬"
+
+#. Bowling: explains how the slide and laydown are worked out for a spare ball line. Drift is how far the feet move sideways during the approach.
+#: src/views/BowlingProfileView.tsx
+msgid "On a spare with no drift set, the app has your feet move toward your target as you walk."
+msgstr "드리프트를 설정하지 않았다면, 스페어에서는 걸으면서 발이 타깃 쪽으로 움직인다고 보고 계산해요."
 
 #. Step 1 of moving games from the web to the app. headpin.app is a web address and stays as it is
 #: src/lib/moveGames.ts

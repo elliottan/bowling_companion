@@ -1,6 +1,12 @@
 [
   {
     "brand": "900 Global",
+    "name": "Rev Matrix III",
+    "normalizedName": "rev matrix 3",
+    "approvalDate": "2026-12-15"
+  },
+  {
+    "brand": "900 Global",
     "name": "Zen Blue Label",
     "normalizedName": "zen blue label",
     "approvalDate": "2026-09-15"
@@ -81,6 +87,12 @@
     "brand": "900 Global",
     "name": "Honey Badger II Urethane",
     "normalizedName": "honey badger 2 urethane",
+    "approvalDate": "2025-12-02"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Phantom Cruise",
+    "normalizedName": "phantom cruise",
     "approvalDate": "2025-12-02"
   },
   {
@@ -307,12 +319,6 @@
   },
   {
     "brand": "900 Global",
-    "name": "Cruise Wine Pearl",
-    "normalizedName": "cruise wine pearl",
-    "approvalDate": "2023-10-24"
-  },
-  {
-    "brand": "900 Global",
     "name": "HB (Honey Badger) Extreme 2024",
     "normalizedName": "hb honey badger extreme 2024",
     "approvalDate": "2023-09-19"
@@ -417,12 +423,6 @@
     "brand": "900 Global",
     "name": "HB (Honey Badger) Wild",
     "normalizedName": "hb honey badger wild",
-    "approvalDate": "2022-11-01"
-  },
-  {
-    "brand": "900 Global",
-    "name": "Zen Onyx",
-    "normalizedName": "zen onyx",
     "approvalDate": "2022-11-01"
   },
   {
@@ -763,12 +763,6 @@
   },
   {
     "brand": "900 Global",
-    "name": "Ordnance C4",
-    "normalizedName": "ordnance c4",
-    "approvalDate": "2020-10-13"
-  },
-  {
-    "brand": "900 Global",
     "name": "Gear Sapphire",
     "normalizedName": "gear sapphire",
     "approvalDate": "2020-09-08"
@@ -927,12 +921,6 @@
     "brand": "900 Global",
     "name": "Gear Goliath",
     "normalizedName": "gear goliath",
-    "approvalDate": "2019-12-10"
-  },
-  {
-    "brand": "900 Global",
-    "name": "Gear Special",
-    "normalizedName": "gear special",
     "approvalDate": "2019-12-10"
   },
   {
@@ -1315,6 +1303,12 @@
   },
   {
     "brand": "900 Global",
+    "name": "Inception BP",
+    "normalizedName": "inception bp",
+    "approvalDate": "2017-06-13"
+  },
+  {
+    "brand": "900 Global",
     "name": "Boost Black/Grey/Silver",
     "normalizedName": "boost black grey silver",
     "approvalDate": "2017-05-23"
@@ -1396,6 +1390,12 @@
     "name": "Compass",
     "normalizedName": "compass",
     "approvalDate": "2016-12-20"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Desert Ops",
+    "normalizedName": "desert ops",
+    "approvalDate": "2016-12-13"
   },
   {
     "brand": "900 Global",
@@ -1585,6 +1585,12 @@
   },
   {
     "brand": "900 Global",
+    "name": "Total Respect",
+    "normalizedName": "total respect",
+    "approvalDate": "2015-03-01"
+  },
+  {
+    "brand": "900 Global",
     "name": "Break Down",
     "normalizedName": "break down",
     "approvalDate": "2015-01-01"
@@ -1683,6 +1689,12 @@
     "brand": "900 Global",
     "name": "Grip/It",
     "normalizedName": "grip it",
+    "approvalDate": "2013-06-01"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Hard Drive",
+    "normalizedName": "hard drive",
     "approvalDate": "2013-06-01"
   },
   {
@@ -1822,12 +1834,6 @@
     "name": "Bank of 900G Pearl",
     "normalizedName": "bank of 900g pearl",
     "approvalDate": "2011-11-01"
-  },
-  {
-    "brand": "900 Global",
-    "name": "Hook Pink/Black",
-    "normalizedName": "hook pink black",
-    "approvalDate": "2011-10-01"
   },
   {
     "brand": "900 Global",
@@ -2083,12 +2089,6 @@
   },
   {
     "brand": "900 Global",
-    "name": "The Hack",
-    "normalizedName": "the hack",
-    "approvalDate": "2009-05-01"
-  },
-  {
-    "brand": "900 Global",
     "name": "The Break S75 Blue Jay",
     "normalizedName": "the break s75 blue jay",
     "approvalDate": "2009-04-01"
@@ -2209,32 +2209,38 @@
   },
   {
     "brand": "900 Global",
-    "name": "Desert Ops",
-    "normalizedName": "desert ops",
+    "name": "Cruise Wine Pearl",
+    "normalizedName": "cruise wine pearl",
     "approvalDate": null
   },
   {
     "brand": "900 Global",
-    "name": "Hard Drive",
-    "normalizedName": "hard drive",
+    "name": "Gear Special",
+    "normalizedName": "gear special",
     "approvalDate": null
   },
   {
     "brand": "900 Global",
-    "name": "Inception BP",
-    "normalizedName": "inception bp",
+    "name": "Hook Pink/Black",
+    "normalizedName": "hook pink black",
     "approvalDate": null
   },
   {
     "brand": "900 Global",
-    "name": "Phantom Cruise",
-    "normalizedName": "phantom cruise",
+    "name": "Ordnance C4",
+    "normalizedName": "ordnance c4",
     "approvalDate": null
   },
   {
     "brand": "900 Global",
-    "name": "Total Respect",
-    "normalizedName": "total respect",
+    "name": "The Hack",
+    "normalizedName": "the hack",
+    "approvalDate": null
+  },
+  {
+    "brand": "900 Global",
+    "name": "Zen Onyx",
+    "normalizedName": "zen onyx",
     "approvalDate": null
   },
   {
@@ -2242,6 +2248,12 @@
     "name": "Zen-U",
     "normalizedName": "zen u",
     "approvalDate": null
+  },
+  {
+    "brand": "Brunswick",
+    "name": "(Danger) Zone Steel Blue",
+    "normalizedName": "danger zone steel blue",
+    "approvalDate": "2026-12-01"
   },
   {
     "brand": "Brunswick",
@@ -2266,12 +2278,6 @@
     "name": "LT-48 Pro Obsidian",
     "normalizedName": "lt 48 pro obsidian",
     "approvalDate": "2026-08-04"
-  },
-  {
-    "brand": "Brunswick",
-    "name": "Johnny Petraglia BVL Red/White/Blue",
-    "normalizedName": "johnny petraglia bvl red white blue",
-    "approvalDate": "2026-07-28"
   },
   {
     "brand": "Brunswick",
@@ -2493,12 +2499,6 @@
     "brand": "Brunswick",
     "name": "Crown Victory",
     "normalizedName": "crown victory",
-    "approvalDate": "2025-04-01"
-  },
-  {
-    "brand": "Brunswick",
-    "name": "Twist Pink-Black",
-    "normalizedName": "twist pink black",
     "approvalDate": "2025-04-01"
   },
   {
@@ -3463,6 +3463,12 @@
   },
   {
     "brand": "Brunswick",
+    "name": "Imperial Nirvana",
+    "normalizedName": "imperial nirvana",
+    "approvalDate": "2017-03-07"
+  },
+  {
+    "brand": "Brunswick",
     "name": "Valkyrie",
     "normalizedName": "valkyrie",
     "approvalDate": "2017-02-14"
@@ -3541,6 +3547,12 @@
   },
   {
     "brand": "Brunswick",
+    "name": "Fanatic",
+    "normalizedName": "fanatic",
+    "approvalDate": "2016-06-14"
+  },
+  {
+    "brand": "Brunswick",
     "name": "Fanatic BTU",
     "normalizedName": "fanatic btu",
     "approvalDate": "2016-06-14"
@@ -3565,6 +3577,12 @@
   },
   {
     "brand": "Brunswick",
+    "name": "Siege Buster",
+    "normalizedName": "siege buster",
+    "approvalDate": "2016-05-03"
+  },
+  {
+    "brand": "Brunswick",
     "name": "BVL Johnny Petraglia Open",
     "normalizedName": "bvl johnny petraglia open",
     "approvalDate": "2016-04-19"
@@ -3585,12 +3603,6 @@
     "brand": "Brunswick",
     "name": "Rhino Green/Silver Pearl",
     "normalizedName": "rhino green silver pearl",
-    "approvalDate": "2016-04-05"
-  },
-  {
-    "brand": "Brunswick",
-    "name": "Rhino Purple/Pink/White Pearl",
-    "normalizedName": "rhino purple pink white pearl",
     "approvalDate": "2016-04-05"
   },
   {
@@ -3819,6 +3831,12 @@
     "brand": "Brunswick",
     "name": "Ringer Neon Yellow/Sapphire",
     "normalizedName": "ringer neon yellow sapphire",
+    "approvalDate": "2014-10-01"
+  },
+  {
+    "brand": "Brunswick",
+    "name": "The Premium Ringer",
+    "normalizedName": "the premium ringer",
     "approvalDate": "2014-10-01"
   },
   {
@@ -4057,12 +4075,6 @@
   },
   {
     "brand": "Brunswick",
-    "name": "NeXXXus f(P+A) Solid",
-    "normalizedName": "nexxxus f p a solid",
-    "approvalDate": "2012-08-01"
-  },
-  {
-    "brand": "Brunswick",
     "name": "C*(System) Maxxed-Out",
     "normalizedName": "c system maxxed out",
     "approvalDate": "2012-06-01"
@@ -4255,6 +4267,12 @@
   },
   {
     "brand": "Brunswick",
+    "name": "Danger Zone Code 2",
+    "normalizedName": "danger zone code 2",
+    "approvalDate": "2011-03-01"
+  },
+  {
+    "brand": "Brunswick",
     "name": "Karma Black/Blue Solid",
     "normalizedName": "karma black blue solid",
     "approvalDate": "2011-03-01"
@@ -4353,6 +4371,12 @@
     "brand": "Brunswick",
     "name": "Avalanche Urethane",
     "normalizedName": "avalanche urethane",
+    "approvalDate": "2010-05-01"
+  },
+  {
+    "brand": "Brunswick",
+    "name": "C*(System) 3.5 LE",
+    "normalizedName": "c system 3 5 le",
     "approvalDate": "2010-05-01"
   },
   {
@@ -4545,12 +4569,6 @@
     "brand": "Brunswick",
     "name": "Skull",
     "normalizedName": "skull",
-    "approvalDate": "2009-05-01"
-  },
-  {
-    "brand": "Brunswick",
-    "name": "Wild Thing",
-    "normalizedName": "wild thing",
     "approvalDate": "2009-05-01"
   },
   {
@@ -4909,6 +4927,12 @@
   },
   {
     "brand": "Brunswick",
+    "name": "PBA Inferno Black/White",
+    "normalizedName": "pba inferno black white",
+    "approvalDate": "2006-11-01"
+  },
+  {
+    "brand": "Brunswick",
     "name": "BVP Mammoth",
     "normalizedName": "bvp mammoth",
     "approvalDate": "2006-10-01"
@@ -4924,12 +4948,6 @@
     "name": "Express Zone S",
     "normalizedName": "express zone s",
     "approvalDate": "2006-09-01"
-  },
-  {
-    "brand": "Brunswick",
-    "name": "Digital Fuze",
-    "normalizedName": "digital fuze",
-    "approvalDate": "2006-08-01"
   },
   {
     "brand": "Brunswick",
@@ -4977,6 +4995,12 @@
     "brand": "Brunswick",
     "name": "Radical Inferno",
     "normalizedName": "radical inferno",
+    "approvalDate": "2006-06-01"
+  },
+  {
+    "brand": "Brunswick",
+    "name": "Red Zone",
+    "normalizedName": "red zone",
     "approvalDate": "2006-06-01"
   },
   {
@@ -5113,12 +5137,6 @@
   },
   {
     "brand": "Brunswick",
-    "name": "Smokin Inferno",
-    "normalizedName": "smokin inferno",
-    "approvalDate": "2005-06-01"
-  },
-  {
-    "brand": "Brunswick",
     "name": "Smokin Inferno (White Pin)",
     "normalizedName": "smokin inferno white pin",
     "approvalDate": "2005-06-01"
@@ -5139,6 +5157,12 @@
     "brand": "Brunswick",
     "name": "Majestic Zone I",
     "normalizedName": "majestic zone 1",
+    "approvalDate": "2005-04-01"
+  },
+  {
+    "brand": "Brunswick",
+    "name": "Majestic Zone II",
+    "normalizedName": "majestic zone 2",
     "approvalDate": "2005-04-01"
   },
   {
@@ -5293,12 +5317,6 @@
   },
   {
     "brand": "Brunswick",
-    "name": "Power Groove Reactive Purple/Silver",
-    "normalizedName": "power groove reactive purple silver",
-    "approvalDate": "2004-04-01"
-  },
-  {
-    "brand": "Brunswick",
     "name": "Power Groove Reactive Red/Teal",
     "normalizedName": "power groove reactive red teal",
     "approvalDate": "2004-04-01"
@@ -5335,12 +5353,6 @@
   },
   {
     "brand": "Brunswick",
-    "name": "Blazing Inferno",
-    "normalizedName": "blazing inferno",
-    "approvalDate": "2003-11-01"
-  },
-  {
-    "brand": "Brunswick",
     "name": "Dynamic Zone 1",
     "normalizedName": "dynamic zone 1",
     "approvalDate": "2003-11-01"
@@ -5350,6 +5362,12 @@
     "name": "Dynamic Zone 2",
     "normalizedName": "dynamic zone 2",
     "approvalDate": "2003-11-01"
+  },
+  {
+    "brand": "Brunswick",
+    "name": "Quantum Elite",
+    "normalizedName": "quantum elite",
+    "approvalDate": "2003-10-01"
   },
   {
     "brand": "Brunswick",
@@ -5503,6 +5521,12 @@
   },
   {
     "brand": "Brunswick",
+    "name": "Attitude Anaconda",
+    "normalizedName": "attitude anaconda",
+    "approvalDate": "2002-11-01"
+  },
+  {
+    "brand": "Brunswick",
     "name": "Fuze Eliminator",
     "normalizedName": "fuze eliminator",
     "approvalDate": "2002-11-01"
@@ -5554,12 +5578,6 @@
     "name": "PB3 SS",
     "normalizedName": "pb3 ss",
     "approvalDate": "2002-08-01"
-  },
-  {
-    "brand": "Brunswick",
-    "name": "Fuze Igniter",
-    "normalizedName": "fuze igniter",
-    "approvalDate": "2002-07-01"
   },
   {
     "brand": "Brunswick",
@@ -5821,6 +5839,18 @@
   },
   {
     "brand": "Brunswick",
+    "name": "Zone Rush",
+    "normalizedName": "zone rush",
+    "approvalDate": "2001-05-01"
+  },
+  {
+    "brand": "Brunswick",
+    "name": "Monster Red/Black",
+    "normalizedName": "monster red black",
+    "approvalDate": "2001-04-01"
+  },
+  {
+    "brand": "Brunswick",
     "name": "Bong Coo MVP",
     "normalizedName": "bong coo mvp",
     "approvalDate": "2001-02-01"
@@ -5983,6 +6013,12 @@
   },
   {
     "brand": "Brunswick",
+    "name": "Warner Bros. Scooby Doo",
+    "normalizedName": "warner bros scooby doo",
+    "approvalDate": "2000-02-01"
+  },
+  {
+    "brand": "Brunswick",
     "name": "Riot Zone Pro Purple Pearl",
     "normalizedName": "riot zone pro purple pearl",
     "approvalDate": "1999-12-01"
@@ -6021,12 +6057,6 @@
     "brand": "Brunswick",
     "name": "Attack Zone-MR",
     "normalizedName": "attack zone mr",
-    "approvalDate": "1999-08-01"
-  },
-  {
-    "brand": "Brunswick",
-    "name": "Control Zone TE1",
-    "normalizedName": "control zone te1",
     "approvalDate": "1999-08-01"
   },
   {
@@ -6231,12 +6261,6 @@
     "brand": "Brunswick",
     "name": "Quantum Leap",
     "normalizedName": "quantum leap",
-    "approvalDate": "1998-03-01"
-  },
-  {
-    "brand": "Brunswick",
-    "name": "Quantum Purple",
-    "normalizedName": "quantum purple",
     "approvalDate": "1998-03-01"
   },
   {
@@ -6613,44 +6637,32 @@
   },
   {
     "brand": "Brunswick",
-    "name": "Attitude Anaconda",
-    "normalizedName": "attitude anaconda",
+    "name": "Blazing Inferno",
+    "normalizedName": "blazing inferno",
     "approvalDate": null
   },
   {
     "brand": "Brunswick",
-    "name": "C*(System) 3.5 LE",
-    "normalizedName": "c system 3 5 le",
+    "name": "Control Zone TE1",
+    "normalizedName": "control zone te1",
     "approvalDate": null
   },
   {
     "brand": "Brunswick",
-    "name": "Danger Zone Code 2",
-    "normalizedName": "danger zone code 2",
+    "name": "Digital Fuze",
+    "normalizedName": "digital fuze",
     "approvalDate": null
   },
   {
     "brand": "Brunswick",
-    "name": "Fanatic",
-    "normalizedName": "fanatic",
+    "name": "Fuze Igniter",
+    "normalizedName": "fuze igniter",
     "approvalDate": null
   },
   {
     "brand": "Brunswick",
-    "name": "Imperial Nirvana",
-    "normalizedName": "imperial nirvana",
-    "approvalDate": null
-  },
-  {
-    "brand": "Brunswick",
-    "name": "Majestic Zone II",
-    "normalizedName": "majestic zone 2",
-    "approvalDate": null
-  },
-  {
-    "brand": "Brunswick",
-    "name": "Monster Red/Black",
-    "normalizedName": "monster red black",
+    "name": "Johnny Petraglia BVL Red/White/Blue",
+    "normalizedName": "johnny petraglia bvl red white blue",
     "approvalDate": null
   },
   {
@@ -6661,44 +6673,44 @@
   },
   {
     "brand": "Brunswick",
-    "name": "PBA Inferno Black/White",
-    "normalizedName": "pba inferno black white",
+    "name": "NeXXXus f(P+A) Solid",
+    "normalizedName": "nexxxus f p a solid",
     "approvalDate": null
   },
   {
     "brand": "Brunswick",
-    "name": "Quantum Elite",
-    "normalizedName": "quantum elite",
+    "name": "Power Groove Reactive Purple/Silver",
+    "normalizedName": "power groove reactive purple silver",
     "approvalDate": null
   },
   {
     "brand": "Brunswick",
-    "name": "Red Zone",
-    "normalizedName": "red zone",
+    "name": "Quantum Purple",
+    "normalizedName": "quantum purple",
     "approvalDate": null
   },
   {
     "brand": "Brunswick",
-    "name": "Siege Buster",
-    "normalizedName": "siege buster",
+    "name": "Rhino Purple/Pink/White Pearl",
+    "normalizedName": "rhino purple pink white pearl",
     "approvalDate": null
   },
   {
     "brand": "Brunswick",
-    "name": "The Premium Ringer",
-    "normalizedName": "the premium ringer",
+    "name": "Smokin Inferno",
+    "normalizedName": "smokin inferno",
     "approvalDate": null
   },
   {
     "brand": "Brunswick",
-    "name": "Warner Bros. Scooby Doo",
-    "normalizedName": "warner bros scooby doo",
+    "name": "Twist Pink-Black",
+    "normalizedName": "twist pink black",
     "approvalDate": null
   },
   {
     "brand": "Brunswick",
-    "name": "Zone Rush",
-    "normalizedName": "zone rush",
+    "name": "Wild Thing",
+    "normalizedName": "wild thing",
     "approvalDate": null
   },
   {
@@ -6706,12 +6718,6 @@
     "name": "Zone Rush Cranberry",
     "normalizedName": "zone rush cranberry",
     "approvalDate": null
-  },
-  {
-    "brand": "Columbia 300",
-    "name": "Super Cuda PowerCOR",
-    "normalizedName": "super cuda powercor",
-    "approvalDate": "3024-09-03"
   },
   {
     "brand": "Columbia 300",
@@ -7123,6 +7129,12 @@
   },
   {
     "brand": "Columbia 300",
+    "name": "Savage Life",
+    "normalizedName": "savage life",
+    "approvalDate": "2019-02-12"
+  },
+  {
+    "brand": "Columbia 300",
     "name": "Lit Navy",
     "normalizedName": "lit navy",
     "approvalDate": "2019-01-29"
@@ -7381,6 +7393,12 @@
   },
   {
     "brand": "Columbia 300",
+    "name": "Piranha Magenta",
+    "normalizedName": "piranha magenta",
+    "approvalDate": "2017-02-14"
+  },
+  {
+    "brand": "Columbia 300",
     "name": "Piranha Red/Smoke/White",
     "normalizedName": "piranha red smoke white",
     "approvalDate": "2017-02-14"
@@ -7495,12 +7513,6 @@
   },
   {
     "brand": "Columbia 300",
-    "name": "Resurgence Fire HST",
-    "normalizedName": "resurgence fire hst",
-    "approvalDate": "2016-05-24"
-  },
-  {
-    "brand": "Columbia 300",
     "name": "Nitrous Black/Blue/Bronze",
     "normalizedName": "nitrous black blue bronze",
     "approvalDate": "2016-05-05"
@@ -7612,12 +7624,6 @@
     "name": "Swerve",
     "normalizedName": "swerve",
     "approvalDate": "2015-08-01"
-  },
-  {
-    "brand": "Columbia 300",
-    "name": "Throw Down Black",
-    "normalizedName": "throw down black",
-    "approvalDate": "2015-06-01"
   },
   {
     "brand": "Columbia 300",
@@ -7981,6 +7987,12 @@
   },
   {
     "brand": "Columbia 300",
+    "name": "The Momentum Solid",
+    "normalizedName": "the momentum solid",
+    "approvalDate": "2013-05-01"
+  },
+  {
+    "brand": "Columbia 300",
     "name": "Extreme Chaos 2 Navy/Orange/Smoke Gray",
     "normalizedName": "extreme chaos 2 navy orange smoke gray",
     "approvalDate": "2013-04-01"
@@ -8020,12 +8032,6 @@
     "name": "The Momentum 2013",
     "normalizedName": "the momentum 2013",
     "approvalDate": "2012-12-01"
-  },
-  {
-    "brand": "Columbia 300",
-    "name": "Extreme Chaos Red/Black/Silver",
-    "normalizedName": "extreme chaos red black silver",
-    "approvalDate": "2012-11-01"
   },
   {
     "brand": "Columbia 300",
@@ -8161,6 +8167,12 @@
   },
   {
     "brand": "Columbia 300",
+    "name": "Eruption",
+    "normalizedName": "eruption",
+    "approvalDate": "2011-05-01"
+  },
+  {
+    "brand": "Columbia 300",
     "name": "Freeze Orange/Green",
     "normalizedName": "freeze orange green",
     "approvalDate": "2011-05-01"
@@ -8272,12 +8284,6 @@
     "name": "Natural Swing",
     "normalizedName": "natural swing",
     "approvalDate": "2010-08-01"
-  },
-  {
-    "brand": "Columbia 300",
-    "name": "Complete Bedlam",
-    "normalizedName": "complete bedlam",
-    "approvalDate": "2010-05-01"
   },
   {
     "brand": "Columbia 300",
@@ -8461,12 +8467,6 @@
   },
   {
     "brand": "Columbia 300",
-    "name": "Momentum Chris",
-    "normalizedName": "momentum chris",
-    "approvalDate": "2008-11-01"
-  },
-  {
-    "brand": "Columbia 300",
     "name": "Resurgence Kingdom",
     "normalizedName": "resurgence kingdom",
     "approvalDate": "2008-11-01"
@@ -8482,12 +8482,6 @@
     "name": "Ricochet Miracle",
     "normalizedName": "ricochet miracle",
     "approvalDate": "2008-10-01"
-  },
-  {
-    "brand": "Columbia 300",
-    "name": "Jazz Black/Silver",
-    "normalizedName": "jazz black silver",
-    "approvalDate": "2008-08-01"
   },
   {
     "brand": "Columbia 300",
@@ -8575,6 +8569,12 @@
   },
   {
     "brand": "Columbia 300",
+    "name": "Wrath Dead Flush",
+    "normalizedName": "wrath dead flush",
+    "approvalDate": "2008-01-01"
+  },
+  {
+    "brand": "Columbia 300",
     "name": "Momentum",
     "normalizedName": "momentum",
     "approvalDate": "2007-11-01"
@@ -8650,12 +8650,6 @@
     "name": "Action Newbrid",
     "normalizedName": "action newbrid",
     "approvalDate": "2007-05-01"
-  },
-  {
-    "brand": "Columbia 300",
-    "name": "Scout Reactive Black/Red Pearl",
-    "normalizedName": "scout reactive black red pearl",
-    "approvalDate": "2007-04-01"
   },
   {
     "brand": "Columbia 300",
@@ -8769,6 +8763,12 @@
     "brand": "Columbia 300",
     "name": "Flipside Fanatic Purple/Gold",
     "normalizedName": "flipside fanatic purple gold",
+    "approvalDate": "2006-04-01"
+  },
+  {
+    "brand": "Columbia 300",
+    "name": "Hyjinx",
+    "normalizedName": "hyjinx",
     "approvalDate": "2006-04-01"
   },
   {
@@ -9109,12 +9109,6 @@
   },
   {
     "brand": "Columbia 300",
-    "name": "Throttle On Grape",
-    "normalizedName": "throttle on grape",
-    "approvalDate": "2004-02-01"
-  },
-  {
-    "brand": "Columbia 300",
     "name": "Detour",
     "normalizedName": "detour",
     "approvalDate": "2004-01-01"
@@ -9160,6 +9154,12 @@
     "name": "Wired",
     "normalizedName": "wired",
     "approvalDate": "2003-09-01"
+  },
+  {
+    "brand": "Columbia 300",
+    "name": "Messenger Ti Traction",
+    "normalizedName": "messenger ti traction",
+    "approvalDate": "2003-08-01"
   },
   {
     "brand": "Columbia 300",
@@ -9406,6 +9406,18 @@
     "name": "Spirit",
     "normalizedName": "spirit",
     "approvalDate": "2001-11-01"
+  },
+  {
+    "brand": "Columbia 300",
+    "name": "Reaction Rip",
+    "normalizedName": "reaction rip",
+    "approvalDate": "2001-10-01"
+  },
+  {
+    "brand": "Columbia 300",
+    "name": "Sport Ball",
+    "normalizedName": "sport ball",
+    "approvalDate": "2001-10-01"
   },
   {
     "brand": "Columbia 300",
@@ -9727,12 +9739,6 @@
   },
   {
     "brand": "Columbia 300",
-    "name": "Pit Boss",
-    "normalizedName": "pit boss",
-    "approvalDate": "1998-04-01"
-  },
-  {
-    "brand": "Columbia 300",
     "name": "Renegade Pearl",
     "normalizedName": "renegade pearl",
     "approvalDate": "1998-04-01"
@@ -9949,6 +9955,12 @@
   },
   {
     "brand": "Columbia 300",
+    "name": "BUD 2",
+    "normalizedName": "bud 2",
+    "approvalDate": "1991-09-01"
+  },
+  {
+    "brand": "Columbia 300",
     "name": "Blue Dot",
     "normalizedName": "blue dot",
     "approvalDate": "1991-01-01"
@@ -9961,62 +9973,62 @@
   },
   {
     "brand": "Columbia 300",
-    "name": "BUD 2",
-    "normalizedName": "bud 2",
+    "name": "Throw Down Black",
+    "normalizedName": "throw down black",
     "approvalDate": null
   },
   {
     "brand": "Columbia 300",
-    "name": "Eruption",
-    "normalizedName": "eruption",
+    "name": "Complete Bedlam",
+    "normalizedName": "complete bedlam",
     "approvalDate": null
   },
   {
     "brand": "Columbia 300",
-    "name": "Hyjinx",
-    "normalizedName": "hyjinx",
+    "name": "Extreme Chaos Red/Black/Silver",
+    "normalizedName": "extreme chaos red black silver",
     "approvalDate": null
   },
   {
     "brand": "Columbia 300",
-    "name": "Messenger Ti Traction",
-    "normalizedName": "messenger ti traction",
+    "name": "Jazz Black/Silver",
+    "normalizedName": "jazz black silver",
     "approvalDate": null
   },
   {
     "brand": "Columbia 300",
-    "name": "Piranha Magenta",
-    "normalizedName": "piranha magenta",
+    "name": "Momentum Chris",
+    "normalizedName": "momentum chris",
     "approvalDate": null
   },
   {
     "brand": "Columbia 300",
-    "name": "Reaction Rip",
-    "normalizedName": "reaction rip",
+    "name": "Pit Boss",
+    "normalizedName": "pit boss",
     "approvalDate": null
   },
   {
     "brand": "Columbia 300",
-    "name": "Savage Life",
-    "normalizedName": "savage life",
+    "name": "Resurgence Fire HST",
+    "normalizedName": "resurgence fire hst",
     "approvalDate": null
   },
   {
     "brand": "Columbia 300",
-    "name": "Sport Ball",
-    "normalizedName": "sport ball",
+    "name": "Scout Reactive Black/Red Pearl",
+    "normalizedName": "scout reactive black red pearl",
     "approvalDate": null
   },
   {
     "brand": "Columbia 300",
-    "name": "The Momentum Solid",
-    "normalizedName": "the momentum solid",
+    "name": "Super Cuda PowerCOR",
+    "normalizedName": "super cuda powercor",
     "approvalDate": null
   },
   {
     "brand": "Columbia 300",
-    "name": "Wrath Dead Flush",
-    "normalizedName": "wrath dead flush",
+    "name": "Throttle On Grape",
+    "normalizedName": "throttle on grape",
     "approvalDate": null
   },
   {
@@ -10024,6 +10036,12 @@
     "name": "Zenith",
     "normalizedName": "zenith",
     "approvalDate": null
+  },
+  {
+    "brand": "DV8",
+    "name": "Egomaniac",
+    "normalizedName": "egomaniac",
+    "approvalDate": "2026-12-01"
   },
   {
     "brand": "DV8",
@@ -10141,12 +10159,6 @@
   },
   {
     "brand": "DV8",
-    "name": "Violent Collision",
-    "normalizedName": "violent collision",
-    "approvalDate": "2023-11-07"
-  },
-  {
-    "brand": "DV8",
     "name": "Verge Hybrid",
     "normalizedName": "verge hybrid",
     "approvalDate": "2023-09-19"
@@ -10183,9 +10195,21 @@
   },
   {
     "brand": "DV8",
+    "name": "Verge Solid Orange-White",
+    "normalizedName": "verge solid orange white",
+    "approvalDate": "2022-09-20"
+  },
+  {
+    "brand": "DV8",
     "name": "Hell Cat",
     "normalizedName": "hell cat",
     "approvalDate": "2022-06-21"
+  },
+  {
+    "brand": "DV8",
+    "name": "Diamond Diva",
+    "normalizedName": "diamond diva",
+    "approvalDate": "2022-05-24"
   },
   {
     "brand": "DV8",
@@ -10699,12 +10723,6 @@
   },
   {
     "brand": "DV8",
-    "name": "Diva Pearl",
-    "normalizedName": "diva pearl",
-    "approvalDate": "2013-12-01"
-  },
-  {
-    "brand": "DV8",
     "name": "Misfit Neon Red/Orange Solid",
     "normalizedName": "misfit neon red orange solid",
     "approvalDate": "2013-12-01"
@@ -10837,8 +10855,8 @@
   },
   {
     "brand": "DV8",
-    "name": "Misfit Yellow/Magenta",
-    "normalizedName": "misfit yellow magenta",
+    "name": "Misfit Orange/Blue",
+    "normalizedName": "misfit orange blue",
     "approvalDate": "2011-07-01"
   },
   {
@@ -10849,20 +10867,20 @@
   },
   {
     "brand": "DV8",
-    "name": "Diamond Diva",
-    "normalizedName": "diamond diva",
+    "name": "Diva Pearl",
+    "normalizedName": "diva pearl",
     "approvalDate": null
   },
   {
     "brand": "DV8",
-    "name": "Misfit Orange/Blue",
-    "normalizedName": "misfit orange blue",
+    "name": "Misfit Yellow/Magenta",
+    "normalizedName": "misfit yellow magenta",
     "approvalDate": null
   },
   {
     "brand": "DV8",
-    "name": "Verge Solid Orange-White",
-    "normalizedName": "verge solid orange white",
+    "name": "Violent Collision",
+    "normalizedName": "violent collision",
     "approvalDate": null
   },
   {
@@ -10870,6 +10888,12 @@
     "name": "Wicked Collision",
     "normalizedName": "wicked collision",
     "approvalDate": null
+  },
+  {
+    "brand": "Ebonite",
+    "name": "The One Overload",
+    "normalizedName": "the one overload",
+    "approvalDate": "2026-11-17"
   },
   {
     "brand": "Ebonite",
@@ -11221,12 +11245,6 @@
   },
   {
     "brand": "Ebonite",
-    "name": "The One (Connect)",
-    "normalizedName": "the one connect",
-    "approvalDate": "2023-04-11"
-  },
-  {
-    "brand": "Ebonite",
     "name": "The One Black Urethane",
     "normalizedName": "the one black urethane",
     "approvalDate": "2023-03-07"
@@ -11437,12 +11455,6 @@
   },
   {
     "brand": "Ebonite",
-    "name": "Omni Hybrid",
-    "normalizedName": "omni hybrid",
-    "approvalDate": "2020-09-22"
-  },
-  {
-    "brand": "Ebonite",
     "name": "Mission Agent",
     "normalizedName": "mission agent",
     "approvalDate": "2020-09-15"
@@ -11524,6 +11536,12 @@
     "name": "Vortex 2 (2019)",
     "normalizedName": "vortex 2 2019",
     "approvalDate": "2019-11-12"
+  },
+  {
+    "brand": "Ebonite",
+    "name": "The One Master",
+    "normalizedName": "the one master",
+    "approvalDate": "2019-10-22"
   },
   {
     "brand": "Ebonite",
@@ -11839,6 +11857,12 @@
   },
   {
     "brand": "Ebonite",
+    "name": "Turbo-R Purple/Red/Silver",
+    "normalizedName": "turbo r purple red silver",
+    "approvalDate": "2018-04-24"
+  },
+  {
+    "brand": "Ebonite",
     "name": "Magic Angular One",
     "normalizedName": "magic angular one",
     "approvalDate": "2018-04-03"
@@ -11854,6 +11878,12 @@
     "name": "Maverick 3",
     "normalizedName": "maverick 3",
     "approvalDate": "2018-03-06"
+  },
+  {
+    "brand": "Ebonite",
+    "name": "Warrior Ultimate",
+    "normalizedName": "warrior ultimate",
+    "approvalDate": "2018-02-27"
   },
   {
     "brand": "Ebonite",
@@ -11908,6 +11938,12 @@
     "name": "Pivot Boost",
     "normalizedName": "pivot boost",
     "approvalDate": "2017-11-28"
+  },
+  {
+    "brand": "Ebonite",
+    "name": "Mission Shadow",
+    "normalizedName": "mission shadow",
+    "approvalDate": "2017-11-14"
   },
   {
     "brand": "Ebonite",
@@ -12517,6 +12553,12 @@
   },
   {
     "brand": "Ebonite",
+    "name": "Pivot X",
+    "normalizedName": "pivot x",
+    "approvalDate": "2015-05-01"
+  },
+  {
+    "brand": "Ebonite",
     "name": "The One Nature",
     "normalizedName": "the one nature",
     "approvalDate": "2015-04-01"
@@ -12685,12 +12727,6 @@
   },
   {
     "brand": "Ebonite",
-    "name": "Pivot Pure",
-    "normalizedName": "pivot pure",
-    "approvalDate": "2014-07-01"
-  },
-  {
-    "brand": "Ebonite",
     "name": "Source Red",
     "normalizedName": "source red",
     "approvalDate": "2014-07-01"
@@ -12700,6 +12736,12 @@
     "name": "Xtra Breaker",
     "normalizedName": "xtra breaker",
     "approvalDate": "2014-07-01"
+  },
+  {
+    "brand": "Ebonite",
+    "name": "Energy Source",
+    "normalizedName": "energy source",
+    "approvalDate": "2014-06-01"
   },
   {
     "brand": "Ebonite",
@@ -13063,6 +13105,12 @@
   },
   {
     "brand": "Ebonite",
+    "name": "Crush/R Blue/Green",
+    "normalizedName": "crush r blue green",
+    "approvalDate": "2012-06-01"
+  },
+  {
+    "brand": "Ebonite",
     "name": "Crush/R Purple/Orange/Yellow",
     "normalizedName": "crush r purple orange yellow",
     "approvalDate": "2012-06-01"
@@ -13303,12 +13351,6 @@
   },
   {
     "brand": "Ebonite",
-    "name": "Mission Domination",
-    "normalizedName": "mission domination",
-    "approvalDate": "2011-01-01"
-  },
-  {
-    "brand": "Ebonite",
     "name": "Vital Energy",
     "normalizedName": "vital energy",
     "approvalDate": "2010-12-01"
@@ -13347,12 +13389,6 @@
     "brand": "Ebonite",
     "name": "Curve Ball",
     "normalizedName": "curve ball",
-    "approvalDate": "2010-06-01"
-  },
-  {
-    "brand": "Ebonite",
-    "name": "Game Plan",
-    "normalizedName": "game plan",
     "approvalDate": "2010-06-01"
   },
   {
@@ -13507,12 +13543,6 @@
   },
   {
     "brand": "Ebonite",
-    "name": "Magic Touch Black/Red/Silver",
-    "normalizedName": "magic touch black red silver",
-    "approvalDate": "2009-05-01"
-  },
-  {
-    "brand": "Ebonite",
     "name": "Smash Blue Pearl",
     "normalizedName": "smash blue pearl",
     "approvalDate": "2009-05-01"
@@ -13522,6 +13552,12 @@
     "name": "Smash Blue/Black/Purple",
     "normalizedName": "smash blue black purple",
     "approvalDate": "2009-05-01"
+  },
+  {
+    "brand": "Ebonite",
+    "name": "Tomb Raider Control",
+    "normalizedName": "tomb raider control",
+    "approvalDate": "2009-03-01"
   },
   {
     "brand": "Ebonite",
@@ -13600,6 +13636,12 @@
     "name": "The One Pearl",
     "normalizedName": "the one pearl",
     "approvalDate": "2008-10-01"
+  },
+  {
+    "brand": "Ebonite",
+    "name": "Aurora NGS",
+    "normalizedName": "aurora ngs",
+    "approvalDate": "2008-09-01"
   },
   {
     "brand": "Ebonite",
@@ -13743,12 +13785,6 @@
     "brand": "Ebonite",
     "name": "RSX Promaker",
     "normalizedName": "rsx promaker",
-    "approvalDate": "2007-10-01"
-  },
-  {
-    "brand": "Ebonite",
-    "name": "Trail NV",
-    "normalizedName": "trail nv",
     "approvalDate": "2007-10-01"
   },
   {
@@ -14014,6 +14050,12 @@
     "name": "Whirlwind",
     "normalizedName": "whirlwind",
     "approvalDate": "2006-03-01"
+  },
+  {
+    "brand": "Ebonite",
+    "name": "Tomahawk X-Plosion Green",
+    "normalizedName": "tomahawk x plosion green",
+    "approvalDate": "2006-02-01"
   },
   {
     "brand": "Ebonite",
@@ -14299,6 +14341,12 @@
   },
   {
     "brand": "Ebonite",
+    "name": "Show Time Sanded",
+    "normalizedName": "show time sanded",
+    "approvalDate": "2004-04-01"
+  },
+  {
+    "brand": "Ebonite",
     "name": "V2 Sweet",
     "normalizedName": "v2 sweet",
     "approvalDate": "2004-04-01"
@@ -14475,12 +14523,6 @@
     "brand": "Ebonite",
     "name": "Tomahawk TPSGoldstone",
     "normalizedName": "tomahawk tpsgoldstone",
-    "approvalDate": "2004-01-01"
-  },
-  {
-    "brand": "Ebonite",
-    "name": "Tomahawk X-Plosion Export Black",
-    "normalizedName": "tomahawk x plosion export black",
     "approvalDate": "2004-01-01"
   },
   {
@@ -14701,12 +14743,6 @@
   },
   {
     "brand": "Ebonite",
-    "name": "Apex Obsession",
-    "normalizedName": "apex obsession",
-    "approvalDate": "2003-02-01"
-  },
-  {
-    "brand": "Ebonite",
     "name": "Garfield - Let The Fur Fly",
     "normalizedName": "garfield let the fur fly",
     "approvalDate": "2003-02-01"
@@ -14809,6 +14845,12 @@
   },
   {
     "brand": "Ebonite",
+    "name": "Great White Reactive",
+    "normalizedName": "great white reactive",
+    "approvalDate": "2002-07-01"
+  },
+  {
+    "brand": "Ebonite",
     "name": "Hustler Pool Ball",
     "normalizedName": "hustler pool ball",
     "approvalDate": "2002-07-01"
@@ -14865,6 +14907,12 @@
     "brand": "Ebonite",
     "name": "Gyro Particle",
     "normalizedName": "gyro particle",
+    "approvalDate": "2002-03-01"
+  },
+  {
+    "brand": "Ebonite",
+    "name": "Matrix Conquest",
+    "normalizedName": "matrix conquest",
     "approvalDate": "2002-03-01"
   },
   {
@@ -14991,6 +15039,12 @@
     "brand": "Ebonite",
     "name": "Matrix Dominator",
     "normalizedName": "matrix dominator",
+    "approvalDate": "2001-06-01"
+  },
+  {
+    "brand": "Ebonite",
+    "name": "Optyx Dragon",
+    "normalizedName": "optyx dragon",
     "approvalDate": "2001-06-01"
   },
   {
@@ -15151,12 +15205,6 @@
   },
   {
     "brand": "Ebonite",
-    "name": "Vortex 3",
-    "normalizedName": "vortex 3",
-    "approvalDate": "2000-03-01"
-  },
-  {
-    "brand": "Ebonite",
     "name": "Eye Ball",
     "normalizedName": "eye ball",
     "approvalDate": "2000-01-01"
@@ -15307,18 +15355,6 @@
   },
   {
     "brand": "Ebonite",
-    "name": "Emerald Clear",
-    "normalizedName": "emerald clear",
-    "approvalDate": "1998-08-01"
-  },
-  {
-    "brand": "Ebonite",
-    "name": "Ruby Clear",
-    "normalizedName": "ruby clear",
-    "approvalDate": "1998-08-01"
-  },
-  {
-    "brand": "Ebonite",
     "name": "Legacy-C Pro XIII",
     "normalizedName": "legacy c pro xiii",
     "approvalDate": "1998-06-01"
@@ -15364,12 +15400,6 @@
     "name": "\"8\" Ball",
     "normalizedName": "8 ball",
     "approvalDate": "1998-02-01"
-  },
-  {
-    "brand": "Ebonite",
-    "name": "Timberwolf",
-    "normalizedName": "timberwolf",
-    "approvalDate": "1998-01-01"
   },
   {
     "brand": "Ebonite",
@@ -15583,12 +15613,6 @@
   },
   {
     "brand": "Ebonite",
-    "name": "Crush/R",
-    "normalizedName": "crush r",
-    "approvalDate": "1993-01-01"
-  },
-  {
-    "brand": "Ebonite",
     "name": "Turbo X",
     "normalizedName": "turbo x",
     "approvalDate": "1992-10-01"
@@ -15619,86 +15643,86 @@
   },
   {
     "brand": "Ebonite",
-    "name": "Tomahawk X-Plosion Green",
-    "normalizedName": "tomahawk x plosion green",
+    "name": "Tomahawk X-Plosion Export Black",
+    "normalizedName": "tomahawk x plosion export black",
     "approvalDate": null
   },
   {
     "brand": "Ebonite",
-    "name": "Aurora NGS",
-    "normalizedName": "aurora ngs",
+    "name": "Apex Obsession",
+    "normalizedName": "apex obsession",
     "approvalDate": null
   },
   {
     "brand": "Ebonite",
-    "name": "Crush/R Blue/Green",
-    "normalizedName": "crush r blue green",
+    "name": "Crush/R",
+    "normalizedName": "crush r",
     "approvalDate": null
   },
   {
     "brand": "Ebonite",
-    "name": "Energy Source",
-    "normalizedName": "energy source",
+    "name": "Emerald Clear",
+    "normalizedName": "emerald clear",
     "approvalDate": null
   },
   {
     "brand": "Ebonite",
-    "name": "Great White Reactive",
-    "normalizedName": "great white reactive",
+    "name": "Game Plan",
+    "normalizedName": "game plan",
     "approvalDate": null
   },
   {
     "brand": "Ebonite",
-    "name": "Matrix Conquest",
-    "normalizedName": "matrix conquest",
+    "name": "Magic Touch Black/Red/Silver",
+    "normalizedName": "magic touch black red silver",
     "approvalDate": null
   },
   {
     "brand": "Ebonite",
-    "name": "Mission Shadow",
-    "normalizedName": "mission shadow",
+    "name": "Mission Domination",
+    "normalizedName": "mission domination",
     "approvalDate": null
   },
   {
     "brand": "Ebonite",
-    "name": "Optyx Dragon",
-    "normalizedName": "optyx dragon",
+    "name": "Omni Hybrid",
+    "normalizedName": "omni hybrid",
     "approvalDate": null
   },
   {
     "brand": "Ebonite",
-    "name": "Pivot X",
-    "normalizedName": "pivot x",
+    "name": "Pivot Pure",
+    "normalizedName": "pivot pure",
     "approvalDate": null
   },
   {
     "brand": "Ebonite",
-    "name": "Show Time Sanded",
-    "normalizedName": "show time sanded",
+    "name": "Ruby Clear",
+    "normalizedName": "ruby clear",
     "approvalDate": null
   },
   {
     "brand": "Ebonite",
-    "name": "The One Master",
-    "normalizedName": "the one master",
+    "name": "The One (Connect)",
+    "normalizedName": "the one connect",
     "approvalDate": null
   },
   {
     "brand": "Ebonite",
-    "name": "Tomb Raider Control",
-    "normalizedName": "tomb raider control",
+    "name": "Timberwolf",
+    "normalizedName": "timberwolf",
     "approvalDate": null
   },
   {
     "brand": "Ebonite",
-    "name": "Turbo-R Purple/Red/Silver",
-    "normalizedName": "turbo r purple red silver",
+    "name": "Trail NV",
+    "normalizedName": "trail nv",
     "approvalDate": null
   },
   {
     "brand": "Ebonite",
-    "name": "Warrior Ultimate",
-    "normalizedName": "warrior ultimate",
+    "name": "Vortex 3",
+    "normalizedName": "vortex 3",
     "approvalDate": null
   },
   {
@@ -15823,6 +15847,30 @@
   },
   {
     "brand": "Hammer",
+    "name": "Gauntlet Vintage Navy",
+    "normalizedName": "gauntlet vintage navy",
+    "approvalDate": "2026-12-08"
+  },
+  {
+    "brand": "Hammer",
+    "name": "Gauntlet Vintage (RBW) Red/Black/White",
+    "normalizedName": "gauntlet vintage rbw red black white",
+    "approvalDate": "2026-12-08"
+  },
+  {
+    "brand": "Hammer",
+    "name": "King Spawn",
+    "normalizedName": "king spawn",
+    "approvalDate": "2026-12-08"
+  },
+  {
+    "brand": "Hammer",
+    "name": "King Spawn Black-UV",
+    "normalizedName": "king spawn black uv",
+    "approvalDate": "2026-12-08"
+  },
+  {
+    "brand": "Hammer",
     "name": "Blacklist",
     "normalizedName": "blacklist",
     "approvalDate": "2026-10-13"
@@ -15871,6 +15919,12 @@
   },
   {
     "brand": "Hammer",
+    "name": "Deep Ocean Vibe",
+    "normalizedName": "deep ocean vibe",
+    "approvalDate": "2026-06-30"
+  },
+  {
+    "brand": "Hammer",
     "name": "Fallout",
     "normalizedName": "fallout",
     "approvalDate": "2026-06-30"
@@ -15898,6 +15952,12 @@
     "name": "Effect Attack Red Solid",
     "normalizedName": "effect attack red solid",
     "approvalDate": "2026-06-16"
+  },
+  {
+    "brand": "Hammer",
+    "name": "Gauntlet Knight Hybrid",
+    "normalizedName": "gauntlet knight hybrid",
+    "approvalDate": "2026-06-02"
   },
   {
     "brand": "Hammer",
@@ -16000,12 +16060,6 @@
     "name": "Zero Mercy Solid",
     "normalizedName": "zero mercy solid",
     "approvalDate": "2025-10-14"
-  },
-  {
-    "brand": "Hammer",
-    "name": "Extreme Envy Hybrid",
-    "normalizedName": "extreme envy hybrid",
-    "approvalDate": "2025-09-16"
   },
   {
     "brand": "Hammer",
@@ -16387,6 +16441,12 @@
   },
   {
     "brand": "Hammer",
+    "name": "Magenta Urethane Pearl",
+    "normalizedName": "magenta urethane pearl",
+    "approvalDate": "2023-06-13"
+  },
+  {
+    "brand": "Hammer",
     "name": "Radioactive Vibe",
     "normalizedName": "radioactive vibe",
     "approvalDate": "2023-06-13"
@@ -16729,6 +16789,12 @@
   },
   {
     "brand": "Hammer",
+    "name": "Black Widow Hybrid",
+    "normalizedName": "black widow hybrid",
+    "approvalDate": "2021-03-16"
+  },
+  {
+    "brand": "Hammer",
     "name": "Black Widow Real Monster",
     "normalizedName": "black widow real monster",
     "approvalDate": "2021-03-02"
@@ -16803,6 +16869,12 @@
     "brand": "Hammer",
     "name": "Redemption Multi",
     "normalizedName": "redemption multi",
+    "approvalDate": "2020-09-01"
+  },
+  {
+    "brand": "Hammer",
+    "name": "Redemption Tour",
+    "normalizedName": "redemption tour",
     "approvalDate": "2020-09-01"
   },
   {
@@ -16987,12 +17059,6 @@
   },
   {
     "brand": "Hammer",
-    "name": "Vibe Orange",
-    "normalizedName": "vibe orange",
-    "approvalDate": "2019-05-21"
-  },
-  {
-    "brand": "Hammer",
     "name": "Black Widow Platinum Silver",
     "normalizedName": "black widow platinum silver",
     "approvalDate": "2019-04-09"
@@ -17032,12 +17098,6 @@
     "name": "Web Aggressive Edition",
     "normalizedName": "web aggressive edition",
     "approvalDate": "2019-02-12"
-  },
-  {
-    "brand": "Hammer",
-    "name": "Black Widow Platinum Copper",
-    "normalizedName": "black widow platinum copper",
-    "approvalDate": "2019-01-29"
   },
   {
     "brand": "Hammer",
@@ -17145,7 +17205,7 @@
     "brand": "Hammer",
     "name": "La Raza Black Widow Special Edition",
     "normalizedName": "la raza black widow special edition",
-    "approvalDate": "2018-10-02"
+    "approvalDate": "2018-10-01"
   },
   {
     "brand": "Hammer",
@@ -17337,12 +17397,6 @@
     "brand": "Hammer",
     "name": "Black Widow Legendary",
     "normalizedName": "black widow legendary",
-    "approvalDate": "2017-10-03"
-  },
-  {
-    "brand": "Hammer",
-    "name": "X Twelve Blue/Black",
-    "normalizedName": "x twelve blue black",
     "approvalDate": "2017-10-03"
   },
   {
@@ -17539,12 +17593,6 @@
   },
   {
     "brand": "Hammer",
-    "name": "Black Widow CFI Gold/Caramel",
-    "normalizedName": "black widow cfi gold caramel",
-    "approvalDate": "2016-08-30"
-  },
-  {
-    "brand": "Hammer",
     "name": "Black Widow Dark Legend Solid",
     "normalizedName": "black widow dark legend solid",
     "approvalDate": "2016-06-16"
@@ -17607,12 +17655,6 @@
     "brand": "Hammer",
     "name": "Scandal Deal",
     "normalizedName": "scandal deal",
-    "approvalDate": "2016-03-15"
-  },
-  {
-    "brand": "Hammer",
-    "name": "Scandal Tour",
-    "normalizedName": "scandal tour",
     "approvalDate": "2016-03-15"
   },
   {
@@ -18037,6 +18079,12 @@
   },
   {
     "brand": "Hammer",
+    "name": "Black Widow The W",
+    "normalizedName": "black widow the w",
+    "approvalDate": "2013-10-01"
+  },
+  {
+    "brand": "Hammer",
     "name": "Cold Blood",
     "normalizedName": "cold blood",
     "approvalDate": "2013-09-01"
@@ -18081,6 +18129,12 @@
     "brand": "Hammer",
     "name": "Wild Blood",
     "normalizedName": "wild blood",
+    "approvalDate": "2013-05-01"
+  },
+  {
+    "brand": "Hammer",
+    "name": "Wild Blood (Yellow Pin)",
+    "normalizedName": "wild blood yellow pin",
     "approvalDate": "2013-05-01"
   },
   {
@@ -18187,6 +18241,12 @@
   },
   {
     "brand": "Hammer",
+    "name": "Taboo Deep Purple",
+    "normalizedName": "taboo deep purple",
+    "approvalDate": "2012-08-01"
+  },
+  {
+    "brand": "Hammer",
     "name": "Made In USA 2012 (Purple)",
     "normalizedName": "made in usa 2012 purple",
     "approvalDate": "2012-07-01"
@@ -18201,12 +18261,6 @@
     "brand": "Hammer",
     "name": "Arson Pearl",
     "normalizedName": "arson pearl",
-    "approvalDate": "2012-05-01"
-  },
-  {
-    "brand": "Hammer",
-    "name": "Arson Pearl Black/Purple",
-    "normalizedName": "arson pearl black purple",
     "approvalDate": "2012-05-01"
   },
   {
@@ -18304,6 +18358,12 @@
     "name": "Arson Death",
     "normalizedName": "arson death",
     "approvalDate": "2011-10-01"
+  },
+  {
+    "brand": "Hammer",
+    "name": "Black Widow Red/Black/Silver",
+    "normalizedName": "black widow red black silver",
+    "approvalDate": "2011-09-01"
   },
   {
     "brand": "Hammer",
@@ -18457,12 +18517,6 @@
   },
   {
     "brand": "Hammer",
-    "name": "Raw Hammer Freak",
-    "normalizedName": "raw hammer freak",
-    "approvalDate": "2010-09-01"
-  },
-  {
-    "brand": "Hammer",
     "name": "Swagga",
     "normalizedName": "swagga",
     "approvalDate": "2010-09-01"
@@ -18519,12 +18573,6 @@
     "brand": "Hammer",
     "name": "Black Widow Nasty Black/Red/Green",
     "normalizedName": "black widow nasty black red green",
-    "approvalDate": "2010-04-01"
-  },
-  {
-    "brand": "Hammer",
-    "name": "No Mercy Attack Red/Magenta/Black",
-    "normalizedName": "no mercy attack red magenta black",
     "approvalDate": "2010-04-01"
   },
   {
@@ -18655,12 +18703,6 @@
   },
   {
     "brand": "Hammer",
-    "name": "The Chalk",
-    "normalizedName": "the chalk",
-    "approvalDate": "2009-02-01"
-  },
-  {
-    "brand": "Hammer",
     "name": "Extreme X7 Royal/Violet/Bronze",
     "normalizedName": "extreme x7 royal violet bronze",
     "approvalDate": "2009-01-01"
@@ -18717,12 +18759,6 @@
     "brand": "Hammer",
     "name": "Death Ultimatum",
     "normalizedName": "death ultimatum",
-    "approvalDate": "2008-10-01"
-  },
-  {
-    "brand": "Hammer",
-    "name": "High Rev Pearl",
-    "normalizedName": "high rev pearl",
     "approvalDate": "2008-10-01"
   },
   {
@@ -18819,6 +18855,12 @@
     "brand": "Hammer",
     "name": "Total X7 Burgundy/Orange/Silver",
     "normalizedName": "total x7 burgundy orange silver",
+    "approvalDate": "2008-03-01"
+  },
+  {
+    "brand": "Hammer",
+    "name": "Ultimatum",
+    "normalizedName": "ultimatum",
     "approvalDate": "2008-03-01"
   },
   {
@@ -19021,12 +19063,6 @@
   },
   {
     "brand": "Hammer",
-    "name": "Blade MK",
-    "normalizedName": "blade mk",
-    "approvalDate": "2006-08-01"
-  },
-  {
-    "brand": "Hammer",
     "name": "Nail Bowl Star",
     "normalizedName": "nail bowl star",
     "approvalDate": "2006-08-01"
@@ -19077,6 +19113,12 @@
     "brand": "Hammer",
     "name": "Switch Blade Black/Silver/Green",
     "normalizedName": "switch blade black silver green",
+    "approvalDate": "2006-05-01"
+  },
+  {
+    "brand": "Hammer",
+    "name": "Big Force Diesel",
+    "normalizedName": "big force diesel",
     "approvalDate": "2006-05-01"
   },
   {
@@ -19597,8 +19639,8 @@
   },
   {
     "brand": "Hammer",
-    "name": "Jan-90 Page 67 of 146Faball",
-    "normalizedName": "jan 90 page 67 of 146faball",
+    "name": "Jan-90 Faball",
+    "normalizedName": "jan 90 faball",
     "approvalDate": "2000-01-01"
   },
   {
@@ -19675,68 +19717,74 @@
   },
   {
     "brand": "Hammer",
-    "name": "Black Widow Red/Black/Silver",
-    "normalizedName": "black widow red black silver",
+    "name": "Arson Pearl Black/Purple",
+    "normalizedName": "arson pearl black purple",
     "approvalDate": null
   },
   {
     "brand": "Hammer",
-    "name": "Big Force Diesel",
-    "normalizedName": "big force diesel",
+    "name": "Black Widow CFI Gold/Caramel",
+    "normalizedName": "black widow cfi gold caramel",
     "approvalDate": null
   },
   {
     "brand": "Hammer",
-    "name": "Black Widow Hybrid",
-    "normalizedName": "black widow hybrid",
+    "name": "Black Widow Platinum Copper",
+    "normalizedName": "black widow platinum copper",
     "approvalDate": null
   },
   {
     "brand": "Hammer",
-    "name": "Black Widow The W",
-    "normalizedName": "black widow the w",
+    "name": "Blade MK",
+    "normalizedName": "blade mk",
     "approvalDate": null
   },
   {
     "brand": "Hammer",
-    "name": "Deep Ocean Vibe",
-    "normalizedName": "deep ocean vibe",
+    "name": "Extreme Envy Hybrid",
+    "normalizedName": "extreme envy hybrid",
     "approvalDate": null
   },
   {
     "brand": "Hammer",
-    "name": "Gauntlet Knight Hybrid",
-    "normalizedName": "gauntlet knight hybrid",
+    "name": "High Rev Pearl",
+    "normalizedName": "high rev pearl",
     "approvalDate": null
   },
   {
     "brand": "Hammer",
-    "name": "Magenta Urethane Pearl",
-    "normalizedName": "magenta urethane pearl",
+    "name": "No Mercy Attack Red/Magenta/Black",
+    "normalizedName": "no mercy attack red magenta black",
     "approvalDate": null
   },
   {
     "brand": "Hammer",
-    "name": "Redemption Tour",
-    "normalizedName": "redemption tour",
+    "name": "Raw Hammer Freak",
+    "normalizedName": "raw hammer freak",
     "approvalDate": null
   },
   {
     "brand": "Hammer",
-    "name": "Taboo Deep Purple",
-    "normalizedName": "taboo deep purple",
+    "name": "Scandal Tour",
+    "normalizedName": "scandal tour",
     "approvalDate": null
   },
   {
     "brand": "Hammer",
-    "name": "Ultimatum",
-    "normalizedName": "ultimatum",
+    "name": "The Chalk",
+    "normalizedName": "the chalk",
     "approvalDate": null
   },
   {
     "brand": "Hammer",
-    "name": "Wild Blood (Yellow Pin)",
-    "normalizedName": "wild blood yellow pin",
+    "name": "Vibe Orange",
+    "normalizedName": "vibe orange",
+    "approvalDate": null
+  },
+  {
+    "brand": "Hammer",
+    "name": "X Twelve Blue/Black",
+    "normalizedName": "x twelve blue black",
     "approvalDate": null
   },
   {
@@ -19744,6 +19792,12 @@
     "name": "Zero Mercy Tour",
     "normalizedName": "zero mercy tour",
     "approvalDate": null
+  },
+  {
+    "brand": "Motiv",
+    "name": "Jackal (Warpath)",
+    "normalizedName": "jackal warpath",
+    "approvalDate": "2026-12-08"
   },
   {
     "brand": "Motiv",
@@ -19942,6 +19996,12 @@
     "name": "(Subzero) Forge",
     "normalizedName": "subzero forge",
     "approvalDate": "2024-08-20"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Pride (Liberty)",
+    "normalizedName": "pride liberty",
+    "approvalDate": "2024-07-16"
   },
   {
     "brand": "Motiv",
@@ -20191,6 +20251,12 @@
   },
   {
     "brand": "Motiv",
+    "name": "Stadium",
+    "normalizedName": "stadium",
+    "approvalDate": "2021-07-27"
+  },
+  {
+    "brand": "Motiv",
     "name": "Supra Enzo",
     "normalizedName": "supra enzo",
     "approvalDate": "2021-07-27"
@@ -20218,6 +20284,12 @@
     "name": "Ripcord (Velocity)",
     "normalizedName": "ripcord velocity",
     "approvalDate": "2021-06-15"
+  },
+  {
+    "brand": "Motiv",
+    "name": "VIP (Affliction)",
+    "normalizedName": "vip affliction",
+    "approvalDate": "2021-04-20"
   },
   {
     "brand": "Motiv",
@@ -20326,12 +20398,6 @@
     "name": "2020 Revolt",
     "normalizedName": "2020 revolt",
     "approvalDate": "2019-10-29"
-  },
-  {
-    "brand": "Motiv",
-    "name": "Supra",
-    "normalizedName": "supra",
-    "approvalDate": "2019-10-15"
   },
   {
     "brand": "Motiv",
@@ -20578,6 +20644,12 @@
     "name": "Gold Revolt",
     "normalizedName": "gold revolt",
     "approvalDate": "2017-05-30"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Freestyle Rush",
+    "normalizedName": "freestyle rush",
+    "approvalDate": "2017-04-25"
   },
   {
     "brand": "Motiv",
@@ -20917,12 +20989,6 @@
   },
   {
     "brand": "Motiv",
-    "name": "Primal Impulse",
-    "normalizedName": "primal impulse",
-    "approvalDate": "2011-11-01"
-  },
-  {
-    "brand": "Motiv",
     "name": "Sigma Tour",
     "normalizedName": "sigma tour",
     "approvalDate": "2011-08-01"
@@ -21007,12 +21073,6 @@
   },
   {
     "brand": "Motiv",
-    "name": "GT1",
-    "normalizedName": "gt1",
-    "approvalDate": "2009-05-01"
-  },
-  {
-    "brand": "Motiv",
     "name": "GX1",
     "normalizedName": "gx1",
     "approvalDate": "2008-12-01"
@@ -21031,26 +21091,20 @@
   },
   {
     "brand": "Motiv",
-    "name": "Freestyle Rush",
-    "normalizedName": "freestyle rush",
+    "name": "GT1",
+    "normalizedName": "gt1",
     "approvalDate": null
   },
   {
     "brand": "Motiv",
-    "name": "Pride (Liberty)",
-    "normalizedName": "pride liberty",
+    "name": "Primal Impulse",
+    "normalizedName": "primal impulse",
     "approvalDate": null
   },
   {
     "brand": "Motiv",
-    "name": "Stadium",
-    "normalizedName": "stadium",
-    "approvalDate": null
-  },
-  {
-    "brand": "Motiv",
-    "name": "VIP (Affliction)",
-    "normalizedName": "vip affliction",
+    "name": "Supra",
+    "normalizedName": "supra",
     "approvalDate": null
   },
   {
@@ -21247,6 +21301,12 @@
   },
   {
     "brand": "Radical",
+    "name": "Max Bias",
+    "normalizedName": "max bias",
+    "approvalDate": "2024-05-28"
+  },
+  {
+    "brand": "Radical",
     "name": "Rattler NU",
     "normalizedName": "rattler nu",
     "approvalDate": "2024-05-28"
@@ -21280,6 +21340,12 @@
     "name": "Zig Zag",
     "normalizedName": "zig zag",
     "approvalDate": "2023-11-07"
+  },
+  {
+    "brand": "Radical",
+    "name": "Sneak Attack Hybrid",
+    "normalizedName": "sneak attack hybrid",
+    "approvalDate": "2023-10-10"
   },
   {
     "brand": "Radical",
@@ -21565,6 +21631,12 @@
   },
   {
     "brand": "Radical",
+    "name": "Conspiracy Theory",
+    "normalizedName": "conspiracy theory",
+    "approvalDate": "2019-09-20"
+  },
+  {
+    "brand": "Radical",
     "name": "The Closer",
     "normalizedName": "the closer",
     "approvalDate": "2019-09-17"
@@ -21580,12 +21652,6 @@
     "name": "Zing!",
     "normalizedName": "zing",
     "approvalDate": "2019-06-11"
-  },
-  {
-    "brand": "Radical",
-    "name": "Conspiracy Hybrid",
-    "normalizedName": "conspiracy hybrid",
-    "approvalDate": "2019-05-21"
   },
   {
     "brand": "Radical",
@@ -21676,12 +21742,6 @@
     "name": "Katana Dragon",
     "normalizedName": "katana dragon",
     "approvalDate": "2018-05-24"
-  },
-  {
-    "brand": "Radical",
-    "name": "Katana Slash",
-    "normalizedName": "katana slash",
-    "approvalDate": "2018-02-06"
   },
   {
     "brand": "Radical",
@@ -22003,12 +22063,6 @@
   },
   {
     "brand": "Radical",
-    "name": "Slant Solid",
-    "normalizedName": "slant solid",
-    "approvalDate": "2011-07-01"
-  },
-  {
-    "brand": "Radical",
     "name": "Time's Up!",
     "normalizedName": "time s up",
     "approvalDate": "2011-07-01"
@@ -22027,20 +22081,20 @@
   },
   {
     "brand": "Radical",
-    "name": "Conspiracy Theory",
-    "normalizedName": "conspiracy theory",
+    "name": "Conspiracy Hybrid",
+    "normalizedName": "conspiracy hybrid",
     "approvalDate": null
   },
   {
     "brand": "Radical",
-    "name": "Max Bias",
-    "normalizedName": "max bias",
+    "name": "Katana Slash",
+    "normalizedName": "katana slash",
     "approvalDate": null
   },
   {
     "brand": "Radical",
-    "name": "Sneak Attack Hybrid",
-    "normalizedName": "sneak attack hybrid",
+    "name": "Slant Solid",
+    "normalizedName": "slant solid",
     "approvalDate": null
   },
   {
@@ -22048,6 +22102,30 @@
     "name": "Zing! Pearl",
     "normalizedName": "zing pearl",
     "approvalDate": null
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Gremlin (STP) Shadow/Teal/Platinum",
+    "normalizedName": "gremlin stp shadow teal platinum",
+    "approvalDate": "2026-12-15"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Attention The Way",
+    "normalizedName": "attention the way",
+    "approvalDate": "2026-12-08"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Exit The Black",
+    "normalizedName": "exit the black",
+    "approvalDate": "2026-12-01"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Unit",
+    "normalizedName": "unit",
+    "approvalDate": "2026-11-10"
   },
   {
     "brand": "Roto Grip",
@@ -22168,12 +22246,6 @@
     "name": "Rockstar Amped",
     "normalizedName": "rockstar amped",
     "approvalDate": "2025-09-30"
-  },
-  {
-    "brand": "Roto Grip",
-    "name": "Gem Blue Sapphire",
-    "normalizedName": "gem blue sapphire",
-    "approvalDate": "2025-09-02"
   },
   {
     "brand": "Roto Grip",
@@ -22303,6 +22375,12 @@
   },
   {
     "brand": "Roto Grip",
+    "name": "Optimum Idol Glow",
+    "normalizedName": "optimum idol glow",
+    "approvalDate": "2024-11-05"
+  },
+  {
+    "brand": "Roto Grip",
     "name": "RST Hyperdrive",
     "normalizedName": "rst hyperdrive",
     "approvalDate": "2024-11-05"
@@ -22396,6 +22474,12 @@
     "name": "Optimum Idol",
     "normalizedName": "optimum idol",
     "approvalDate": "2024-01-09"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hustle (SPP) Sky-Pink-Purple",
+    "normalizedName": "hustle spp sky pink purple",
+    "approvalDate": "2024-01-02"
   },
   {
     "brand": "Roto Grip",
@@ -22627,6 +22711,12 @@
   },
   {
     "brand": "Roto Grip",
+    "name": "RST X-3",
+    "normalizedName": "rst x 3",
+    "approvalDate": "2022-05-10"
+  },
+  {
+    "brand": "Roto Grip",
     "name": "Gem Hybrid",
     "normalizedName": "gem hybrid",
     "approvalDate": "2022-05-03"
@@ -22813,12 +22903,6 @@
   },
   {
     "brand": "Roto Grip",
-    "name": "Idol Purple",
-    "normalizedName": "idol purple",
-    "approvalDate": "2021-03-02"
-  },
-  {
-    "brand": "Roto Grip",
     "name": "UFO II",
     "normalizedName": "ufo 2",
     "approvalDate": "2021-01-19"
@@ -22834,12 +22918,6 @@
     "name": "Wild Streak Tour/U",
     "normalizedName": "wild streak tour u",
     "approvalDate": "2020-12-29"
-  },
-  {
-    "brand": "Roto Grip",
-    "name": "Hustle Pink",
-    "normalizedName": "hustle pink",
-    "approvalDate": "2020-12-01"
   },
   {
     "brand": "Roto Grip",
@@ -22953,12 +23031,6 @@
     "brand": "Roto Grip",
     "name": "Idol Pink Pearl",
     "normalizedName": "idol pink pearl",
-    "approvalDate": "2019-12-10"
-  },
-  {
-    "brand": "Roto Grip",
-    "name": "UFO",
-    "normalizedName": "ufo",
     "approvalDate": "2019-12-10"
   },
   {
@@ -23110,6 +23182,12 @@
     "name": "Hustle White/Charcoal",
     "normalizedName": "hustle white charcoal",
     "approvalDate": "2018-07-17"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Halo",
+    "normalizedName": "halo",
+    "approvalDate": "2018-06-26"
   },
   {
     "brand": "Roto Grip",
@@ -23323,12 +23401,6 @@
   },
   {
     "brand": "Roto Grip",
-    "name": "Alliance Feud",
-    "normalizedName": "alliance feud",
-    "approvalDate": "2016-12-20"
-  },
-  {
-    "brand": "Roto Grip",
     "name": "Fire Cell",
     "normalizedName": "fire cell",
     "approvalDate": "2016-12-20"
@@ -23437,6 +23509,12 @@
   },
   {
     "brand": "Roto Grip",
+    "name": "Wreck-It",
+    "normalizedName": "wreck it",
+    "approvalDate": "2016-06-28"
+  },
+  {
+    "brand": "Roto Grip",
     "name": "Power Cell",
     "normalizedName": "power cell",
     "approvalDate": "2016-06-07"
@@ -23464,6 +23542,12 @@
     "name": "Hy-Wire",
     "normalizedName": "hy wire",
     "approvalDate": "2016-02-28"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Defiant Rage",
+    "normalizedName": "defiant rage",
+    "approvalDate": "2016-02-01"
   },
   {
     "brand": "Roto Grip",
@@ -23511,6 +23595,12 @@
     "brand": "Roto Grip",
     "name": "Hotwire",
     "normalizedName": "hotwire",
+    "approvalDate": "2015-07-01"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Loco Blue/Copper",
+    "normalizedName": "loco blue copper",
     "approvalDate": "2015-07-01"
   },
   {
@@ -23590,12 +23680,6 @@
     "name": "Top Throne",
     "normalizedName": "top throne",
     "approvalDate": "2015-01-01"
-  },
-  {
-    "brand": "Roto Grip",
-    "name": "Roto Grip Own It",
-    "normalizedName": "roto grip own it",
-    "approvalDate": "2014-12-01"
   },
   {
     "brand": "Roto Grip",
@@ -23710,6 +23794,12 @@
     "name": "Duel Alliance",
     "normalizedName": "duel alliance",
     "approvalDate": "2014-01-01"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Asylum",
+    "normalizedName": "asylum",
+    "approvalDate": "2013-11-01"
   },
   {
     "brand": "Roto Grip",
@@ -24151,12 +24241,6 @@
   },
   {
     "brand": "Roto Grip",
-    "name": "Dark Star",
-    "normalizedName": "dark star",
-    "approvalDate": "2009-10-01"
-  },
-  {
-    "brand": "Roto Grip",
     "name": "Mars Black/Silver",
     "normalizedName": "mars black silver",
     "approvalDate": "2009-09-01"
@@ -24322,12 +24406,6 @@
     "name": "Silver Streak RS",
     "normalizedName": "silver streak rs",
     "approvalDate": "2007-08-01"
-  },
-  {
-    "brand": "Roto Grip",
-    "name": "Neptune II",
-    "normalizedName": "neptune 2",
-    "approvalDate": "2007-07-01"
   },
   {
     "brand": "Roto Grip",
@@ -24501,6 +24579,12 @@
     "brand": "Roto Grip",
     "name": "SD 73 Infinity",
     "normalizedName": "sd 73 infinity",
+    "approvalDate": "2005-01-01"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Spare Tire",
+    "normalizedName": "spare tire",
     "approvalDate": "2005-01-01"
   },
   {
@@ -24679,12 +24763,6 @@
   },
   {
     "brand": "Roto Grip",
-    "name": "Silver Streak",
-    "normalizedName": "silver streak",
-    "approvalDate": "2002-02-01"
-  },
-  {
-    "brand": "Roto Grip",
     "name": "Duel Retro",
     "normalizedName": "duel retro",
     "approvalDate": "2002-01-01"
@@ -24805,56 +24883,56 @@
   },
   {
     "brand": "Roto Grip",
-    "name": "Asylum",
-    "normalizedName": "asylum",
+    "name": "Alliance Feud",
+    "normalizedName": "alliance feud",
     "approvalDate": null
   },
   {
     "brand": "Roto Grip",
-    "name": "Defiant Rage",
-    "normalizedName": "defiant rage",
+    "name": "Dark Star",
+    "normalizedName": "dark star",
     "approvalDate": null
   },
   {
     "brand": "Roto Grip",
-    "name": "Halo",
-    "normalizedName": "halo",
+    "name": "Gem Blue Sapphire",
+    "normalizedName": "gem blue sapphire",
     "approvalDate": null
   },
   {
     "brand": "Roto Grip",
-    "name": "Hustle (SPP) Sky-Pink-Purple",
-    "normalizedName": "hustle spp sky pink purple",
+    "name": "Hustle Pink",
+    "normalizedName": "hustle pink",
     "approvalDate": null
   },
   {
     "brand": "Roto Grip",
-    "name": "Loco Blue/Copper",
-    "normalizedName": "loco blue copper",
+    "name": "Idol Purple",
+    "normalizedName": "idol purple",
     "approvalDate": null
   },
   {
     "brand": "Roto Grip",
-    "name": "Optimum Idol Glow",
-    "normalizedName": "optimum idol glow",
+    "name": "Neptune II",
+    "normalizedName": "neptune 2",
     "approvalDate": null
   },
   {
     "brand": "Roto Grip",
-    "name": "RST X-3",
-    "normalizedName": "rst x 3",
+    "name": "Roto Grip Own It",
+    "normalizedName": "roto grip own it",
     "approvalDate": null
   },
   {
     "brand": "Roto Grip",
-    "name": "Spare Tire",
-    "normalizedName": "spare tire",
+    "name": "Silver Streak",
+    "normalizedName": "silver streak",
     "approvalDate": null
   },
   {
     "brand": "Roto Grip",
-    "name": "Wreck-It",
-    "normalizedName": "wreck it",
+    "name": "UFO",
+    "normalizedName": "ufo",
     "approvalDate": null
   },
   {
@@ -24862,6 +24940,54 @@
     "name": "XLR8",
     "normalizedName": "xlr8",
     "approvalDate": null
+  },
+  {
+    "brand": "Storm",
+    "name": "Code Burst",
+    "normalizedName": "code burst",
+    "approvalDate": "2026-12-15"
+  },
+  {
+    "brand": "Storm",
+    "name": "Bizarro",
+    "normalizedName": "bizarro",
+    "approvalDate": "2026-12-08"
+  },
+  {
+    "brand": "Storm",
+    "name": "Eos",
+    "normalizedName": "eos",
+    "approvalDate": "2026-12-08"
+  },
+  {
+    "brand": "Storm",
+    "name": "Superman",
+    "normalizedName": "superman",
+    "approvalDate": "2026-12-08"
+  },
+  {
+    "brand": "Storm",
+    "name": "Ion Max Purple/Navy/Pink",
+    "normalizedName": "ion max purple navy pink",
+    "approvalDate": "2026-12-01"
+  },
+  {
+    "brand": "Storm",
+    "name": "Motor Twin Turbo",
+    "normalizedName": "motor twin turbo",
+    "approvalDate": "2026-11-10"
+  },
+  {
+    "brand": "Storm",
+    "name": "Pitch Black 78",
+    "normalizedName": "pitch black 78",
+    "approvalDate": "2026-11-10"
+  },
+  {
+    "brand": "Storm",
+    "name": "Lunar Orbit (Under 13 lbs.)",
+    "normalizedName": "lunar orbit under 13 lbs",
+    "approvalDate": "2026-11-03"
   },
   {
     "brand": "Storm",
@@ -24943,6 +25069,12 @@
   },
   {
     "brand": "Storm",
+    "name": "Orbit Arc (Under 13 Lb.)",
+    "normalizedName": "orbit arc under 13 lb",
+    "approvalDate": "2026-07-14"
+  },
+  {
+    "brand": "Storm",
     "name": "Ion Max Pink/White/Blue",
     "normalizedName": "ion max pink white blue",
     "approvalDate": "2026-06-30"
@@ -24970,12 +25102,6 @@
     "name": "PhysiX Burst",
     "normalizedName": "physix burst",
     "approvalDate": "2026-06-02"
-  },
-  {
-    "brand": "Storm",
-    "name": "Concept Purple",
-    "normalizedName": "concept purple",
-    "approvalDate": "2026-05-26"
   },
   {
     "brand": "Storm",
@@ -25243,12 +25369,6 @@
   },
   {
     "brand": "Storm",
-    "name": "IDentity (B-C-P)",
-    "normalizedName": "identity b c p",
-    "approvalDate": "2025-07-01"
-  },
-  {
-    "brand": "Storm",
     "name": "Motor 30",
     "normalizedName": "motor 30",
     "approvalDate": "2025-07-01"
@@ -25414,6 +25534,12 @@
     "name": "Level",
     "normalizedName": "level",
     "approvalDate": "2024-12-17"
+  },
+  {
+    "brand": "Storm",
+    "name": "!Q Tour A.I.",
+    "normalizedName": "q tour a 1",
+    "approvalDate": "2024-12-10"
   },
   {
     "brand": "Storm",
@@ -25585,6 +25711,12 @@
   },
   {
     "brand": "Storm",
+    "name": "Genius Solution",
+    "normalizedName": "genius solution",
+    "approvalDate": "2024-04-02"
+  },
+  {
+    "brand": "Storm",
     "name": "Lightning Blackout",
     "normalizedName": "lightning blackout",
     "approvalDate": "2024-04-02"
@@ -25693,6 +25825,12 @@
   },
   {
     "brand": "Storm",
+    "name": "Hy-Road Pink Pearl",
+    "normalizedName": "hy road pink pearl",
+    "approvalDate": "2023-11-28"
+  },
+  {
+    "brand": "Storm",
     "name": "Ice Storm - Ocean Blue/White",
     "normalizedName": "ice storm ocean blue white",
     "approvalDate": "2023-11-21"
@@ -25714,12 +25852,6 @@
     "name": "!Q Tour 78/U",
     "normalizedName": "q tour 78 u",
     "approvalDate": "2023-10-17"
-  },
-  {
-    "brand": "Storm",
-    "name": "!Q Tour Teal",
-    "normalizedName": "q tour teal",
-    "approvalDate": "2023-10-03"
   },
   {
     "brand": "Storm",
@@ -25837,12 +25969,6 @@
   },
   {
     "brand": "Storm",
-    "name": "Revenant War",
-    "normalizedName": "revenant war",
-    "approvalDate": "2023-05-02"
-  },
-  {
-    "brand": "Storm",
     "name": "Electrify (B/S/Y) Black/Silver/Yellow",
     "normalizedName": "electrify b s y black silver yellow",
     "approvalDate": "2023-04-25"
@@ -25876,12 +26002,6 @@
     "name": "Bite Frost",
     "normalizedName": "bite frost",
     "approvalDate": "2023-02-21"
-  },
-  {
-    "brand": "Storm",
-    "name": "Marvel Maxx Pink",
-    "normalizedName": "marvel maxx pink",
-    "approvalDate": "2023-02-07"
   },
   {
     "brand": "Storm",
@@ -26011,15 +26131,15 @@
   },
   {
     "brand": "Storm",
-    "name": "Star Road",
-    "normalizedName": "star road",
+    "name": "Super Nova",
+    "normalizedName": "super nova",
     "approvalDate": "2022-08-02"
   },
   {
     "brand": "Storm",
-    "name": "Super Nova",
-    "normalizedName": "super nova",
-    "approvalDate": "2022-08-02"
+    "name": "Spectre Sapphire",
+    "normalizedName": "spectre sapphire",
+    "approvalDate": "2022-05-31"
   },
   {
     "brand": "Storm",
@@ -26671,6 +26791,12 @@
   },
   {
     "brand": "Storm",
+    "name": "Match Up Bronze/Gunmetal",
+    "normalizedName": "match up bronze gunmetal",
+    "approvalDate": "2019-12-03"
+  },
+  {
+    "brand": "Storm",
     "name": "Sure Domination",
     "normalizedName": "sure domination",
     "approvalDate": "2019-11-26"
@@ -26803,6 +26929,12 @@
   },
   {
     "brand": "Storm",
+    "name": "X-Out Breast Cancer (!Q Tour 20)",
+    "normalizedName": "x out breast cancer q tour 20",
+    "approvalDate": "2019-06-04"
+  },
+  {
+    "brand": "Storm",
     "name": "!Q Tour Emerald",
     "normalizedName": "q tour emerald",
     "approvalDate": "2019-05-21"
@@ -26896,6 +27028,12 @@
     "name": "Match Up Black/Red/Blue",
     "normalizedName": "match up black red blue",
     "approvalDate": "2019-02-12"
+  },
+  {
+    "brand": "Storm",
+    "name": "PhysiX M",
+    "normalizedName": "physix m",
+    "approvalDate": "2019-02-05"
   },
   {
     "brand": "Storm",
@@ -27139,12 +27277,6 @@
   },
   {
     "brand": "Storm",
-    "name": "Drive",
-    "normalizedName": "drive",
-    "approvalDate": "2018-01-09"
-  },
-  {
-    "brand": "Storm",
     "name": "!Q Tour II",
     "normalizedName": "q tour 2",
     "approvalDate": "2018-01-09"
@@ -27243,6 +27375,12 @@
     "brand": "Storm",
     "name": "Code Zero",
     "normalizedName": "code zero",
+    "approvalDate": "2017-08-08"
+  },
+  {
+    "brand": "Storm",
+    "name": "Torrent Rush",
+    "normalizedName": "torrent rush",
     "approvalDate": "2017-08-08"
   },
   {
@@ -27391,12 +27529,6 @@
   },
   {
     "brand": "Storm",
-    "name": "Sword Perfect",
-    "normalizedName": "sword perfect",
-    "approvalDate": "2017-01-17"
-  },
-  {
-    "brand": "Storm",
     "name": "Hy-Road 300",
     "normalizedName": "hy road 300",
     "approvalDate": "2017-01-03"
@@ -27405,6 +27537,12 @@
     "brand": "Storm",
     "name": "Phaze Grip",
     "normalizedName": "phaze grip",
+    "approvalDate": "2017-01-03"
+  },
+  {
+    "brand": "Storm",
+    "name": "Sure Lock",
+    "normalizedName": "sure lock",
     "approvalDate": "2017-01-03"
   },
   {
@@ -27658,12 +27796,6 @@
     "name": "Phaze",
     "normalizedName": "phaze",
     "approvalDate": "2015-12-31"
-  },
-  {
-    "brand": "Storm",
-    "name": "Pitch Blue",
-    "normalizedName": "pitch blue",
-    "approvalDate": "2015-12-15"
   },
   {
     "brand": "Storm",
@@ -28201,6 +28333,12 @@
   },
   {
     "brand": "Storm",
+    "name": "Code Black",
+    "normalizedName": "code black",
+    "approvalDate": "2013-07-01"
+  },
+  {
+    "brand": "Storm",
     "name": "Control II Blue/Green",
     "normalizedName": "control 2 blue green",
     "approvalDate": "2013-07-01"
@@ -28711,6 +28849,12 @@
   },
   {
     "brand": "Storm",
+    "name": "Ultra Furious",
+    "normalizedName": "ultra furious",
+    "approvalDate": "2011-02-01"
+  },
+  {
+    "brand": "Storm",
     "name": "Virtual Gravity Nano",
     "normalizedName": "virtual gravity nano",
     "approvalDate": "2011-01-01"
@@ -28725,12 +28869,6 @@
     "brand": "Storm",
     "name": "Marvel",
     "normalizedName": "marvel",
-    "approvalDate": "2010-12-01"
-  },
-  {
-    "brand": "Storm",
-    "name": "Victory Road",
-    "normalizedName": "victory road",
     "approvalDate": "2010-12-01"
   },
   {
@@ -28803,12 +28941,6 @@
     "brand": "Storm",
     "name": "2Fast",
     "normalizedName": "2fast",
-    "approvalDate": "2010-06-01"
-  },
-  {
-    "brand": "Storm",
-    "name": "2Furious",
-    "normalizedName": "2furious",
     "approvalDate": "2010-06-01"
   },
   {
@@ -28999,12 +29131,6 @@
   },
   {
     "brand": "Storm",
-    "name": "Tropical Storm Majestic Purple/Ivory",
-    "normalizedName": "tropical storm majestic purple ivory",
-    "approvalDate": "2009-04-01"
-  },
-  {
-    "brand": "Storm",
     "name": "Gravity Force",
     "normalizedName": "gravity force",
     "approvalDate": "2009-03-01"
@@ -29187,12 +29313,6 @@
     "brand": "Storm",
     "name": "Global Shift",
     "normalizedName": "global shift",
-    "approvalDate": "2007-12-01"
-  },
-  {
-    "brand": "Storm",
-    "name": "Passion Lust",
-    "normalizedName": "passion lust",
     "approvalDate": "2007-12-01"
   },
   {
@@ -29473,6 +29593,12 @@
   },
   {
     "brand": "Storm",
+    "name": "Dark Thunder",
+    "normalizedName": "dark thunder",
+    "approvalDate": "2005-11-01"
+  },
+  {
+    "brand": "Storm",
     "name": "Perfecta",
     "normalizedName": "perfecta",
     "approvalDate": "2005-11-01"
@@ -29482,12 +29608,6 @@
     "name": "Wizard",
     "normalizedName": "wizard",
     "approvalDate": "2005-10-01"
-  },
-  {
-    "brand": "Storm",
-    "name": "Hot Point II",
-    "normalizedName": "hot point 2",
-    "approvalDate": "2005-09-01"
   },
   {
     "brand": "Storm",
@@ -29653,6 +29773,12 @@
   },
   {
     "brand": "Storm",
+    "name": "Atomic Charge",
+    "normalizedName": "atomic charge",
+    "approvalDate": "2004-11-01"
+  },
+  {
+    "brand": "Storm",
     "name": "Eraser Banshee",
     "normalizedName": "eraser banshee",
     "approvalDate": "2004-11-01"
@@ -29761,6 +29887,12 @@
   },
   {
     "brand": "Storm",
+    "name": "Razor Wire",
+    "normalizedName": "razor wire",
+    "approvalDate": "2004-01-01"
+  },
+  {
+    "brand": "Storm",
     "name": "Triple X Factor",
     "normalizedName": "triple x factor",
     "approvalDate": "2004-01-01"
@@ -29865,12 +29997,6 @@
     "brand": "Storm",
     "name": "Tour Block",
     "normalizedName": "tour block",
-    "approvalDate": "2003-05-01"
-  },
-  {
-    "brand": "Storm",
-    "name": "X Factor Re-Loaded",
-    "normalizedName": "x factor re loaded",
     "approvalDate": "2003-05-01"
   },
   {
@@ -30157,12 +30283,6 @@
   },
   {
     "brand": "Storm",
-    "name": "Tour Power",
-    "normalizedName": "tour power",
-    "approvalDate": "2001-07-01"
-  },
-  {
-    "brand": "Storm",
     "name": "Thunder Road Cool",
     "normalizedName": "thunder road cool",
     "approvalDate": "2001-06-01"
@@ -30205,6 +30325,12 @@
   },
   {
     "brand": "Storm",
+    "name": "Eraser 2",
+    "normalizedName": "eraser 2",
+    "approvalDate": "2001-03-01"
+  },
+  {
+    "brand": "Storm",
     "name": "Too Hot",
     "normalizedName": "too hot",
     "approvalDate": "2001-02-01"
@@ -30243,12 +30369,6 @@
     "brand": "Storm",
     "name": "Basketball",
     "normalizedName": "basketball",
-    "approvalDate": "2000-12-01"
-  },
-  {
-    "brand": "Storm",
-    "name": "Moebius Beam",
-    "normalizedName": "moebius beam",
     "approvalDate": "2000-12-01"
   },
   {
@@ -30358,12 +30478,6 @@
     "name": "La Nina",
     "normalizedName": "la nina",
     "approvalDate": "1999-09-01"
-  },
-  {
-    "brand": "Storm",
-    "name": "Fire Power",
-    "normalizedName": "fire power",
-    "approvalDate": "1999-05-01"
   },
   {
     "brand": "Storm",
@@ -30541,12 +30655,6 @@
   },
   {
     "brand": "Storm",
-    "name": "Blue Pearl Thunder",
-    "normalizedName": "blue pearl thunder",
-    "approvalDate": "1997-02-01"
-  },
-  {
-    "brand": "Storm",
     "name": "Shocker",
     "normalizedName": "shocker",
     "approvalDate": "1997-01-01"
@@ -30607,68 +30715,68 @@
   },
   {
     "brand": "Storm",
-    "name": "Atomic Charge",
-    "normalizedName": "atomic charge",
+    "name": "2Furious",
+    "normalizedName": "2furious",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "Code Black",
-    "normalizedName": "code black",
+    "name": "Blue Pearl Thunder",
+    "normalizedName": "blue pearl thunder",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "Dark Thunder",
-    "normalizedName": "dark thunder",
+    "name": "Concept Purple",
+    "normalizedName": "concept purple",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "Eraser 2",
-    "normalizedName": "eraser 2",
+    "name": "Drive",
+    "normalizedName": "drive",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "Genius Solution",
-    "normalizedName": "genius solution",
+    "name": "Fire Power",
+    "normalizedName": "fire power",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "Hy-Road Pink Pearl",
-    "normalizedName": "hy road pink pearl",
+    "name": "Hot Point II",
+    "normalizedName": "hot point 2",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "!Q Tour A.I.",
-    "normalizedName": "q tour a 1",
+    "name": "IDentity (B-C-P)",
+    "normalizedName": "identity b c p",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "Lunar Orbit (Under 13 lbs.)",
-    "normalizedName": "lunar orbit under 13 lbs",
+    "name": "!Q Tour Teal",
+    "normalizedName": "q tour teal",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "Match Up Bronze/Gunmetal",
-    "normalizedName": "match up bronze gunmetal",
+    "name": "Marvel Maxx Pink",
+    "normalizedName": "marvel maxx pink",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "Orbit Arc (Under 13 Lb.)",
-    "normalizedName": "orbit arc under 13 lb",
+    "name": "Moebius Beam",
+    "normalizedName": "moebius beam",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "PhysiX M",
-    "normalizedName": "physix m",
+    "name": "Passion Lust",
+    "normalizedName": "passion lust",
     "approvalDate": null
   },
   {
@@ -30679,38 +30787,50 @@
   },
   {
     "brand": "Storm",
-    "name": "Razor Wire",
-    "normalizedName": "razor wire",
+    "name": "Pitch Blue",
+    "normalizedName": "pitch blue",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "Spectre Sapphire",
-    "normalizedName": "spectre sapphire",
+    "name": "Revenant War",
+    "normalizedName": "revenant war",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "Sure Lock",
-    "normalizedName": "sure lock",
+    "name": "Star Road",
+    "normalizedName": "star road",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "Torrent Rush",
-    "normalizedName": "torrent rush",
+    "name": "Sword Perfect",
+    "normalizedName": "sword perfect",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "Ultra Furious",
-    "normalizedName": "ultra furious",
+    "name": "Tour Power",
+    "normalizedName": "tour power",
     "approvalDate": null
   },
   {
     "brand": "Storm",
-    "name": "X-Out Breast Cancer (!Q Tour 20)",
-    "normalizedName": "x out breast cancer q tour 20",
+    "name": "Tropical Storm Majestic Purple/Ivory",
+    "normalizedName": "tropical storm majestic purple ivory",
+    "approvalDate": null
+  },
+  {
+    "brand": "Storm",
+    "name": "Victory Road",
+    "normalizedName": "victory road",
+    "approvalDate": null
+  },
+  {
+    "brand": "Storm",
+    "name": "X Factor Re-Loaded",
+    "normalizedName": "x factor re loaded",
     "approvalDate": null
   },
   {

@@ -299,8 +299,8 @@ async function back(app, n = 1) {
 /**
  * A spare ball and a line for the 10: Brunswick's TZone from the catalog,
  * picked on Spare lines, and a straight shot that makes the 10 for a
- * right-hander. The 10 sits on board 3.1 at 62.6 ft; laid down on 30 (stance
- * 36) over 23.5 at the arrows, a straight ball reaches about board 3.
+ * right-hander. The 10 sits on board 3.1 at 62.6 ft; from stance 36 over 20 at
+ * the arrows (laydown 25.5, ADR-291), a straight ball reaches about board 4.
  */
 async function spareSystem(app, { line = true } = {}) {
   await click(app.getByRole("button", { name: /^Ball catalog/ }));
@@ -328,7 +328,7 @@ async function spareSystem(app, { line = true } = {}) {
   if (await edit.count()) await click(edit);
   const boards = sheet.locator('input[type="number"]');
   await boards.nth(0).fill("36");
-  await boards.nth(1).fill("23.5");
+  await boards.nth(1).fill("20");
   await boards.nth(1).blur();
   await click(sheet.getByRole("button", { name: "Save spare line" }));
   // Saving leaves the sheet open to read; close it, then leave the screen.

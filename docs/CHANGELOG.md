@@ -9,6 +9,111 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.135.4: Spare lines end at the right pins (2026-12-25)
+
+- A spare ball line is now drawn for a bowler who walks toward their target, so
+  the ball's starting point moves about half as far as the feet do. With the
+  3-6-9 system, feet on 36, 33 and 30 over board 20 now end at the 10, 6 and 3
+  pins. Before, the 10 pin line ran into the gutter.
+- A saved spare line you only view, without editing, is drawn to its pin. It was
+  drawn into the strike pocket.
+- Spare lines already saved keep their stance and target. The slide and laydown
+  shown with them, and the line on the lane, are worked out the new way.
+- Unchanged: strike lines, spares shot with a strike ball, lines set on the lane
+  view, and the lines of anyone who has set their own drift.
+
+## 0.135.3: 120 more balls checked, 47 more brand photos (2026-12-25)
+
+- 120 more Motiv, Roto Grip, 900 Global and Storm balls were checked against
+  their brand's own page. No RG or differential had to change.
+- 6 release dates are corrected: Idol, Halo, Reality, Altered Reality, Cove and
+  Hy-Road Solid.
+- Primal Ghost has its full coverstock name, UFO has its core, and Idol, Xponent
+  Pearl and Inception DCT have the finish their brand prints.
+- The green 900 Global ball that was listed as Volt is now named Volt Solid, and
+  the blue Volt is added with its own specs and photo.
+- 5 Motiv release dates are corrected: Forge, Iron Forge, Pride, Blue Tank and
+  Alpha Jackal.
+- 900 Global Equilibrium is spelled the way the brand spells it, so a search
+  finds it.
+- 47 balls show the brand's own photo: 29 Roto Grip, 12 900 Global and 6 Storm.
+
+## 0.135.2: 26 more balls checked, 16 more brand photos (2026-12-25)
+
+- 26 more balls were checked against their brand's own page. Path Rising Pearl,
+  Path Rising Solid and Ran$om Demand have corrected numbers, and the two Path
+  Rising balls now show every weight from 12 to 16 lb.
+- 3 release dates are corrected: Ran$om Demand, Polar Ice Hybrid Black/Blue and
+  Tropical Heat Hybrid Black / Purple.
+- 16 more balls show the brand's own photo: 10 Storm, 4 Roto Grip and 2 Ebonite
+  balls.
+
+## 0.135.1: More of the brands' own ball photos (2026-12-25)
+
+- 17 more balls show the brand's own photo: 15 Storm balls, Volatility Torque
+  and IDOL Cosmos.
+- 5 more balls were checked against their brand's own old page: Polar Ice Solid,
+  Messenger 2019, Elevate, Big Blue and Path. Their numbers were already right.
+
+## 0.135.0: Specs from the brands' old pages, and iPhone builds fixed (2026-12-25)
+
+- 325 more balls were checked against their brand's own page, most of them
+  retired Storm, Roto Grip and 900 Global balls whose pages now exist only in
+  the Internet Archive.
+- 64 balls have corrected numbers (41 Storm, 16 Pyramid, 4 900 Global, 2
+  Columbia 300, 1 Ebonite), and 21 have a corrected release date.
+- 45 more ball photos are the brand's own.
+- The iPhone app's builds failed from 0.131.0 on, while setting up Node through
+  Homebrew. The setup script now uses the official Node build instead.
+
+## 0.134.0: Tell apart copies of the same ball (2026-12-24)
+
+- If you own the same ball in more than one weight or layout, the ball picker
+  and the ball stats now show what differs under its name: the weight, the
+  layout, or both. A ball you own once still shows just its name.
+
+## 0.133.0: More ball specs and photos from the brands (2026-12-24)
+
+- 1,288 balls now carry their maker's own specs, up from 864, read from the
+  brands' pages, info sheets, tech sheets and printed catalogs. For 253 more,
+  the brand's official distributor in Japan confirms the numbers.
+- Fixed 17 balls that had a wrong RG, differential or mass bias. Twelve are
+  Storm balls: Level, Typhoon, Summit, Summit Peak, The Road, Absolute, DNA,
+  Fate, Phaze V, Revenant, Hy-Road Pearl and Electrify Pearl.
+- 346 more ball photos are the brand's own.
+- Full weight tables (12 to 16 lb) for more Brunswick, DV8 and Radical balls.
+
+## 0.132.0: Ball specs and photos from the brands themselves (2026-12-23)
+
+- 883 of the balls added in 0.131.0 now carry their maker's own specs, read from
+  the brand's site, spec sheet or printed catalog, and "View on" opens the
+  brand's page. 74 of them had an RG or differential the maker states
+  differently, and now show the maker's.
+- 764 ball photos are replaced with the brand's own, sharper ones.
+- 82 more balls, 2,306 in all: older Track, Ebonite and Columbia 300 favorites
+  such as the Track Triple Threat, Freak and Rule GP2, Ebonite Tornado and Game
+  Breaker 2 Gold, Hammer Black Widow Death Blow, and Swag's Lord Field line.
+
+## 0.131.0: 1,376 more balls in the catalog (2026-12-23)
+
+- The ball catalog has 2,224 balls, up from 848, so the ball you already own
+  is far more likely to be there. New are the US releases since 2015, overseas
+  releases since 2020, and well-known older balls such as the first Hammer
+  Black Widow, Storm Crux and Roto Grip Cell. Each has its specs, and all but one
+  has a photo.
+- The latest releases are in: 900 Global Reality Magenta, Brunswick Danger Zone
+  Steel Blue, DV8 Egomaniac, MOTIV Jackal Warpath, Pyramid Guardian and Prime
+  Hybrid, Roto Grip Unit and Gremlin STP, Storm EOS and Pitch Black 78, Track
+  Blazing Heat and Synthesis Prime. Some go on sale in January 2027.
+- New brand: Swag, with 99 balls. Pyramid grows from 3 balls to 49.
+
+## 0.130.1: App Store links that count their installs (2026-12-22)
+
+- The App Store links on the landing page, the guides and the oil pattern
+  pages now carry the team's provider token, so App Analytics credits each
+  download to the page it came from (`web_home`, `web_guide_...`,
+  `web_pattern_...`). Before, the App Store dropped the campaign tag.
+
 ## 0.130.0: Guides and oil patterns on the web (2026-12-21)
 
 - New: four guides, in the app and on the web: how bowling scoring works, your

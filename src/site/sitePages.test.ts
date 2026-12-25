@@ -130,6 +130,8 @@ describe("a link to the App Store from the website", () => {
     const url = new URL(appStoreCampaignUrl("web_guide_spare-systems")!);
     expect(url.pathname).toBe("/app/apple-store/id6827599111");
     expect(url.searchParams.get("ct")).toBe("web_guide_spare-systems");
+    // Without the team's provider token the App Store drops the campaign.
+    expect(url.searchParams.get("pt")).toBe("129688584");
   });
 
   it("keeps the campaign within Apple's 40 characters", () => {

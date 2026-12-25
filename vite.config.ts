@@ -9,6 +9,7 @@ import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import { BALL_IMAGE_CACHE, BALL_IMAGE_MAX_AGE_SECONDS } from "./src/lib/ballImageCacheConfig";
 import { appStoreId, pointLandingAtStore } from "./src/lib/appStore";
+import { appStoreCampaignUrl } from "./src/site/siteUrls";
 
 /** Each clean URL that builds to a directory, and the page that answers it. */
 const CLEAN_URLS: Record<string, string> = {
@@ -54,14 +55,15 @@ function serveCleanUrls(): Plugin {
  * an App Store page (ADR-159): a visitor with the app installed is offered to
  * open it, and one without it to get it. Nothing until then. The landing
  * page's buttons turn to the App Store at the same moment (`pointLandingAtStore`;
- * only the landing page carries its marks).
+ * only the landing page carries its marks), tagged `web_home` so App Analytics
+ * counts the landing page's downloads apart from the guides' and patterns'.
  */
 function appStoreBanner(id: string | null = appStoreId()): Plugin {
   return {
     name: "headpin-app-store-banner",
     transformIndexHtml(html) {
       if (!id) return html;
-      return pointLandingAtStore(html).replace("</head>", `  <meta name="apple-itunes-app" content="app-id=${id}" />\n  </head>`);
+      return pointLandingAtStore(html, appStoreCampaignUrl("web_home")).replace("</head>", `  <meta name="apple-itunes-app" content="app-id=${id}" />\n  </head>`);
     }
   };
 }

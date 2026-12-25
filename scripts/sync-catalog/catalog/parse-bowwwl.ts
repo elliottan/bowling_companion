@@ -77,7 +77,8 @@ function fieldDate(html: string, name: string): string | null {
   const start = html.indexOf(`field--name-${name} `);
   if (start === -1) return null;
   const iso = html.slice(start, start + 600).match(/datetime="(\d{4}-\d{2}-\d{2})/);
-  return iso ? iso[1] : null;
+  // The site files a ball it knows only by year under 1 January (ADR-134).
+  return iso ? iso[1].replace(/-01-01$/, "") : null;
 }
 
 function num(raw: string | null): number | null {
@@ -136,8 +137,11 @@ export function brandFromSlug(slug: string): string {
  * The ball's name without bowwwl's cataloguing notes. "(various colors)" says
  * the ball is sold in many colourways and is dropped; "(pearl, various
  * colors)" says which cover, and the cover is part of the ball's name, so it
- * moves in front: "Rhino Pearl". Any other trailing bracket is a colour
- * description of a single colourway and is dropped too.
+ * moves in front: "Rhino Pearl". A bracket holding only a cover word is the
+ * same case: "Loco (Pearl)" is not "Loco (Solid)". A year is kept, because the
+ * site prints one only when two different balls share a name ("Scream (2012)",
+ * "Scream (2014)"). Any other trailing bracket is a colour description of a
+ * single colourway and is dropped too.
  */
 export function cleanName(raw: string): string {
   const withQualifier = raw.match(/^(.*?)\s*\(([^),]+),\s*various colou?rs\)\s*$/i);
@@ -145,7 +149,13 @@ export function cleanName(raw: string): string {
     const q = withQualifier[2].trim();
     return `${withQualifier[1].trim()} ${q[0].toUpperCase()}${q.slice(1).toLowerCase()}`;
   }
-  return raw.replace(/\s*\([^)]*\)\s*$/, "").trim();
+  const note = raw.match(/^(.*?)\s+\(([^)]*)\)\s*$/);
+  if (!note) return raw.trim();
+  const [, base, text] = note;
+  const year = text.match(/^(?:19|20)\d{2}\b/)?.[0];
+  if (year) return `${base} (${year})`;
+  if (/^(solid|pearl|hybrid)$/i.test(text)) return `${base} ${text}`;
+  return base;
 }
 
 export function parsePage(html: string, url: string): StagedBall {
@@ -171,9 +181,10 @@ export function parsePage(html: string, url: string): StagedBall {
     ? ORIGIN + styled.replace(/\/styles\/[^/]+\/public\//, "/")
     : null;
 
+  // The heading level is the site's to change: it was h5 until December 2026, then h2.
   const coverType = field(main, "field-coverstock-type");
-  const coverName = main.match(/field--name-field-coverstock [^"]*"[\s\S]{0,400}?<h5[^>]*>([\s\S]{0,120}?)<\/h5>/)?.[1];
-  const coreHeading = main.match(/field--name-field-core [^"]*"[\s\S]{0,400}?<h5[^>]*>([\s\S]{0,120}?)<\/h5>/)?.[1];
+  const coverName = main.match(/field--name-field-coverstock [^"]*"[\s\S]{0,400}?<h[2-5][^>]*>([\s\S]{0,200}?)<\/h[2-5]>/)?.[1];
+  const coreHeading = main.match(/field--name-field-core [^"]*"[\s\S]{0,400}?<h[2-5][^>]*>([\s\S]{0,200}?)<\/h[2-5]>/)?.[1];
 
   return {
     brand: brand as RawBall["brand"],

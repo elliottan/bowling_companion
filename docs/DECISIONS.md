@@ -11861,3 +11861,224 @@ site-pages` before the tests pass, and `scripts/sync-patterns` says so after
 a promote. The pages are only found once a search
 engine crawls them: the sitemap lists them all, and Google Search Console and
 Bing Webmaster Tools are where to submit it.
+
+## ADR-287: The catalog aims at any ball a new bowler might own, and Swag joins it
+
+**Status.** Accepted, 2026-12-23. The owner asked for the latest releases and
+for "common balls that might still be missing", so that a new user is likely to
+find their ball. Extends ADR-135 (which brands) and ADR-142 (photos).
+
+**Context.** The catalog held 848 balls. It covered 2022 onward well and
+almost nothing before, except MOTIV's line: 28 rows from 2015 to 2021 for the
+whole Brunswick family. Hammer Web, Rip'D and the first Black Widow, Storm
+Phaze, Crux and Code Red, Roto Grip Hyper Cell and MVP were all missing. League
+bowlers keep a ball for years, so this is where a new user's bag fell through.
+Nothing publishes how many of each ball are in use. A retailer's best seller
+list exists, but its site refuses automated readers, and we did not go around
+that.
+
+**Decision.**
+
+- **Coverage is a rule, not a pick.** With no popularity figures, the run took
+  every ball in the source database that was a US release from 2015 on, every
+  overseas release from 2020 on, and every US release from 2008 on by Track,
+  Radical, DV8, MOTIV and Pyramid. Before 2015, the other brands' balls were
+  chosen by name for being well known, which is a judgement and the first place
+  to look when a user reports a gap.
+- **Swag joins `Manufacturer`**, with a placeholder colour. It sells direct to
+  league bowlers and had 99 balls in the source database.
+- **Pyramid's own site is a parsed source** (`parse-pyramid`), official as
+  MOTIV's is: every spec on its pages is a labelled table row. It fills in the
+  Pyramid balls the database lacks.
+- **A colourway is still not a ball.** An overseas row whose core, numbers and
+  cover match a catalog ball whose name it extends is left out.
+- **A year in a name is kept when it separates two balls.** The database writes
+  "Scream (2012)" only where another Scream exists, so `cleanName` keeps the
+  year. It dropped it before, which would have merged them.
+- **A year-only release date is read as a year.** The database files those under
+  1 January, and ADR-134 says not to print a January nobody stated.
+- **Photos** follow ADR-142: each ball takes its source page's photo.
+
+**Consequences.**
+
+- 1,376 balls added, 2,224 in all. `catalog.json` is 2.5 MB, about 150 KB
+  compressed, and is fetched only when its hash changes. The photos are fetched
+  one at a time as they are looked at, and are not in the app bundle.
+- The rights position on photos is ADR-142's, wider again. Asking the brands
+  for their dealer media is still the way to settle it.
+- The database changed its headings from `h5` to `h2` in December 2026, which
+  silently cost the parser the core and cover names. It now takes either, and
+  a run should check that parsed balls have a core before promoting.
+
+## ADR-288: A maker's own page outranks the database a ball was first read from
+
+**Status.** Accepted, 2026-12-23. The owner asked for the brands' own sites
+first and the database (bowwwl.com) only as a last resort, and for clean photos.
+Extends ADR-043 (trust), ADR-142 (photos) and ADR-287, whose 1,376 balls came
+almost all from the database.
+
+**Context.** The sites of Brunswick, Hammer, Track, Ebonite, Columbia 300, DV8,
+Radical, Swag and Storm all open in an ordinary browser, retired balls included
+except at Storm. `fill-from-seed` only fills gaps, so nothing could put a
+maker's number over a database's.
+
+**Decision.**
+
+- **`parse-brand-page` reads all nine sites by label**, and `readSheet` reads
+  the spec PDF a page links. A reading is official, as MOTIV's and Pyramid's
+  are.
+- **`apply-brand-pages` replaces.** The maker's number wins, and the old weight
+  table goes with the old number. A number that is only the row's own rounded
+  to two places counts as agreement, so precision is not lost. An id never
+  changes, and a date in another year is not taken, since the id is made from
+  it.
+- **The database stays cited only while a field still rests on it.**
+- **Retired Storm family balls use Storm's printed catalogs and tech sheets**,
+  not the hidden fields of its web pages, which give 16 lb figures.
+- **A wrong page is worse than no page.** Track sells "Heat" three times over
+  and Hammer's Big Blue and Big Blue Spare share a page name. Matches were
+  checked on cover, core, numbers and the photo together, and a page with an
+  evident typo (an RG of 0.48) gives way to its own spec sheet.
+- **A photo is used only when it shows the ball and nothing else.** Makers stamp
+  RETIRED over a ball, lay a cutaway core or a warranty badge on it, or show it
+  in a banner. Such a photo is passed over for another from the same page, then
+  the database's, then the placeholder. Nothing is ever painted out.
+
+**Consequences.**
+
+- 883 of the 1,376 now rest on their maker. 74 had a number the maker states
+  differently, most of them older Brunswick and Swag balls.
+- 493 stay on the database, 347 of them Storm, Roto Grip and 900 Global balls
+  their makers no longer list. HANDOUT has the count by brand.
+- Photos were replaced under the same file name, since the ones they replace
+  had been live for hours. A later replacement goes through `set-ball-image`,
+  which gives a new name.
+
+## ADR-289: Every fact says where it came from, and distributors stand in for a maker who no longer lists a ball
+
+**Status.** Accepted, 2026-12-24. The owner asked for all data and photos to come
+from the brands as far as possible, and for another permitted source, not
+bowwwl.com, where a brand has none. Extends ADR-288.
+
+**Context.** After ADR-288 the 848 balls that were in before 0.131.0 had still
+never been checked against their makers, and a row's `sourceUrls` said which
+pages it used without saying which page gave which field. Photos recorded no
+source at all. Storm, Roto Grip and 900 Global take retired balls off their
+site, so for most of those the only maker's word left is in old catalogs.
+
+**Decision.**
+
+- **The maker's own files count as its page.** Storm's printed catalogs (2016 to
+  2025), its tech data PDFs, and the info sheets Brunswick, DV8, Radical,
+  Hammer, Track, Ebonite and Columbia 300 link from a ball's page. A field read
+  somewhere other than the page itself names that file in `readAt`.
+- **A release date counts across years only when the maker prints it as one**
+  (`readAt.releaseDate`). The day a shop page went up can be years late. The
+  row's id is written down before its year moves (ADR-137).
+- **Official distributors come second.** ABS (900 Global, MOTIV), Sunbridge
+  (Brunswick, DV8, Radical and their sister brands) and HI-SP (Storm, Roto Grip) sell these balls
+  in Japan and keep the retired ones listed. `apply-distributors` uses their
+  numbers to confirm a number no maker's page backs, or to fill one that is
+  missing. It never overrules: where they disagree the row stays and the ball is
+  printed. Only numbers are taken. Their wording and photos are their own, and
+  Sunbridge's terms say so in as many words.
+- **Sites that forbid automated reading are not read that way**, and a bot check
+  is a no. Those balls go on a list for a person.
+- **Sources are derived, not stored.** `npm run catalog-sources` works out the
+  source of each field from the seeds and the row, so there is no second record
+  to drift. A photo cannot be derived, so `images.json` holds its `source`, and
+  `set-ball-image` refuses a photo without one. It is null for the 336 older
+  photos nobody wrote down.
+- **A photo is the brand's own file or it is left alone.** Where Storm's website
+  shot has a badge over the ball, the same shot without it was taken from the
+  printed catalog. Old catalog pictures under about 420 pixels were passed over,
+  since the photo already in is sharper.
+
+**Consequences.**
+
+- Twelve Storm balls had numbers from a neighbouring line of an old catalog
+  parse: Level, Typhoon, Summit, Summit Peak, The Road, Absolute, DNA, Fate,
+  Phaze V, Revenant, Hy-Road Pearl and Electrify Pearl. They are corrected, and
+  the `spi-202x` seeds they came from must not be promoted again.
+- The database is still the only source for a good part of the older Storm
+  family and overseas balls, and for most release dates. HANDOUT has the count.
+
+## ADR-290: An archived copy of a maker's page is the maker's word
+
+**Status.** Accepted, 2026-12-25. Extends ADR-289. The owner had another agent
+read the pages this pipeline could not reach.
+
+**Context.** Storm, Roto Grip and 900 Global take a retired ball's page down,
+and web.archive.org is closed to the cloud sessions that run this pipeline.
+Another agent read 334 pages, 239 of them archived captures, into a sheet. Its
+numbers for the live pages that could be opened here were all on the page.
+The captures could not be opened, so they were judged against what is known.
+
+**Decision.**
+
+- **The readings have their own seed**, `brand-archive-seed.json`, so what was
+  read second hand stays apart. `apply-brand-pages` applies it after
+  `brand-pages-seed.json`, and a ball in both is merged: the archive fills what
+  the first leaves out, and one ball's numbers never come half from each.
+- **Only a 15 lb number replaces a number.** Where the page gives 16 or 12 lb,
+  it is not used. Where it gives no weight, it may confirm the row and not
+  change it.
+- **The name is not enough.** A page is left out when its date, photo or core
+  shows another ball of that name: Black Widow Urethane (the 2022 pink one),
+  Blue Vibe and Cherry Vibe, Scream and Shout 2014 (the 2012 ones), Grenade.
+- **A month the maker prints outranks a day it does not.** "July 2006" replaces
+  2006-05-20 and leaves 2006-07-05 alone. Storm's "January" on a ball from 2002
+  or before is a stand-in for the year, and is not used.
+
+**Consequences.** 41 Storm balls changed numbers. Whole core families moved
+together (every C.A.M. ball to 2.55/.052, N.O.S. to .044), which is what a
+database copying one ball's numbers across a family looks like.
+
+## ADR-291: A spare ball is laid down on the way to its target
+
+**Status.** Accepted, 2026-12-25. Refines ADR-030 for spare ball lines only.
+
+**Context.** With no drift set, which is the default, the laydown was the stance
+less the release offset, so it moved board for board with the feet. The lane
+triples a laydown move by the pins: feet 3 boards over, as the 3-6-9 system
+says, moved the end of the line about 9 boards, where the pins are 5.6 apart.
+The usual 10 pin line for a right-hander, feet on about 35 over the middle
+arrow, ran into the gutter 15 feet before the pins.
+
+A bowler crossing the lane walks toward the target. The ball travels one
+straight line from where the walk starts, so the laydown is part of the way from
+there to the target.
+
+**Decision.**
+
+- **`laydown = target + (stance - release_offset - target) * T / (T + 12)`**,
+  where T is the target's distance down the lane (`arrowFeet`) and 12 ft is the
+  first set of approach dots. The slide is the laydown plus the release offset.
+  Nothing is fitted to a pin: 36, 33 and 30 over 20 end at boards 4.0, 8.6 and
+  13.0, and the 10, 6 and 3 pins are on 3.1, 8.8 and 14.4. Starting from the
+  15 ft dots instead moves the laydown by half a board.
+- **Spare ball lines only.** A strike line, a pocket leave and a leave shot with
+  a strike ball keep ADR-030, since a hooking ball's stance and target are a
+  different shot.
+- **A drift the bowler set wins.** Any zone other than 0 means they measured how
+  they walk, and ADR-030 applies to all their lines as before.
+- **A laydown set on the lane is kept.** The form always stored the laydown it
+  worked out, so a stored one does not say who chose it. The lane view does: it
+  writes `final_board` on opening. Without one, the laydown is worked out again
+  each time it is shown.
+- **No migration.** Stored lines are not rewritten. The new laydown is saved
+  when the bowler next edits the line, or opens it on the lane to edit it.
+- **A spare line that is only shown ends at its leave.** Opening the lane to
+  edit has always written the leave's aim as the final board, but reading a
+  saved line did not, so it was drawn into the strike pocket. It now gets the
+  same end for the drawing alone. A pocket leave still ends in the pocket.
+- **Typed boards move the laydown; the lane's pegs hold still.** A typed target
+  now moves it as a typed stance does. On the lane a new target leaves the
+  laydown where it is (ADR-015), and a dragged laydown moves the stance.
+
+**Consequences.** A line whose boards were picked to look right under the old
+rule looks wrong now: 36 over 23.5 was drawn to the 10 pin and is now drawn to
+board 12.5. A past spare is drawn the new way too. A line that was opened on
+the lane for editing keeps its old laydown until its stance or target is typed
+again. A bowler who walks straight at spares has no way to say so apart from
+setting a drift.

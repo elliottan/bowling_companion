@@ -1,0 +1,482 @@
+[
+  {
+    "brand": "Pyramid",
+    "name": "Prime Hybrid",
+    "releaseDate": "2026-11-27",
+    "coverstockRaw": "GPS Navigational Hybrid ATX-XX Reactive",
+    "factoryFinish": "2000 Grit Abralon",
+    "coreName": "Fractal Torus Asymmetric",
+    "rg": 2.547,
+    "diff": 0.05,
+    "mbDiff": 0.018,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/primehybrid.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/primehybrid.html",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.535,
+        "diff": 0.051,
+        "mbDiff": 0.017
+      },
+      {
+        "weight": 15,
+        "rg": 2.547,
+        "diff": 0.05,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.558,
+        "diff": 0.049,
+        "mbDiff": 0.017
+      },
+      {
+        "weight": 13,
+        "rg": 2.638,
+        "diff": 0.048,
+        "mbDiff": 0.01
+      },
+      {
+        "weight": 12,
+        "rg": 2.657,
+        "diff": 0.049,
+        "mbDiff": 0.01
+      }
+    ],
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Prime%20Hybrid%20Front.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Pathogen Asym",
+    "releaseDate": "2024-04-19",
+    "coverstockRaw": "GPS Navigational Solid Reactive",
+    "factoryFinish": "2000 Grit Abralon",
+    "coreName": "SG 19.5 Portal Asymmetric",
+    "rg": 2.533,
+    "diff": 0.05,
+    "mbDiff": 0.023,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/pathogen-asym.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/pathogen-asym.html",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.514,
+        "diff": 0.05,
+        "mbDiff": 0.024
+      },
+      {
+        "weight": 15,
+        "rg": 2.533,
+        "diff": 0.05,
+        "mbDiff": 0.023
+      },
+      {
+        "weight": 14,
+        "rg": 2.557,
+        "diff": 0.047,
+        "mbDiff": 0.021
+      },
+      {
+        "weight": 13,
+        "rg": 2.615,
+        "diff": 0.038,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 12,
+        "rg": 2.679,
+        "diff": 0.022,
+        "mbDiff": 0.009
+      }
+    ],
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Pathogen%20Asym%20Front.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Guardian",
+    "releaseDate": "2026-11-06",
+    "coverstockRaw": "XF Gravitational Solid Reactive",
+    "factoryFinish": "1500 Grit Abralon/Polish",
+    "coreName": "SG 19.5 Asymmetric",
+    "rg": 2.499,
+    "diff": 0.051,
+    "mbDiff": 0.02,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/guardian.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/guardian.html",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.048,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 15,
+        "rg": 2.499,
+        "diff": 0.051,
+        "mbDiff": 0.02
+      },
+      {
+        "weight": 14,
+        "rg": 2.555,
+        "diff": 0.04,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 13,
+        "rg": 2.592,
+        "diff": 0.035,
+        "mbDiff": 0.012
+      },
+      {
+        "weight": 12,
+        "rg": 2.682,
+        "diff": 0.02,
+        "mbDiff": 0.005
+      }
+    ],
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Guardian_Front.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Pathogen Blue Dot",
+    "releaseDate": "2018-10-30",
+    "coverstockRaw": "Path Polyester",
+    "factoryFinish": "Polish",
+    "coreName": "SG 19.5 Dual Density Asymmetric",
+    "rg": 2.499,
+    "diff": 0.051,
+    "mbDiff": 0.02,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/pathogen-spare.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/pathogen-spare.html",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.048,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 15,
+        "rg": 2.499,
+        "diff": 0.051,
+        "mbDiff": 0.02
+      },
+      {
+        "weight": 14,
+        "rg": 2.555,
+        "diff": 0.04,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 13,
+        "rg": 2.592,
+        "diff": 0.035,
+        "mbDiff": 0.012
+      },
+      {
+        "weight": 12,
+        "rg": 2.682,
+        "diff": 0.02,
+        "mbDiff": 0.005
+      }
+    ],
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Pathogen%20Spare%20Front.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Clear Baseball",
+    "releaseDate": "2018-07-15",
+    "coverstockRaw": "Plastic",
+    "factoryFinish": null,
+    "coreName": null,
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/Path/clear-baseball.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/Path/clear-baseball.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/Path/14805.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Clear Basketball",
+    "releaseDate": "2018-07-15",
+    "coverstockRaw": "Plastic",
+    "factoryFinish": null,
+    "coreName": null,
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/Path/clear-basketball.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/Path/clear-basketball.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/Path/14848.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Clear 8-Ball",
+    "releaseDate": "2019-11-05",
+    "coverstockRaw": "Plastic",
+    "factoryFinish": null,
+    "coreName": null,
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/Path/clear-8-ball.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/Path/clear-8-ball.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/Path/clear_8_ball.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Clear Skull",
+    "releaseDate": "2018-09-18",
+    "coverstockRaw": "Plastic",
+    "factoryFinish": null,
+    "coreName": null,
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/Path/clear-skull.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/Path/clear-skull.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/Path/13658.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Clear Coverstock Swirl Blue/White",
+    "releaseDate": "2019-10-30",
+    "coverstockRaw": "Plastic",
+    "factoryFinish": null,
+    "coreName": null,
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/Path/clear-swirl-blue-white.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/Path/clear-swirl-blue-white.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/Path/clear_swirl_blue_white.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Clear Coverstock Swirl Lime Green/Yellow",
+    "releaseDate": "2019-10-30",
+    "coverstockRaw": "Plastic",
+    "factoryFinish": null,
+    "coreName": null,
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/Path/clear-swirl-lime-yellow.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/Path/clear-swirl-lime-yellow.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/Path/clear_swirl_lime_yellow.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Force Unleashed",
+    "releaseDate": "2020-10-02",
+    "coverstockRaw": "GPS Navigational ATX",
+    "factoryFinish": "2000-Grit Abralon",
+    "coreName": "SG Precessional Asymmetric",
+    "rg": 2.55,
+    "diff": 0.049,
+    "mbDiff": 0.017,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/force-unleashed.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/force-unleashed.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Force_Unleashed_Front.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Force Gold Pearl",
+    "releaseDate": "2019-02-26",
+    "coverstockRaw": "GPS Navigational Pearl",
+    "factoryFinish": "2000-Grit Factory Polished",
+    "coreName": "SG Precessional Asymmetric",
+    "rg": 2.55,
+    "diff": 0.049,
+    "mbDiff": 0.017,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/forcegoldpearl.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/forcegoldpearl.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Force_Gold_Pearl_Front_New.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Pathogen X ATK",
+    "releaseDate": "2016-07-24",
+    "coverstockRaw": "GPS Navigational Pearl ATK Reactive",
+    "factoryFinish": "2000-Grit Abralon/Factory Polish",
+    "coreName": "New Era 139 Symmetric",
+    "rg": 2.545,
+    "diff": 0.043,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/pathogen-x-atk.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/pathogen-x-atk.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Pathogen%20X%20ATK%20Front.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Curse Pearl",
+    "releaseDate": "2019-08-14",
+    "coverstockRaw": "GPS Navigational ATX Pearl Reactive",
+    "factoryFinish": "2000-Grit Abralon/Factory Finish Polish",
+    "coreName": "SG Equinox Symmetric",
+    "rg": 2.469,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/curse-pearl.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/curse-pearl.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Curse%20Pearl%20Front.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Curse",
+    "releaseDate": "2016-08-24",
+    "coverstockRaw": "GPS Navigational ATX Solid Reactive",
+    "factoryFinish": "2000-Grit Abralon/Factory Finish Polish",
+    "coreName": "SG Equinox Symmetric",
+    "rg": 2.469,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/curse.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/curse.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Curse%20Front.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Force Pearl",
+    "releaseDate": "2018-08-29",
+    "coverstockRaw": "GPS Navigational Pearl",
+    "factoryFinish": "2000-Grit Factory Polished",
+    "coreName": "SG Precessional Asymmetric",
+    "rg": 2.55,
+    "diff": 0.049,
+    "mbDiff": 0.017,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/forcepearl.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/forcepearl.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Force%20Pearl%20Front.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Supermoon",
+    "releaseDate": "2021-03-17",
+    "coverstockRaw": "GPS Navigational ATK Solid Reactive",
+    "factoryFinish": "2000 Grit Abralon w/Factory Finish Polish",
+    "coreName": "SG 19.5 Dual Density Asymmetric",
+    "rg": 2.499,
+    "diff": 0.051,
+    "mbDiff": 0.02,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/supermoon.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/supermoon.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Supermoon_Front.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Chosen One",
+    "releaseDate": "2015-11-17",
+    "coverstockRaw": "XF Gravitational Hybrid Reactive",
+    "factoryFinish": "2000-Grit Abralon/Factory Finish Polish",
+    "coreName": "SG 19.5 Asymmetric",
+    "rg": 2.499,
+    "diff": 0.051,
+    "mbDiff": 0.02,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/chosen-one.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/chosen-one.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Chosen%20One%20Front.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Divergent Path",
+    "releaseDate": "2014-10-08",
+    "coverstockRaw": "GPS Navigational ATX Solid Reactive",
+    "factoryFinish": "1000-Grit Abralon",
+    "coreName": "SG 19.5 Dual Density Asymmetric",
+    "rg": 2.48,
+    "diff": 0.039,
+    "mbDiff": 0.012,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/divergent-path.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/divergent-path.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Divergent%20Path%20Front.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Divergent Path Pearl",
+    "releaseDate": "2015-10-03",
+    "coverstockRaw": "GPS Navigational ATX Pearl Reactive",
+    "factoryFinish": "2000-Grit Abralon/Factory Finish Polish",
+    "coreName": "SG 19.5 Dual Density Asymmetric",
+    "rg": 2.48,
+    "diff": 0.039,
+    "mbDiff": 0.012,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/divergent-path-pearl.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/divergent-path-pearl.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Divergent%20Path%20Pearl%20Front.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Blood Moon",
+    "releaseDate": "2014-11-28",
+    "coverstockRaw": "Reactive Resin",
+    "factoryFinish": "2000-Grit Polished",
+    "coreName": "KM2 Symmetric",
+    "rg": 2.53,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/bloodmoon.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/bloodmoon.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Blood%20Moon%20Front.jpg"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Dark Path 19.5 Hybrid",
+    "releaseDate": "2015-03-10",
+    "coverstockRaw": "Hybrid Reactive",
+    "factoryFinish": "2000-Grit Abralon",
+    "coreName": "SG 19.5 Symmetric",
+    "rg": 2.53,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/dark-path-195-hybrid.html"
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/dark-path-195-hybrid.html",
+    "_imageUrl": "https://pyramidbowling.com/images/balls/PathPerformance/Dark%20Path%20195%20Front.jpg"
+  }
+]

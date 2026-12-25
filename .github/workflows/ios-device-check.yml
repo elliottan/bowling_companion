@@ -38,11 +38,13 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build the web app and copy it into the iOS project
-        run: npm run build:ios
+      # The script Xcode Cloud runs, so a break in it shows here and not only
+      # after a merge. It installs the dependencies and builds the web app into
+      # the iOS project.
+      - name: Install and build the way Xcode Cloud does
+        run: ios/App/ci_scripts/ci_post_clone.sh
+        env:
+          CI_PRIMARY_REPOSITORY_PATH: ${{ github.workspace }}
 
       - name: Pick a simulator
         id: sim

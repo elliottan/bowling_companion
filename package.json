@@ -1,7 +1,7 @@
 {
   "name": "bowling-companion",
   "private": true,
-  "version": "0.130.0",
+  "version": "0.135.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -30,6 +30,7 @@
     "parse-catalog-2024": "tsx scripts/sync-catalog/catalog/parse-catalog-2024.ts",
     "parse-bowwwl": "tsx scripts/sync-catalog/catalog/parse-bowwwl.ts",
     "parse-motiv": "tsx scripts/sync-catalog/catalog/parse-motiv.ts",
+    "parse-pyramid": "tsx scripts/sync-catalog/catalog/parse-pyramid.ts",
     "select-balls": "tsx scripts/sync-catalog/pipeline/select.ts",
     "promote-candidates": "tsx scripts/sync-catalog/pipeline/promote.ts",
     "contact-sheet": "tsx scripts/sync-catalog/pipeline/contact-sheet.ts",
@@ -47,6 +48,9 @@
     "attach-pattern-sheet": "tsx scripts/sync-patterns/attach-sheet.ts",
     "sync-patterns": "cp scripts/sync-patterns/data/patterns.json public/catalog/patterns.json",
     "rerender-images": "tsx scripts/sync-catalog/pipeline/rerender-images.ts",
+    "apply-brand-pages": "tsx scripts/sync-catalog/pipeline/apply-brand-pages.ts",
+    "apply-distributors": "tsx scripts/sync-catalog/pipeline/apply-distributors.ts",
+    "catalog-sources": "tsx scripts/sync-catalog/pipeline/catalog-sources.ts",
     "fill-from-seed": "tsx scripts/sync-catalog/pipeline/fill-from-seed.ts",
     "fetch-seed-images": "tsx scripts/sync-catalog/pipeline/fetch-seed-images.ts",
     "set-ball-image": "tsx scripts/sync-catalog/pipeline/set-ball-image.ts"
