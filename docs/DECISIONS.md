@@ -12033,3 +12033,52 @@ The captures could not be opened, so they were judged against what is known.
 **Consequences.** 41 Storm balls changed numbers. Whole core families moved
 together (every C.A.M. ball to 2.55/.052, N.O.S. to .044), which is what a
 database copying one ball's numbers across a family looks like.
+
+## ADR-291: A spare ball is laid down on the way to its target
+
+**Status.** Accepted, 2026-12-25. Refines ADR-030 for spare ball lines only.
+
+**Context.** With no drift set, which is the default, the laydown was the stance
+less the release offset, so it moved board for board with the feet. The lane
+triples a laydown move by the pins: feet 3 boards over, as the 3-6-9 system
+says, moved the end of the line about 9 boards, where the pins are 5.6 apart.
+The usual 10 pin line for a right-hander, feet on about 35 over the middle
+arrow, ran into the gutter 15 feet before the pins.
+
+A bowler crossing the lane walks toward the target. The ball travels one
+straight line from where the walk starts, so the laydown is part of the way from
+there to the target.
+
+**Decision.**
+
+- **`laydown = target + (stance - release_offset - target) * T / (T + 12)`**,
+  where T is the target's distance down the lane (`arrowFeet`) and 12 ft is the
+  first set of approach dots. The slide is the laydown plus the release offset.
+  Nothing is fitted to a pin: 36, 33 and 30 over 20 end at boards 4.0, 8.6 and
+  13.0, and the 10, 6 and 3 pins are on 3.1, 8.8 and 14.4. Starting from the
+  15 ft dots instead moves the laydown by half a board.
+- **Spare ball lines only.** A strike line, a pocket leave and a leave shot with
+  a strike ball keep ADR-030, since a hooking ball's stance and target are a
+  different shot.
+- **A drift the bowler set wins.** Any zone other than 0 means they measured how
+  they walk, and ADR-030 applies to all their lines as before.
+- **A laydown set on the lane is kept.** The form always stored the laydown it
+  worked out, so a stored one does not say who chose it. The lane view does: it
+  writes `final_board` on opening. Without one, the laydown is worked out again
+  each time it is shown.
+- **No migration.** Stored lines are not rewritten. The new laydown is saved
+  when the bowler next edits the line, or opens it on the lane to edit it.
+- **A spare line that is only shown ends at its leave.** Opening the lane to
+  edit has always written the leave's aim as the final board, but reading a
+  saved line did not, so it was drawn into the strike pocket. It now gets the
+  same end for the drawing alone. A pocket leave still ends in the pocket.
+- **Typed boards move the laydown; the lane's pegs hold still.** A typed target
+  now moves it as a typed stance does. On the lane a new target leaves the
+  laydown where it is (ADR-015), and a dragged laydown moves the stance.
+
+**Consequences.** A line whose boards were picked to look right under the old
+rule looks wrong now: 36 over 23.5 was drawn to the 10 pin and is now drawn to
+board 12.5. A past spare is drawn the new way too. A line that was opened on
+the lane for editing keeps its old laydown until its stance or target is typed
+again. A bowler who walks straight at spares has no way to say so apart from
+setting a drift.

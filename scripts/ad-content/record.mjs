@@ -234,8 +234,8 @@ await record("01-line", {
 // (Brunswick's TZone, a polyester ball many bowlers own) and picks it as the
 // spare ball, so the screen opens with it chosen. The line is one that makes
 // the 7: for a right-hander the 7 sits on board 36.9 at 62.6 ft, and a
-// straight ball laid down on 8 (stance 14) over 15 at the arrows reaches 37.2
-// there, a third of a board off the pin's centre.
+// straight ball thrown from stance 16 over 20 at the arrows (laydown 14.5,
+// ADR-291) reaches 36 there, under a board off the pin's centre.
 await record("05-spares", {
   async setup({ app, tap }) {
     await tap(app.getByRole("button", { name: /^Ball catalog/ }));
@@ -262,9 +262,9 @@ await record("05-spares", {
     const boards = sheet.locator('input[type="number"]');
     await caption("Where you stand. <em>Where you aim.</em>", "stand");
     await tap(boards.nth(0), 200);
-    await boards.nth(0).pressSequentially("14", { delay: 160 });
+    await boards.nth(0).pressSequentially("16", { delay: 160 });
     await tap(boards.nth(1), 200);
-    await boards.nth(1).pressSequentially("15", { delay: 160 });
+    await boards.nth(1).pressSequentially("20", { delay: 160 });
     await wait(900);
     await caption("And see it <em>on the lane</em>.", "lane");
     await tap(sheet.getByRole("button", { name: "View line on the lane" }), 2600);

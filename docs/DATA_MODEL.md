@@ -190,6 +190,11 @@ ones, and the only thing the hand changes is which way `boardToX` draws it.
 `lib/laneGeometry.ts` may not flip a sign for the hand anywhere else, and the
 one place that did is what ADR-111 is about.
 
+On a spare ball line, a stored `laydown` is the bowler's own only when
+`final_board` is there too, which the lane view always writes. Any other was
+worked out by the app from the stance, and `lib/spareWalk.ts` works it out again
+each time it is shown (ADR-291). Read it through `spareLaydown`, never directly.
+
 ## A shot's trace (ADR-285)
 
 `Shot.trace` is what the shot tracer measured, kept on the shot it traced and
