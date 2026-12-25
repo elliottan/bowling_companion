@@ -9,6 +9,12 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.134.0: Tell apart copies of the same ball (2026-12-24)
+
+- If you own the same ball in more than one weight or layout, the ball picker
+  and the ball stats now show what differs under its name: the weight, the
+  layout, or both. A ball you own once still shows just its name.
+
 ## 0.133.0: More ball specs and photos from the brands (2026-12-24)
 
 - 1,288 balls now carry their maker's own specs, up from 864, read from the

@@ -274,6 +274,22 @@ describe("stat definitions", () => {
     }
   });
 
+  it("tells copies of one ball apart, on the card and in the sheet", async () => {
+    const ball = REPORT.balls[0];
+    const balls = [ball, { ...ball, ballId: 2 }, { ...ball, ballId: 3, name: "Path" }];
+    const ballDetails = new Map([
+      [1, "15 lb"],
+      [2, "14 lb"]
+    ]);
+    render(<Stats stats={STATS} ballPerformance={{ ...REPORT, balls }} ballDetails={ballDetails} />);
+    expect(screen.getByRole("button", { name: "Open Wolverine, 15 lb" })).toHaveTextContent(/Wolverine.*15 lb$/);
+    expect(screen.getByRole("button", { name: "Open Path" })).not.toHaveTextContent("lb");
+    fireEvent.click(screen.getByRole("button", { name: "Open Wolverine, 14 lb" }));
+    const sheet = await screen.findByRole("dialog", { name: "Balls" });
+    expect(within(sheet).getByRole("region", { name: "Wolverine, 14 lb columns" })).toHaveTextContent("14 lb");
+    expect(within(sheet).getByRole("region", { name: "Wolverine, 14 lb by game" })).toBeInTheDocument();
+  });
+
   it("adds the first ball average and strike on strike to each ball's row", () => {
     render(<Stats stats={STATS} ballPerformance={REPORT} />);
     const row = screen.getByRole("button", { name: "Open Wolverine" });
