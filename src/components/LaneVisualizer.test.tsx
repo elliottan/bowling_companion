@@ -104,6 +104,24 @@ describe("LaneVisualizer editing", () => {
     }
   );
 
+  it.each([
+    [[10], 25.5, "4"],
+    [[6], 24, "9"],
+    [[1, 5], 25.5, "17.5"] // a pocket leave is thrown on the strike line
+  ] as const)("ends a spare line that is only shown at its leave: %j (ADR-291)", (leave, laydown, board) => {
+    render(
+      <HandednessContext.Provider value="right">
+        <LaneVisualizer
+          line={{ stance: 36, laydown, target: 20 }}
+          leave={[...leave]}
+          spare
+          onClose={() => {}}
+        />
+      </HandednessContext.Provider>
+    );
+    expect(screen.getByText(`Final ${board}`)).toBeInTheDocument();
+  });
+
   it("hook sliders are the same pair in strike and spare mode (ADR-026)", () => {
     const onChange = vi.fn();
     const { unmount } = render(

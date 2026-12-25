@@ -9,6 +9,19 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.135.4: Spare lines end at the right pins (2026-12-25)
+
+- A spare ball line is now drawn for a bowler who walks toward their target, so
+  the ball's starting point moves about half as far as the feet do. With the
+  3-6-9 system, feet on 36, 33 and 30 over board 20 now end at the 10, 6 and 3
+  pins. Before, the 10 pin line ran into the gutter.
+- A saved spare line you only view, without editing, is drawn to its pin. It was
+  drawn into the strike pocket.
+- Spare lines already saved keep their stance and target. The slide and laydown
+  shown with them, and the line on the lane, are worked out the new way.
+- Unchanged: strike lines, spares shot with a strike ball, lines set on the lane
+  view, and the lines of anyone who has set their own drift.
+
 ## 0.135.3: 120 more balls checked, 47 more brand photos (2026-12-25)
 
 - 120 more Motiv, Roto Grip, 900 Global and Storm balls were checked against

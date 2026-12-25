@@ -14,7 +14,8 @@ import { IconButton } from "../components/ui/IconButton";
 import { PushScreen } from "../components/PushScreen";
 import { useDriftModel } from "../lib/driftModelContext";
 import { useHandedness } from "../lib/handednessContext";
-import { deriveLaydown, deriveSlide, type DriftModel } from "../lib/driftModel";
+import type { DriftModel } from "../lib/driftModel";
+import { spareLaydown, spareSlide } from "../lib/spareWalk";
 import { ensureDefaultSpareLines, getBalls, getSpareLinesAll, setSpareBall } from "../services/ballRepository";
 import { getSessionHistory, getSetting, setSetting } from "../services/bowlingRepository";
 import { calculateCommonLeaves, type LeaveStats } from "../lib/stats";
@@ -48,11 +49,11 @@ import { EmptyState } from "../components/ui/EmptyState";
 import { Button } from "../components/ui/Button";
 import { SpareLineIcon } from "../components/icons";
 
-/** Slide → laydown, derived from the stance (ADR-030). Read-only, so it sits
+/** Slide → laydown, derived from the stance and target (ADR-291). Read-only, so it sits
  *  under the entered boards in a lighter weight. */
 function DerivedChain({ line, model, inline = false }: { line: LineSpec; model: DriftModel; inline?: boolean }) {
-  const slide = line.stance != null ? deriveSlide(line.stance, model) : undefined;
-  const laydown = line.laydown ?? (line.stance != null ? deriveLaydown(line.stance, model) : undefined);
+  const slide = spareSlide(line, model);
+  const laydown = spareLaydown(line, model);
   if (slide == null && laydown == null) return null;
   return (
     <span className={`${inline ? "" : "mt-0.5 "}block text-caption-2 font-semibold uppercase tracking-tight text-ink-secondary tabular-nums`}>
