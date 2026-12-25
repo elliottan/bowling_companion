@@ -75,6 +75,28 @@ async function open() {
       new MutationObserver(hide).observe(document, { childList: true, subtree: true });
     });
   }
+  // REEL_FREE=1 opens the app without Pro, so Pro numbers show the app's own
+  // blur and lock. It hides the two things only the web build has: the
+  // "Headpin for iPhone" bar, and the Stats foot card that points at the
+  // App Store (the iPhone app has its own Pro button there).
+  if (process.env.REEL_FREE) {
+    await context.addInitScript(() => {
+      const hide = () => {
+        for (const el of document.querySelectorAll("p, span, div")) {
+          if (el.childElementCount > 0) continue;
+          const tx = el.textContent?.trim() ?? "";
+          if (tx === "Free on the App Store") {
+            const bar = el.closest("[class*='rounded-full']");
+            if (bar) bar.style.display = "none";
+          } else if (tx.startsWith("Get a deeper analysis")) {
+            const card = el.closest("section, div[class*='rounded-']");
+            if (card) card.style.display = "none";
+          }
+        }
+      };
+      new MutationObserver(hide).observe(document, { childList: true, subtree: true });
+    });
+  }
   // REEL_HIDE_TRACER=1 leaves the shot tracer's button off every screen, for
   // posts made while the store build does not have the tracer yet.
   if (process.env.REEL_HIDE_TRACER) {
@@ -106,7 +128,7 @@ async function open() {
   await page.goto(`${BASE}/scripts/ad-content/stage.html`);
   await page.setContent(
     `<html><body style="margin:0;background:#0b1220;overflow:hidden">` +
-      `<iframe id="app" src="${BASE}/app?pro" style="border:0;width:${W}px;height:${H}px;` +
+      `<iframe id="app" src="${BASE}/app${process.env.REEL_FREE ? "" : "?pro"}" style="border:0;width:${W}px;height:${H}px;` +
       `transform:scale(${SCALE});transform-origin:0 0"></iframe></body></html>`
   );
   const app = page.frameLocator("#app");
@@ -808,7 +830,7 @@ await take("catalog", {
 
 /** The weeks of history (../history.mjs), then the app reloaded onto them. */
 async function seedHistory(page, app) {
-  const frame = page.frames().find((f) => f.url().includes("/app?pro"));
+  const frame = page.frames().find((f) => f.url().includes("/app"));
   await writeHistory(frame);
   await frame.evaluate(() => location.reload());
   await wait(1500);
@@ -1151,7 +1173,7 @@ await take("lanefilter", {
   async setup({ page, app }) {
     // The night on lanes 7 and 8 was bowled with one ball; give each game
     // its own ball from the bag, so lane 8 has a row per ball to compare.
-    const frame = page.frames().find((f) => f.url().includes("/app?pro"));
+    const frame = page.frames().find((f) => f.url().includes("/app"));
     await writeHistory(frame);
     await frame.evaluate(async () => {
       const { db } = await import("/src/db/bowlingDb.ts");
@@ -1176,16 +1198,18 @@ await take("lanefilter", {
     await mark("sheet", { x: 0, y: 0, w: 390, h: 844 });
     // The alley list is a native select, which the screencast never shows,
     // so the house that has lane 8 goes straight into the field.
-    const house = await page.frames().find((f) => f.url().includes("/app?pro")).evaluate(async () => {
+    const house = await page.frames().find((f) => f.url().includes("/app")).evaluate(async () => {
       const { db } = await import("/src/db/bowlingDb.ts");
       const g = (await db.games.toArray()).find((x) => (x.lanes ?? []).includes("8"));
       return (await db.sessions.get(g.session_id)).alley_name;
     });
     const field = app.locator("#filter-alley");
     await mark("alley", field);
-    await tap(field, "tap-alley", 500);
-    await field.selectOption({ label: house });
-    await wait(900);
+    if ((await field.inputValue()) !== house) {
+      await tap(field, "tap-alley", 500);
+      await field.selectOption({ label: house });
+      await wait(900);
+    }
     const eight = app.getByRole("dialog").getByRole("button", { name: "8", exact: true });
     await reveal(eight);
     await wait(400);
@@ -1286,7 +1310,7 @@ await take("lanenotes3", {
     await tap(app.getByText("Lanes", { exact: true }).first(), "tap-lanes", 1000);
     await mark("panel", { x: 0, y: 0, w: 390, h: 844 });
     await wait(2000);
-    const frame = page.frames().find((f) => f.url().includes("/app?pro"));
+    const frame = page.frames().find((f) => f.url().includes("/app"));
     await frame.evaluate(() => new Promise((done, fail) => {
       const notes = [
         ["Sunset Lanes", "12", "Hooks early. Stand 3 right of 11."],
@@ -1346,7 +1370,9 @@ await take("compare", {
     await tap(app.getByRole("button", { name: "Select to compare" }), "tap-select", 800);
     await mark("selecting", { x: 0, y: 0, w: 390, h: 844 });
     const search = app.getByPlaceholder("Search name, brand, coverstock…");
-    for (const [i, q] of ["Phaze V", "Summit Peak", "PhysiX Blackout"].entries()) {
+    // Far apart on the graph (Elliot 25 Dec): a strong asymmetric, a mid
+    // symmetric and a urethane, low RG and high diff to high RG and low diff.
+    for (const [i, q] of ["Summit Peak", "Max Thrill Solid", "Black Pearl Urethane"].entries()) {
       await tap(search, `tap-search-${i}`, 200);
       await search.fill("");
       await type(q, 80);
@@ -1378,7 +1404,7 @@ await take("compare", {
 // rows for more than one ball. History and Stats share their filters.
 await take("patternstats", {
   async setup({ page, app }) {
-    const frame = page.frames().find((f) => f.url().includes("/app?pro"));
+    const frame = page.frames().find((f) => f.url().includes("/app"));
     await writeHistory(frame);
     await frame.evaluate(async () => {
       const { db } = await import("/src/db/bowlingDb.ts");
@@ -1409,6 +1435,21 @@ await take("patternstats", {
             await db.frames.update(fr.id, { shots: fr.shots.map((sh, n) => (n === 0 ? { ...sh, ball_id: ball } : sh)) });
         }
       }
+      // More High Street nights at the same house, so the list scrolls: the
+      // other nights again, eight weeks earlier, with their games and frames.
+      const shift = (d) => { const x = new Date(d); x.setDate(x.getDate() - 56); return typeof d === "string" && d.length === 10 ? x.toISOString().slice(0, 10) : (typeof d === "string" ? x.toISOString() : x); };
+      for (const s of sessions.slice(0, -1).filter((x) => !low.includes(x))) {
+        const { id, ...rest } = s;
+        const sid = await db.sessions.add({ ...rest, date: shift(s.date), oil_pattern_id: hs.id, alley_name: alley });
+        for (const g of await db.games.where("session_id").equals(id).toArray()) {
+          const { id: gid, ...grest } = g;
+          const ng = await db.games.add({ ...grest, session_id: sid });
+          for (const fr of await db.frames.where("game_id").equals(gid).toArray()) {
+            const { id: fid, ...frest } = fr;
+            await db.frames.add({ ...frest, game_id: ng });
+          }
+        }
+      }
     });
     await frame.evaluate(() => location.reload());
     await wait(1500);
@@ -1424,6 +1465,15 @@ await take("patternstats", {
     await wait(800);
     await tap(app.getByRole("button", { name: /^Filters/ }).first(), "tap-filters", 900);
     await mark("sheet", { x: 0, y: 0, w: 390, h: 844 });
+    const home = await page.frames().find((f) => f.url().includes("/app")).evaluate(async () => {
+      const { db } = await import("/src/db/bowlingDb.ts");
+      const g = (await db.games.toArray()).find((x) => (x.lanes ?? []).includes("8"));
+      return (await db.sessions.get(g.session_id)).alley_name;
+    });
+    const alleyField = app.locator("#filter-alley");
+    await tap(alleyField, "tap-alley0", 500);
+    await alleyField.selectOption({ label: home });
+    await wait(900);
     const pat = app.locator("#filter-pattern");
     await tap(pat, "tap-pattern", 300);
     await type("High Street", 90);
@@ -1431,23 +1481,35 @@ await take("patternstats", {
     await tap(app.getByRole("option").filter({ hasText: "High Street V2" }).first().locator("button, [role=button]").first().or(app.getByRole("option").filter({ hasText: "High Street V2" }).first()).first(), "pick-pattern", 800);
     await tap(app.getByRole("button", { name: "Done" }).last(), "tap-done", 1200);
     await mark("nights", { x: 0, y: 0, w: 390, h: 844 });
-    await wait(2200);
+    await wait(1200);
+    await tap(app.getByRole("button", { name: "Calendar" }).first(), "tap-calendar", 1100);
+    await mark("list", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1000);
+    await page.mouse.move(195 * SCALE, 500 * SCALE);
+    for (let n = 0; n < 8; n++) { await page.mouse.wheel(0, 90); await wait(70); }
+    await wait(900);
+    await mark("scrolled", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1400);
+    for (let n = 0; n < 8; n++) { await page.mouse.wheel(0, -90); await wait(40); }
+    await wait(500);
     await tap(app.getByRole("navigation").getByRole("button", { name: "Stats" }), "tap-stats", 1400);
     await mark("stats", { x: 0, y: 0, w: 390, h: 844 });
     await wait(2400);
     await tap(app.getByRole("button", { name: /^Filters/ }).first(), "tap-filters2", 900);
     // The alley list is a native select, which the screencast never shows,
     // so the house goes straight into the field; its lanes then appear.
-    const house = await page.frames().find((f) => f.url().includes("/app?pro")).evaluate(async () => {
+    const house = await page.frames().find((f) => f.url().includes("/app")).evaluate(async () => {
       const { db } = await import("/src/db/bowlingDb.ts");
       const g = (await db.games.toArray()).find((x) => (x.lanes ?? []).includes("8"));
       return (await db.sessions.get(g.session_id)).alley_name;
     });
     const field = app.locator("#filter-alley");
     await mark("alley", field);
-    await tap(field, "tap-alley", 500);
-    await field.selectOption({ label: house });
-    await wait(900);
+    if ((await field.inputValue()) !== house) {
+      await tap(field, "tap-alley", 500);
+      await field.selectOption({ label: house });
+      await wait(900);
+    }
     const eight = app.getByRole("dialog").getByRole("button", { name: "8", exact: true });
     await reveal(eight);
     await wait(400);
@@ -1561,7 +1623,7 @@ await take("backup", {
     await seedHistory(page, app);
     // The store app never says "this browser may clear your scores" (its
     // database is the app's own), so the web's storage check is left unanswered.
-    const frame = page.frames().find((f) => f.url().includes("/app?pro"));
+    const frame = page.frames().find((f) => f.url().includes("/app"));
     await frame.evaluate(() => {
       if (navigator.storage) navigator.storage.persisted = () => new Promise(() => {});
     });
