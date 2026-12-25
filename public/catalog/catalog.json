@@ -155,19 +155,40 @@
     "id": "roto-grip-idol-2018",
     "brand": "Roto Grip",
     "name": "Idol",
-    "releaseDate": "2018",
+    "releaseDate": "2018-03-09",
     "releaseYear": 2018,
     "coverstockRaw": "MicroTrax-S18 Solid Reactive",
     "coverstockCategory": "Solid",
-    "factoryFinish": "2000-grit Sanded",
+    "factoryFinish": "2000-Grit Polished",
     "coreName": "Ikon",
     "coreType": "Symmetric",
     "rg": 2.49,
     "diff": 0.052,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-idol-2018-p2-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-idol-2018-p2-full.webp",
-    "sourceUrl": "https://www.bowlingthismonth.com/bowling-ball-review/roto-grip-idol/"
+    "imageThumb": "/catalog/img/roto-grip-idol-2018-p3-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-idol-2018-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrid-idol",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrid-idol",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.049,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.052,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": null
+      }
+    ]
   },
   {
     "id": "roto-grip-hustle-ink-2020",
@@ -191,8 +212,8 @@
     "id": "roto-grip-halo-2019",
     "brand": "Roto Grip",
     "name": "Halo",
-    "releaseDate": "2019",
-    "releaseYear": 2019,
+    "releaseDate": "2018-08",
+    "releaseYear": 2018,
     "coverstockRaw": "MicroTrax-S18 Solid Reactive",
     "coverstockCategory": "Solid",
     "factoryFinish": "2000-grit Pad",
@@ -201,9 +222,30 @@
     "rg": 2.49,
     "diff": 0.05,
     "mbDiff": 0.018,
-    "imageThumb": "/catalog/img/roto-grip-halo-2019-p2-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-halo-2019-p2-full.webp",
-    "sourceUrl": "https://tamerbowling.com/roto-grip-halo-bowling-ball-review/"
+    "imageThumb": "/catalog/img/roto-grip-halo-2019-p3-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-halo-2019-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhv-halo",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhv-halo",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.05,
+        "mbDiff": 0.015
+      }
+    ]
   },
   {
     "id": "900-global-zen-2021",
@@ -259,7 +301,7 @@
     "id": "900-global-reality-2021",
     "brand": "900 Global",
     "name": "Reality",
-    "releaseDate": "2021",
+    "releaseDate": "2021-01-29",
     "releaseYear": 2021,
     "coverstockRaw": "S84 Response Solid Reactive",
     "coverstockCategory": "Solid",
@@ -271,7 +313,8 @@
     "mbDiff": 0.018,
     "imageThumb": "/catalog/img/900-global-reality-2021-p3-thumb.webp",
     "imageFull": "/catalog/img/900-global-reality-2021-p3-full.webp",
-    "sourceUrl": "https://www.bowlingthismonth.com/bowling-ball-review/900-global-reality/",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmgte-reality",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmgte-reality",
     "weights": [
       {
         "weight": 16,
@@ -309,8 +352,8 @@
     "id": "900-global-altered-reality-2022",
     "brand": "900 Global",
     "name": "Altered Reality",
-    "releaseDate": "2022",
-    "releaseYear": 2022,
+    "releaseDate": "2021-12-10",
+    "releaseYear": 2021,
     "coverstockRaw": "S84 Response Pearl Reactive",
     "coverstockCategory": "Pearl",
     "factoryFinish": "1500-grit Polished",
@@ -319,9 +362,10 @@
     "rg": 2.49,
     "diff": 0.052,
     "mbDiff": 0.018,
-    "imageThumb": "/catalog/img/900-global-altered-reality-2022-p2-thumb.webp",
-    "imageFull": "/catalog/img/900-global-altered-reality-2022-p2-full.webp",
-    "sourceUrl": "https://www.bowlingthismonth.com/bowling-ball-review/900-global-altered-reality/",
+    "imageThumb": "/catalog/img/900-global-altered-reality-2022-p3-thumb.webp",
+    "imageFull": "/catalog/img/900-global-altered-reality-2022-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/900-global-altered-reality-bowling-ball",
+    "productUrl": "https://www.stormbowling.com/900-global-altered-reality-bowling-ball",
     "weights": [
       {
         "weight": 16,
@@ -429,8 +473,8 @@
     "id": "motiv-forge-2017",
     "brand": "Motiv",
     "name": "Forge",
-    "releaseDate": "2017",
-    "releaseYear": 2017,
+    "releaseDate": "2019",
+    "releaseYear": 2019,
     "coverstockRaw": "Coercion HFS Solid Reactive",
     "coverstockCategory": "Solid",
     "factoryFinish": "3000-grit Sanded",
@@ -441,7 +485,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/motiv-forge-2017-p2-thumb.webp",
     "imageFull": "/catalog/img/motiv-forge-2017-p2-full.webp",
-    "sourceUrl": "https://www.bowlingthismonth.com/bowling-ball-review/motiv-forge/",
+    "sourceUrl": "https://www.motivbowling.com/products/balls/retired-balls/forge.html",
     "productUrl": "https://www.motivbowling.com/products/balls/retired-balls/forge.html",
     "weights": [
       {
@@ -1397,9 +1441,10 @@
     "rg": 2.54,
     "diff": 0.053,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/900-global-wolverine-2021-p2-thumb.webp",
-    "imageFull": "/catalog/img/900-global-wolverine-2021-p2-full.webp",
-    "sourceUrl": "https://www.900global.com",
+    "imageThumb": "/catalog/img/900-global-wolverine-2021-p3-thumb.webp",
+    "imageFull": "/catalog/img/900-global-wolverine-2021-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/900-global-wolverine-bowling-ball",
+    "productUrl": "https://www.stormbowling.com/900-global-wolverine-bowling-ball",
     "weights": [
       {
         "weight": 16,
@@ -1455,7 +1500,8 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/900-global-zen-master-2021-p3-thumb.webp",
     "imageFull": "/catalog/img/900-global-zen-master-2021-p3-full.webp",
-    "sourceUrl": "https://www.900global.com",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmgzm-zen-master",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmgzm-zen-master",
     "weights": [
       {
         "weight": 16,
@@ -2175,9 +2221,10 @@
     "rg": 2.49,
     "diff": 0.05,
     "mbDiff": 0.018,
-    "imageThumb": "/catalog/img/roto-grip-halo-pearl-2019-p2-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-halo-pearl-2019-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/halo-pearl",
+    "imageThumb": "/catalog/img/roto-grip-halo-pearl-2019-p3-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-halo-pearl-2019-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrph-halo-pearl",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrph-halo-pearl",
     "weights": [
       {
         "weight": 16,
@@ -2194,7 +2241,7 @@
       {
         "weight": 14,
         "rg": 2.54,
-        "diff": 0.044,
+        "diff": 0.05,
         "mbDiff": 0.015
       },
       {
@@ -2504,7 +2551,7 @@
     "mbDiff": 0.02,
     "imageThumb": "/catalog/img/storm-code-green-2014-p2-thumb.webp",
     "imageFull": "/catalog/img/storm-code-green-2014-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/code-green",
+    "sourceUrl": "https://web.archive.org/web/20180126222140/http://www.stormbowling.com/code-green-bbmtgc15",
     "weights": [
       {
         "weight": 16,
@@ -3693,7 +3740,7 @@
     "mbDiff": 0.013,
     "imageThumb": "/catalog/img/motiv-black-venom-2023-p2-thumb.webp",
     "imageFull": "/catalog/img/motiv-black-venom-2023-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/motiv/black-venom",
+    "sourceUrl": "https://www.motivbowling.com/products/balls/light-medium-oil/black-venom.html",
     "productUrl": "https://www.motivbowling.com/products/balls/light-medium-oil/black-venom.html",
     "weights": [
       {
@@ -3744,7 +3791,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/motiv-hyper-venom-2024-p2-thumb.webp",
     "imageFull": "/catalog/img/motiv-hyper-venom-2024-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/motiv/hyper-venom",
+    "sourceUrl": "https://www.motivbowling.com/products/balls/light-medium-oil/hyper-venom.html",
     "productUrl": "https://www.motivbowling.com/products/balls/light-medium-oil/hyper-venom.html",
     "weights": [
       {
@@ -3938,7 +3985,7 @@
     "name": "Primal Ghost",
     "releaseDate": "2025-09-17",
     "releaseYear": 2025,
-    "coverstockRaw": "Solid Reactive",
+    "coverstockRaw": "Coercion HFS Solid Reactive",
     "coverstockCategory": "Solid",
     "factoryFinish": "3000 LSS",
     "coreName": "Impulse V2",
@@ -3948,7 +3995,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/motiv-primal-ghost-2025-p2-thumb.webp",
     "imageFull": "/catalog/img/motiv-primal-ghost-2025-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/motiv/primal-ghost",
+    "sourceUrl": "https://www.motivbowling.com/userfiles/filemanager/ymyo831nq8bcnmu86479",
     "productUrl": "https://www.motivbowling.com/products/balls/medium-oil/primal-ghost.html",
     "weights": [
       {
@@ -4101,7 +4148,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/motiv-supra-clutch-2025-p2-thumb.webp",
     "imageFull": "/catalog/img/motiv-supra-clutch-2025-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/motiv/supra-clutch",
+    "sourceUrl": "https://www.motivbowling.com/products/balls/retired-balls/supra-clutch.html",
     "productUrl": "https://www.motivbowling.com/products/balls/light-medium-oil/supra-clutch.html",
     "weights": [
       {
@@ -4395,8 +4442,8 @@
     "id": "motiv-pride-2023",
     "brand": "Motiv",
     "name": "Pride",
-    "releaseDate": "2023-01-04",
-    "releaseYear": 2023,
+    "releaseDate": "2021-10-13",
+    "releaseYear": 2021,
     "coverstockRaw": "Coercion UCS Solid Reactive",
     "coverstockCategory": "Solid",
     "factoryFinish": "4000 Grit LSS",
@@ -4650,8 +4697,8 @@
     "id": "motiv-blue-tank-2023",
     "brand": "Motiv",
     "name": "Blue Tank",
-    "releaseDate": "2023-01-04",
-    "releaseYear": 2023,
+    "releaseDate": "2022-05-18",
+    "releaseYear": 2022,
     "coverstockRaw": "Frixion M3 Pearl MCP",
     "coverstockCategory": "Pearl",
     "factoryFinish": "1000 Grit LSS",
@@ -4803,8 +4850,8 @@
     "id": "motiv-iron-forge-2023",
     "brand": "Motiv",
     "name": "Iron Forge",
-    "releaseDate": "2023-01-04",
-    "releaseYear": 2023,
+    "releaseDate": "2021-11-24",
+    "releaseYear": 2021,
     "coverstockRaw": "Infusion MVP Pearl Reactive",
     "coverstockCategory": "Pearl",
     "factoryFinish": "5000 Grit LSP",
@@ -5836,8 +5883,8 @@
     "id": "motiv-alpha-jackal-2021",
     "brand": "Motiv",
     "name": "Alpha Jackal",
-    "releaseDate": "2021-01-25",
-    "releaseYear": 2021,
+    "releaseDate": "2020-01",
+    "releaseYear": 2020,
     "coverstockRaw": "Coercion HV3 Solid Reactive",
     "coverstockCategory": "Solid",
     "factoryFinish": "2000 Grit LSS",
@@ -12319,7 +12366,7 @@
     "id": "900-global-cove",
     "brand": "900 Global",
     "name": "Cove",
-    "releaseDate": "2025-07-18",
+    "releaseDate": "2025-08-15",
     "releaseYear": 2025,
     "coverstockRaw": "RB 85 Hybrid",
     "coverstockCategory": "Hybrid",
@@ -12331,7 +12378,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/900-global-cove-p3-thumb.webp",
     "imageFull": "/catalog/img/900-global-cove-p3-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/cove",
+    "sourceUrl": "https://web.archive.org/web/20250716181915/https://www.stormbowling.com/cove-bbmgvc12",
     "weights": [
       {
         "weight": 16,
@@ -12381,7 +12428,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/900-global-ember-p3-thumb.webp",
     "imageFull": "/catalog/img/900-global-ember-p3-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/ember",
+    "sourceUrl": "https://web.archive.org/web/20250815151236/https://www.stormbowling.com/ember-bbmgmr15",
     "weights": [
       {
         "weight": 16,
@@ -13929,9 +13976,10 @@
     "rg": 2.49,
     "diff": 0.052,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-idol-helios-p2-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-idol-helios-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/idol-helios",
+    "imageThumb": "/catalog/img/roto-grip-idol-helios-p3-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-idol-helios-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/roto-grip-idol-helios-bowling-ball",
+    "productUrl": "https://www.stormbowling.com/roto-grip-idol-helios-bowling-ball",
     "weights": [
       {
         "weight": 16,
@@ -13979,9 +14027,10 @@
     "rg": 2.49,
     "diff": 0.052,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-idol-pearl-p2-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-idol-pearl-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/idol-pearl",
+    "imageThumb": "/catalog/img/roto-grip-idol-pearl-p3-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-idol-pearl-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrdp-idol-pearl",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrdp-idol-pearl",
     "weights": [
       {
         "weight": 16,
@@ -14080,9 +14129,9 @@
     "rg": 2.48,
     "diff": 0.05,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-rockstar-amped-2025-p2-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-rockstar-amped-2025-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/rockstar-amped",
+    "imageThumb": "/catalog/img/roto-grip-rockstar-amped-2025-p3-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-rockstar-amped-2025-p3-full.webp",
+    "sourceUrl": "https://web.archive.org/web/20251003161115/https://www.stormbowling.com/products/equipment/bowling-balls/bbmrrm-rockstar-amped",
     "weights": [
       {
         "weight": 16,
@@ -14832,9 +14881,10 @@
     "rg": 2.49,
     "diff": 0.052,
     "mbDiff": 0.019,
-    "imageThumb": "/catalog/img/storm-super-nova-p2-thumb.webp",
-    "imageFull": "/catalog/img/storm-super-nova-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/super-nova",
+    "imageThumb": "/catalog/img/storm-super-nova-p3-thumb.webp",
+    "imageFull": "/catalog/img/storm-super-nova-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmvsn-super-nova",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmvsn-super-nova",
     "weights": [
       {
         "weight": 16,
@@ -15387,9 +15437,9 @@
     "rg": 2.48,
     "diff": 0.053,
     "mbDiff": 0.017,
-    "imageThumb": "/catalog/img/storm-physix-p2-thumb.webp",
-    "imageFull": "/catalog/img/storm-physix-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/physix",
+    "imageThumb": "/catalog/img/storm-physix-p3-thumb.webp",
+    "imageFull": "/catalog/img/storm-physix-p3-full.webp",
+    "sourceUrl": "https://web.archive.org/web/20210117191611/https://www.stormbowling.com/physix-physix",
     "weights": [
       {
         "weight": 16,
@@ -23339,9 +23389,10 @@
     "rg": 2.49,
     "diff": 0.05,
     "mbDiff": 0.014,
-    "imageThumb": "/catalog/img/900-global-eternity-pi-2023-p2-thumb.webp",
-    "imageFull": "/catalog/img/900-global-eternity-pi-2023-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/eternity-pi",
+    "imageThumb": "/catalog/img/900-global-eternity-pi-2023-p3-thumb.webp",
+    "imageFull": "/catalog/img/900-global-eternity-pi-2023-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/900-global-eternity-pi-bowling-ball",
+    "productUrl": "https://www.stormbowling.com/900-global-eternity-pi-bowling-ball",
     "weights": [
       {
         "weight": 16,
@@ -23389,9 +23440,10 @@
     "rg": 2.47,
     "diff": 0.056,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/900-global-sublime-2023-p2-thumb.webp",
-    "imageFull": "/catalog/img/900-global-sublime-2023-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/sublime",
+    "imageThumb": "/catalog/img/900-global-sublime-2023-p3-thumb.webp",
+    "imageFull": "/catalog/img/900-global-sublime-2023-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/900-global-sublime-bowling-ball",
+    "productUrl": "https://www.stormbowling.com/900-global-sublime-bowling-ball",
     "weights": [
       {
         "weight": 16,
@@ -25004,9 +25056,10 @@
     "rg": 2.49,
     "diff": 0.052,
     "mbDiff": 0.011,
-    "imageThumb": "/catalog/img/roto-grip-rubicon-uc3-2021-p2-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-rubicon-uc3-2021-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/rubicon-uc3",
+    "imageThumb": "/catalog/img/roto-grip-rubicon-uc3-2021-p3-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-rubicon-uc3-2021-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/roto-grip-rubicon-uc3-bowling-ball",
+    "productUrl": "https://www.stormbowling.com/roto-grip-rubicon-uc3-bowling-ball",
     "weights": [
       {
         "weight": 16,
@@ -25049,14 +25102,15 @@
     "coverstockRaw": "MicroTrax-S20 Solid Reactive",
     "coverstockCategory": "Solid",
     "factoryFinish": "2000 Abralon",
-    "coreName": null,
+    "coreName": "E.T.",
     "coreType": "Asymmetric",
     "rg": 2.52,
     "diff": 0.054,
     "mbDiff": 0.016,
-    "imageThumb": "/catalog/img/roto-grip-ufo-2020-p2-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-ufo-2020-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/ufo",
+    "imageThumb": "/catalog/img/roto-grip-ufo-2020-p3-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-ufo-2020-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrfo-ufo",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrfo-ufo",
     "weights": [
       {
         "weight": 16,
@@ -25504,9 +25558,9 @@
     "rg": 2.54,
     "diff": 0.05,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/storm-spectre-2022-p2-thumb.webp",
-    "imageFull": "/catalog/img/storm-spectre-2022-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/spectre",
+    "imageThumb": "/catalog/img/storm-spectre-2022-p3-thumb.webp",
+    "imageFull": "/catalog/img/storm-spectre-2022-p3-full.webp",
+    "sourceUrl": "https://web.archive.org/web/20220123215947/https://www.stormbowling.com/spectre-bbmvsp15",
     "weights": [
       {
         "weight": 16,
@@ -26458,9 +26512,10 @@
     "rg": 2.49,
     "diff": 0.05,
     "mbDiff": 0.014,
-    "imageThumb": "/catalog/img/900-global-eternity-2023-p2-thumb.webp",
-    "imageFull": "/catalog/img/900-global-eternity-2023-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/eternity",
+    "imageThumb": "/catalog/img/900-global-eternity-2023-p3-thumb.webp",
+    "imageFull": "/catalog/img/900-global-eternity-2023-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/900-global-eternity-bowling-ball",
+    "productUrl": "https://www.stormbowling.com/900-global-eternity-bowling-ball",
     "weights": [
       {
         "weight": 16,
@@ -26647,9 +26702,10 @@
     "rg": 2.48,
     "diff": 0.054,
     "mbDiff": 0.019,
-    "imageThumb": "/catalog/img/900-global-harsh-reality-2024-p2-thumb.webp",
-    "imageFull": "/catalog/img/900-global-harsh-reality-2024-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/harsh-reality",
+    "imageThumb": "/catalog/img/900-global-harsh-reality-2024-p3-thumb.webp",
+    "imageFull": "/catalog/img/900-global-harsh-reality-2024-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/900-global-harsh-reality-bowling-ball",
+    "productUrl": "https://www.stormbowling.com/900-global-harsh-reality-bowling-ball",
     "weights": [
       {
         "weight": 16,
@@ -26697,9 +26753,9 @@
     "rg": 2.48,
     "diff": 0.054,
     "mbDiff": 0.019,
-    "imageThumb": "/catalog/img/900-global-harsh-reality-pearl-2024-p2-thumb.webp",
-    "imageFull": "/catalog/img/900-global-harsh-reality-pearl-2024-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/harsh-reality-pearl",
+    "imageThumb": "/catalog/img/900-global-harsh-reality-pearl-2024-p3-thumb.webp",
+    "imageFull": "/catalog/img/900-global-harsh-reality-pearl-2024-p3-full.webp",
+    "sourceUrl": "https://web.archive.org/web/20250618072734/https://www.stormbowling.com/all-balls/harsh-reality-pearl-bbmgrl12",
     "weights": [
       {
         "weight": 16,
@@ -27286,9 +27342,10 @@
     "rg": 2.48,
     "diff": 0.042,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/900-global-xponent-2023-p2-thumb.webp",
-    "imageFull": "/catalog/img/900-global-xponent-2023-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/xponent",
+    "imageThumb": "/catalog/img/900-global-xponent-2023-p3-thumb.webp",
+    "imageFull": "/catalog/img/900-global-xponent-2023-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/900-global-xponent-bowling-ball",
+    "productUrl": "https://www.stormbowling.com/900-global-xponent-bowling-ball",
     "weights": [
       {
         "weight": 16,
@@ -27330,15 +27387,16 @@
     "releaseYear": 2024,
     "coverstockRaw": "Reserve Blend 702 Pearl Reactive",
     "coverstockCategory": "Pearl",
-    "factoryFinish": "4000 Abralon",
+    "factoryFinish": "Reacta Gloss",
     "coreName": "Shrapnel 2.0",
     "coreType": "Symmetric",
     "rg": 2.48,
     "diff": 0.042,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/900-global-xponent-pearl-2024-p2-thumb.webp",
-    "imageFull": "/catalog/img/900-global-xponent-pearl-2024-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/xponent-pearl",
+    "imageThumb": "/catalog/img/900-global-xponent-pearl-2024-p3-thumb.webp",
+    "imageFull": "/catalog/img/900-global-xponent-pearl-2024-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/900-global-xponent-pearl-bowling-ball",
+    "productUrl": "https://www.stormbowling.com/900-global-xponent-pearl-bowling-ball",
     "weights": [
       {
         "weight": 16,
@@ -27386,9 +27444,10 @@
     "rg": 2.49,
     "diff": 0.051,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/900-global-zen-gold-label-2023-p2-thumb.webp",
-    "imageFull": "/catalog/img/900-global-zen-gold-label-2023-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/zen-gold-label",
+    "imageThumb": "/catalog/img/900-global-zen-gold-label-2023-p3-thumb.webp",
+    "imageFull": "/catalog/img/900-global-zen-gold-label-2023-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/900-global-zen-gold-label-bowling-ball",
+    "productUrl": "https://www.stormbowling.com/900-global-zen-gold-label-bowling-ball",
     "weights": [
       {
         "weight": 16,
@@ -35605,9 +35664,10 @@
     "rg": 2.53,
     "diff": 0.053,
     "mbDiff": 0.016,
-    "imageThumb": "/catalog/img/roto-grip-rst-x-3-2022-p2-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-rst-x-3-2022-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/rst-x-3",
+    "imageThumb": "/catalog/img/roto-grip-rst-x-3-2022-p3-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-rst-x-3-2022-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrxe-rst-x-3",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrxe-rst-x-3",
     "weights": [
       {
         "weight": 16,
@@ -37417,9 +37477,10 @@
     "rg": 2.53,
     "diff": 0.029,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/storm-lightning-blackout-2024-p2-thumb.webp",
-    "imageFull": "/catalog/img/storm-lightning-blackout-2024-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/lightning-blackout",
+    "imageThumb": "/catalog/img/storm-lightning-blackout-2024-p3-thumb.webp",
+    "imageFull": "/catalog/img/storm-lightning-blackout-2024-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/storm-lightning-blackout-bowling-ball",
+    "productUrl": "https://www.stormbowling.com/storm-lightning-blackout-bowling-ball",
     "weights": [
       {
         "weight": 16,
@@ -39768,9 +39829,9 @@
     "rg": 2.48,
     "diff": 0.052,
     "mbDiff": 0.02,
-    "imageThumb": "/catalog/img/storm-virtual-energy-blackout-2023-p2-thumb.webp",
-    "imageFull": "/catalog/img/storm-virtual-energy-blackout-2023-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/virtual-energy-blackout",
+    "imageThumb": "/catalog/img/storm-virtual-energy-blackout-2023-p3-thumb.webp",
+    "imageFull": "/catalog/img/storm-virtual-energy-blackout-2023-p3-full.webp",
+    "sourceUrl": "https://web.archive.org/web/20231002113608/https://www.stormbowling.com/virtual-energy-blackout-bbmvek15",
     "weights": [
       {
         "weight": 16,
@@ -40083,7 +40144,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/900-global-badger-2018-p2-thumb.webp",
     "imageFull": "/catalog/img/900-global-badger-2018-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/badger",
+    "sourceUrl": "https://web.archive.org/web/20200804023244/https://www.900global.com/badger/",
     "weights": [
       {
         "weight": 16,
@@ -40119,9 +40180,10 @@
     "rg": 2.48,
     "diff": 0.041,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-dare-devil-2016-p2-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-dare-devil-2016-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/dare-devil",
+    "imageThumb": "/catalog/img/roto-grip-dare-devil-2016-p3-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-dare-devil-2016-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvl-dare-devil",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvl-dare-devil",
     "weights": [
       {
         "weight": 16,
@@ -40701,9 +40763,10 @@
     "rg": 2.52,
     "diff": 0.056,
     "mbDiff": 0.018,
-    "imageThumb": "/catalog/img/roto-grip-hot-cell-2017-p2-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-hot-cell-2017-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hot-cell",
+    "imageThumb": "/catalog/img/roto-grip-hot-cell-2017-p3-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-hot-cell-2017-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bt1rhu-hot-cell",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bt1rhu-hot-cell",
     "weights": [
       {
         "weight": 16,
@@ -40875,9 +40938,10 @@
     "rg": 2.52,
     "diff": 0.056,
     "mbDiff": 0.018,
-    "imageThumb": "/catalog/img/roto-grip-nuclear-cell-2020-p2-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-nuclear-cell-2020-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/nuclear-cell",
+    "imageThumb": "/catalog/img/roto-grip-nuclear-cell-2020-p3-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-nuclear-cell-2020-p3-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrcn-nuclear-cell",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrcn-nuclear-cell",
     "weights": [
       {
         "weight": 16,
@@ -42714,7 +42778,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/900-global-badger-infused-2019-thumb.webp",
     "imageFull": "/catalog/img/900-global-badger-infused-2019-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/badger-infused",
+    "sourceUrl": "https://web.archive.org/web/20200930191755/https://www.900global.com/badger-infused/",
     "weights": [
       {
         "weight": 16,
@@ -43340,7 +43404,7 @@
     "mbDiff": 0.021,
     "imageThumb": "/catalog/img/900-global-covert-ops-2017-thumb.webp",
     "imageFull": "/catalog/img/900-global-covert-ops-2017-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/covert-ops",
+    "sourceUrl": "https://web.archive.org/web/20200804022242/https://www.900global.com/covert-ops/",
     "weights": [
       {
         "weight": 16,
@@ -43426,7 +43490,7 @@
     "mbDiff": 0.011,
     "imageThumb": "/catalog/img/900-global-desert-ops-2017-thumb.webp",
     "imageFull": "/catalog/img/900-global-desert-ops-2017-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/desert-ops",
+    "sourceUrl": "https://web.archive.org/web/20200809025058/https://www.900global.com/desert-ops/",
     "weights": [
       {
         "weight": 16,
@@ -43614,7 +43678,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/900-global-eon-2018-thumb.webp",
     "imageFull": "/catalog/img/900-global-eon-2018-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/eon",
+    "sourceUrl": "https://web.archive.org/web/20200804024922/https://www.900global.com/eon/",
     "weights": [
       {
         "weight": 16,
@@ -43664,7 +43728,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/900-global-eon-infinite-2019-thumb.webp",
     "imageFull": "/catalog/img/900-global-eon-infinite-2019-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/eon-infinite",
+    "sourceUrl": "https://web.archive.org/web/20200930180601/https://www.900global.com/eon-infinite/",
     "weights": [
       {
         "weight": 16,
@@ -43701,7 +43765,7 @@
   {
     "id": "900-global-equillibrium-2020",
     "brand": "900 Global",
-    "name": "Equillibrium",
+    "name": "Equilibrium",
     "releaseDate": "2020-01-16",
     "releaseYear": 2020,
     "coverstockRaw": "S74R Hybrid Reactive",
@@ -43712,9 +43776,9 @@
     "rg": 2.49,
     "diff": 0.045,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/900-global-equillibrium-2020-thumb.webp",
-    "imageFull": "/catalog/img/900-global-equillibrium-2020-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/equillibrium",
+    "imageThumb": "/catalog/img/900-global-equillibrium-2020-p2-thumb.webp",
+    "imageFull": "/catalog/img/900-global-equillibrium-2020-p2-full.webp",
+    "sourceUrl": "https://web.archive.org/web/20200804020056/https://www.900global.com/equilibrium/",
     "weights": [
       {
         "weight": 16,
@@ -43752,7 +43816,7 @@
     "mbDiff": 0.014,
     "imageThumb": "/catalog/img/900-global-flux-2019-thumb.webp",
     "imageFull": "/catalog/img/900-global-flux-2019-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/flux",
+    "sourceUrl": "https://web.archive.org/web/20200930190538/https://www.900global.com/flux/",
     "weights": [
       {
         "weight": 16,
@@ -43890,7 +43954,7 @@
     "mbDiff": 0.008,
     "imageThumb": "/catalog/img/900-global-honey-badger-2017-thumb.webp",
     "imageFull": "/catalog/img/900-global-honey-badger-2017-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/honey-badger",
+    "sourceUrl": "https://web.archive.org/web/20200930193017/https://www.900global.com/honey-badger/",
     "weights": [
       {
         "weight": 16,
@@ -44622,7 +44686,7 @@
     "releaseYear": 2017,
     "coverstockRaw": "S86 R Solid Reactive",
     "coverstockCategory": "Solid",
-    "factoryFinish": "2000 Abralon",
+    "factoryFinish": "ICE \"I\" Pad (1,500 Grit)",
     "coreName": "Adaptor/D",
     "coreType": "Asymmetric",
     "rg": 2.48,
@@ -44630,7 +44694,7 @@
     "mbDiff": 0.024,
     "imageThumb": "/catalog/img/900-global-inception-dct-2017-thumb.webp",
     "imageFull": "/catalog/img/900-global-inception-dct-2017-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/inception-dct",
+    "sourceUrl": "https://web.archive.org/web/20200804022341/https://www.900global.com/inception-dct/",
     "weights": [
       {
         "weight": 16,
@@ -44680,7 +44744,7 @@
     "mbDiff": 0.024,
     "imageThumb": "/catalog/img/900-global-inception-dct-pearl-2018-thumb.webp",
     "imageFull": "/catalog/img/900-global-inception-dct-pearl-2018-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/inception-dct-pearl",
+    "sourceUrl": "https://web.archive.org/web/20200929191450/https://www.900global.com/inception-dct-pearl/",
     "weights": [
       {
         "weight": 16,
@@ -45734,7 +45798,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/900-global-truth-tour-2018-thumb.webp",
     "imageFull": "/catalog/img/900-global-truth-tour-2018-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/truth-tour",
+    "sourceUrl": "https://web.archive.org/web/20200809025457/https://www.900global.com/truth-tour/",
     "weights": [
       {
         "weight": 16,
@@ -45772,7 +45836,7 @@
     "mbDiff": 0.014,
     "imageThumb": "/catalog/img/900-global-volatility-2020-thumb.webp",
     "imageFull": "/catalog/img/900-global-volatility-2020-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/volatility",
+    "sourceUrl": "https://web.archive.org/web/20200804021037/https://www.900global.com/volatility/",
     "weights": [
       {
         "weight": 16,
@@ -45857,9 +45921,59 @@
     ]
   },
   {
-    "id": "900-global-volt-2020",
+    "id": "900-global-volt-2019",
     "brand": "900 Global",
     "name": "Volt",
+    "releaseDate": "2019-07-16",
+    "releaseYear": 2019,
+    "coverstockRaw": "S72R Pearl Reactive",
+    "coverstockCategory": "Pearl",
+    "factoryFinish": "1500 Grit, Polished",
+    "coreName": "Charged",
+    "coreType": "Symmetric",
+    "rg": 2.56,
+    "diff": 0.047,
+    "mbDiff": null,
+    "imageThumb": "/catalog/img/900-global-volt-2019-thumb.webp",
+    "imageFull": "/catalog/img/900-global-volt-2019-full.webp",
+    "sourceUrl": "https://web.archive.org/web/20200930185725/https://www.900global.com/volt/",
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.049,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.56,
+        "diff": 0.047,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.64,
+        "diff": 0.023,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.58,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.6,
+        "diff": 0.04,
+        "mbDiff": null
+      }
+    ]
+  },
+  {
+    "id": "900-global-volt-2020",
+    "brand": "900 Global",
+    "name": "Volt Solid",
     "releaseDate": "2020-03-10",
     "releaseYear": 2020,
     "coverstockRaw": "S72R Solid Reactive",
@@ -45922,7 +46036,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/900-global-white-hot-badger-2019-thumb.webp",
     "imageFull": "/catalog/img/900-global-white-hot-badger-2019-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/white-hot-badger",
+    "sourceUrl": "https://web.archive.org/web/20200930193225/https://www.900global.com/white-hot-badger/",
     "weights": [
       {
         "weight": 16,
@@ -46146,9 +46260,10 @@
     "rg": 2.56,
     "diff": 0.027,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/900-global-zen-u-2022-thumb.webp",
-    "imageFull": "/catalog/img/900-global-zen-u-2022-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/zen-u",
+    "imageThumb": "/catalog/img/900-global-zen-u-2022-p2-thumb.webp",
+    "imageFull": "/catalog/img/900-global-zen-u-2022-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/900-global-zen-u-bowling-ball",
+    "productUrl": "https://www.stormbowling.com/900-global-zen-u-bowling-ball",
     "weights": [
       {
         "weight": 16,
@@ -84826,13 +84941,14 @@
     "rg": 2.49,
     "diff": 0.058,
     "mbDiff": 0.013,
-    "imageThumb": "/catalog/img/roto-grip-critical-2015-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-critical-2015-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/critical",
+    "imageThumb": "/catalog/img/roto-grip-critical-2015-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-critical-2015-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrcd-critical",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrcd-critical",
     "weights": [
       {
         "weight": 16,
-        "rg": 2.48,
+        "rg": 2.49,
         "diff": 0.051,
         "mbDiff": 0.012
       },
@@ -84845,7 +84961,7 @@
       {
         "weight": 14,
         "rg": 2.54,
-        "diff": 0.048,
+        "diff": 0.049,
         "mbDiff": 0.011
       },
       {
@@ -84976,9 +85092,10 @@
     "rg": 2.48,
     "diff": 0.041,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-dare-devil-danger-2017-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-dare-devil-danger-2017-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/dare-devil-danger",
+    "imageThumb": "/catalog/img/roto-grip-dare-devil-danger-2017-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-dare-devil-danger-2017-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvg-dare-devil-danger",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvg-dare-devil-danger",
     "weights": [
       {
         "weight": 16,
@@ -85026,9 +85143,10 @@
     "rg": 2.48,
     "diff": 0.041,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-dare-devil-trick-2017-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-dare-devil-trick-2017-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/dare-devil-trick",
+    "imageThumb": "/catalog/img/roto-grip-dare-devil-trick-2017-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-dare-devil-trick-2017-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvt-dare-devil-trick",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvt-dare-devil-trick",
     "weights": [
       {
         "weight": 16,
@@ -85627,9 +85745,10 @@
     "rg": 2.49,
     "diff": 0.05,
     "mbDiff": 0.018,
-    "imageThumb": "/catalog/img/roto-grip-halo-vision-2019-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-halo-vision-2019-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/halo-vision",
+    "imageThumb": "/catalog/img/roto-grip-halo-vision-2019-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-halo-vision-2019-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvi-halo-vision",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvi-halo-vision",
     "weights": [
       {
         "weight": 16,
@@ -85646,7 +85765,7 @@
       {
         "weight": 14,
         "rg": 2.54,
-        "diff": 0.044,
+        "diff": 0.05,
         "mbDiff": 0.015
       },
       {
@@ -85677,9 +85796,10 @@
     "rg": 2.5,
     "diff": 0.043,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-haywire-2015-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-haywire-2015-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/haywire",
+    "imageThumb": "/catalog/img/roto-grip-haywire-2015-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-haywire-2015-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhw-haywire",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhw-haywire",
     "weights": [
       {
         "weight": 16,
@@ -85727,9 +85847,10 @@
     "rg": 2.56,
     "diff": 0.034,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-hectic-2015-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-hectic-2015-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hectic",
+    "imageThumb": "/catalog/img/roto-grip-hectic-2015-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-hectic-2015-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhc-hectic",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhc-hectic",
     "weights": [
       {
         "weight": 16,
@@ -85779,7 +85900,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/roto-grip-hustle-3tp-2019-thumb.webp",
     "imageFull": "/catalog/img/roto-grip-hustle-3tp-2019-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-3tp-3-tone-purple",
+    "sourceUrl": "https://web.archive.org/web/20190716103126/https://www.rotogrip.com/balls/hustle3tp",
     "weights": [
       {
         "weight": 16,
@@ -85829,7 +85950,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/roto-grip-hustle-au-2019-thumb.webp",
     "imageFull": "/catalog/img/roto-grip-hustle-au-2019-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-au-gold",
+    "sourceUrl": "https://web.archive.org/web/20210302011751/https://www.stormbowling.com/hustle-au-bbmrgh15",
     "weights": [
       {
         "weight": 16,
@@ -86042,7 +86163,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/roto-grip-hustle-hsb-2019-thumb.webp",
     "imageFull": "/catalog/img/roto-grip-hustle-hsb-2019-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-hsb-hybrid-silverblack",
+    "sourceUrl": "https://web.archive.org/web/20191116221440/https://www.rotogrip.com/balls/hustlehsb",
     "weights": [
       {
         "weight": 16,
@@ -86142,7 +86263,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/roto-grip-hustle-hyb-2018-thumb.webp",
     "imageFull": "/catalog/img/roto-grip-hustle-hyb-2018-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-hyb-hybrid-blackblue",
+    "sourceUrl": "https://web.archive.org/web/20180702181126/https://www.rotogrip.com/balls/hustlehyb",
     "weights": [
       {
         "weight": 16,
@@ -86292,7 +86413,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/roto-grip-hustle-pow-2016-thumb.webp",
     "imageFull": "/catalog/img/roto-grip-hustle-pow-2016-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-pow-pinkonyxwhite",
+    "sourceUrl": "https://web.archive.org/web/20190308062648/https://www.rotogrip.com/balls/hustlepow",
     "weights": [
       {
         "weight": 16,
@@ -86702,9 +86823,10 @@
     "rg": 2.5,
     "diff": 0.043,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-hy-wire-2016-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-hy-wire-2016-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hy-wire",
+    "imageThumb": "/catalog/img/roto-grip-hy-wire-2016-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-hy-wire-2016-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmryw-hy-wire",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmryw-hy-wire",
     "weights": [
       {
         "weight": 16,
@@ -86802,9 +86924,10 @@
     "rg": 2.52,
     "diff": 0.056,
     "mbDiff": 0.018,
-    "imageThumb": "/catalog/img/roto-grip-hyper-cell-fused-2018-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-hyper-cell-fused-2018-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hyper-cell-fused",
+    "imageThumb": "/catalog/img/roto-grip-hyper-cell-fused-2018-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-hyper-cell-fused-2018-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmryf-hyper-cell-fused",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmryf-hyper-cell-fused",
     "weights": [
       {
         "weight": 16,
@@ -86852,9 +86975,10 @@
     "rg": 2.52,
     "diff": 0.056,
     "mbDiff": 0.018,
-    "imageThumb": "/catalog/img/roto-grip-hyper-cell-skid-2015-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-hyper-cell-skid-2015-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hyper-cell-skid",
+    "imageThumb": "/catalog/img/roto-grip-hyper-cell-skid-2015-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-hyper-cell-skid-2015-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhk-hyper-cell-skid",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhk-hyper-cell-skid",
     "weights": [
       {
         "weight": 16,
@@ -86902,9 +87026,10 @@
     "rg": 2.58,
     "diff": 0.049,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-hysteria-2014-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-hysteria-2014-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hysteria",
+    "imageThumb": "/catalog/img/roto-grip-hysteria-2014-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-hysteria-2014-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrys-hysteria",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrys-hysteria",
     "weights": [
       {
         "weight": 16,
@@ -87004,7 +87129,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/roto-grip-idol-pro-2019-thumb.webp",
     "imageFull": "/catalog/img/roto-grip-idol-pro-2019-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/idol-pro",
+    "sourceUrl": "https://web.archive.org/web/20190716101907/https://www.rotogrip.com/balls/idolpro",
     "weights": [
       {
         "weight": 16,
@@ -87304,7 +87429,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/roto-grip-loco-pearl-2015-thumb.webp",
     "imageFull": "/catalog/img/roto-grip-loco-pearl-2015-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/loco-pearl",
+    "sourceUrl": "https://web.archive.org/web/20150627045618/http://www.rotogrip.com:80/balls/loco-pearl",
     "weights": [
       {
         "weight": 16,
@@ -87354,7 +87479,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/roto-grip-loco-solid-2015-thumb.webp",
     "imageFull": "/catalog/img/roto-grip-loco-solid-2015-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/loco-solid",
+    "sourceUrl": "https://web.archive.org/web/20150627045119/http://www.rotogrip.com:80/balls/Loco",
     "weights": [
       {
         "weight": 16,
@@ -87452,15 +87577,16 @@
     "rg": 2.52,
     "diff": 0.054,
     "mbDiff": 0.015,
-    "imageThumb": "/catalog/img/roto-grip-menace-2015-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-menace-2015-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/menace",
+    "imageThumb": "/catalog/img/roto-grip-menace-2015-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-menace-2015-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrmm-menace",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrmm-menace",
     "weights": [
       {
         "weight": 16,
         "rg": 2.52,
         "diff": 0.053,
-        "mbDiff": 0.015
+        "mbDiff": 0.016
       },
       {
         "weight": 15,
@@ -87472,7 +87598,7 @@
         "weight": 14,
         "rg": 2.53,
         "diff": 0.054,
-        "mbDiff": 0.015
+        "mbDiff": 0.014
       },
       {
         "weight": 13,
@@ -87652,9 +87778,10 @@
     "rg": 2.55,
     "diff": 0.04,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-mvp-2019-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-mvp-2019-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/mvp",
+    "imageThumb": "/catalog/img/roto-grip-mvp-2019-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-mvp-2019-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvp-mvp",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvp-mvp",
     "weights": [
       {
         "weight": 16,
@@ -87902,9 +88029,10 @@
     "rg": 2.51,
     "diff": 0.053,
     "mbDiff": 0.018,
-    "imageThumb": "/catalog/img/roto-grip-no-rules-exist-2017-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-no-rules-exist-2017-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/no-rules-exist",
+    "imageThumb": "/catalog/img/roto-grip-no-rules-exist-2017-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-no-rules-exist-2017-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrne-no-rules-exist",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrne-no-rules-exist",
     "weights": [
       {
         "weight": 16,
@@ -88152,9 +88280,10 @@
     "rg": 2.55,
     "diff": 0.03,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-outcry-2014-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-outcry-2014-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/outcry",
+    "imageThumb": "/catalog/img/roto-grip-outcry-2014-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-outcry-2014-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrou-outcry",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrou-outcry",
     "weights": [
       {
         "weight": 16,
@@ -88741,9 +88870,10 @@
     "rg": 2.49,
     "diff": 0.052,
     "mbDiff": 0.011,
-    "imageThumb": "/catalog/img/roto-grip-rubicon-ex-2021-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-rubicon-ex-2021-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/rubicon-ex",
+    "imageThumb": "/catalog/img/roto-grip-rubicon-ex-2021-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-rubicon-ex-2021-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrbx-rubicon-ex",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrbx-rubicon-ex",
     "weights": [
       {
         "weight": 16,
@@ -89391,9 +89521,10 @@
     "rg": 2.55,
     "diff": 0.045,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-show-off-2017-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-show-off-2017-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/show-off",
+    "imageThumb": "/catalog/img/roto-grip-show-off-2017-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-show-off-2017-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrof-show-off",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrof-show-off",
     "weights": [
       {
         "weight": 16,
@@ -89591,15 +89722,16 @@
     "rg": 2.52,
     "diff": 0.054,
     "mbDiff": 0.015,
-    "imageThumb": "/catalog/img/roto-grip-sinister-2014-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-sinister-2014-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/sinister",
+    "imageThumb": "/catalog/img/roto-grip-sinister-2014-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-sinister-2014-p2-full.webp",
+    "sourceUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrin-sinister",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrin-sinister",
     "weights": [
       {
         "weight": 16,
         "rg": 2.52,
         "diff": 0.053,
-        "mbDiff": 0.015
+        "mbDiff": 0.016
       },
       {
         "weight": 15,
@@ -89611,7 +89743,7 @@
         "weight": 14,
         "rg": 2.53,
         "diff": 0.054,
-        "mbDiff": 0.015
+        "mbDiff": 0.014
       },
       {
         "weight": 13,
@@ -92936,7 +93068,7 @@
     "id": "storm-hy-road-solid-2014",
     "brand": "Storm",
     "name": "Hy-Road Solid",
-    "releaseDate": "2014-06-30",
+    "releaseDate": "2014-07",
     "releaseYear": 2014,
     "coverstockRaw": "R2S Solid Reactive",
     "coverstockCategory": "Solid",
@@ -92948,7 +93080,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/storm-hy-road-solid-2014-thumb.webp",
     "imageFull": "/catalog/img/storm-hy-road-solid-2014-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/hy-road-solid",
+    "sourceUrl": "https://web.archive.org/web/20161010034724/http://www.stormbowling.com/hy-road-solid-bbmtys15",
     "weights": [
       {
         "weight": 16,
@@ -96330,9 +96462,9 @@
     "rg": 2.54,
     "diff": 0.046,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/storm-rocket-2015-thumb.webp",
-    "imageFull": "/catalog/img/storm-rocket-2015-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/rocket",
+    "imageThumb": "/catalog/img/storm-rocket-2015-p2-thumb.webp",
+    "imageFull": "/catalog/img/storm-rocket-2015-p2-full.webp",
+    "sourceUrl": "https://web.archive.org/web/20250618081405/https://www.stormbowling.com/rocket-bbmtrk15",
     "weights": [
       {
         "weight": 16,

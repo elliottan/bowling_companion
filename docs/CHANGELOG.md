@@ -9,6 +9,22 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.135.3: 120 more balls checked, 47 more brand photos (2026-12-25)
+
+- 120 more Motiv, Roto Grip, 900 Global and Storm balls were checked against
+  their brand's own page. No RG or differential had to change.
+- 6 release dates are corrected: Idol, Halo, Reality, Altered Reality, Cove and
+  Hy-Road Solid.
+- Primal Ghost has its full coverstock name, UFO has its core, and Idol, Xponent
+  Pearl and Inception DCT have the finish their brand prints.
+- The green 900 Global ball that was listed as Volt is now named Volt Solid, and
+  the blue Volt is added with its own specs and photo.
+- 5 Motiv release dates are corrected: Forge, Iron Forge, Pride, Blue Tank and
+  Alpha Jackal.
+- 900 Global Equilibrium is spelled the way the brand spells it, so a search
+  finds it.
+- 47 balls show the brand's own photo: 29 Roto Grip, 12 900 Global and 6 Storm.
+
 ## 0.135.2: 26 more balls checked, 16 more brand photos (2026-12-25)
 
 - 26 more balls were checked against their brand's own page. Path Rising Pearl,
