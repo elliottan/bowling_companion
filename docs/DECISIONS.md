@@ -12002,3 +12002,34 @@ site, so for most of those the only maker's word left is in old catalogs.
   the `spi-202x` seeds they came from must not be promoted again.
 - The database is still the only source for a good part of the older Storm
   family and overseas balls, and for most release dates. HANDOUT has the count.
+
+## ADR-290: An archived copy of a maker's page is the maker's word
+
+**Status.** Accepted, 2026-12-25. Extends ADR-289. The owner had another agent
+read the pages this pipeline could not reach.
+
+**Context.** Storm, Roto Grip and 900 Global take a retired ball's page down,
+and web.archive.org is closed to the cloud sessions that run this pipeline.
+Another agent read 334 pages, 239 of them archived captures, into a sheet. Its
+numbers for the live pages that could be opened here were all on the page.
+The captures could not be opened, so they were judged against what is known.
+
+**Decision.**
+
+- **The readings have their own seed**, `brand-archive-seed.json`, so what was
+  read second hand stays apart. `apply-brand-pages` applies it after
+  `brand-pages-seed.json`, and a ball in both is merged: the archive fills what
+  the first leaves out, and one ball's numbers never come half from each.
+- **Only a 15 lb number replaces a number.** Where the page gives 16 or 12 lb,
+  it is not used. Where it gives no weight, it may confirm the row and not
+  change it.
+- **The name is not enough.** A page is left out when its date, photo or core
+  shows another ball of that name: Black Widow Urethane (the 2022 pink one),
+  Blue Vibe and Cherry Vibe, Scream and Shout 2014 (the 2012 ones), Grenade.
+- **A month the maker prints outranks a day it does not.** "July 2006" replaces
+  2006-05-20 and leaves 2006-07-05 alone. Storm's "January" on a ball from 2002
+  or before is a stand-in for the year, and is not used.
+
+**Consequences.** 41 Storm balls changed numbers. Whole core families moved
+together (every C.A.M. ball to 2.55/.052, N.O.S. to .044), which is what a
+database copying one ball's numbers across a family looks like.

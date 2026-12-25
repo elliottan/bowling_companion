@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { RawBall } from "../types.js";
-import { applyReading, cleanCore, coreFor, coverDiffers, finishDiffers, isRounding } from "./apply-brand-pages.js";
+import { applyReading, cleanCore, coreFor, coverDiffers, finishDiffers, isRounding, mergeReadings } from "./apply-brand-pages.js";
 
 const DB = "https://database.test/ball";
 const MAKER = "https://maker.test/ball";
@@ -49,6 +49,13 @@ describe("applyReading", () => {
     expect(out.releaseDate).toBe("2018-09");
     expect(out.id).toBeUndefined();
     expect(backed.has("releaseDate")).toBe(false);
+  });
+
+  it("takes a printed month over a day in another month, and keeps a day inside it", () => {
+    const had = { ...row, releaseDate: "2006-05-20" };
+    const seen = (releaseDate: string) => applyReading(had, { ...page, releaseDate, readAt: { releaseDate: MAKER } }).row;
+    expect(seen("2006-07").releaseDate).toBe("2006-07");
+    expect(seen("2006-05").releaseDate).toBe("2006-05-20");
   });
 
   it("drops a mass bias that belonged to another ball's numbers", () => {
@@ -128,5 +135,28 @@ describe("what counts as different", () => {
     expect(cleanCore("DV8", "Low RG Asymmetric")).toBeNull();
     expect(coreFor("Resurgence (2007 - 2019)", "Resurgence")).toBe("Resurgence");
     expect(coreFor("Spheroid", "Gas Mask")).toBe("Gas Mask");
+  });
+});
+
+describe("mergeReadings", () => {
+  const OLD = "https://web.archive.org/web/2016/https://maker.test/ball";
+  const first = { ...page, coverstockRaw: "Semtex Solid" };
+  const second = { ...page, coverstockRaw: "Other", coreName: "Spheroid", rg: 2.5, diff: 0.046, sourceUrls: [OLD] };
+
+  it("fills what the first page leaves out, and says where from", () => {
+    const out = mergeReadings(first, second);
+    expect(out).toMatchObject({ coverstockRaw: "Semtex Solid", coreName: "Spheroid", rg: 2.5, diff: 0.046 });
+    expect(out.readAt).toMatchObject({ coreName: OLD, rg: OLD });
+    expect(out.sourceUrls).toEqual([MAKER, OLD]);
+  });
+
+  it("never mixes one page's RG with another's differential", () => {
+    const out = mergeReadings({ ...first, rg: 2.49 }, second);
+    expect(out.rg).toBe(2.49);
+    expect(out.diff).toBeNull();
+  });
+
+  it("does not cite a page it took nothing from", () => {
+    expect(mergeReadings(second, { ...page, sourceUrls: [MAKER] }).sourceUrls).toEqual([OLD]);
   });
 });
