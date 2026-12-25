@@ -17,6 +17,10 @@ had all shipped.
   Hy-Road Solid.
 - Primal Ghost has its full coverstock name, UFO has its core, and Idol, Xponent
   Pearl and Inception DCT have the finish their brand prints.
+- The green 900 Global ball that was listed as Volt is now named Volt Solid, and
+  the blue Volt is added with its own specs and photo.
+- 5 Motiv release dates are corrected: Forge, Iron Forge, Pride, Blue Tank and
+  Alpha Jackal.
 - 900 Global Equilibrium is spelled the way the brand spells it, so a search
   finds it.
 - 47 balls show the brand's own photo: 29 Roto Grip, 12 900 Global and 6 Storm.

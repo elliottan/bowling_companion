@@ -8609,5 +8609,33 @@
       "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2927",
       "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2927"
     }
+  },
+  {
+    "brand": "900 Global",
+    "name": "Volt",
+    "releaseDate": null,
+    "coverstockRaw": "S72R Pearl",
+    "factoryFinish": "1500 Grit, Polished",
+    "coreName": "Charged Symmetric",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200930185725/https://www.900global.com/volt/"
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Pride",
+    "releaseDate": null,
+    "coverstockRaw": "Coercion UCS Solid Reactive",
+    "factoryFinish": "4000 Grit LSS",
+    "coreName": "Dominion Asymmetric",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/pride.html"
+    ]
   }
 ]

@@ -14,12 +14,17 @@ been re-read against the real pages.
   here on stormbowling.com and every 15 lb number matched. MOTIV's numbers are
   from its ball comparison page and flip cards. 15 MOTIV pages said nothing the
   row did not already have from MOTIV.
-- **900 Global Volt is wrong and waits:** the brand's Volt is a sapphire pearl
-  (S72R Pearl, 1500 grit polished). The row, its photo and its finish are the
-  neon green Volt Solid. Find a brand page for Volt Solid, then fix both.
-- **MOTIV dates that look wrong**, with no date printed by MOTIV: Forge (2017),
-  Iron Forge, Pride and Blue Tank (all 2023-01-04), Alpha Jackal (2021-01-25,
-  reviews are from January 2020).
+- **900 Global Volt was two balls.** The brand's Volt is a sapphire pearl; the
+  row, from bowwwl, was the neon green Volt Solid. That row is now Volt Solid and
+  keeps its id (`900-global-volt-2020`), so nobody's green ball turns blue, and
+  Volt is a new row. Volt Solid still rests on bowwwl and two shops: its archived
+  brand page has no numbers, and its photo was never archived.
+- **Five MOTIV dates** were wrong. 2023-01-04 on Iron Forge, Pride and Blue Tank
+  is the day MOTIV marked them retired. MOTIV prints no release date for any of
+  the five, so these are the dates two or more shops agree on, as exact as they
+  agree: Iron Forge 2021-11-24, Pride 2021-10-13, Blue Tank 2022-05-18, Alpha
+  Jackal 2020-01 (one says the 15th, one the 16th), Forge 2019. Blue Tank's two
+  shops were read through web search.
 - **Held:** Evoke Hysteria's flip card prints 0.036 and 0.013, while every other
   Overload ball is 0.050 and 0.015. Hy-Road Solid's and Code Green's pages print
   the 16 lb numbers with no weight. The pages for Dare Devil Danger, Dare Devil
@@ -30,7 +35,7 @@ been re-read against the real pages.
   symmetric balls too. It is left out, or the app would call them asymmetric.
 - 47 photos are in. Honey Badger's archived photo is orange, while the ball is
   sold as gold pearl, so it keeps the photo it had.
-- RG now: maker 1,691, distributor 160, database 447. Photos: brand 1,526,
+- RG now: maker 1,691, distributor 160, database 448. Photos: brand 1,527,
   bowwwl 496, unrecorded 280.
 
 ## 2026-12-25, last: the search for the balls with no page (0.135.2)
