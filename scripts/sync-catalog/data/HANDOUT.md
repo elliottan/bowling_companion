@@ -6,6 +6,26 @@ access (ADR-137). It replaces the earlier handout, which described a run done
 from web search summaries alone (ADR-135); everything that run found has since
 been re-read against the real pages.
 
+## 2026-12-25, later: the archived photos and seven more pages (0.135.1)
+
+- **The 67 archived photos** were fetched by another agent and looked at here.
+  17 are in. 33 Roto Grip ones are 92 pixels wide, so those balls keep the photo
+  they had. Storm Tropical Storm's is a different ball (white and blue, another
+  logo). 5 were not clean: Roto Grip Grenade (2010) and Silver Streak, Storm
+  Anarchy, Clear Storm Gold Belmo and Lucid. 11 would not download: Roto Grip
+  MVP Attitude, MVP Pearl, Optimum Idol Pearl, Scream (2012), TNT Infused; Storm
+  Agent, Axiom Tour, Fire Road, Freak'n Frantic, Pink Hy-Road, Reign.
+- **Seven more pages** for balls with no page before: Polar Ice Solid, Messenger
+  2019, Elevate and Path agree with their rows. Hammer Big Blue's page confirms
+  the RG but prints a differential of 0.031, while the Gas Mask core is 0.058 on
+  nearly every other ball Hammer lists, so that one is held. Storm Absolute Paint
+  the Lanes Pink's page has no specs, and Radical Katana Yasha was found only at
+  Sunbridge, with no numbers.
+- **Photos seen only at web.archive.org:** Polar Ice Solid, Elevate, Absolute
+  Paint the Lanes Pink.
+- RG now: maker 1,581, distributor 252, database 465. Photos: brand 1,463,
+  bowwwl 530, unrecorded 309. 308 balls are still with no page.
+
 ## 2026-12-25: pages another agent read (ADR-290)
 
 - 334 pages came back for the 668 balls that rested on a database; 325 were
@@ -23,7 +43,7 @@ been re-read against the real pages.
   Violent Eruption, Hammer Hot Sauce Pearl, Hammer Jigsaw Corner, Hammer
   Midnight Vibe, Hammer Raw Hammer Burn.
 - **Track 300T:** its page prints a differential of 0.090, not believable.
-- **Not opened yet:** 67 photos that exist only at web.archive.org (Roto Grip
+- **Not opened that day:** 67 photos that exist only at web.archive.org (Roto Grip
   41, Storm 25, 900 Global 1). Nine Hammer photos have a core drawn over the
   ball, so those balls keep the photo they had.
 - **No page found anywhere for 315**, mostly overseas balls. Those need the
