@@ -1372,6 +1372,99 @@ await take("compare", {
   }
 });
 
+// Every night on one pattern, then Stats for just it, then one lane, then
+// the best ball (Elliot 25 Dec). Three of the five nights are put on High
+// Street V2, two of them on lanes 7 and 8 with a ball a game, so lane 8 has
+// rows for more than one ball. History and Stats share their filters.
+await take("patternstats", {
+  async setup({ page, app }) {
+    const frame = page.frames().find((f) => f.url().includes("/app?pro"));
+    await writeHistory(frame);
+    await frame.evaluate(async () => {
+      const { db } = await import("/src/db/bowlingDb.ts");
+      const hs = (await db.oil_patterns.toArray()).find((p) => /High Street V2/.test(p.name));
+      const sessions = (await db.sessions.toArray()).sort((a, b) => a.date.localeCompare(b.date));
+      const bag = (await db.balls.toArray()).filter((b) => !b.is_spare_ball).map((b) => b.id);
+      const alley = sessions[sessions.length - 1].alley_name;
+      // The three lowest nights go on High Street, so its average reads
+      // lower than the all-patterns one, as a tougher pattern does.
+      const avgOf = async (s) => {
+        const gs = await db.games.where("session_id").equals(s.id).toArray();
+        return gs.reduce((n, g) => n + (g.final_score ?? 0), 0) / Math.max(1, gs.length);
+      };
+      const scored = [];
+      for (const s of sessions.slice(0, -1)) scored.push([await avgOf(s), s]);
+      const low = scored.sort((a, b) => a[0] - b[0]).slice(0, 3).map(([, s]) => s).sort((a, b) => a.date.localeCompare(b.date));
+      for (const [k, s] of low.entries()) {
+        await db.sessions.update(s.id, { oil_pattern_id: hs.id, alley_name: alley });
+        const lanes = k === 2 ? ["11", "12"] : ["7", "8"];
+        const games = (await db.games.where("session_id").equals(s.id).toArray()).sort((a, b) => a.game_number - b.game_number);
+        for (const [j, g] of games.entries()) {
+          await db.games.update(g.id, { lanes, start_lane: lanes[0] });
+          if (lanes[0] !== "7") continue;
+          // Two balls most games and a third now and then, as a league
+          // bowler does, so each row counts enough frames to look real.
+          const ball = bag[j === 2 ? 2 : (j + k) % 2];
+          for (const fr of await db.frames.where("game_id").equals(g.id).toArray())
+            await db.frames.update(fr.id, { shots: fr.shots.map((sh, n) => (n === 0 ? { ...sh, ball_id: ball } : sh)) });
+        }
+      }
+    });
+    await frame.evaluate(() => location.reload());
+    await wait(1500);
+    await app.getByRole("navigation").first().waitFor();
+    await wait(800);
+  },
+  async run({ page, app, tap, type, mark, wait }) {
+    await tap(app.getByRole("navigation").getByRole("button", { name: "Stats" }), "tap-statsall", 1300);
+    await mark("statsall", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1600);
+    await tap(app.getByRole("navigation").getByRole("button", { name: "History" }), "tap-history", 1100);
+    await mark("history", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(800);
+    await tap(app.getByRole("button", { name: /^Filters/ }).first(), "tap-filters", 900);
+    await mark("sheet", { x: 0, y: 0, w: 390, h: 844 });
+    const pat = app.locator("#filter-pattern");
+    await tap(pat, "tap-pattern", 300);
+    await type("High Street", 90);
+    await wait(700);
+    await tap(app.getByRole("option").filter({ hasText: "High Street V2" }).first().locator("button, [role=button]").first().or(app.getByRole("option").filter({ hasText: "High Street V2" }).first()).first(), "pick-pattern", 800);
+    await tap(app.getByRole("button", { name: "Done" }).last(), "tap-done", 1200);
+    await mark("nights", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(2200);
+    await tap(app.getByRole("navigation").getByRole("button", { name: "Stats" }), "tap-stats", 1400);
+    await mark("stats", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(2400);
+    await tap(app.getByRole("button", { name: /^Filters/ }).first(), "tap-filters2", 900);
+    // The alley list is a native select, which the screencast never shows,
+    // so the house goes straight into the field; its lanes then appear.
+    const house = await page.frames().find((f) => f.url().includes("/app?pro")).evaluate(async () => {
+      const { db } = await import("/src/db/bowlingDb.ts");
+      const g = (await db.games.toArray()).find((x) => (x.lanes ?? []).includes("8"));
+      return (await db.sessions.get(g.session_id)).alley_name;
+    });
+    const field = app.locator("#filter-alley");
+    await mark("alley", field);
+    await tap(field, "tap-alley", 500);
+    await field.selectOption({ label: house });
+    await wait(900);
+    const eight = app.getByRole("dialog").getByRole("button", { name: "8", exact: true });
+    await reveal(eight);
+    await wait(400);
+    await mark("lanes", eight.locator("xpath=.."));
+    await tap(eight, "tap-eight", 900);
+    await tap(app.getByRole("button", { name: "Done" }).last(), "tap-done2", 1400);
+    await mark("lane8", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(2400);
+    await page.mouse.move(195 * SCALE, 500 * SCALE);
+    const balls = app.getByText("Balls", { exact: true }).first().locator("xpath=ancestor::*[contains(@class,'rounded')][1]");
+    await reveal(balls);
+    await wait(900);
+    await mark("balls", balls);
+    await wait(2200);
+  }
+});
+
 // History as a calendar, then a night reopened.
 await take("calendar", {
   async setup({ page, app }) {
