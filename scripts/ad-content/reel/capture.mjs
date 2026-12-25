@@ -1327,6 +1327,51 @@ await take("lanenotes3", {
   }
 });
 
+// Ball compare (Elliot 25 Dec: ball comparison, and against your arsenal):
+// three catalog balls picked, side by side at their weights, then the graph
+// with the bowler's own bag on it. All free (ADR-258, docs/PRO-LAUNCH.md).
+await take("compare", {
+  async setup({ app }) {
+    await click(app.getByRole("button", { name: /^Ball catalog/ }));
+    await wait(500);
+    await app.getByText(/Syncing catalog|Loading catalog/).first().waitFor({ state: "hidden", timeout: 60000 }).catch(() => {});
+    await app.getByPlaceholder("Search name, brand, coverstock…").first().waitFor({ timeout: 30000 });
+    await wait(800);
+    await back(app);
+    await wait(600);
+  },
+  async run({ page, app, tap, type, mark, wait }) {
+    await tap(app.getByRole("button", { name: /^Ball catalog/ }), "tap-catalog", 1000);
+    await mark("list", { x: 0, y: 0, w: 390, h: 844 });
+    await tap(app.getByRole("button", { name: "Select to compare" }), "tap-select", 800);
+    await mark("selecting", { x: 0, y: 0, w: 390, h: 844 });
+    const search = app.getByPlaceholder("Search name, brand, coverstock…");
+    for (const [i, q] of ["Phaze V", "Summit Peak", "PhysiX Blackout"].entries()) {
+      await tap(search, `tap-search-${i}`, 200);
+      await search.fill("");
+      await type(q, 80);
+      await wait(1100);
+      await tap(app.getByRole("button", { name: new RegExp(`^Compare ${q.replace(/[.]/g, "\\.")}`) }).first(), `pick-${i}`, 900);
+    }
+    await mark("tray", { x: 0, y: 600, w: 390, h: 244 });
+    await wait(600);
+    await tap(app.getByRole("button", { name: "Compare", exact: true }).last(), "tap-compare", 1300);
+    await mark("specs", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1600);
+    await page.mouse.move(195 * 2, 600 * 2);
+    for (let k = 0; k < 5; k++) { await page.mouse.wheel(0, 80); await wait(160); }
+    await mark("specs2", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1600);
+    await tap(app.getByRole("button", { name: "Graph" }).or(app.getByRole("radio", { name: "Graph" })).first(), "tap-graph", 1400);
+    await mark("graph", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(2200);
+    await page.mouse.move(195 * 2, 600 * 2);
+    for (let k = 0; k < 5; k++) { await page.mouse.wheel(0, 90); await wait(160); }
+    await mark("key", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(2000);
+  }
+});
+
 // History as a calendar, then a night reopened.
 await take("calendar", {
   async setup({ page, app }) {
