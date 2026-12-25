@@ -2092,6 +2092,7 @@
     "diff": 0.006,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20111001015530/http://www.pyramidbowling.com:80/bowling-balls/path-blue-black-white.html",
       "https://www.bowwwl.com/bowling-ball-database/pyramid/path-various-colors",
       "https://www.pyramidbowling.com/bowling-balls/Path/path-pink-black.html",
       "https://www.pyramidbowling.com/bowling-balls/Path/path-orange-black.html",
@@ -53327,6 +53328,7 @@
     "diff": 0.021,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20190506121204/http://www.columbia300.com:80/products/balls/lower-mid-performance/messenger-black-gold",
       "https://www.bowwwl.com/bowling-ball-database/columbia-300/messenger-2019-various-colors"
     ],
     "weights": [
@@ -61044,6 +61046,7 @@
     "diff": 0.051,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20120504021300/http://ebonite.com/products/product_detail/elevate",
       "https://www.bowwwl.com/bowling-ball-database/ebonite/elevate"
     ],
     "weights": [
@@ -65697,6 +65700,7 @@
     "diff": 0.058,
     "mbDiff": 0.016,
     "sourceUrls": [
+      "https://web.archive.org/web/20040804140640/http://www.hammerbowling.com:80/goods/balls/detail.php?PRKey=13",
       "https://www.bowwwl.com/bowling-ball-database/hammer/big-blue"
     ],
     "weights": [
@@ -89623,6 +89627,7 @@
     "diff": 0.006,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20111115232012/http://www.stormbowling.com/products/balls/polaricebluegreen",
       "https://www.bowwwl.com/bowling-ball-database/storm/polar-ice-solid-various-colors"
     ],
     "weights": [

@@ -9,6 +9,13 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.135.1: More of the brands' own ball photos (2026-12-25)
+
+- 17 more balls show the brand's own photo: 15 Storm balls, Volatility Torque
+  and IDOL Cosmos.
+- 5 more balls were checked against their brand's own old page: Polar Ice Solid,
+  Messenger 2019, Elevate, Big Blue and Path. Their numbers were already right.
+
 ## 0.135.0: Specs from the brands' old pages, and iPhone builds fixed (2026-12-25)
 
 - 325 more balls were checked against their brand's own page, most of them

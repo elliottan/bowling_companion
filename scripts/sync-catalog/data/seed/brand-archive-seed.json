@@ -5159,5 +5159,81 @@
     "sourceUrls": [
       "https://web.archive.org/web/20211018172437/http://www.trackbowling.com/products/balls/high-performance/strata-hybrid"
     ]
+  },
+  {
+    "brand": "Storm",
+    "name": "Polar Ice Solid",
+    "releaseDate": "2011-12-13",
+    "coverstockRaw": "U1S Solid Urethane",
+    "factoryFinish": "3500-grit Polished",
+    "coreName": "Traditional 3-piece Core",
+    "rg": 2.69,
+    "diff": 0.006,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20111115232012/http://www.stormbowling.com/products/balls/polaricebluegreen"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20111115232012/http://www.stormbowling.com/products/balls/polaricebluegreen"
+    }
+  },
+  {
+    "brand": "Columbia 300",
+    "name": "Messenger 2019",
+    "releaseDate": null,
+    "coverstockRaw": "Super Flex",
+    "factoryFinish": "500/2000 Abralon Polished w/Powerhouse Factory Finish Polish",
+    "coreName": "Messenger",
+    "rg": 2.57,
+    "diff": 0.021,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20190506121204/http://www.columbia300.com:80/products/balls/lower-mid-performance/messenger-black-gold"
+    ]
+  },
+  {
+    "brand": "Ebonite",
+    "name": "Elevate",
+    "releaseDate": null,
+    "coverstockRaw": "Traxion Reactive HYBRID .030",
+    "factoryFinish": null,
+    "coreName": "V5",
+    "rg": 2.5,
+    "diff": 0.051,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20120504021300/http://ebonite.com/products/product_detail/elevate"
+    ]
+  },
+  {
+    "brand": "Hammer",
+    "name": "Big Blue",
+    "releaseDate": null,
+    "coverstockRaw": null,
+    "factoryFinish": null,
+    "coreName": "Gas Mask",
+    "rg": 2.5,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20040804140640/http://www.hammerbowling.com:80/goods/balls/detail.php?PRKey=13"
+    ]
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Path",
+    "releaseDate": "2011-08-04",
+    "coverstockRaw": "Plastic",
+    "factoryFinish": "Polished",
+    "coreName": null,
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20111001015530/http://www.pyramidbowling.com:80/bowling-balls/path-blue-black-white.html"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20111001015530/http://www.pyramidbowling.com:80/bowling-balls/path-blue-black-white.html"
+    }
   }
 ]
