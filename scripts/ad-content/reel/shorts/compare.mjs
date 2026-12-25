@@ -23,9 +23,9 @@ const TABLE = { x: 0, y: 95, w: 390, h: 640 };
 export const beats = ({ FULL }) => [
   { id: "hook", take: "compare", from: "specs+0.6", to: "specs+0.62", freeze: "specs+0.6", dur: 2.6, caption: "How does a new ball|<em>stack up</em>?", vo: "hook", instant: true,
     cam: [{ at: "specs", box: { x: 0, y: 110, w: 390, h: 420 }, z: 1.25, ease: 0 }, { at: "specs+3.2", box: { x: 0, y: 110, w: 390, h: 220 }, z: 1.6, ease: 1 }] },
-  { id: "pick", take: "compare", from: "tap-select-0.2", to: "tray+0.8", freeze: "tray+0.8", rate: 2.0, dur: 5.4, caption: "Pick a few balls|<em>from the catalog</em>.", vo: "pick", trans: "cut",
-    cam: [{ at: "tap-select-0.2", box: FULL, z: 1.2, ease: 0 }] },
-  { id: "specs", take: "compare", from: "tap-compare-0.2", to: "specs2", freeze: "specs2", dur: 4.8, caption: "See them|<em>side by side</em>.", vo: "specs", trans: "cut",
+  { id: "pick", take: "compare", from: "tap-select+0.3", to: "tray+0.8", freeze: "tray+0.8", rate: 2.0, dur: 5.4, caption: "Pick a few balls|<em>from the catalog</em>.", vo: "pick", trans: "cut",
+    cam: [{ at: "tap-select+0.3", box: FULL, z: 1.2, ease: 0 }] },
+  { id: "specs", take: "compare", from: "tap-compare-0.2", to: "specs2", freeze: "specs2", dur: 4.8, caption: "See them side by side:|<em>cover, core, RG and diff</em>.", capSize: 64, vo: "specs", trans: "cut",
     cam: [{ at: "tap-compare-0.2", box: FULL, z: 1.2, ease: 0 }, { at: "specs+0.4", box: TABLE, z: 1.25, ease: 0.6 }] },
   { id: "graph", take: "compare", from: "tap-graph-0.2", to: "key+1.2", freeze: "key+1.2", dur: 5.4, caption: "See where they sit|next to <em>your bag</em>.", vo: "graph", trans: "cut",
     cam: [{ at: "tap-graph-0.2", box: FULL, z: 1.2, ease: 0 }, { at: "graph+0.6", box: { x: 0, y: 140, w: 390, h: 580 }, z: 1.3, ease: 1 }] },
