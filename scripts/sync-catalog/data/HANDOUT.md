@@ -6,6 +6,25 @@ access (ADR-137). It replaces the earlier handout, which described a run done
 from web search summaries alone (ADR-135); everything that run found has since
 been re-read against the real pages.
 
+## 2026-12-25, last: the search for the balls with no page (0.135.2)
+
+- Another agent looked for 235 of the 295 balls left and found something for 34:
+  26 are new readings in `data/seed/brand-archive-seed.json`, 4 had been read
+  before, 2 had only a photo (UFO II, Complete PhysiX) and 2 had nothing to use
+  (Hammer Blade, PhysiX Paint the Lanes Pink). It marked 183 as sold overseas
+  only and left 60 untried after long runs with no result.
+- **Held:** Ebonite Warning Sign's page prints an RG of 2.52 at 15 lb, while
+  Ebonite's other balls with the Vital core are 2.48. Ebonite NVD's page names
+  the core "Spike Core Version 1A", the row "Spike Version 2". Storm Flame
+  Urethane (both) and Glow print 2.68 with no weight, the row has 2.69 at 15 lb,
+  and their "January" dates are Storm's stand-in for a year.
+- 16 photos are in, 9 of them from the 11 that would not download before. MVP
+  Pearl and Scream (2012) are 92 pixels wide. The archive's photos of both Flame
+  Urethanes, NVD, Tropical Heat Hybrid Black / Purple and Tropical Heat Solid
+  Indigo / Violet are under 420 pixels.
+- RG now: maker 1,599, distributor 252, database 447. Photos: brand 1,479,
+  bowwwl 516, unrecorded 307.
+
 ## 2026-12-25, later: the archived photos and seven more pages (0.135.1)
 
 - **The 67 archived photos** were fetched by another agent and looked at here.

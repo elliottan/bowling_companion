@@ -37910,6 +37910,7 @@
     "diff": 0.019,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20200926113714/http://www.ebonite.com/products/balls/polyester/maxim-captain-planet",
       "https://www.bowwwl.com/bowling-ball-database/ebonite/maxim"
     ],
     "weights": [
@@ -42059,6 +42060,7 @@
     "diff": 0.043,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20200930185627/https://www.900global.com/ordnance-solid/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/ordnance"
     ],
     "weights": [
@@ -43780,6 +43782,7 @@
     "diff": 0.015,
     "mbDiff": null,
     "sourceUrls": [
+      "https://brunswickbowling.com/uploads/downloads/Ball-Info-Sheets/Archive/Rhino-Pro-Info-Sheet.pdf",
       "https://www.bowwwl.com/bowling-ball-database/brunswick/black-rhino-pro"
     ],
     "weights": [
@@ -43801,7 +43804,8 @@
         "diff": null,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://brunswickbowling.com/uploads/downloads/Ball-Info-Sheets/Archive/Rhino-Pro-Info-Sheet.pdf"
   },
   {
     "brand": "Brunswick",
@@ -54155,15 +54159,16 @@
   {
     "brand": "Columbia 300",
     "name": "Ran$om Demand",
-    "releaseDate": "2011-08-08",
+    "releaseDate": "2011-08-18",
     "coverstockRaw": "MegaTrac Particle Reactive",
     "factoryFinish": "1200 Sanded",
-    "coreName": "2-Piece",
-    "rg": 2.53,
-    "diff": 0.055,
+    "coreName": "Full Swing",
+    "rg": 2.52,
+    "diff": 0.056,
     "mbDiff": 0.016,
     "sourceUrls": [
       "https://columbia300.com/products/ransom-demand",
+      "https://web.archive.org/web/20150328072455/http://www.columbia300.com:80/products/balls/retired-balls/ransom-demand",
       "https://www.bowwwl.com/bowling-ball-database/columbia-300/ransom-demand"
     ],
     "weights": [
@@ -54172,18 +54177,6 @@
         "rg": 2.54,
         "diff": 0.045,
         "mbDiff": null
-      },
-      {
-        "weight": 15,
-        "rg": 2.53,
-        "diff": 0.055,
-        "mbDiff": 0.016
-      },
-      {
-        "weight": 14,
-        "rg": 2.53,
-        "diff": 0.053,
-        "mbDiff": 0.016
       }
     ],
     "productUrl": "https://columbia300.com/products/ransom-demand"
@@ -54620,6 +54613,7 @@
     "diff": 0.02,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20000824012954/http://www.columbia300.com:80/c300-2000/gear/balls/3p/scoutreactive/default2.asp",
       "https://www.bowwwl.com/bowling-ball-database/columbia-300/scoutr-reactive"
     ],
     "weights": [
@@ -62914,6 +62908,7 @@
     "diff": 0.05,
     "mbDiff": 0.013,
     "sourceUrls": [
+      "https://web.archive.org/web/20110928000145/http://ebonite.com:80/products/product_detail/mission_x",
       "https://www.bowwwl.com/bowling-ball-database/ebonite/mission-x"
     ],
     "weights": [
@@ -62960,6 +62955,7 @@
     "diff": 0.052,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20080912013435/http://ebonite.com:80/products/product_detail/nvd",
       "https://www.bowwwl.com/bowling-ball-database/ebonite/nvd"
     ],
     "weights": [
@@ -63269,6 +63265,7 @@
     "diff": 0.049,
     "mbDiff": 0.017,
     "sourceUrls": [
+      "https://web.archive.org/web/20130817210921/http://www.ebonite.com:80/products/balls/high-performance/pivot",
       "https://www.bowwwl.com/bowling-ball-database/ebonite/pivot"
     ],
     "weights": [
@@ -64243,6 +64240,7 @@
     "diff": 0.055,
     "mbDiff": 0.018,
     "sourceUrls": [
+      "https://web.archive.org/web/20111028201002/http://ebonite.com:80/products/product_detail/warning_sign",
       "https://www.bowwwl.com/bowling-ball-database/ebonite/warning-sign"
     ],
     "weights": [
@@ -74976,44 +74974,45 @@
     "coverstockRaw": "Path Pearl Reactive",
     "factoryFinish": "1500 Polished",
     "coreName": "New Era 139 (2.55 RG)",
-    "rg": 2.55,
-    "diff": 0.032,
+    "rg": 2.545,
+    "diff": 0.043,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.bowwwl.com/bowling-ball-database/pyramid/path-rising-pearl-various-colors"
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-silver-pearl.html"
     ],
     "weights": [
       {
         "weight": 16,
-        "rg": null,
-        "diff": null,
+        "rg": 2.529,
+        "diff": 0.049,
         "mbDiff": null
       },
       {
         "weight": 15,
-        "rg": 2.55,
-        "diff": 0.032,
+        "rg": 2.545,
+        "diff": 0.043,
         "mbDiff": null
       },
       {
         "weight": 14,
-        "rg": null,
-        "diff": null,
+        "rg": 2.599,
+        "diff": 0.034,
         "mbDiff": null
       },
       {
         "weight": 13,
-        "rg": null,
-        "diff": null,
+        "rg": 2.589,
+        "diff": 0.046,
         "mbDiff": null
       },
       {
         "weight": 12,
-        "rg": null,
-        "diff": null,
+        "rg": 2.651,
+        "diff": 0.027,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-silver-pearl.html"
   },
   {
     "brand": "Pyramid",
@@ -75022,44 +75021,45 @@
     "coverstockRaw": "Path Solid Reactive",
     "factoryFinish": "1500 Abralon",
     "coreName": "New Era 139 (2.54 RG)",
-    "rg": 2.54,
-    "diff": 0.032,
+    "rg": 2.545,
+    "diff": 0.043,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.bowwwl.com/bowling-ball-database/pyramid/path-rising-solid-various-colors"
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-solid.html"
     ],
     "weights": [
       {
         "weight": 16,
-        "rg": null,
-        "diff": null,
+        "rg": 2.529,
+        "diff": 0.049,
         "mbDiff": null
       },
       {
         "weight": 15,
-        "rg": 2.54,
-        "diff": 0.032,
+        "rg": 2.545,
+        "diff": 0.043,
         "mbDiff": null
       },
       {
         "weight": 14,
-        "rg": null,
-        "diff": null,
+        "rg": 2.599,
+        "diff": 0.034,
         "mbDiff": null
       },
       {
         "weight": 13,
-        "rg": null,
-        "diff": null,
+        "rg": 2.589,
+        "diff": 0.046,
         "mbDiff": null
       },
       {
         "weight": 12,
-        "rg": null,
-        "diff": null,
+        "rg": 2.651,
+        "diff": 0.027,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-solid.html"
   },
   {
     "brand": "Pyramid",
@@ -80996,6 +80996,7 @@
     "diff": 0.03,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20210302022852/https://www.stormbowling.com/roto-grip-balls/hustlepink-5",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-pink"
     ],
     "weights": [
@@ -86066,6 +86067,7 @@
     "diff": 0.047,
     "mbDiff": 0.026,
     "sourceUrls": [
+      "https://web.archive.org/web/20211203050341/https://www.stormbowling.com/storm-balls/domination2020-1",
       "https://www.bowwwl.com/bowling-ball-database/storm/domination-2020"
     ],
     "weights": [
@@ -86756,6 +86758,7 @@
     "diff": 0.006,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20170706142412/http://www.stormbowling.com:80/classic/purple-pearl-flame-bbmspp15",
       "https://www.bowwwl.com/bowling-ball-database/storm/flame-urethane-purple-pearl"
     ],
     "weights": [
@@ -86802,6 +86805,7 @@
     "diff": 0.006,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20180309194620/http://www.stormbowling.com:80/products/classic/teal-pearl-flame-bbmsfl15",
       "https://www.bowwwl.com/bowling-ball-database/storm/flame-urethane-teal-pearl"
     ],
     "weights": [
@@ -86899,13 +86903,14 @@
     "brand": "Storm",
     "name": "Glow",
     "releaseDate": "2002-07-01",
-    "coverstockRaw": "Polyester",
+    "coverstockRaw": "Polyester Pearl",
     "factoryFinish": "1500 Polished",
     "coreName": "Storm Traditional 3-piece",
     "rg": 2.69,
     "diff": 0.006,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20231004035512/https://www.stormbowling.com/storm-balls/glow-purple-royal-silver-bb4prs15",
       "https://www.bowwwl.com/bowling-ball-database/storm/glow-various-colors"
     ],
     "weights": [
@@ -88870,6 +88875,7 @@
     "diff": 0.029,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20180119064854/http://www.stormbowling.com:80/pba60-4",
       "https://www.bowwwl.com/bowling-ball-database/storm/pba-60"
     ],
     "weights": [
@@ -89009,6 +89015,7 @@
     "diff": 0.051,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20180920084153/http://www.stormbowling.com:80/phazepink-4",
       "https://www.bowwwl.com/bowling-ball-database/storm/phaze-pink"
     ],
     "weights": [
@@ -89573,7 +89580,7 @@
   {
     "brand": "Storm",
     "name": "Polar Ice Hybrid Black/Blue",
-    "releaseDate": "2013-06-01",
+    "releaseDate": "2013-04",
     "coverstockRaw": "U1S Hybrid Urethane",
     "factoryFinish": "3500 Polished",
     "coreName": "Storm Traditional 3-piece",
@@ -89581,6 +89588,7 @@
     "diff": 0.006,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20170307091207/http://www.stormbowling.com:80/polar-ice-black-blue-bbptic15",
       "https://www.bowwwl.com/bowling-ball-database/storm/polar-ice-hybrid-blackblue"
     ],
     "weights": [
@@ -91469,6 +91477,7 @@
     "diff": 0.009,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20110429064540/http://www.stormbowling.com:80/products/balls/tropicalbreezepink-purple",
       "https://www.bowwwl.com/bowling-ball-database/storm/tropical-breeze-pearl-various-colors"
     ],
     "weights": [
@@ -91515,6 +91524,7 @@
     "diff": 0.009,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20161004114622/http://www.stormbowling.com:80/balls/tropical-breeze-black-teal-bbmtbk15",
       "https://www.bowwwl.com/bowling-ball-database/storm/tropical-breeze-solid-black-teal"
     ],
     "weights": [
@@ -91561,6 +91571,7 @@
     "diff": 0.038,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20161012135220/http://www.stormbowling.com:80/tropical-heat-black-silver-bbmttk15",
       "https://www.bowwwl.com/bowling-ball-database/storm/tropical-heat-hybrid-various-colors"
     ],
     "weights": [
@@ -91599,7 +91610,7 @@
   {
     "brand": "Storm",
     "name": "Tropical Heat Hybrid Black / Purple",
-    "releaseDate": "2012-05-22",
+    "releaseDate": "2012-05-08",
     "coverstockRaw": "Reactor Hybrid Reactive",
     "factoryFinish": "4000 Abralon",
     "coreName": "Turbine",
@@ -91607,6 +91618,7 @@
     "diff": 0.038,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20120402081809/http://stormbowling.com:80/products/balls/tropicalheatblackpurple",
       "https://www.bowwwl.com/bowling-ball-database/storm/tropical-heat-hybrid-black-purple"
     ],
     "weights": [
@@ -91653,6 +91665,7 @@
     "diff": 0.038,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20161005113005/http://www.stormbowling.com:80/balls/tropical-heat-orange-purple-bbmtto15",
       "https://www.bowwwl.com/bowling-ball-database/storm/tropical-heat-pearl-various-colors"
     ],
     "weights": [
@@ -91699,6 +91712,7 @@
     "diff": 0.038,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20110502154922/http://www.stormbowling.com:80/products/balls/tropicalheatindigo-violet",
       "https://www.bowwwl.com/bowling-ball-database/storm/tropical-heat-solid-indigo-violet"
     ],
     "weights": [
@@ -91838,6 +91852,7 @@
     "diff": 0.024,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20241208134349/https://www.stormbowling.com/tropical-surge-purple-navy-bbmvpv15",
       "https://www.bowwwl.com/bowling-ball-database/storm/tropical-surge-purplenavy-solid"
     ],
     "weights": [
