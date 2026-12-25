@@ -65,4 +65,18 @@ describe("BallPickerSheet", () => {
     setup({ balls, ballId: 3 });
     expect(screen.getByRole("button", { name: /Old Hammer/ })).toBeTruthy();
   });
+
+  it("tells two copies of a ball apart, and leaves a ball owned once as its name", () => {
+    const balls: Ball[] = [...BALLS, { id: 3, name: "Zen Master", is_spare_ball: false, weight: 14 }];
+    setup({ balls });
+    expect(screen.getByRole("button", { name: /Zen Master\s*15 lb/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Zen Master\s*14 lb/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Path/ })).not.toHaveTextContent("lb");
+  });
+
+  it("needs no detail when the other copy is retired and not offered", () => {
+    const balls: Ball[] = [...BALLS, { id: 3, name: "Zen Master", is_spare_ball: false, weight: 14, retired: true }];
+    setup({ balls });
+    expect(screen.getByRole("button", { name: /Zen Master/ })).not.toHaveTextContent("lb");
+  });
 });

@@ -657,6 +657,7 @@ msgstr "{weeks, plural, one {Last backup # week ago} other {Last backup # weeks 
 #: src/components/BallFormDialog.tsx
 #: src/components/BallGraph.tsx
 #: src/components/BallPeek.tsx
+#: src/lib/arsenal.ts
 #: src/views/ArsenalView.tsx
 #: src/views/BowlingProfileView.tsx
 #: src/views/CatalogView.tsx

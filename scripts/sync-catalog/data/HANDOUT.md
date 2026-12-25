@@ -6,6 +6,29 @@ access (ADR-137). It replaces the earlier handout, which described a run done
 from web search summaries alone (ADR-135); everything that run found has since
 been re-read against the real pages.
 
+## 2026-12-25: pages another agent read (ADR-290)
+
+- 334 pages came back for the 668 balls that rested on a database; 325 were
+  used, in `data/seed/brand-archive-seed.json`. RG now: maker 1,577,
+  distributor 252, database 469. Photos: brand 1,446, bowwwl 544, unrecorded 312.
+- **Numbers held back** (16 or 12 lb, or no weight stated, and different from
+  the row):
+  Storm !Q, Storm !Q Tour Fusion, Storm Clear Storm Gold Belmo, Storm Clear
+  Storm Pink PWBA, Storm El Niño, Storm Thunder Road, Storm Thunder Road
+  Pearl, Storm Victory Road, Brunswick Absolute Inferno, Brunswick Fury,
+  Brunswick Inferno, Brunswick Intense Inferno, Brunswick Radical Inferno,
+  Brunswick Smokin' Inferno, Brunswick Total Inferno, Brunswick Twisted Fury,
+  Brunswick Ultimate Inferno, Brunswick Ultra Zone, Columbia 300 Full
+  Throttle, Columbia 300 Throttle Up, Columbia 300 Throttle/R, Columbia 300
+  Violent Eruption, Hammer Hot Sauce Pearl, Hammer Jigsaw Corner, Hammer
+  Midnight Vibe, Hammer Raw Hammer Burn.
+- **Track 300T:** its page prints a differential of 0.090, not believable.
+- **Not opened yet:** 67 photos that exist only at web.archive.org (Roto Grip
+  41, Storm 25, 900 Global 1). Nine Hammer photos have a core drawn over the
+  ball, so those balls keep the photo they had.
+- **No page found anywhere for 315**, mostly overseas balls. Those need the
+  brand or its distributor to answer.
+
 ## 2026-12-24: the older rows, distributors, and a source for everything (ADR-289)
 
 - **`npm run catalog-sources`** prints what each field rests on;

@@ -9,10 +9,22 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
-## 0.133.1: iPhone app builds on Xcode Cloud again (2026-12-24)
+## 0.135.0: Specs from the brands' old pages, and iPhone builds fixed (2026-12-25)
 
+- 325 more balls were checked against their brand's own page, most of them
+  retired Storm, Roto Grip and 900 Global balls whose pages now exist only in
+  the Internet Archive.
+- 64 balls have corrected numbers (41 Storm, 16 Pyramid, 4 900 Global, 2
+  Columbia 300, 1 Ebonite), and 21 have a corrected release date.
+- 45 more ball photos are the brand's own.
 - The iPhone app's builds failed from 0.131.0 on, while setting up Node through
   Homebrew. The setup script now uses the official Node build instead.
+
+## 0.134.0: Tell apart copies of the same ball (2026-12-24)
+
+- If you own the same ball in more than one weight or layout, the ball picker
+  and the ball stats now show what differs under its name: the weight, the
+  layout, or both. A ball you own once still shows just its name.
 
 ## 0.133.0: More ball specs and photos from the brands (2026-12-24)
 
