@@ -5699,5 +5699,2915 @@
       "releaseDate": "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-solid.html"
     },
     "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-solid.html"
+  },
+  {
+    "brand": "Storm",
+    "name": "PhysiX",
+    "releaseDate": "2018-10",
+    "coverstockRaw": "NRG Hybrid Reactive",
+    "factoryFinish": "3000-grit Abralon",
+    "coreName": "Atomic Core",
+    "rg": 2.48,
+    "diff": 0.053,
+    "mbDiff": 0.017,
+    "sourceUrls": [
+      "https://web.archive.org/web/20210117191611/https://www.stormbowling.com/physix-physix"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20210117191611/https://www.stormbowling.com/physix-physix"
+    }
+  },
+  {
+    "brand": "Storm",
+    "name": "Rocket",
+    "releaseDate": null,
+    "coverstockRaw": "R2S Hybrid Reactive",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Booster Core",
+    "rg": 2.54,
+    "diff": 0.046,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20250618081405/https://www.stormbowling.com/rocket-bbmtrk15"
+    ]
+  },
+  {
+    "brand": "Storm",
+    "name": "Spectre",
+    "releaseDate": "2022-01-14",
+    "coverstockRaw": "R3S Pearl Reactive",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Vector Core",
+    "rg": 2.54,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20220123215947/https://www.stormbowling.com/spectre-bbmvsp15"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20220123215947/https://www.stormbowling.com/spectre-bbmvsp15"
+    }
+  },
+  {
+    "brand": "Storm",
+    "name": "Virtual Energy Blackout",
+    "releaseDate": null,
+    "coverstockRaw": "ReX Pearl Reactive",
+    "factoryFinish": "Reacta Gloss",
+    "coreName": "Shape-Lock HD Core",
+    "rg": 2.48,
+    "diff": 0.052,
+    "mbDiff": 0.02,
+    "sourceUrls": [
+      "https://web.archive.org/web/20231002113608/https://www.stormbowling.com/virtual-energy-blackout-bbmvek15"
+    ]
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Idol",
+    "releaseDate": "2018-03-09",
+    "coverstockRaw": "MicroTrax-S18 Solid Reactive",
+    "factoryFinish": "2000-Grit Polished",
+    "coreName": "Ikon Symmetric Core",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrid-idol"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.049,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.052,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrid-idol"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrid-idol"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Halo",
+    "releaseDate": "2018-08",
+    "coverstockRaw": "MicroTrax-S18 Solid Reactive",
+    "factoryFinish": "2000-Grit",
+    "coreName": "Centrum Asymmetric Core",
+    "rg": 2.49,
+    "diff": 0.05,
+    "mbDiff": 0.018,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhv-halo"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.05,
+        "mbDiff": 0.015
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhv-halo"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhv-halo"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "MVP",
+    "releaseDate": "2019-08",
+    "coverstockRaw": "VTC-H19 Hybrid Reactive",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Neutron NXT Symmetrical Core",
+    "rg": 2.55,
+    "diff": 0.04,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvp-mvp"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.55,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.55,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.55,
+        "diff": 0.04,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvp-mvp"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvp-mvp"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "UFO",
+    "releaseDate": "2020-01-17",
+    "coverstockRaw": "MicroTrax Solid Reactive",
+    "factoryFinish": "2000 Abralon",
+    "coreName": "E.T. Asymmetric",
+    "rg": 2.52,
+    "diff": 0.054,
+    "mbDiff": 0.016,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrfo-ufo"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.054,
+        "mbDiff": 0.016
+      },
+      {
+        "weight": 15,
+        "rg": 2.52,
+        "diff": 0.054,
+        "mbDiff": 0.016
+      },
+      {
+        "weight": 14,
+        "rg": 2.52,
+        "diff": 0.054,
+        "mbDiff": 0.016
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrfo-ufo"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrfo-ufo"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hyper Cell Skid",
+    "releaseDate": "2015-01",
+    "coverstockRaw": "73 MH Pearl Reactive",
+    "factoryFinish": "1500-Grit Polished",
+    "coreName": "Nucleus Asymmetric Core",
+    "rg": 2.52,
+    "diff": 0.056,
+    "mbDiff": 0.018,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhk-hyper-cell-skid"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.048,
+        "mbDiff": 0.017
+      },
+      {
+        "weight": 15,
+        "rg": 2.52,
+        "diff": 0.056,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.57,
+        "diff": 0.046,
+        "mbDiff": 0.015
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhk-hyper-cell-skid"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhk-hyper-cell-skid"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Show Off",
+    "releaseDate": "2017-08",
+    "coverstockRaw": "Micro DNA Solid Reactive",
+    "factoryFinish": "2000-grit pad",
+    "coreName": "Hotshot Core",
+    "rg": 2.55,
+    "diff": 0.045,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrof-show-off"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.55,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.55,
+        "diff": 0.045,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.55,
+        "diff": 0.045,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrof-show-off"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrof-show-off"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Reality",
+    "releaseDate": "2021-01-29",
+    "coverstockRaw": "S84 Response Solid",
+    "factoryFinish": "2000 Grit",
+    "coreName": "Disturbance Asymmetric Core",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.018,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmgte-reality"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmgte-reality"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmgte-reality"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Zen Master",
+    "releaseDate": "2021-08-27",
+    "coverstockRaw": "S77 Response Solid",
+    "factoryFinish": "3000 Grit",
+    "coreName": "Meditate Symmetric",
+    "rg": 2.49,
+    "diff": 0.051,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmgzm-zen-master"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.051,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmgzm-zen-master"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmgzm-zen-master"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Honey Badger",
+    "releaseDate": null,
+    "coverstockRaw": "S71 Pearl",
+    "factoryFinish": "1,500 Grit Polished",
+    "coreName": "Grapnel Asymmetric",
+    "rg": 2.57,
+    "diff": 0.041,
+    "mbDiff": 0.008,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200930193017/https://www.900global.com/honey-badger/"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Volatility",
+    "releaseDate": null,
+    "coverstockRaw": "S86R Hybrid",
+    "factoryFinish": "2000 Abralon",
+    "coreName": "Volatility Asymmetric",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200804021037/https://www.900global.com/volatility/"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Eternity",
+    "releaseDate": "2023-02-17",
+    "coverstockRaw": "S84 Response Pearl",
+    "factoryFinish": "Reacta Gloss",
+    "coreName": "Epoch Asymmetric Core",
+    "rg": 2.49,
+    "diff": 0.05,
+    "mbDiff": 0.014,
+    "sourceUrls": [
+      "https://www.stormbowling.com/900-global-eternity-bowling-ball"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.052,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.044,
+        "mbDiff": 0.011
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/900-global-eternity-bowling-ball"
+    },
+    "productUrl": "https://www.stormbowling.com/900-global-eternity-bowling-ball"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Venom Shock",
+    "releaseDate": "2014-03",
+    "coverstockRaw": "Turmoil MFS Solid Reactive",
+    "factoryFinish": "4000 Grit LSS",
+    "coreName": "Gear Symmetric",
+    "rg": 2.48,
+    "diff": 0.034,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/light-medium-oil/venom-shock.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=114",
+      "https://www.motivbowling.com/blog/what-is-a-benchmark-ball.html"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=114",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=114",
+      "releaseDate": "https://www.motivbowling.com/blog/what-is-a-benchmark-ball.html"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Forge",
+    "releaseDate": null,
+    "coverstockRaw": "Coercion HFS",
+    "factoryFinish": "3000 Grit LSS",
+    "coreName": "Detonator Symmetric",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/forge.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1476"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=1476",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=1476"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Iron Forge",
+    "releaseDate": null,
+    "coverstockRaw": "Infusion MVP Pearl Reactive",
+    "factoryFinish": "5000 Grit LSP",
+    "coreName": "Detonator Symmetric",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/iron-forge.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2371"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2371",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2371"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Primal Shock",
+    "releaseDate": null,
+    "coverstockRaw": "Turmoil MFS Solid Reactive",
+    "factoryFinish": "4000 Grit LSS",
+    "coreName": "Impulse V2 Symmetric",
+    "rg": 2.55,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/primal-shock.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2873"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2873",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2873"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Golden Jackal",
+    "releaseDate": null,
+    "coverstockRaw": "Hexion SE Pearl",
+    "factoryFinish": "4000 Grit LSS",
+    "coreName": "Predator V3",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": 0.019,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/golden-jackal.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1505"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=1505",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=1505",
+      "mbDiff": "https://www.motivbowling.com/ball-comparison.html?ball=1505"
+    }
+  },
+  {
+    "brand": "Storm",
+    "name": "Code Green",
+    "releaseDate": "2014-10",
+    "coverstockRaw": "R2X Pearl",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "RAD4 Core",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20180126222140/http://www.stormbowling.com/code-green-bbmtgc15"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20180126222140/http://www.stormbowling.com/code-green-bbmtgc15"
+    }
+  },
+  {
+    "brand": "Storm",
+    "name": "Hy-Road Solid",
+    "releaseDate": "2014-07",
+    "coverstockRaw": "R2S Solid Reactive",
+    "factoryFinish": "2000-grit Pad",
+    "coreName": "Inverted Fe² Technology",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20161010034724/http://www.stormbowling.com/hy-road-solid-bbmtys15"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20161010034724/http://www.stormbowling.com/hy-road-solid-bbmtys15"
+    }
+  },
+  {
+    "brand": "Storm",
+    "name": "Lightning Blackout",
+    "releaseDate": "2024-05",
+    "coverstockRaw": "ReX Pearl Reactive",
+    "factoryFinish": "Reacta Gloss",
+    "coreName": "Warp A.I. Symmetrical Core",
+    "rg": 2.53,
+    "diff": 0.029,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/storm-lightning-blackout-bowling-ball"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.51,
+        "diff": 0.029,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.53,
+        "diff": 0.029,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.55,
+        "diff": 0.029,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/storm-lightning-blackout-bowling-ball"
+    },
+    "productUrl": "https://www.stormbowling.com/storm-lightning-blackout-bowling-ball"
+  },
+  {
+    "brand": "Storm",
+    "name": "Super Nova",
+    "releaseDate": "2022-08",
+    "coverstockRaw": "NeX Solid Reactive",
+    "factoryFinish": "2000-grit Abralon",
+    "coreName": "Ignition Core",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.019,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmvsn-super-nova"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.5,
+        "diff": 0.051,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.052,
+        "mbDiff": 0.019
+      },
+      {
+        "weight": 14,
+        "rg": 2.53,
+        "diff": 0.049,
+        "mbDiff": 0.018
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmvsn-super-nova"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmvsn-super-nova"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Critical",
+    "releaseDate": "2015-12-08",
+    "coverstockRaw": "67MH Hybrid Reactive",
+    "factoryFinish": "3000-Grit",
+    "coreName": "Triliptic Asymmetrical Core",
+    "rg": 2.49,
+    "diff": 0.058,
+    "mbDiff": 0.013,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrcd-critical"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.051,
+        "mbDiff": 0.012
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.058,
+        "mbDiff": 0.013
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": 0.011
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrcd-critical"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrcd-critical"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Dare Devil",
+    "releaseDate": "2016-11-22",
+    "coverstockRaw": "Amped Pearl Reactive",
+    "factoryFinish": "1500-Grit Polished",
+    "coreName": "Madcap Core",
+    "rg": 2.48,
+    "diff": 0.041,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvl-dare-devil"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.039,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.041,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.53,
+        "diff": 0.04,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvl-dare-devil"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvl-dare-devil"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Dare Devil Danger",
+    "releaseDate": null,
+    "coverstockRaw": "Psyched Hybrid Reactive",
+    "factoryFinish": "1500-Grit Polished",
+    "coreName": "Madcap Core",
+    "rg": 2.48,
+    "diff": 0.041,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvg-dare-devil-danger"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.039,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.041,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.53,
+        "diff": 0.04,
+        "mbDiff": null
+      }
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvg-dare-devil-danger"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Dare Devil Trick",
+    "releaseDate": null,
+    "coverstockRaw": "Reckless Solid Reactive",
+    "factoryFinish": "2000-Grit",
+    "coreName": "Madcap Core",
+    "rg": 2.48,
+    "diff": 0.041,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvt-dare-devil-trick"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.039,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.041,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.53,
+        "diff": 0.04,
+        "mbDiff": null
+      }
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvt-dare-devil-trick"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Halo Pearl",
+    "releaseDate": "2019-03",
+    "coverstockRaw": "eTrax-P18 Pearl Reactive",
+    "factoryFinish": "1500-Grit Polished",
+    "coreName": "Centrum Asymmetric Core",
+    "rg": 2.49,
+    "diff": 0.05,
+    "mbDiff": 0.018,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrph-halo-pearl"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.05,
+        "mbDiff": 0.015
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrph-halo-pearl"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrph-halo-pearl"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Halo Vision",
+    "releaseDate": null,
+    "coverstockRaw": "eTrax-H19 Hybrid Reactive",
+    "factoryFinish": "4000-Grit",
+    "coreName": "Centrum Asymmetric Core",
+    "rg": 2.49,
+    "diff": 0.05,
+    "mbDiff": 0.018,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvi-halo-vision"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.05,
+        "mbDiff": 0.015
+      }
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvi-halo-vision"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Haywire",
+    "releaseDate": "2015-08-11",
+    "coverstockRaw": "80H MicroBite Solid Reactive",
+    "factoryFinish": "2000-Grit",
+    "coreName": "Middle Roll 70 Core",
+    "rg": 2.5,
+    "diff": 0.043,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhw-haywire"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.5,
+        "diff": 0.041,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.5,
+        "diff": 0.043,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.53,
+        "diff": 0.042,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhw-haywire"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhw-haywire"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hectic",
+    "releaseDate": "2015-12-08",
+    "coverstockRaw": "50 ML Pearl Reactive",
+    "factoryFinish": "1500 Grit Polished",
+    "coreName": "Late Roll 56 Symmetric",
+    "rg": 2.56,
+    "diff": 0.034,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhc-hectic"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.56,
+        "diff": 0.034,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhc-hectic"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhc-hectic"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hot Cell",
+    "releaseDate": "2017-09",
+    "coverstockRaw": "Radioactive Solid Urethane",
+    "factoryFinish": "1000-Grit",
+    "coreName": "Nucleus Asymmetric Core",
+    "rg": 2.52,
+    "diff": 0.056,
+    "mbDiff": 0.018,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bt1rhu-hot-cell"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.048,
+        "mbDiff": 0.017
+      },
+      {
+        "weight": 15,
+        "rg": 2.52,
+        "diff": 0.056,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.57,
+        "diff": 0.046,
+        "mbDiff": 0.015
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bt1rhu-hot-cell"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bt1rhu-hot-cell"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hustle 3TP",
+    "releaseDate": "2019-06-07",
+    "coverstockRaw": "VTC-P18 Pearl Reactive",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Hustle Core (Symmetrical)",
+    "rg": 2.53,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20190716103126/https://www.rotogrip.com/balls/hustle3tp"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20190716103126/https://www.rotogrip.com/balls/hustle3tp"
+    }
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hustle Au",
+    "releaseDate": null,
+    "coverstockRaw": "VTC-P18 Pearl Reactive",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Hustle Core",
+    "rg": 2.53,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20210302011751/https://www.stormbowling.com/hustle-au-bbmrgh15"
+    ]
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hustle HSB",
+    "releaseDate": "2019-06-07",
+    "coverstockRaw": "VTC-H18 Hybrid Reactive",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Hustle Core (Symmetrical)",
+    "rg": 2.53,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20191116221440/https://www.rotogrip.com/balls/hustlehsb"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20191116221440/https://www.rotogrip.com/balls/hustlehsb"
+    }
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hustle HYB",
+    "releaseDate": "2018-01-12",
+    "coverstockRaw": "VTC-H18 Hybrid Reactive",
+    "factoryFinish": "3000-grit Pad",
+    "coreName": "Hustle Core (Symmetrical)",
+    "rg": 2.53,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20180702181126/https://www.rotogrip.com/balls/hustlehyb"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20180702181126/https://www.rotogrip.com/balls/hustlehyb"
+    }
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hustle POW",
+    "releaseDate": "2016-11-22",
+    "coverstockRaw": "Pumped Pearl Reactive",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Hustle Core (Symmetrical)",
+    "rg": 2.53,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20190308062648/https://www.rotogrip.com/balls/hustlepow"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20190308062648/https://www.rotogrip.com/balls/hustlepow"
+    }
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hy-Wire",
+    "releaseDate": "2016-03-15",
+    "coverstockRaw": "62M Hybrid Reactive",
+    "factoryFinish": "1500-Grit Polished",
+    "coreName": "Middle Roll 70 Core",
+    "rg": 2.5,
+    "diff": 0.043,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmryw-hy-wire"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.5,
+        "diff": 0.041,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.5,
+        "diff": 0.043,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.53,
+        "diff": 0.042,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmryw-hy-wire"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmryw-hy-wire"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hyper Cell Fused",
+    "releaseDate": "2018-01",
+    "coverstockRaw": "eTrax-H18 Hybrid Reactive",
+    "factoryFinish": "1500-Grit Polished",
+    "coreName": "Nucleus Asymmetric Core",
+    "rg": 2.52,
+    "diff": 0.056,
+    "mbDiff": 0.018,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmryf-hyper-cell-fused"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.048,
+        "mbDiff": 0.017
+      },
+      {
+        "weight": 15,
+        "rg": 2.52,
+        "diff": 0.056,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.57,
+        "diff": 0.046,
+        "mbDiff": 0.015
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmryf-hyper-cell-fused"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmryf-hyper-cell-fused"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hysteria",
+    "releaseDate": "2014-08-25",
+    "coverstockRaw": "67MH Solid Reactive",
+    "factoryFinish": "1500-Grit Polished",
+    "coreName": "Late Roll 69 Core",
+    "rg": 2.58,
+    "diff": 0.049,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrys-hysteria"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.56,
+        "diff": 0.048,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.58,
+        "diff": 0.049,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.61,
+        "diff": 0.05,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrys-hysteria"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrys-hysteria"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Idol Helios",
+    "releaseDate": "2021-11-19",
+    "coverstockRaw": null,
+    "factoryFinish": "2000-Grit Abralon",
+    "coreName": "Ikon Symmetric",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/roto-grip-idol-helios-bowling-ball"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.049,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.052,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/roto-grip-idol-helios-bowling-ball"
+    },
+    "productUrl": "https://www.stormbowling.com/roto-grip-idol-helios-bowling-ball"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Idol Pearl",
+    "releaseDate": "2018-11-23",
+    "coverstockRaw": "eTrax Pearl Reactive",
+    "factoryFinish": "1500 Polished",
+    "coreName": "Ikon Symmetric",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrdp-idol-pearl"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.049,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.052,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrdp-idol-pearl"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrdp-idol-pearl"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "IDOL Pro",
+    "releaseDate": "2019-08-09",
+    "coverstockRaw": "eTrax-S19 Solid Reactive",
+    "factoryFinish": "3000-grit Sheen",
+    "coreName": "Ikon Core (Symmetrical)",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20190716101907/https://www.rotogrip.com/balls/idolpro"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20190716101907/https://www.rotogrip.com/balls/idolpro"
+    }
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Loco Pearl",
+    "releaseDate": "2015-08-11",
+    "coverstockRaw": "45L Pearl Reactive",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Late Roll 48",
+    "rg": 2.57,
+    "diff": 0.025,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20150627045618/http://www.rotogrip.com:80/balls/loco-pearl"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20150627045618/http://www.rotogrip.com:80/balls/loco-pearl"
+    }
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Loco Solid",
+    "releaseDate": "2015-08-11",
+    "coverstockRaw": "45L Solid Reactive",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Late Roll 48",
+    "rg": 2.57,
+    "diff": 0.025,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20150627045119/http://www.rotogrip.com:80/balls/Loco"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20150627045119/http://www.rotogrip.com:80/balls/Loco"
+    }
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Menace",
+    "releaseDate": "2015-08",
+    "coverstockRaw": "74H Solid Reactive",
+    "factoryFinish": "3000-Grit",
+    "coreName": "Cage Asymmetric Core",
+    "rg": 2.52,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrmm-menace"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.053,
+        "mbDiff": 0.016
+      },
+      {
+        "weight": 15,
+        "rg": 2.52,
+        "diff": 0.054,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 14,
+        "rg": 2.53,
+        "diff": 0.054,
+        "mbDiff": 0.014
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrmm-menace"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrmm-menace"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "No Rules EXIST",
+    "releaseDate": "2017-08",
+    "coverstockRaw": "Reckless Solid Reactive",
+    "factoryFinish": "2000-Grit",
+    "coreName": "Chaotic Asymmetric Core",
+    "rg": 2.51,
+    "diff": 0.053,
+    "mbDiff": 0.018,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrne-no-rules-exist"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.5,
+        "diff": 0.052,
+        "mbDiff": 0.017
+      },
+      {
+        "weight": 15,
+        "rg": 2.51,
+        "diff": 0.053,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.55,
+        "diff": 0.048,
+        "mbDiff": 0.016
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrne-no-rules-exist"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrne-no-rules-exist"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Nuclear Cell",
+    "releaseDate": "2020-03-06",
+    "coverstockRaw": "eTrax Pearl",
+    "factoryFinish": "1500-Grit Polish",
+    "coreName": "Nucleus Asymmetric",
+    "rg": 2.52,
+    "diff": 0.056,
+    "mbDiff": 0.018,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrcn-nuclear-cell"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.048,
+        "mbDiff": 0.017
+      },
+      {
+        "weight": 15,
+        "rg": 2.52,
+        "diff": 0.056,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.57,
+        "diff": 0.046,
+        "mbDiff": 0.015
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrcn-nuclear-cell"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrcn-nuclear-cell"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Outcry",
+    "releaseDate": "2014-08",
+    "coverstockRaw": "53M Hybrid Reactive",
+    "factoryFinish": "4000-grit pad",
+    "coreName": "Late Roll 51 Core",
+    "rg": 2.55,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrou-outcry"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.54,
+        "diff": 0.03,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.55,
+        "diff": 0.03,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.6,
+        "diff": 0.03,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrou-outcry"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrou-outcry"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Rockstar Amped",
+    "releaseDate": "2025-10-24",
+    "coverstockRaw": "NanoStar Pearl Reactive",
+    "factoryFinish": "Power Edge",
+    "coreName": "Rocker + A.I. Core Technology",
+    "rg": 2.48,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20251003161115/https://www.stormbowling.com/products/equipment/bowling-balls/bbmrrm-rockstar-amped"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20251003161115/https://www.stormbowling.com/products/equipment/bowling-balls/bbmrrm-rockstar-amped"
+    }
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "RST X-3",
+    "releaseDate": "2022-08",
+    "coverstockRaw": "MicroTrax Hybrid Reactive",
+    "factoryFinish": "4K - Fast",
+    "coreName": "RST Core (Roto Star Tour Core)",
+    "rg": 2.53,
+    "diff": 0.053,
+    "mbDiff": 0.016,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrxe-rst-x-3"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.049,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 15,
+        "rg": 2.53,
+        "diff": 0.053,
+        "mbDiff": 0.016
+      },
+      {
+        "weight": 14,
+        "rg": 2.55,
+        "diff": 0.053,
+        "mbDiff": 0.016
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrxe-rst-x-3"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrxe-rst-x-3"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Rubicon EX",
+    "releaseDate": "2021-07",
+    "coverstockRaw": "eTrax Pearl",
+    "factoryFinish": "1500 Polished",
+    "coreName": "Rondure Asymmetric",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.011,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrbx-rubicon-ex"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.05,
+        "mbDiff": 0.012
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.052,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 14,
+        "rg": 2.53,
+        "diff": 0.052,
+        "mbDiff": 0.009
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrbx-rubicon-ex"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrbx-rubicon-ex"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Rubicon UC3",
+    "releaseDate": "2021-11-19",
+    "coverstockRaw": "Tour-ethane Pearl",
+    "factoryFinish": "1000 Abralon",
+    "coreName": "Rondure Asymmetric",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.011,
+    "sourceUrls": [
+      "https://www.stormbowling.com/roto-grip-rubicon-uc3-bowling-ball"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.05,
+        "mbDiff": 0.012
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.052,
+        "mbDiff": 0.011
+      },
+      {
+        "weight": 14,
+        "rg": 2.53,
+        "diff": 0.052,
+        "mbDiff": 0.009
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/roto-grip-rubicon-uc3-bowling-ball"
+    },
+    "productUrl": "https://www.stormbowling.com/roto-grip-rubicon-uc3-bowling-ball"
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Sinister",
+    "releaseDate": "2014-08",
+    "coverstockRaw": "76H Hybrid Reactive",
+    "factoryFinish": "4000-grit pad",
+    "coreName": "Cage Core",
+    "rg": 2.52,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrin-sinister"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.053,
+        "mbDiff": 0.016
+      },
+      {
+        "weight": 15,
+        "rg": 2.52,
+        "diff": 0.054,
+        "mbDiff": 0.015
+      },
+      {
+        "weight": 14,
+        "rg": 2.53,
+        "diff": 0.054,
+        "mbDiff": 0.014
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrin-sinister"
+    },
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrin-sinister"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Altered Reality",
+    "releaseDate": "2021-12-10",
+    "coverstockRaw": "S84 Response Pearl",
+    "factoryFinish": "1500 Polished",
+    "coreName": "Disturbance Core",
+    "rg": 2.49,
+    "diff": 0.052,
+    "mbDiff": 0.018,
+    "sourceUrls": [
+      "https://www.stormbowling.com/900-global-altered-reality-bowling-ball"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.052,
+        "mbDiff": 0.018
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/900-global-altered-reality-bowling-ball"
+    },
+    "productUrl": "https://www.stormbowling.com/900-global-altered-reality-bowling-ball"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Badger",
+    "releaseDate": null,
+    "coverstockRaw": "S71 Hybrid",
+    "factoryFinish": "1,500 Grit Polished",
+    "coreName": "Lacerate Symmetric",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200804023244/https://www.900global.com/badger/"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Badger Infused",
+    "releaseDate": null,
+    "coverstockRaw": null,
+    "factoryFinish": "1,000 Abralon",
+    "coreName": "Lacerate Symmetric",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200930191755/https://www.900global.com/badger-infused/"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Cove",
+    "releaseDate": "2025-08-15",
+    "coverstockRaw": "RB 85 Hybrid",
+    "factoryFinish": "4000-grit Abralon",
+    "coreName": "Magna A.I. Core",
+    "rg": 2.49,
+    "diff": 0.044,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20250716181915/https://www.stormbowling.com/cove-bbmgvc12"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20250716181915/https://www.stormbowling.com/cove-bbmgvc12"
+    }
+  },
+  {
+    "brand": "900 Global",
+    "name": "Covert Ops",
+    "releaseDate": null,
+    "coverstockRaw": "S72 Solid",
+    "factoryFinish": "ICE \"C\" Pad (2,000 Grit)",
+    "coreName": "Break Asymmetric",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200804022242/https://www.900global.com/covert-ops/"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Desert Ops",
+    "releaseDate": null,
+    "coverstockRaw": "S70 Pearl",
+    "factoryFinish": "1500 Grit, Polished",
+    "coreName": "Break LD Asymmetric",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200809025058/https://www.900global.com/desert-ops/"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Ember",
+    "releaseDate": null,
+    "coverstockRaw": "RB 82 Pearl Reactive",
+    "factoryFinish": "Power Edge",
+    "coreName": "Magna A.I. Core",
+    "rg": 2.49,
+    "diff": 0.044,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20250815151236/https://www.stormbowling.com/ember-bbmgmr15"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Eon",
+    "releaseDate": null,
+    "coverstockRaw": "S82RX Pearl",
+    "factoryFinish": "1,500 Polished",
+    "coreName": null,
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200804024922/https://www.900global.com/eon/"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Eon Infinite",
+    "releaseDate": null,
+    "coverstockRaw": "S71 Re-Loaded Hybrid",
+    "factoryFinish": "ICE \"C\" Pad",
+    "coreName": null,
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200930180601/https://www.900global.com/eon-infinite/"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Equilibrium",
+    "releaseDate": null,
+    "coverstockRaw": "S74R Hybrid",
+    "factoryFinish": "4000 Grit Abralon",
+    "coreName": "Interted Dome Symmetric",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200804020056/https://www.900global.com/equilibrium/"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Eternity Pi",
+    "releaseDate": "2023-09-22",
+    "coverstockRaw": "Reserve Blend 901 Solid",
+    "factoryFinish": "2000 Abralon",
+    "coreName": "Epoch Asymmetric Core",
+    "rg": 2.49,
+    "diff": 0.05,
+    "mbDiff": 0.014,
+    "sourceUrls": [
+      "https://www.stormbowling.com/900-global-eternity-pi-bowling-ball"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.47,
+        "diff": 0.052,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.014
+      },
+      {
+        "weight": 14,
+        "rg": 2.51,
+        "diff": 0.044,
+        "mbDiff": 0.011
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/900-global-eternity-pi-bowling-ball"
+    },
+    "productUrl": "https://www.stormbowling.com/900-global-eternity-pi-bowling-ball"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Flux",
+    "releaseDate": null,
+    "coverstockRaw": "S72R",
+    "factoryFinish": "4,000 Abralon",
+    "coreName": "Amplify Asymmetric",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200930190538/https://www.900global.com/flux/"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Harsh Reality",
+    "releaseDate": "2024-02-16",
+    "coverstockRaw": "Reserve Blend 902 Solid Reactive",
+    "factoryFinish": "2000-Grit Abralon",
+    "coreName": "Disturbance Asymmetric A.I. Core",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.019,
+    "sourceUrls": [
+      "https://www.stormbowling.com/900-global-harsh-reality-bowling-ball"
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/900-global-harsh-reality-bowling-ball"
+    },
+    "productUrl": "https://www.stormbowling.com/900-global-harsh-reality-bowling-ball"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Harsh Reality Pearl",
+    "releaseDate": "2024-07-26",
+    "coverstockRaw": "Reserve Blend 902 Pearl Reactive",
+    "factoryFinish": "Reacta Gloss",
+    "coreName": "Disturbance Asymmetric A.I. Core",
+    "rg": 2.48,
+    "diff": 0.054,
+    "mbDiff": 0.019,
+    "sourceUrls": [
+      "https://web.archive.org/web/20250618072734/https://www.stormbowling.com/all-balls/harsh-reality-pearl-bbmgrl12"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20250618072734/https://www.stormbowling.com/all-balls/harsh-reality-pearl-bbmgrl12"
+    }
+  },
+  {
+    "brand": "900 Global",
+    "name": "Inception DCT",
+    "releaseDate": null,
+    "coverstockRaw": "S86R Solid",
+    "factoryFinish": "ICE \"I\" Pad (1,500 Grit)",
+    "coreName": "Adaptor/D Ceramic Asymmetric",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200804022341/https://www.900global.com/inception-dct/"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Inception DCT Pearl",
+    "releaseDate": null,
+    "coverstockRaw": "S86R Pearl",
+    "factoryFinish": "1,500 Grit polished",
+    "coreName": "Adaptor/D Ceramic Asymmetric",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200929191450/https://www.900global.com/inception-dct-pearl/"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Sublime",
+    "releaseDate": null,
+    "coverstockRaw": "Reserve Blend 802 Hybrid Reactive",
+    "factoryFinish": "Reacta-Gloss",
+    "coreName": "Immersed Symmetric A.I. Core",
+    "rg": 2.47,
+    "diff": 0.056,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/900-global-sublime-bowling-ball"
+    ],
+    "productUrl": "https://www.stormbowling.com/900-global-sublime-bowling-ball"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Truth Tour",
+    "releaseDate": null,
+    "coverstockRaw": "S78R Solid",
+    "factoryFinish": "ICE \"E\" 3,000 Grit",
+    "coreName": "Adaptor/C LD Symmetric",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200809025457/https://www.900global.com/truth-tour/"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "White Hot Badger",
+    "releaseDate": null,
+    "coverstockRaw": "S71 Pearl",
+    "factoryFinish": "1,500 Grit Polished",
+    "coreName": "Lacerate Symmetric",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200930193225/https://www.900global.com/white-hot-badger/"
+    ]
+  },
+  {
+    "brand": "900 Global",
+    "name": "Wolverine",
+    "releaseDate": "2021-12-10",
+    "coverstockRaw": "S70 Pearl",
+    "factoryFinish": "1500 Grit",
+    "coreName": "Lacerate 2.0 Symmetric Core",
+    "rg": 2.54,
+    "diff": 0.053,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/900-global-wolverine-bowling-ball"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.53,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.54,
+        "diff": 0.053,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.052,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/900-global-wolverine-bowling-ball"
+    },
+    "productUrl": "https://www.stormbowling.com/900-global-wolverine-bowling-ball"
+  },
+  {
+    "brand": "900 Global",
+    "name": "XPonent",
+    "releaseDate": "2023-07-28",
+    "coverstockRaw": "Reserve Blend 701 Solid",
+    "factoryFinish": "4000 Grit",
+    "coreName": "Shrapnel 2.0 Symmetric",
+    "rg": 2.48,
+    "diff": 0.042,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/900-global-xponent-bowling-ball"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.041,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.042,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.042,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/900-global-xponent-bowling-ball"
+    },
+    "productUrl": "https://www.stormbowling.com/900-global-xponent-bowling-ball"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Xponent Pearl",
+    "releaseDate": "2024-02-16",
+    "coverstockRaw": "Reserve Blend 702 Pearl",
+    "factoryFinish": "Reacta Gloss",
+    "coreName": "Shrapnel 2.0 Symmetric",
+    "rg": 2.48,
+    "diff": 0.042,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/900-global-xponent-pearl-bowling-ball"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.041,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.48,
+        "diff": 0.042,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.49,
+        "diff": 0.042,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/900-global-xponent-pearl-bowling-ball"
+    },
+    "productUrl": "https://www.stormbowling.com/900-global-xponent-pearl-bowling-ball"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Zen Gold Label",
+    "releaseDate": "2023-07-28",
+    "coverstockRaw": "Reserve Blend 801 Pearl",
+    "factoryFinish": "Reacta Gloss",
+    "coreName": "Meditate Symmetric",
+    "rg": 2.49,
+    "diff": 0.051,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/900-global-zen-gold-label-bowling-ball"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.48,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.051,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.5,
+        "diff": 0.051,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/900-global-zen-gold-label-bowling-ball"
+    },
+    "productUrl": "https://www.stormbowling.com/900-global-zen-gold-label-bowling-ball"
+  },
+  {
+    "brand": "900 Global",
+    "name": "Zen/U",
+    "releaseDate": "2022-11-18",
+    "coverstockRaw": "S35 Urethane+",
+    "factoryFinish": null,
+    "coreName": "Meditate LD",
+    "rg": 2.56,
+    "diff": 0.027,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.stormbowling.com/900-global-zen-u-bowling-ball"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.54,
+        "diff": 0.027,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.56,
+        "diff": 0.027,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.58,
+        "diff": 0.027,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://www.stormbowling.com/900-global-zen-u-bowling-ball"
+    },
+    "productUrl": "https://www.stormbowling.com/900-global-zen-u-bowling-ball"
+  },
+  {
+    "brand": "Motiv",
+    "name": "Alpha Jackal",
+    "releaseDate": null,
+    "coverstockRaw": "Coercion HV3 Solid Reactive",
+    "factoryFinish": "2000 Grit LSS",
+    "coreName": "Predator V2 Asymmetric",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/alpha-jackal.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1740"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=1740",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=1740",
+      "mbDiff": "https://www.motivbowling.com/ball-comparison.html?ball=1740"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Ascend",
+    "releaseDate": null,
+    "coverstockRaw": "Vitality Pearl Reactive",
+    "factoryFinish": "5500 Grit LSP",
+    "coreName": "Flux V2 Symmetric",
+    "rg": 2.59,
+    "diff": 0.023,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/entry-level/ascend-red-black-tangerine.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=630991936454381377"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=630991936454381377",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=630991936454381377"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Aspire",
+    "releaseDate": null,
+    "coverstockRaw": "Polyester",
+    "factoryFinish": "6000 Grit LSP",
+    "coreName": "Tyro Symmetric",
+    "rg": 2.75,
+    "diff": 0.028,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/spare/aspire-purple-silver-black.html",
+      "https://www.motivbowling.com/userfiles/filemanager/7o0rr0z9ycln5dac81h9"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/userfiles/filemanager/7o0rr0z9ycln5dac81h9",
+      "diff": "https://www.motivbowling.com/userfiles/filemanager/7o0rr0z9ycln5dac81h9"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Black Venom",
+    "releaseDate": null,
+    "coverstockRaw": "Leverage MFS Solid Reactive",
+    "factoryFinish": "4000 Grit LSS",
+    "coreName": "Gear APG Asymmetric",
+    "rg": 2.47,
+    "diff": 0.036,
+    "mbDiff": 0.013,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/light-medium-oil/black-venom.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2847"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2847",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2847",
+      "mbDiff": "https://www.motivbowling.com/ball-comparison.html?ball=2847"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Blue Tank",
+    "releaseDate": null,
+    "coverstockRaw": "Frixion M3 Pearl MCP",
+    "factoryFinish": "1000 Grit LSS",
+    "coreName": "Halogen V2 Symmetric",
+    "rg": 2.59,
+    "diff": 0.023,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/blue-tank.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2613"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2613",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2613"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Carbide Tank",
+    "releaseDate": null,
+    "coverstockRaw": "Frixion M4 Solid MCP",
+    "factoryFinish": "1000 Grit LSS",
+    "coreName": "Gear Symmetric",
+    "rg": 2.48,
+    "diff": 0.034,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/carbide-tank.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2779"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2779",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2779"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Desert Tank",
+    "releaseDate": null,
+    "coverstockRaw": "Frixion+ Pearl Microcell Polymer",
+    "factoryFinish": "2000 Grit LSS",
+    "coreName": "Flux Symmetric",
+    "rg": 2.57,
+    "diff": 0.015,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/desert-tank.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1886"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=1886",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=1886"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Evoke",
+    "releaseDate": null,
+    "coverstockRaw": "Leverage MXC Solid Reactive",
+    "factoryFinish": "2000 Grit LSS",
+    "coreName": "Overload Asymmetrical",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/evoke.html"
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Forge Ember",
+    "releaseDate": null,
+    "coverstockRaw": "Infusion MXC Hybrid Reactive",
+    "factoryFinish": "2000 Grit LSS",
+    "coreName": "Detonator Symmetric",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/forge-ember.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2715"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2715",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2715"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Forge Fuel",
+    "releaseDate": null,
+    "coverstockRaw": "Leverage MXT Solid Reactive",
+    "factoryFinish": "1000 Grit LSS",
+    "coreName": "Detonator Symmetrical",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/medium-heavy-oil/forge-fuel.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1740"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=1740",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=1740"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Hyper Venom",
+    "releaseDate": null,
+    "coverstockRaw": "Propulsion MXR Pearl Reactive",
+    "factoryFinish": "5500 Grit LSP",
+    "coreName": "Gear Symmetrical",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/light-medium-oil/hyper-venom.html"
+    ]
+  },
+  {
+    "brand": "Motiv",
+    "name": "Jackal Ambush",
+    "releaseDate": null,
+    "coverstockRaw": "Leverage Solid Reactive",
+    "factoryFinish": "1000 Grit LSS",
+    "coreName": "Predator V2 Asymmetric",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/jackal-ambush.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2846"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2846",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2846",
+      "mbDiff": "https://www.motivbowling.com/ball-comparison.html?ball=2846"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Jackal EXJ",
+    "releaseDate": null,
+    "coverstockRaw": "Propulsion HVH Reactive",
+    "factoryFinish": "4000 Grit LSS",
+    "coreName": "Predator V2 Asymmetric",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/jackal-exj.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=831351173798876785"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=831351173798876785",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=831351173798876785",
+      "mbDiff": "https://www.motivbowling.com/ball-comparison.html?ball=831351173798876785"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Jackal Flash",
+    "releaseDate": null,
+    "coverstockRaw": "Infusion HV Pearl Reactive",
+    "factoryFinish": "5000 LSP",
+    "coreName": "Predator V2 Asymmetric",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/jackal-flash.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1927"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=1927",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=1927",
+      "mbDiff": "https://www.motivbowling.com/ball-comparison.html?ball=1927"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Jackal Onyx",
+    "releaseDate": null,
+    "coverstockRaw": "Leverage HXC Solid Reactive",
+    "factoryFinish": "1000 Grit LSS",
+    "coreName": "Predator V2 Asymmetric",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/heavy-oil/jackal-onyx.html",
+      "https://www.motivbowling.com/userfiles/filemanager/jw2jn2hq6x9r5jz3a69x"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/userfiles/filemanager/jw2jn2hq6x9r5jz3a69x",
+      "diff": "https://www.motivbowling.com/userfiles/filemanager/jw2jn2hq6x9r5jz3a69x",
+      "mbDiff": "https://www.motivbowling.com/userfiles/filemanager/jw2jn2hq6x9r5jz3a69x"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Max Thrill Hybrid",
+    "releaseDate": null,
+    "coverstockRaw": "Turmoil XP3 Hybrid Reactive",
+    "factoryFinish": "5500 Grit LSP",
+    "coreName": "Halogen",
+    "rg": 2.55,
+    "diff": 0.037,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/light-oil/max-thrill-hybrid.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=246219714677731733"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=246219714677731733",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=246219714677731733"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Max Thrill Solid",
+    "releaseDate": null,
+    "coverstockRaw": "Turmoil XP3 Solid Reactive",
+    "factoryFinish": "5000 Grit LSS",
+    "coreName": "Halogen",
+    "rg": 2.55,
+    "diff": 0.037,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/max-thrill-solid.html",
+      "https://www.motivbowling.com/userfiles/filemanager/hg47m658ofozlkaqneuc"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/userfiles/filemanager/hg47m658ofozlkaqneuc",
+      "diff": "https://www.motivbowling.com/userfiles/filemanager/hg47m658ofozlkaqneuc"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Mythic Jackal",
+    "releaseDate": null,
+    "coverstockRaw": "Infusion HV 2:1 Hybrid Reactive",
+    "factoryFinish": "5000 Grit LSP",
+    "coreName": "Predator V2 Asymmetric",
+    "rg": 2.47,
+    "diff": 0.054,
+    "mbDiff": 0.015,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/mythic-jackal.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2533"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2533",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2533",
+      "mbDiff": "https://www.motivbowling.com/ball-comparison.html?ball=2533"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Octane Carbon",
+    "releaseDate": null,
+    "coverstockRaw": "Agitator MXR Pearl",
+    "factoryFinish": "5500 Grit LSP",
+    "coreName": "Injector",
+    "rg": 2.56,
+    "diff": 0.042,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/octane-carbon.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=563"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=563",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=563"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Pride Liberty",
+    "releaseDate": null,
+    "coverstockRaw": "Dynamic Propulsion Hybrid Reactive",
+    "factoryFinish": "4000 Grit LSS",
+    "coreName": "Dominion Asymmetric",
+    "rg": 2.5,
+    "diff": 0.042,
+    "mbDiff": 0.01,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/pride-liberty.html",
+      "https://www.motivbowling.com/n_2248?ball=697297341753465222"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/n_2248?ball=697297341753465222",
+      "diff": "https://www.motivbowling.com/n_2248?ball=697297341753465222",
+      "mbDiff": "https://www.motivbowling.com/n_2248?ball=697297341753465222"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Primal Ghost",
+    "releaseDate": null,
+    "coverstockRaw": "Coercion HFS Solid Reactive",
+    "factoryFinish": "3000 Grit LSS",
+    "coreName": "Impulse V2 Symmetric",
+    "rg": 2.55,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/userfiles/filemanager/ymyo831nq8bcnmu86479",
+      "https://www.motivbowling.com/ball-comparison.html?ball=682645258566245868"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=682645258566245868",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=682645258566245868"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Primal Rage Evolution",
+    "releaseDate": null,
+    "coverstockRaw": "Propulsion FYJ Pearl Reactive",
+    "factoryFinish": "5500 Grit LSP",
+    "coreName": "Impulse V2",
+    "rg": 2.55,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/primal-rage-evolution.html",
+      "https://www.motivbowling.com/userfiles/filemanager/cf5gzcyjr2v6zlt5yie0"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/userfiles/filemanager/cf5gzcyjr2v6zlt5yie0",
+      "diff": "https://www.motivbowling.com/userfiles/filemanager/cf5gzcyjr2v6zlt5yie0"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Purple Tank",
+    "releaseDate": null,
+    "coverstockRaw": "Purple Solid Urethane",
+    "factoryFinish": "1000 Grit LSS",
+    "coreName": "Flux Symmetric",
+    "rg": 2.57,
+    "diff": 0.015,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/purple-tank.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2164"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2164",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2164"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Raptor Fury",
+    "releaseDate": null,
+    "coverstockRaw": "Leverage XFS Solid Reactive",
+    "factoryFinish": "2000 Grit LSS",
+    "coreName": "Affliction V2 Symmetric",
+    "rg": 2.48,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/raptor-fury.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=613420328004887993"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=613420328004887993",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=613420328004887993"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Raptor Rush",
+    "releaseDate": null,
+    "coverstockRaw": "Propulsion FYJ Pearl Reactive",
+    "factoryFinish": "5000 Grit LSS",
+    "coreName": "Affliction V2 Symmetric",
+    "rg": 2.48,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/raptor-rush.html",
+      "https://www.motivbowling.com/userfiles/filemanager/62o54qyelsug999s9ma3"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/userfiles/filemanager/62o54qyelsug999s9ma3",
+      "diff": "https://www.motivbowling.com/userfiles/filemanager/62o54qyelsug999s9ma3"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Ripcord Flight",
+    "releaseDate": null,
+    "coverstockRaw": "Turmoil Max Solid Reactive",
+    "factoryFinish": "3000 Grit LSS",
+    "coreName": "Oblivion Symmetric",
+    "rg": 2.53,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/ripcord-flight.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1870"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=1870",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=1870"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Ripcord Velocity",
+    "releaseDate": null,
+    "coverstockRaw": "Infusion MVP Pearl Reactive",
+    "factoryFinish": "5500 Grit LSP",
+    "coreName": "Oblivion Symmetric",
+    "rg": 2.53,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/ripcord-velocity.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2281"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2281",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2281"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Shadow Tank",
+    "releaseDate": null,
+    "coverstockRaw": "Frixion M7 Pearl MCP",
+    "factoryFinish": "1000 Grit LSS",
+    "coreName": "Flux Symmetric",
+    "rg": 2.57,
+    "diff": 0.015,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/light-oil/shadow-tank.html",
+      "https://www.motivbowling.com/n_2248?ball=279386602241222522"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/n_2248?ball=279386602241222522",
+      "diff": "https://www.motivbowling.com/n_2248?ball=279386602241222522"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Sky Raptor",
+    "releaseDate": null,
+    "coverstockRaw": "Dynamic Infusion Pearl Reactive",
+    "factoryFinish": "5000 Grit LSS",
+    "coreName": "Affliction V2 Symmetric",
+    "rg": 2.48,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/sky-raptor.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2755"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2755",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2755"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Subzero Forge",
+    "releaseDate": null,
+    "coverstockRaw": "Leverage MXC Solid Reactive",
+    "factoryFinish": "2000 Grit LSS",
+    "coreName": "Detonator Symmetrical",
+    "rg": 2.47,
+    "diff": 0.055,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/subzero-forge.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=161997705953081603"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=161997705953081603",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=161997705953081603"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Supra",
+    "releaseDate": null,
+    "coverstockRaw": "Infusion Pearl Reactive",
+    "factoryFinish": "5500 Grit LSP",
+    "coreName": "High Impulse Symmetric",
+    "rg": 2.57,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/supra.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1708"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=1708",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=1708"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Supra Clutch",
+    "releaseDate": null,
+    "coverstockRaw": "Propulsion XRT Hybrid Reactive",
+    "factoryFinish": "5500 Grit LSP",
+    "coreName": "Quadfire Symmetric",
+    "rg": 2.55,
+    "diff": 0.043,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/supra-clutch.html",
+      "https://www.motivbowling.com/userfiles/filemanager/v2g3tstrv2nfp6rpddo1"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/userfiles/filemanager/v2g3tstrv2nfp6rpddo1",
+      "diff": "https://www.motivbowling.com/userfiles/filemanager/v2g3tstrv2nfp6rpddo1"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Supra Enzo",
+    "releaseDate": null,
+    "coverstockRaw": "Infusion Hybrid Reactive",
+    "factoryFinish": "5500 Grit LSP",
+    "coreName": "High Impulse Symmetric",
+    "rg": 2.57,
+    "diff": 0.05,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/supra-enzo.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2310"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2310",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2310"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Supra GT",
+    "releaseDate": null,
+    "coverstockRaw": "Propulsion XRT Pearl Reactive",
+    "factoryFinish": "5500 Grit LSP",
+    "coreName": "Quadfire V2",
+    "rg": 2.57,
+    "diff": 0.04,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/supra-gt.html",
+      "https://www.motivbowling.com/userfiles/filemanager/o6uws1vg1c8rqmg27z3w"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/userfiles/filemanager/o6uws1vg1c8rqmg27z3w",
+      "diff": "https://www.motivbowling.com/userfiles/filemanager/o6uws1vg1c8rqmg27z3w"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Supra Rally",
+    "releaseDate": null,
+    "coverstockRaw": "Propulsion DRS Pearl Reactive",
+    "factoryFinish": "5500 Grit LSP",
+    "coreName": "Quadfire V2 Symmetric",
+    "rg": 2.57,
+    "diff": 0.04,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/supra-rally.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2911"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2911",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2911"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Tank Rampage",
+    "releaseDate": null,
+    "coverstockRaw": "Alchemy Urethane",
+    "factoryFinish": "3000 Grit LSS",
+    "coreName": "Gear V2",
+    "rg": 2.55,
+    "diff": 0.02,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/tank-rampage.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=564"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=564",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=564"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Tank Rampage Pearl",
+    "releaseDate": null,
+    "coverstockRaw": "Frixion M6 Pearl MCP",
+    "factoryFinish": "1000 Grit LSS",
+    "coreName": "Gear V2 Symmetrical",
+    "rg": 2.55,
+    "diff": 0.02,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/tank-rampage-pearl.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=651928569786427400"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=651928569786427400",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=651928569786427400"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Top Thrill Hybrid",
+    "releaseDate": null,
+    "coverstockRaw": "Turmoil XP2 Hybrid Reactive",
+    "factoryFinish": "5500 Grit LSP",
+    "coreName": "Halogen V2",
+    "rg": 2.59,
+    "diff": 0.023,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/top-thrill-hybrid.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2990"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2990",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2990"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Trident Odyssey",
+    "releaseDate": null,
+    "coverstockRaw": "Coercion FYS Solid Reactive",
+    "factoryFinish": "2000 Grit LSS",
+    "coreName": "Turbulent Asymmetric",
+    "rg": 2.49,
+    "diff": 0.054,
+    "mbDiff": 0.017,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/trident-odyssey.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2432"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2432",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2432",
+      "mbDiff": "https://www.motivbowling.com/ball-comparison.html?ball=2432"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "Venom EXJ",
+    "releaseDate": null,
+    "coverstockRaw": "Turmoil MXC Solid Reactive",
+    "factoryFinish": "2000 Grit LSS",
+    "coreName": "Gear Symmetrical",
+    "rg": 2.48,
+    "diff": 0.034,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/venom-exj.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=285313112083306420"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=285313112083306420",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=285313112083306420"
+    }
+  },
+  {
+    "brand": "Motiv",
+    "name": "VIP ExJ Sigma",
+    "releaseDate": null,
+    "coverstockRaw": "Dynamic Infusion Pearl Reactive",
+    "factoryFinish": "5000 Grit LSS",
+    "coreName": "Sigma Symmetric",
+    "rg": 2.47,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/vip-exj-sigma.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2927"
+    ],
+    "readAt": {
+      "rg": "https://www.motivbowling.com/ball-comparison.html?ball=2927",
+      "diff": "https://www.motivbowling.com/ball-comparison.html?ball=2927"
+    }
   }
 ]

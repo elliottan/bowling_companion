@@ -6,6 +6,33 @@ access (ADR-137). It replaces the earlier handout, which described a run done
 from web search summaries alone (ADR-135); everything that run found has since
 been re-read against the real pages.
 
+## 2026-12-25, the balls only a distributor had confirmed (0.135.3)
+
+- Another agent looked for 162 balls and found a brand page for 138. 120 are new
+  readings in `data/seed/brand-archive-seed.json` (103 with
+  numbers); 40 of them were read again
+  here on stormbowling.com and every 15 lb number matched. MOTIV's numbers are
+  from its ball comparison page and flip cards. 15 MOTIV pages said nothing the
+  row did not already have from MOTIV.
+- **900 Global Volt is wrong and waits:** the brand's Volt is a sapphire pearl
+  (S72R Pearl, 1500 grit polished). The row, its photo and its finish are the
+  neon green Volt Solid. Find a brand page for Volt Solid, then fix both.
+- **MOTIV dates that look wrong**, with no date printed by MOTIV: Forge (2017),
+  Iron Forge, Pride and Blue Tank (all 2023-01-04), Alpha Jackal (2021-01-25,
+  reviews are from January 2020).
+- **Held:** Evoke Hysteria's flip card prints 0.036 and 0.013, while every other
+  Overload ball is 0.050 and 0.015. Hy-Road Solid's and Code Green's pages print
+  the 16 lb numbers with no weight. The pages for Dare Devil Danger, Dare Devil
+  Trick and Halo Vision repeat another ball's date. Zen/U's spec lines are
+  another ball's, its text is right. Zen Master's say pearl, its text solid.
+  Badger Infused's cover is "S28 Pearl" in one place, "Blended Pearl" in another.
+- **PSA on a symmetric core:** stormbowling.com prints one (0.012 to 0.018) for
+  symmetric balls too. It is left out, or the app would call them asymmetric.
+- 47 photos are in. Honey Badger's archived photo is orange, while the ball is
+  sold as gold pearl, so it keeps the photo it had.
+- RG now: maker 1,691, distributor 160, database 447. Photos: brand 1,526,
+  bowwwl 496, unrecorded 280.
+
 ## 2026-12-25, last: the search for the balls with no page (0.135.2)
 
 - Another agent looked for 235 of the 295 balls left and found something for 34:
