@@ -150,18 +150,37 @@
   {
     "brand": "Roto Grip",
     "name": "Idol",
-    "releaseDate": "2018",
+    "releaseDate": "2018-03-09",
     "coverstockRaw": "MicroTrax-S18 Solid Reactive",
-    "factoryFinish": "2000-grit Sanded",
+    "factoryFinish": "2000-Grit Polished",
     "coreName": "Ikon",
     "rg": 2.49,
     "diff": 0.052,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.bowlingthismonth.com/bowling-ball-review/roto-grip-idol/",
-      "https://123bowl.com/bowling-balls/roto-grip/roto-grip-idol-bowling-ball/",
-      "https://hi-sp.co.jp/product/idol/"
-    ]
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrid-idol"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.049,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.052,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.049,
+        "mbDiff": null
+      }
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrid-idol"
   },
   {
     "brand": "Roto Grip",
@@ -182,7 +201,7 @@
   {
     "brand": "Roto Grip",
     "name": "Halo",
-    "releaseDate": "2019",
+    "releaseDate": "2018-08",
     "coverstockRaw": "MicroTrax-S18 Solid Reactive",
     "factoryFinish": "2000-grit Pad",
     "coreName": "Centrum",
@@ -190,10 +209,30 @@
     "diff": 0.05,
     "mbDiff": 0.018,
     "sourceUrls": [
-      "https://tamerbowling.com/roto-grip-halo-bowling-ball-review/",
-      "https://www.11thframe.com/reviews/ball/155/Halo",
-      "https://hi-sp.co.jp/product/halo/"
-    ]
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhv-halo"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 15,
+        "rg": 2.49,
+        "diff": 0.05,
+        "mbDiff": 0.018
+      },
+      {
+        "weight": 14,
+        "rg": 2.54,
+        "diff": 0.05,
+        "mbDiff": 0.015
+      }
+    ],
+    "id": "roto-grip-halo-2019",
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhv-halo"
   },
   {
     "brand": "900 Global",
@@ -246,7 +285,7 @@
   {
     "brand": "900 Global",
     "name": "Reality",
-    "releaseDate": "2021",
+    "releaseDate": "2021-01-29",
     "coverstockRaw": "S84 Response Solid Reactive",
     "factoryFinish": "2000-grit Abralon",
     "coreName": "Disturbance",
@@ -254,6 +293,7 @@
     "diff": 0.052,
     "mbDiff": 0.018,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmgte-reality",
       "https://www.bowlingthismonth.com/bowling-ball-review/900-global-reality/",
       "https://www.bowlersparadise.com/products/900global-reality-bowling-ball",
       "https://www.absbowling.co.jp/product/reality/"
@@ -289,12 +329,13 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmgte-reality"
   },
   {
     "brand": "900 Global",
     "name": "Altered Reality",
-    "releaseDate": "2022",
+    "releaseDate": "2021-12-10",
     "coverstockRaw": "S84 Response Pearl Reactive",
     "factoryFinish": "1500-grit Polished",
     "coreName": "Disturbance",
@@ -302,6 +343,7 @@
     "diff": 0.052,
     "mbDiff": 0.018,
     "sourceUrls": [
+      "https://www.stormbowling.com/900-global-altered-reality-bowling-ball",
       "https://www.bowlingthismonth.com/bowling-ball-review/900-global-altered-reality/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/altered-reality",
       "https://www.absbowling.co.jp/product/altered-reality/"
@@ -337,7 +379,9 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "id": "900-global-altered-reality-2022",
+    "productUrl": "https://www.stormbowling.com/900-global-altered-reality-bowling-ball"
   },
   {
     "brand": "Motiv",
@@ -351,6 +395,8 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/light-medium-oil/venom-shock.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=114",
+      "https://www.motivbowling.com/blog/what-is-a-benchmark-ball.html",
       "https://www.bowling.com/products/motiv-venom-shock.htm",
       "https://www.bowwwl.com/bowling-ball-database/motiv/venom-shock",
       "https://www.absbowling.co.jp/product/product-1114/"
@@ -409,7 +455,7 @@
   {
     "brand": "Motiv",
     "name": "Forge",
-    "releaseDate": "2017",
+    "releaseDate": "2019",
     "coverstockRaw": "Coercion HFS Solid Reactive",
     "factoryFinish": "3000-grit Sanded",
     "coreName": "Detonator",
@@ -417,9 +463,13 @@
     "diff": 0.055,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/forge.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1476",
       "https://www.bowlingthismonth.com/bowling-ball-review/motiv-forge/",
       "https://www.discountbowlingsupply.com/products/motiv-forge",
-      "https://www.absbowling.co.jp/product/forge/"
+      "https://www.absbowling.co.jp/product/forge/",
+      "https://www.bowling.com/products/motiv-forge.htm",
+      "https://bowlingworld.com/products/motiv-forge"
     ],
     "productUrl": "https://www.motivbowling.com/products/balls/retired-balls/forge.html",
     "weights": [
@@ -441,7 +491,8 @@
         "diff": 0.054,
         "mbDiff": null
       }
-    ]
+    ],
+    "id": "motiv-forge-2017"
   },
   {
     "brand": "Storm",
@@ -1316,6 +1367,7 @@
     "diff": 0.053,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/900-global-wolverine-bowling-ball",
       "https://www.900global.com",
       "https://assets.1.commercebuild.com/d186dcd2044cf54d8e48876defef4907/contents/BBMGWL/thumbnail/big_BBMGWL.png",
       "https://www.bowwwl.com/bowling-ball-database/900-global/wolverine",
@@ -1358,7 +1410,8 @@
         "sku": "BBMGWL",
         "color": "Navy/Aqua"
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/900-global-wolverine-bowling-ball"
   },
   {
     "brand": "900 Global",
@@ -1371,6 +1424,7 @@
     "diff": 0.051,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmgzm-zen-master",
       "https://www.900global.com",
       "https://assets.1.commercebuild.com/d186dcd2044cf54d8e48876defef4907/contents/BBMGZM/BBMGZM.png",
       "https://www.bowwwl.com/bowling-ball-database/900-global/zen-master",
@@ -1413,7 +1467,8 @@
         "sku": "BBMGZM",
         "color": "Magenta/Black/Green"
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmgzm-zen-master"
   },
   {
     "brand": "Storm",
@@ -2045,6 +2100,7 @@
     "diff": 0.05,
     "mbDiff": 0.018,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrph-halo-pearl",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/halo-pearl",
       "https://hi-sp.co.jp/product/halo-pearl/"
     ],
@@ -2064,7 +2120,7 @@
       {
         "weight": 14,
         "rg": 2.54,
-        "diff": 0.044,
+        "diff": 0.05,
         "mbDiff": 0.015
       },
       {
@@ -2079,7 +2135,8 @@
         "diff": 0.04,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrph-halo-pearl"
   },
   {
     "brand": "Pyramid",
@@ -2356,6 +2413,7 @@
     "diff": 0.058,
     "mbDiff": 0.02,
     "sourceUrls": [
+      "https://web.archive.org/web/20180126222140/http://www.stormbowling.com/code-green-bbmtgc15",
       "https://www.bowwwl.com/bowling-ball-database/storm/code-green",
       "https://hi-sp.co.jp/product/code-green/"
     ],
@@ -3475,6 +3533,8 @@
     "diff": 0.036,
     "mbDiff": 0.013,
     "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/light-medium-oil/black-venom.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2847",
       "https://www.bowwwl.com/bowling-ball-database/motiv/black-venom",
       "https://www.absbowling.co.jp/product/product-1108/"
     ],
@@ -3523,6 +3583,7 @@
     "diff": 0.034,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/light-medium-oil/hyper-venom.html",
       "https://www.bowwwl.com/bowling-ball-database/motiv/hyper-venom",
       "https://www.absbowling.co.jp/product/product-1084/"
     ],
@@ -3708,13 +3769,15 @@
     "brand": "Motiv",
     "name": "Primal Ghost",
     "releaseDate": "2025-09-17",
-    "coverstockRaw": "Solid Reactive",
+    "coverstockRaw": "Coercion HFS Solid Reactive",
     "factoryFinish": "3000 LSS",
     "coreName": "Impulse V2",
     "rg": 2.55,
     "diff": 0.05,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.motivbowling.com/userfiles/filemanager/ymyo831nq8bcnmu86479",
+      "https://www.motivbowling.com/ball-comparison.html?ball=682645258566245868",
       "https://www.bowwwl.com/bowling-ball-database/motiv/primal-ghost",
       "https://www.absbowling.co.jp/product/product-578/"
     ],
@@ -3859,6 +3922,8 @@
     "diff": 0.043,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.motivbowling.com/products/balls/retired-balls/supra-clutch.html",
+      "https://www.motivbowling.com/userfiles/filemanager/v2g3tstrv2nfp6rpddo1",
       "https://www.bowwwl.com/bowling-ball-database/motiv/supra-clutch",
       "https://www.absbowling.co.jp/product/product-774/"
     ],
@@ -3954,7 +4019,8 @@
     "diff": 0.055,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.motivbowling.com/products/balls/medium-heavy-oil/forge-fuel.html"
+      "https://www.motivbowling.com/products/balls/medium-heavy-oil/forge-fuel.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1740"
     ],
     "weights": [
       {
@@ -4002,6 +4068,7 @@
     "mbDiff": 0.015,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/heavy-oil/jackal-onyx.html",
+      "https://www.motivbowling.com/userfiles/filemanager/jw2jn2hq6x9r5jz3a69x",
       "https://www.absbowling.co.jp/product/product-1037/"
     ],
     "weights": [
@@ -4086,7 +4153,8 @@
     "diff": 0.037,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.motivbowling.com/products/balls/light-oil/max-thrill-hybrid.html"
+      "https://www.motivbowling.com/products/balls/light-oil/max-thrill-hybrid.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=246219714677731733"
     ],
     "weights": [
       {
@@ -4137,7 +4205,7 @@
   {
     "brand": "Motiv",
     "name": "Pride",
-    "releaseDate": "2023-01-04",
+    "releaseDate": "2021-10-13",
     "coverstockRaw": "Coercion UCS Solid Reactive",
     "factoryFinish": "4000 Grit LSS",
     "coreName": "Dominion",
@@ -4146,7 +4214,9 @@
     "mbDiff": 0.01,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/pride.html",
-      "https://www.absbowling.co.jp/product/pride/"
+      "https://www.absbowling.co.jp/product/pride/",
+      "https://bowlersparadise.com/products/motiv-pride-bowling-ball-1",
+      "https://cheapbowlingballs.com/products/motiv-pride-tl215"
     ],
     "weights": [
       {
@@ -4180,7 +4250,8 @@
         "mbDiff": 0.007
       }
     ],
-    "productUrl": "https://www.motivbowling.com/products/balls/retired-balls/pride.html"
+    "productUrl": "https://www.motivbowling.com/products/balls/retired-balls/pride.html",
+    "id": "motiv-pride-2023"
   },
   {
     "brand": "Motiv",
@@ -4193,7 +4264,8 @@
     "diff": 0.015,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.motivbowling.com/products/balls/light-oil/shadow-tank.html"
+      "https://www.motivbowling.com/products/balls/light-oil/shadow-tank.html",
+      "https://www.motivbowling.com/n_2248?ball=279386602241222522"
     ],
     "weights": [
       {
@@ -4228,7 +4300,8 @@
     "diff": 0.023,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.motivbowling.com/products/balls/retired-balls/top-thrill-hybrid.html"
+      "https://www.motivbowling.com/products/balls/retired-balls/top-thrill-hybrid.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2990"
     ],
     "weights": [
       {
@@ -4375,7 +4448,7 @@
   {
     "brand": "Motiv",
     "name": "Blue Tank",
-    "releaseDate": "2023-01-04",
+    "releaseDate": "2022-05-18",
     "coverstockRaw": "Frixion M3 Pearl MCP",
     "factoryFinish": "1000 Grit LSS",
     "coreName": "Halogen V2",
@@ -4384,7 +4457,10 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/blue-tank.html",
-      "https://www.absbowling.co.jp/product/blue-tank/"
+      "https://www.motivbowling.com/ball-comparison.html?ball=2613",
+      "https://www.absbowling.co.jp/product/blue-tank/",
+      "https://www.bowlingball.com/products/bowling-balls/motiv/16707/blue-tank.html",
+      "https://www.bowlingshopeurope.eu/en/blue-tank.html"
     ],
     "weights": [
       {
@@ -4418,7 +4494,8 @@
         "mbDiff": null
       }
     ],
-    "productUrl": "https://www.motivbowling.com/products/balls/retired-balls/blue-tank.html"
+    "productUrl": "https://www.motivbowling.com/products/balls/retired-balls/blue-tank.html",
+    "id": "motiv-blue-tank-2023"
   },
   {
     "brand": "Motiv",
@@ -4520,7 +4597,7 @@
   {
     "brand": "Motiv",
     "name": "Iron Forge",
-    "releaseDate": "2023-01-04",
+    "releaseDate": "2021-11-24",
     "coverstockRaw": "Infusion MVP Pearl Reactive",
     "factoryFinish": "5000 Grit LSP",
     "coreName": "Detonator",
@@ -4529,7 +4606,10 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/iron-forge.html",
-      "https://www.absbowling.co.jp/product/iron-forge/"
+      "https://www.motivbowling.com/ball-comparison.html?ball=2371",
+      "https://www.absbowling.co.jp/product/iron-forge/",
+      "https://www.discountbowlingsupply.com/products/motiv-iron-forge-bowling-ball",
+      "https://cheapbowlingballs.com/products/motiv-iron-forge-tl226"
     ],
     "weights": [
       {
@@ -4563,7 +4643,8 @@
         "mbDiff": null
       }
     ],
-    "productUrl": "https://www.motivbowling.com/products/balls/retired-balls/iron-forge.html"
+    "productUrl": "https://www.motivbowling.com/products/balls/retired-balls/iron-forge.html",
+    "id": "motiv-iron-forge-2023"
   },
   {
     "brand": "Motiv",
@@ -4577,6 +4658,7 @@
     "mbDiff": 0.015,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/jackal-ambush.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2846",
       "https://www.absbowling.co.jp/product/jackal-ambush/"
     ],
     "weights": [
@@ -4624,7 +4706,8 @@
     "diff": 0.037,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.motivbowling.com/products/balls/retired-balls/max-thrill-solid.html"
+      "https://www.motivbowling.com/products/balls/retired-balls/max-thrill-solid.html",
+      "https://www.motivbowling.com/userfiles/filemanager/hg47m658ofozlkaqneuc"
     ],
     "weights": [
       {
@@ -4780,6 +4863,7 @@
     "mbDiff": 0.01,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/pride-liberty.html",
+      "https://www.motivbowling.com/n_2248?ball=697297341753465222",
       "https://www.absbowling.co.jp/product/pride-liberty/"
     ],
     "weights": [
@@ -4828,6 +4912,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/primal-rage-evolution.html",
+      "https://www.motivbowling.com/userfiles/filemanager/cf5gzcyjr2v6zlt5yie0",
       "https://www.absbowling.co.jp/product/primal-rage-evolution/"
     ],
     "weights": [
@@ -4876,6 +4961,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/primal-shock.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2873",
       "https://www.absbowling.co.jp/product/primal-shock/"
     ],
     "weights": [
@@ -4924,6 +5010,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/raptor-fury.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=613420328004887993",
       "https://www.absbowling.co.jp/product/raptor-fury/"
     ],
     "weights": [
@@ -4972,6 +5059,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/raptor-rush.html",
+      "https://www.motivbowling.com/userfiles/filemanager/62o54qyelsug999s9ma3",
       "https://www.absbowling.co.jp/product/raptor-rush/"
     ],
     "weights": [
@@ -5068,6 +5156,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/subzero-forge.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=161997705953081603",
       "https://www.absbowling.co.jp/product/subzero-forge/"
     ],
     "weights": [
@@ -5116,6 +5205,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/supra-gt.html",
+      "https://www.motivbowling.com/userfiles/filemanager/o6uws1vg1c8rqmg27z3w",
       "https://www.absbowling.co.jp/product/supra-gt/"
     ],
     "weights": [
@@ -5164,6 +5254,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/supra-rally.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2911",
       "https://www.absbowling.co.jp/product/supra-rally/"
     ],
     "weights": [
@@ -5211,7 +5302,8 @@
     "diff": 0.02,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.motivbowling.com/products/balls/retired-balls/tank-rampage-pearl.html"
+      "https://www.motivbowling.com/products/balls/retired-balls/tank-rampage-pearl.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=651928569786427400"
     ],
     "weights": [
       {
@@ -5247,6 +5339,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/venom-exj.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=285313112083306420",
       "https://www.absbowling.co.jp/product/venom-exj/"
     ],
     "weights": [
@@ -5295,6 +5388,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/vip-exj-sigma.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2927",
       "https://www.absbowling.co.jp/product/vip-exj-sigma/"
     ],
     "weights": [
@@ -5330,7 +5424,8 @@
     "diff": 0.023,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.motivbowling.com/products/balls/entry-level/ascend-red-black-tangerine.html"
+      "https://www.motivbowling.com/products/balls/entry-level/ascend-red-black-tangerine.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=630991936454381377"
     ],
     "weights": [
       {
@@ -5401,7 +5496,8 @@
     "diff": 0.028,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.motivbowling.com/products/balls/spare/aspire-purple-silver-black.html"
+      "https://www.motivbowling.com/products/balls/spare/aspire-purple-silver-black.html",
+      "https://www.motivbowling.com/userfiles/filemanager/7o0rr0z9ycln5dac81h9"
     ],
     "weights": [
       {
@@ -5476,7 +5572,7 @@
   {
     "brand": "Motiv",
     "name": "Alpha Jackal",
-    "releaseDate": "2021-01-25",
+    "releaseDate": "2020-01",
     "coverstockRaw": "Coercion HV3 Solid Reactive",
     "factoryFinish": "2000 Grit LSS",
     "coreName": "Predator V2",
@@ -5485,7 +5581,10 @@
     "mbDiff": 0.015,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/alpha-jackal.html",
-      "https://www.absbowling.co.jp/product/alpha-jackal/"
+      "https://www.motivbowling.com/ball-comparison.html?ball=1740",
+      "https://www.absbowling.co.jp/product/alpha-jackal/",
+      "https://bowlersparadise.com/products/motiv-alpha-jackal-bowling-ball",
+      "https://www.bowling.com/products/motiv-alpha-jackal.htm"
     ],
     "weights": [
       {
@@ -5507,7 +5606,8 @@
         "mbDiff": 0.014
       }
     ],
-    "productUrl": "https://www.motivbowling.com/products/balls/retired-balls/alpha-jackal.html"
+    "productUrl": "https://www.motivbowling.com/products/balls/retired-balls/alpha-jackal.html",
+    "id": "motiv-alpha-jackal-2021"
   },
   {
     "brand": "Motiv",
@@ -5521,6 +5621,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/carbide-tank.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2779",
       "https://www.absbowling.co.jp/product/carbide-tank/"
     ],
     "weights": [
@@ -5605,6 +5706,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/desert-tank.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1886",
       "https://www.absbowling.co.jp/product/desert-tank/"
     ],
     "weights": [
@@ -5641,6 +5743,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/forge-ember.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2715",
       "https://www.absbowling.co.jp/product/forge-ember/"
     ],
     "weights": [
@@ -5785,6 +5888,7 @@
     "mbDiff": 0.019,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/golden-jackal.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1505",
       "https://www.absbowling.co.jp/product/golden-jackal/"
     ],
     "weights": [
@@ -5821,6 +5925,7 @@
     "mbDiff": 0.015,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/jackal-flash.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1927",
       "https://www.absbowling.co.jp/product/jackal-flash/"
     ],
     "weights": [
@@ -5917,6 +6022,7 @@
     "mbDiff": 0.015,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/mythic-jackal.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2533",
       "https://www.absbowling.co.jp/product/mythic-jackal/"
     ],
     "weights": [
@@ -5964,7 +6070,8 @@
     "diff": 0.042,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.motivbowling.com/products/balls/retired-balls/octane-carbon.html"
+      "https://www.motivbowling.com/products/balls/retired-balls/octane-carbon.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=563"
     ],
     "weights": [
       {
@@ -6059,7 +6166,8 @@
     "diff": 0.015,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.motivbowling.com/products/balls/retired-balls/purple-tank.html"
+      "https://www.motivbowling.com/products/balls/retired-balls/purple-tank.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2164"
     ],
     "weights": [
       {
@@ -6130,6 +6238,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/ripcord-flight.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1870",
       "https://www.absbowling.co.jp/product/ripcord-flight/"
     ],
     "weights": [
@@ -6178,6 +6287,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/ripcord-velocity.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2281",
       "https://www.absbowling.co.jp/product/ripcord-velocity/"
     ],
     "weights": [
@@ -6226,6 +6336,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/sky-raptor.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2755",
       "https://www.absbowling.co.jp/product/sky-raptor/"
     ],
     "weights": [
@@ -6274,6 +6385,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/supra.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=1708",
       "https://www.bowwwl.com/bowling-ball-database/motiv/supra",
       "https://www.absbowling.co.jp/product/supra/"
     ],
@@ -6323,6 +6435,7 @@
     "mbDiff": null,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/supra-enzo.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2310",
       "https://www.absbowling.co.jp/product/supra-enzo/"
     ],
     "weights": [
@@ -6370,7 +6483,8 @@
     "diff": 0.02,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.motivbowling.com/products/balls/retired-balls/tank-rampage.html"
+      "https://www.motivbowling.com/products/balls/retired-balls/tank-rampage.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=564"
     ],
     "weights": [
       {
@@ -6502,6 +6616,7 @@
     "mbDiff": 0.017,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/trident-odyssey.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=2432",
       "https://www.absbowling.co.jp/product/trident-odyssey/"
     ],
     "weights": [
@@ -8954,6 +9069,7 @@
     "mbDiff": 0.015,
     "sourceUrls": [
       "https://www.motivbowling.com/products/balls/retired-balls/jackal-exj.html",
+      "https://www.motivbowling.com/ball-comparison.html?ball=831351173798876785",
       "https://www.absbowling.co.jp/product/product-809/"
     ],
     "weights": [
@@ -11620,7 +11736,7 @@
   {
     "brand": "900 Global",
     "name": "Cove",
-    "releaseDate": "2025-07-18",
+    "releaseDate": "2025-08-15",
     "coverstockRaw": "RB 85 Hybrid",
     "factoryFinish": "4000 Abralon",
     "coreName": "Magna A.I.",
@@ -11628,6 +11744,7 @@
     "diff": 0.044,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20250716181915/https://www.stormbowling.com/cove-bbmgvc12",
       "https://www.bowwwl.com/bowling-ball-database/900-global/cove",
       "https://www.bowlingthismonth.com/bowling-ball-review/900-global-cove/",
       "https://www.bowling.com/products/900global-cove.htm",
@@ -11678,6 +11795,7 @@
     "diff": 0.044,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20250815151236/https://www.stormbowling.com/ember-bbmgmr15",
       "https://www.bowwwl.com/bowling-ball-database/900-global/ember",
       "https://www.bowling.com/products/900global-ember.htm",
       "https://www.absbowling.co.jp/product/product-770/"
@@ -13152,6 +13270,7 @@
     "diff": 0.052,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/roto-grip-idol-helios-bowling-ball",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/idol-helios",
       "https://www.bowling.com/products/roto-grip-idol-helios.htm",
       "https://hi-sp.co.jp/product/idol-helios/"
@@ -13188,7 +13307,8 @@
         "diff": 0.035,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/roto-grip-idol-helios-bowling-ball"
   },
   {
     "brand": "Roto Grip",
@@ -13201,6 +13321,7 @@
     "diff": 0.052,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrdp-idol-pearl",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/idol-pearl",
       "https://www.bowling.com/products/roto-grip-idol-pearl.htm",
       "https://hi-sp.co.jp/product/idol-pearl/"
@@ -13237,7 +13358,8 @@
         "diff": 0.035,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrdp-idol-pearl"
   },
   {
     "brand": "Roto Grip",
@@ -13299,6 +13421,7 @@
     "diff": 0.05,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20251003161115/https://www.stormbowling.com/products/equipment/bowling-balls/bbmrrm-rockstar-amped",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/rockstar-amped",
       "https://www.bowling.com/products/roto-grip-rockstar-amped.htm",
       "https://www.bowlingthismonth.com/bowling-ball-review/roto-grip-rockstar-amped/",
@@ -14048,6 +14171,7 @@
     "diff": 0.052,
     "mbDiff": 0.019,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmvsn-super-nova",
       "https://www.bowwwl.com/bowling-ball-database/storm/super-nova",
       "https://www.bowling.com/products/discontinued/storm-super-nova.htm",
       "https://www.bowlingthismonth.com/bowling-ball-review/storm-super-nova/",
@@ -14086,7 +14210,8 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmvsn-super-nova"
   },
   {
     "brand": "Storm",
@@ -14584,6 +14709,7 @@
     "diff": 0.053,
     "mbDiff": 0.017,
     "sourceUrls": [
+      "https://web.archive.org/web/20210117191611/https://www.stormbowling.com/physix-physix",
       "https://www.bowwwl.com/bowling-ball-database/storm/physix",
       "https://www.bowling.com/products/storm-physix.htm",
       "https://www.bowlersmart.com/product/storm-physix-bowling-ball/",
@@ -21977,6 +22103,7 @@
     "diff": 0.05,
     "mbDiff": 0.014,
     "sourceUrls": [
+      "https://www.stormbowling.com/900-global-eternity-pi-bowling-ball",
       "https://www.bowwwl.com/bowling-ball-database/900-global/eternity-pi",
       "https://www.absbowling.co.jp/product/eternity-pi/"
     ],
@@ -22011,7 +22138,8 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/900-global-eternity-pi-bowling-ball"
   },
   {
     "brand": "900 Global",
@@ -22024,6 +22152,7 @@
     "diff": 0.056,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/900-global-sublime-bowling-ball",
       "https://www.bowwwl.com/bowling-ball-database/900-global/sublime",
       "https://www.absbowling.co.jp/product/sublime/"
     ],
@@ -22058,7 +22187,8 @@
         "diff": 0.035,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/900-global-sublime-bowling-ball"
   },
   {
     "brand": "900 Global",
@@ -23547,6 +23677,7 @@
     "diff": 0.052,
     "mbDiff": 0.011,
     "sourceUrls": [
+      "https://www.stormbowling.com/roto-grip-rubicon-uc3-bowling-ball",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/rubicon-uc3",
       "https://hi-sp.co.jp/product/rubicon-uc3/"
     ],
@@ -23581,7 +23712,8 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/roto-grip-rubicon-uc3-bowling-ball"
   },
   {
     "brand": "Roto Grip",
@@ -23589,11 +23721,12 @@
     "releaseDate": "2020-01-17",
     "coverstockRaw": "MicroTrax-S20 Solid Reactive",
     "factoryFinish": "2000 Abralon",
-    "coreName": null,
+    "coreName": "E.T.",
     "rg": 2.52,
     "diff": 0.054,
     "mbDiff": 0.016,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrfo-ufo",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/ufo",
       "https://hi-sp.co.jp/product/ufo/"
     ],
@@ -23628,7 +23761,8 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrfo-ufo"
   },
   {
     "brand": "Roto Grip",
@@ -24017,6 +24151,7 @@
     "diff": 0.05,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20220123215947/https://www.stormbowling.com/spectre-bbmvsp15",
       "https://www.bowwwl.com/bowling-ball-database/storm/spectre",
       "https://hi-sp.co.jp/product/spectre/"
     ],
@@ -24907,6 +25042,7 @@
     "diff": 0.05,
     "mbDiff": 0.014,
     "sourceUrls": [
+      "https://www.stormbowling.com/900-global-eternity-bowling-ball",
       "https://www.bowwwl.com/bowling-ball-database/900-global/eternity",
       "https://www.absbowling.co.jp/product/eternity/"
     ],
@@ -24941,7 +25077,8 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/900-global-eternity-bowling-ball"
   },
   {
     "brand": "900 Global",
@@ -25084,6 +25221,7 @@
     "diff": 0.054,
     "mbDiff": 0.019,
     "sourceUrls": [
+      "https://www.stormbowling.com/900-global-harsh-reality-bowling-ball",
       "https://www.bowwwl.com/bowling-ball-database/900-global/harsh-reality",
       "https://www.absbowling.co.jp/product/harsh-reality/"
     ],
@@ -25118,7 +25256,8 @@
         "diff": 0.031,
         "mbDiff": 0.009
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/900-global-harsh-reality-bowling-ball"
   },
   {
     "brand": "900 Global",
@@ -25131,6 +25270,7 @@
     "diff": 0.054,
     "mbDiff": 0.019,
     "sourceUrls": [
+      "https://web.archive.org/web/20250618072734/https://www.stormbowling.com/all-balls/harsh-reality-pearl-bbmgrl12",
       "https://www.bowwwl.com/bowling-ball-database/900-global/harsh-reality-pearl",
       "https://www.absbowling.co.jp/product/product-1068/"
     ],
@@ -25679,6 +25819,7 @@
     "diff": 0.042,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/900-global-xponent-bowling-ball",
       "https://www.bowwwl.com/bowling-ball-database/900-global/xponent",
       "https://www.absbowling.co.jp/product/xponent/"
     ],
@@ -25713,19 +25854,21 @@
         "diff": 0.035,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/900-global-xponent-bowling-ball"
   },
   {
     "brand": "900 Global",
     "name": "Xponent Pearl",
     "releaseDate": "2024-02-16",
     "coverstockRaw": "Reserve Blend 702 Pearl Reactive",
-    "factoryFinish": "4000 Abralon",
+    "factoryFinish": "Reacta Gloss",
     "coreName": "Shrapnel 2.0",
     "rg": 2.48,
     "diff": 0.042,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/900-global-xponent-pearl-bowling-ball",
       "https://www.bowwwl.com/bowling-ball-database/900-global/xponent-pearl",
       "https://www.absbowling.co.jp/product/xponent-pearl/"
     ],
@@ -25760,7 +25903,8 @@
         "diff": 0.035,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/900-global-xponent-pearl-bowling-ball"
   },
   {
     "brand": "900 Global",
@@ -25773,6 +25917,7 @@
     "diff": 0.051,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/900-global-zen-gold-label-bowling-ball",
       "https://www.bowwwl.com/bowling-ball-database/900-global/zen-gold-label",
       "https://www.absbowling.co.jp/product/zen-gold-label/"
     ],
@@ -25807,7 +25952,8 @@
         "diff": 0.04,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/900-global-zen-gold-label-bowling-ball"
   },
   {
     "brand": "900 Global",
@@ -33421,6 +33567,7 @@
     "diff": 0.053,
     "mbDiff": 0.016,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrxe-rst-x-3",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/rst-x-3",
       "https://hi-sp.co.jp/product/rst-x-3/"
     ],
@@ -33455,7 +33602,8 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrxe-rst-x-3"
   },
   {
     "brand": "Roto Grip",
@@ -35106,6 +35254,7 @@
     "diff": 0.029,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/storm-lightning-blackout-bowling-ball",
       "https://www.bowwwl.com/bowling-ball-database/storm/lightning-blackout",
       "https://hi-sp.co.jp/product/lightning_blackout/"
     ],
@@ -35140,7 +35289,8 @@
         "diff": 0.037,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/storm-lightning-blackout-bowling-ball"
   },
   {
     "brand": "Storm",
@@ -37297,6 +37447,7 @@
     "diff": 0.052,
     "mbDiff": 0.02,
     "sourceUrls": [
+      "https://web.archive.org/web/20231002113608/https://www.stormbowling.com/virtual-energy-blackout-bbmvek15",
       "https://www.bowwwl.com/bowling-ball-database/storm/virtual-energy-blackout",
       "https://hi-sp.co.jp/product/virtual-energy-blackout/"
     ],
@@ -37592,6 +37743,7 @@
     "diff": 0.041,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20200804023244/https://www.900global.com/badger/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/badger",
       "https://www.absbowling.co.jp/product/badger/"
     ],
@@ -37627,6 +37779,7 @@
     "diff": 0.041,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvl-dare-devil",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/dare-devil",
       "https://hi-sp.co.jp/product/daredevil/"
     ],
@@ -37661,7 +37814,8 @@
         "diff": 0.035,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvl-dare-devil"
   },
   {
     "brand": "900 Global",
@@ -38163,6 +38317,7 @@
     "diff": 0.056,
     "mbDiff": 0.018,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bt1rhu-hot-cell",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/hot-cell",
       "https://hi-sp.co.jp/product/hot-cell/"
     ],
@@ -38197,7 +38352,8 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bt1rhu-hot-cell"
   },
   {
     "brand": "Roto Grip",
@@ -38328,6 +38484,7 @@
     "diff": 0.056,
     "mbDiff": 0.018,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrcn-nuclear-cell",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/nuclear-cell",
       "https://hi-sp.co.jp/product/nuclear-cell/"
     ],
@@ -38362,7 +38519,8 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrcn-nuclear-cell"
   },
   {
     "brand": "Storm",
@@ -40038,6 +40196,7 @@
     "diff": 0.041,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20200930191755/https://www.900global.com/badger-infused/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/badger-infused",
       "https://www.absbowling.co.jp/product/badger-infused/"
     ],
@@ -40623,6 +40782,7 @@
     "diff": 0.058,
     "mbDiff": 0.021,
     "sourceUrls": [
+      "https://web.archive.org/web/20200804022242/https://www.900global.com/covert-ops/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/covert-ops",
       "https://www.absbowling.co.jp/product/covert-ops/"
     ],
@@ -40702,6 +40862,7 @@
     "diff": 0.03,
     "mbDiff": 0.011,
     "sourceUrls": [
+      "https://web.archive.org/web/20200809025058/https://www.900global.com/desert-ops/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/desert-ops",
       "https://www.absbowling.co.jp/product/desert-ops/"
     ],
@@ -40878,6 +41039,7 @@
     "diff": 0.049,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20200804024922/https://www.900global.com/eon/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/eon",
       "https://www.absbowling.co.jp/product/eon/"
     ],
@@ -40925,6 +41087,7 @@
     "diff": 0.049,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20200930180601/https://www.900global.com/eon-infinite/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/eon-infinite",
       "https://www.absbowling.co.jp/product/eon-infinite/"
     ],
@@ -40963,7 +41126,7 @@
   },
   {
     "brand": "900 Global",
-    "name": "Equillibrium",
+    "name": "Equilibrium",
     "releaseDate": "2020-01-16",
     "coverstockRaw": "S74R Hybrid Reactive",
     "factoryFinish": "4000 Abralon",
@@ -40972,6 +41135,7 @@
     "diff": 0.045,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20200804020056/https://www.900global.com/equilibrium/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/equillibrium",
       "https://www.absbowling.co.jp/product/equilibrium/"
     ],
@@ -40994,7 +41158,8 @@
         "diff": null,
         "mbDiff": null
       }
-    ]
+    ],
+    "id": "900-global-equillibrium-2020"
   },
   {
     "brand": "900 Global",
@@ -41007,6 +41172,7 @@
     "diff": 0.048,
     "mbDiff": 0.014,
     "sourceUrls": [
+      "https://web.archive.org/web/20200930190538/https://www.900global.com/flux/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/flux",
       "https://www.absbowling.co.jp/product/flux-pearl-2/"
     ],
@@ -41136,6 +41302,7 @@
     "diff": 0.041,
     "mbDiff": 0.008,
     "sourceUrls": [
+      "https://web.archive.org/web/20200930193017/https://www.900global.com/honey-badger/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/honey-badger",
       "https://www.absbowling.co.jp/product/honey-badger/"
     ],
@@ -41819,12 +41986,13 @@
     "name": "Inception DCT",
     "releaseDate": "2017-07-07",
     "coverstockRaw": "S86 R Solid Reactive",
-    "factoryFinish": "2000 Abralon",
+    "factoryFinish": "ICE \"I\" Pad (1,500 Grit)",
     "coreName": "Adaptor/D",
     "rg": 2.48,
     "diff": 0.055,
     "mbDiff": 0.024,
     "sourceUrls": [
+      "https://web.archive.org/web/20200804022341/https://www.900global.com/inception-dct/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/inception-dct",
       "https://www.absbowling.co.jp/product/inception-dct/"
     ],
@@ -41872,6 +42040,7 @@
     "diff": 0.055,
     "mbDiff": 0.024,
     "sourceUrls": [
+      "https://web.archive.org/web/20200929191450/https://www.900global.com/inception-dct-pearl/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/inception-dct-pearl",
       "https://www.absbowling.co.jp/product/inception-dct-pearl/"
     ],
@@ -42857,6 +43026,7 @@
     "diff": 0.038,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20200809025457/https://www.900global.com/truth-tour/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/truth-tour",
       "https://www.absbowling.co.jp/product/truth-tour/"
     ],
@@ -42892,6 +43062,7 @@
     "diff": 0.05,
     "mbDiff": 0.014,
     "sourceUrls": [
+      "https://web.archive.org/web/20200804021037/https://www.900global.com/volatility/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/volatility",
       "https://www.absbowling.co.jp/product/volatility/"
     ],
@@ -42979,16 +43150,18 @@
   {
     "brand": "900 Global",
     "name": "Volt",
-    "releaseDate": "2020-03-10",
-    "coverstockRaw": "S72R Solid Reactive",
-    "factoryFinish": "2000 Abralon",
+    "releaseDate": "2019-07-16",
+    "coverstockRaw": "S72R Pearl Reactive",
+    "factoryFinish": "1500 Grit, Polished",
     "coreName": "Charged",
     "rg": 2.56,
     "diff": 0.047,
     "mbDiff": null,
     "sourceUrls": [
-      "https://www.bowwwl.com/bowling-ball-database/900-global/volt",
-      "https://www.absbowling.co.jp/product/volt/"
+      "https://web.archive.org/web/20200930185725/https://www.900global.com/volt/",
+      "https://www.absbowling.co.jp/product/volt/",
+      "https://cheapbowlingballs.com/products/volt",
+      "https://bowling.com/products/900global-volt.htm"
     ],
     "weights": [
       {
@@ -43025,6 +43198,55 @@
   },
   {
     "brand": "900 Global",
+    "name": "Volt Solid",
+    "releaseDate": "2020-03-10",
+    "coverstockRaw": "S72R Solid Reactive",
+    "factoryFinish": "2000 Abralon",
+    "coreName": "Charged",
+    "rg": 2.56,
+    "diff": 0.047,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://www.bowwwl.com/bowling-ball-database/900-global/volt",
+      "https://www.bowling.com/products/900global-volt-solid.htm",
+      "https://cheapbowlingballs.com/products/volt-solid"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.52,
+        "diff": 0.049,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.56,
+        "diff": 0.047,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.64,
+        "diff": 0.023,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.58,
+        "diff": 0.04,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.6,
+        "diff": 0.04,
+        "mbDiff": null
+      }
+    ],
+    "id": "900-global-volt-2020"
+  },
+  {
+    "brand": "900 Global",
     "name": "White Hot Badger",
     "releaseDate": "2019-01-07",
     "coverstockRaw": "S71 Pearl Reactive",
@@ -43034,6 +43256,7 @@
     "diff": 0.041,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20200930193225/https://www.900global.com/white-hot-badger/",
       "https://www.bowwwl.com/bowling-ball-database/900-global/white-hot-badger",
       "https://www.absbowling.co.jp/product/white-hot-badger/"
     ],
@@ -43245,6 +43468,7 @@
     "diff": 0.027,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/900-global-zen-u-bowling-ball",
       "https://www.bowwwl.com/bowling-ball-database/900-global/zen-u",
       "https://www.absbowling.co.jp/product/zen-u/"
     ],
@@ -43279,7 +43503,8 @@
         "diff": 0.035,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/900-global-zen-u-bowling-ball"
   },
   {
     "brand": "Brunswick",
@@ -79668,13 +79893,14 @@
     "diff": 0.058,
     "mbDiff": 0.013,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrcd-critical",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/critical",
       "https://hi-sp.co.jp/product/critical/"
     ],
     "weights": [
       {
         "weight": 16,
-        "rg": 2.48,
+        "rg": 2.49,
         "diff": 0.051,
         "mbDiff": 0.012
       },
@@ -79687,7 +79913,7 @@
       {
         "weight": 14,
         "rg": 2.54,
-        "diff": 0.048,
+        "diff": 0.049,
         "mbDiff": 0.011
       },
       {
@@ -79702,7 +79928,8 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrcd-critical"
   },
   {
     "brand": "Roto Grip",
@@ -79809,6 +80036,7 @@
     "diff": 0.041,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvg-dare-devil-danger",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/dare-devil-danger",
       "https://hi-sp.co.jp/product/daredevil-danger/"
     ],
@@ -79843,7 +80071,8 @@
         "diff": 0.035,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvg-dare-devil-danger"
   },
   {
     "brand": "Roto Grip",
@@ -79856,6 +80085,7 @@
     "diff": 0.041,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvt-dare-devil-trick",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/dare-devil-trick",
       "https://hi-sp.co.jp/product/daredevil-trick/"
     ],
@@ -79890,7 +80120,8 @@
         "diff": 0.035,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvt-dare-devil-trick"
   },
   {
     "brand": "Roto Grip",
@@ -80423,6 +80654,7 @@
     "diff": 0.05,
     "mbDiff": 0.018,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvi-halo-vision",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/halo-vision",
       "https://hi-sp.co.jp/product/halo-vision/"
     ],
@@ -80442,7 +80674,7 @@
       {
         "weight": 14,
         "rg": 2.54,
-        "diff": 0.044,
+        "diff": 0.05,
         "mbDiff": 0.015
       },
       {
@@ -80457,7 +80689,8 @@
         "diff": 0.04,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvi-halo-vision"
   },
   {
     "brand": "Roto Grip",
@@ -80470,6 +80703,7 @@
     "diff": 0.043,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhw-haywire",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/haywire",
       "https://hi-sp.co.jp/product/haywire/"
     ],
@@ -80504,7 +80738,8 @@
         "diff": 0.035,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhw-haywire"
   },
   {
     "brand": "Roto Grip",
@@ -80517,6 +80752,7 @@
     "diff": 0.034,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhc-hectic",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/hectic",
       "https://hi-sp.co.jp/product/hectic/"
     ],
@@ -80551,7 +80787,8 @@
         "diff": 0.011,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhc-hectic"
   },
   {
     "brand": "Roto Grip",
@@ -80564,6 +80801,7 @@
     "diff": 0.03,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20190716103126/https://www.rotogrip.com/balls/hustle3tp",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-3tp-3-tone-purple",
       "https://hi-sp.co.jp/product/hustle_3tp/"
     ],
@@ -80611,6 +80849,7 @@
     "diff": 0.03,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20210302011751/https://www.stormbowling.com/hustle-au-bbmrgh15",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-au-gold",
       "https://hi-sp.co.jp/product/hustle_au/"
     ],
@@ -80810,6 +81049,7 @@
     "diff": 0.03,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20191116221440/https://www.rotogrip.com/balls/hustlehsb",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-hsb-hybrid-silverblack",
       "https://hi-sp.co.jp/product/hustle-hsb/"
     ],
@@ -80903,6 +81143,7 @@
     "diff": 0.03,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20180702181126/https://www.rotogrip.com/balls/hustlehyb",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-hyb-hybrid-blackblue",
       "https://hi-sp.co.jp/product/hustle-hyb/"
     ],
@@ -81043,6 +81284,7 @@
     "diff": 0.03,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20190308062648/https://www.rotogrip.com/balls/hustlepow",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-pow-pinkonyxwhite",
       "https://hi-sp.co.jp/product/hustle-pow/"
     ],
@@ -81428,6 +81670,7 @@
     "diff": 0.043,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmryw-hy-wire",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/hy-wire",
       "https://hi-sp.co.jp/product/hy-wire/"
     ],
@@ -81462,7 +81705,8 @@
         "diff": 0.035,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmryw-hy-wire"
   },
   {
     "brand": "Roto Grip",
@@ -81523,6 +81767,7 @@
     "diff": 0.056,
     "mbDiff": 0.018,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmryf-hyper-cell-fused",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/hyper-cell-fused",
       "https://hi-sp.co.jp/product/hypercell-fused/"
     ],
@@ -81557,7 +81802,8 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmryf-hyper-cell-fused"
   },
   {
     "brand": "Roto Grip",
@@ -81570,6 +81816,7 @@
     "diff": 0.056,
     "mbDiff": 0.018,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhk-hyper-cell-skid",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/hyper-cell-skid",
       "https://hi-sp.co.jp/product/hypercell-skid/"
     ],
@@ -81604,7 +81851,8 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrhk-hyper-cell-skid"
   },
   {
     "brand": "Roto Grip",
@@ -81617,6 +81865,7 @@
     "diff": 0.049,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrys-hysteria",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/hysteria",
       "https://hi-sp.co.jp/product/hysteria/"
     ],
@@ -81651,7 +81900,8 @@
         "diff": 0.035,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrys-hysteria"
   },
   {
     "brand": "Roto Grip",
@@ -81710,6 +81960,7 @@
     "diff": 0.052,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20190716101907/https://www.rotogrip.com/balls/idolpro",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/idol-pro",
       "https://hi-sp.co.jp/product/idol-pro/"
     ],
@@ -81992,6 +82243,7 @@
     "diff": 0.025,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20150627045618/http://www.rotogrip.com:80/balls/loco-pearl",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/loco-pearl",
       "https://hi-sp.co.jp/product/loco-pearl/"
     ],
@@ -82039,6 +82291,7 @@
     "diff": 0.025,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20150627045119/http://www.rotogrip.com:80/balls/Loco",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/loco-solid",
       "https://hi-sp.co.jp/product/loco-solid/"
     ],
@@ -82133,6 +82386,7 @@
     "diff": 0.054,
     "mbDiff": 0.015,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrmm-menace",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/menace",
       "https://hi-sp.co.jp/product/menace/"
     ],
@@ -82141,7 +82395,7 @@
         "weight": 16,
         "rg": 2.52,
         "diff": 0.053,
-        "mbDiff": 0.015
+        "mbDiff": 0.016
       },
       {
         "weight": 15,
@@ -82153,7 +82407,7 @@
         "weight": 14,
         "rg": 2.53,
         "diff": 0.054,
-        "mbDiff": 0.015
+        "mbDiff": 0.014
       },
       {
         "weight": 13,
@@ -82167,7 +82421,8 @@
         "diff": 0.029,
         "mbDiff": 0.015
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrmm-menace"
   },
   {
     "brand": "Roto Grip",
@@ -82321,6 +82576,7 @@
     "diff": 0.04,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvp-mvp",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/mvp",
       "https://hi-sp.co.jp/product/mvp/"
     ],
@@ -82355,7 +82611,8 @@
         "diff": 0.011,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrvp-mvp"
   },
   {
     "brand": "Roto Grip",
@@ -82556,6 +82813,7 @@
     "diff": 0.053,
     "mbDiff": 0.018,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrne-no-rules-exist",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/no-rules-exist",
       "https://hi-sp.co.jp/product/no-rules-exist/"
     ],
@@ -82590,7 +82848,8 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrne-no-rules-exist"
   },
   {
     "brand": "Roto Grip",
@@ -82791,6 +83050,7 @@
     "diff": 0.03,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrou-outcry",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/outcry",
       "https://hi-sp.co.jp/product/outcry/"
     ],
@@ -82825,7 +83085,8 @@
         "diff": 0.011,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrou-outcry"
   },
   {
     "brand": "Roto Grip",
@@ -83345,6 +83606,7 @@
     "diff": 0.052,
     "mbDiff": 0.011,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrbx-rubicon-ex",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/rubicon-ex",
       "https://hi-sp.co.jp/product/rubicon-ex/"
     ],
@@ -83379,7 +83641,8 @@
         "diff": 0.029,
         "mbDiff": 0.008
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrbx-rubicon-ex"
   },
   {
     "brand": "Roto Grip",
@@ -83954,6 +84217,7 @@
     "diff": 0.045,
     "mbDiff": null,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrof-show-off",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/show-off",
       "https://hi-sp.co.jp/product/show-off/"
     ],
@@ -83988,7 +84252,8 @@
         "diff": 0.011,
         "mbDiff": null
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrof-show-off"
   },
   {
     "brand": "Roto Grip",
@@ -84142,6 +84407,7 @@
     "diff": 0.054,
     "mbDiff": 0.015,
     "sourceUrls": [
+      "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrin-sinister",
       "https://www.bowwwl.com/bowling-ball-database/roto-grip/sinister",
       "https://hi-sp.co.jp/product/sinister/"
     ],
@@ -84150,7 +84416,7 @@
         "weight": 16,
         "rg": 2.52,
         "diff": 0.053,
-        "mbDiff": 0.015
+        "mbDiff": 0.016
       },
       {
         "weight": 15,
@@ -84162,7 +84428,7 @@
         "weight": 14,
         "rg": 2.53,
         "diff": 0.054,
-        "mbDiff": 0.015
+        "mbDiff": 0.014
       },
       {
         "weight": 13,
@@ -84176,7 +84442,8 @@
         "diff": 0.029,
         "mbDiff": 0.015
       }
-    ]
+    ],
+    "productUrl": "https://www.stormbowling.com/products/featured/bowling-balls-archive/bbmrin-sinister"
   },
   {
     "brand": "Roto Grip",
@@ -87256,7 +87523,7 @@
   {
     "brand": "Storm",
     "name": "Hy-Road Solid",
-    "releaseDate": "2014-06-30",
+    "releaseDate": "2014-07",
     "coverstockRaw": "R2S Solid Reactive",
     "factoryFinish": "2000 Abralon",
     "coreName": "Inverted Fe2",
@@ -87264,6 +87531,7 @@
     "diff": 0.046,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20161010034724/http://www.stormbowling.com/hy-road-solid-bbmtys15",
       "https://www.bowwwl.com/bowling-ball-database/storm/hy-road-solid",
       "https://hi-sp.co.jp/product/hy-road-solid/"
     ],
@@ -90396,6 +90664,7 @@
     "diff": 0.046,
     "mbDiff": null,
     "sourceUrls": [
+      "https://web.archive.org/web/20250618081405/https://www.stormbowling.com/rocket-bbmtrk15",
       "https://www.bowwwl.com/bowling-ball-database/storm/rocket",
       "https://hi-sp.co.jp/product/rocket/"
     ],
