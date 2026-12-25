@@ -9,6 +9,16 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.135.2: 26 more balls checked, 16 more brand photos (2026-12-25)
+
+- 26 more balls were checked against their brand's own page. Path Rising Pearl,
+  Path Rising Solid and Ran$om Demand have corrected numbers, and the two Path
+  Rising balls now show every weight from 12 to 16 lb.
+- 3 release dates are corrected: Ran$om Demand, Polar Ice Hybrid Black/Blue and
+  Tropical Heat Hybrid Black / Purple.
+- 16 more balls show the brand's own photo: 10 Storm, 4 Roto Grip and 2 Ebonite
+  balls.
+
 ## 0.135.1: More of the brands' own ball photos (2026-12-25)
 
 - 17 more balls show the brand's own photo: 15 Storm balls, Volatility Torque

@@ -5235,5 +5235,469 @@
     "readAt": {
       "releaseDate": "https://web.archive.org/web/20111001015530/http://www.pyramidbowling.com:80/bowling-balls/path-blue-black-white.html"
     }
+  },
+  {
+    "brand": "900 Global",
+    "name": "Ordnance",
+    "releaseDate": null,
+    "coverstockRaw": "S70 Solid",
+    "factoryFinish": "4,000 Grit Abralon",
+    "coreName": "Shrapnel Symmetric",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200930185627/https://www.900global.com/ordnance-solid/"
+    ]
+  },
+  {
+    "brand": "Roto Grip",
+    "name": "Hustle Pink",
+    "releaseDate": null,
+    "coverstockRaw": null,
+    "factoryFinish": null,
+    "coreName": null,
+    "rg": 2.53,
+    "diff": 0.03,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20210302022852/https://www.stormbowling.com/roto-grip-balls/hustlepink-5"
+    ]
+  },
+  {
+    "brand": "Storm",
+    "name": "Domination 2020",
+    "releaseDate": null,
+    "coverstockRaw": null,
+    "factoryFinish": null,
+    "coreName": "RAD+",
+    "rg": 2.49,
+    "diff": 0.047,
+    "mbDiff": 0.026,
+    "sourceUrls": [
+      "https://web.archive.org/web/20211203050341/https://www.stormbowling.com/storm-balls/domination2020-1"
+    ]
+  },
+  {
+    "brand": "Storm",
+    "name": "Flame Urethane - Purple Pearl",
+    "releaseDate": null,
+    "coverstockRaw": "Pearl Urethane",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Traditional 3-piece Core",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20170706142412/http://www.stormbowling.com:80/classic/purple-pearl-flame-bbmspp15"
+    ]
+  },
+  {
+    "brand": "Storm",
+    "name": "Flame Urethane - Teal Pearl",
+    "releaseDate": null,
+    "coverstockRaw": "Pearl Urethane",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Traditional 3-piece Core",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20180309194620/http://www.stormbowling.com:80/products/classic/teal-pearl-flame-bbmsfl15"
+    ]
+  },
+  {
+    "brand": "Storm",
+    "name": "Glow",
+    "releaseDate": null,
+    "coverstockRaw": "Polyester Pearl",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Traditional 3-piece Core",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20231004035512/https://www.stormbowling.com/storm-balls/glow-purple-royal-silver-bb4prs15"
+    ]
+  },
+  {
+    "brand": "Storm",
+    "name": "PBA 60",
+    "releaseDate": null,
+    "coverstockRaw": "R2S Pearl Reactive",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": null,
+    "rg": 2.49,
+    "diff": 0.029,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20180119064854/http://www.stormbowling.com:80/pba60-4"
+    ]
+  },
+  {
+    "brand": "Storm",
+    "name": "Phaze Pink",
+    "releaseDate": null,
+    "coverstockRaw": "R2S Hybrid Reactive",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Velocity Core",
+    "rg": 2.48,
+    "diff": 0.051,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20180920084153/http://www.stormbowling.com:80/phazepink-4"
+    ]
+  },
+  {
+    "brand": "Storm",
+    "name": "Polar Ice Hybrid Black/Blue",
+    "releaseDate": "2013-04",
+    "coverstockRaw": "U1S Hybrid Urethane",
+    "factoryFinish": "3500-grit Polished",
+    "coreName": "Traditional 3-piece Core",
+    "rg": 2.69,
+    "diff": 0.006,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20170307091207/http://www.stormbowling.com:80/polar-ice-black-blue-bbptic15"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20170307091207/http://www.stormbowling.com:80/polar-ice-black-blue-bbptic15"
+    }
+  },
+  {
+    "brand": "Storm",
+    "name": "Tropical Breeze Pearl",
+    "releaseDate": "2011-05-18",
+    "coverstockRaw": "Reactor Pearl Reactive",
+    "factoryFinish": "1500-grit Polish",
+    "coreName": "Camber Core",
+    "rg": 2.57,
+    "diff": 0.009,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20110429064540/http://www.stormbowling.com:80/products/balls/tropicalbreezepink-purple"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20110429064540/http://www.stormbowling.com:80/products/balls/tropicalbreezepink-purple"
+    }
+  },
+  {
+    "brand": "Storm",
+    "name": "Tropical Breeze Solid Black / Teal",
+    "releaseDate": "2011-05",
+    "coverstockRaw": "Reactor Solid Reactive",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Camber Core",
+    "rg": 2.57,
+    "diff": 0.009,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20161004114622/http://www.stormbowling.com:80/balls/tropical-breeze-black-teal-bbmtbk15"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20161004114622/http://www.stormbowling.com:80/balls/tropical-breeze-black-teal-bbmtbk15"
+    }
+  },
+  {
+    "brand": "Storm",
+    "name": "Tropical Heat Hybrid",
+    "releaseDate": "2010-04",
+    "coverstockRaw": "Reactor Hybrid Reactive",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Turbine Core",
+    "rg": 2.55,
+    "diff": 0.038,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20161012135220/http://www.stormbowling.com:80/tropical-heat-black-silver-bbmttk15"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20161012135220/http://www.stormbowling.com:80/tropical-heat-black-silver-bbmttk15"
+    }
+  },
+  {
+    "brand": "Storm",
+    "name": "Tropical Heat Hybrid Black / Purple",
+    "releaseDate": "2012-05-08",
+    "coverstockRaw": "Reactor Hybrid Reactive",
+    "factoryFinish": "4000-grit Abralon",
+    "coreName": "Turbine Core",
+    "rg": 2.55,
+    "diff": 0.038,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20120402081809/http://stormbowling.com:80/products/balls/tropicalheatblackpurple"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20120402081809/http://stormbowling.com:80/products/balls/tropicalheatblackpurple"
+    }
+  },
+  {
+    "brand": "Storm",
+    "name": "Tropical Heat Pearl",
+    "releaseDate": "2010-04",
+    "coverstockRaw": "Reactor Pearl Reactive",
+    "factoryFinish": "1500-grit Polished",
+    "coreName": "Turbine Core",
+    "rg": 2.55,
+    "diff": 0.038,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20161005113005/http://www.stormbowling.com:80/balls/tropical-heat-orange-purple-bbmtto15"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20161005113005/http://www.stormbowling.com:80/balls/tropical-heat-orange-purple-bbmtto15"
+    }
+  },
+  {
+    "brand": "Storm",
+    "name": "Tropical Heat Solid Indigo / Violet",
+    "releaseDate": "2011-05-18",
+    "coverstockRaw": "Reactor Solid Reactive",
+    "factoryFinish": "1500-grit Polish",
+    "coreName": "Turbine Core",
+    "rg": 2.55,
+    "diff": 0.038,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20110502154922/http://www.stormbowling.com:80/products/balls/tropicalheatindigo-violet"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20110502154922/http://www.stormbowling.com:80/products/balls/tropicalheatindigo-violet"
+    }
+  },
+  {
+    "brand": "Storm",
+    "name": "Tropical Surge Purple/Navy Solid",
+    "releaseDate": "2024-05-17",
+    "coverstockRaw": "Reactor Solid Reactive",
+    "factoryFinish": "2000-grit Abralon",
+    "coreName": "Surge Core",
+    "rg": 2.58,
+    "diff": 0.024,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20241208134349/https://www.stormbowling.com/tropical-surge-purple-navy-bbmvpv15"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20241208134349/https://www.stormbowling.com/tropical-surge-purple-navy-bbmvpv15"
+    }
+  },
+  {
+    "brand": "Brunswick",
+    "name": "Black Rhino Pro",
+    "releaseDate": null,
+    "coverstockRaw": null,
+    "factoryFinish": "Sanded with a 320 grit finish",
+    "coreName": null,
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://brunswickbowling.com/uploads/downloads/Ball-Info-Sheets/Archive/Rhino-Pro-Info-Sheet.pdf"
+    ],
+    "productUrl": "https://brunswickbowling.com/uploads/downloads/Ball-Info-Sheets/Archive/Rhino-Pro-Info-Sheet.pdf"
+  },
+  {
+    "brand": "Columbia 300",
+    "name": "Ran$om Demand",
+    "releaseDate": "2011-08-18",
+    "coverstockRaw": "Super Tilt Solid 2.0",
+    "factoryFinish": "800, 1000, 2000, 4000 Abralon",
+    "coreName": "Full Swing",
+    "rg": 2.52,
+    "diff": 0.056,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20150328072455/http://www.columbia300.com:80/products/balls/retired-balls/ransom-demand"
+    ],
+    "readAt": {
+      "releaseDate": "https://web.archive.org/web/20150328072455/http://www.columbia300.com:80/products/balls/retired-balls/ransom-demand"
+    }
+  },
+  {
+    "brand": "Columbia 300",
+    "name": "Scout/R Reactive",
+    "releaseDate": null,
+    "coverstockRaw": "Super Flex Reactive",
+    "factoryFinish": null,
+    "coreName": null,
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20000824012954/http://www.columbia300.com:80/c300-2000/gear/balls/3p/scoutreactive/default2.asp"
+    ]
+  },
+  {
+    "brand": "Ebonite",
+    "name": "Maxim",
+    "releaseDate": null,
+    "coverstockRaw": "Polyester",
+    "factoryFinish": "Crown Factory Polish",
+    "coreName": "Bullet",
+    "rg": null,
+    "diff": null,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20200926113714/http://www.ebonite.com/products/balls/polyester/maxim-captain-planet"
+    ]
+  },
+  {
+    "brand": "Ebonite",
+    "name": "Mission X",
+    "releaseDate": null,
+    "coverstockRaw": "XL1350",
+    "factoryFinish": null,
+    "coreName": "Mission 1.0 with Magnetite",
+    "rg": 2.5,
+    "diff": 0.05,
+    "mbDiff": 0.013,
+    "sourceUrls": [
+      "https://web.archive.org/web/20110928000145/http://ebonite.com:80/products/product_detail/mission_x"
+    ]
+  },
+  {
+    "brand": "Ebonite",
+    "name": "NVD",
+    "releaseDate": null,
+    "coverstockRaw": "Traxion Reactive 0.48",
+    "factoryFinish": null,
+    "coreName": null,
+    "rg": 2.46,
+    "diff": 0.052,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://web.archive.org/web/20080912013435/http://ebonite.com:80/products/product_detail/nvd"
+    ]
+  },
+  {
+    "brand": "Ebonite",
+    "name": "Pivot",
+    "releaseDate": null,
+    "coverstockRaw": "RCM Hybrid",
+    "factoryFinish": "500, 1500 Abranet",
+    "coreName": "CB-2 Asymmetric",
+    "rg": 2.48,
+    "diff": 0.049,
+    "mbDiff": 0.017,
+    "sourceUrls": [
+      "https://web.archive.org/web/20130817210921/http://www.ebonite.com:80/products/balls/high-performance/pivot"
+    ]
+  },
+  {
+    "brand": "Ebonite",
+    "name": "Warning Sign",
+    "releaseDate": null,
+    "coverstockRaw": "High Traction Reactive Hybrid-2",
+    "factoryFinish": null,
+    "coreName": "Vital Asymmetric",
+    "rg": null,
+    "diff": 0.055,
+    "mbDiff": 0.018,
+    "sourceUrls": [
+      "https://web.archive.org/web/20111028201002/http://ebonite.com:80/products/product_detail/warning_sign"
+    ]
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Path Rising Pearl",
+    "releaseDate": "2013-10-25",
+    "coverstockRaw": "Path Reactive Pearl",
+    "factoryFinish": "1500 Grit Abralon/Polish",
+    "coreName": "New Era 139",
+    "rg": 2.545,
+    "diff": 0.043,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-silver-pearl.html"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.529,
+        "diff": 0.049,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.545,
+        "diff": 0.043,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.599,
+        "diff": 0.034,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.589,
+        "diff": 0.046,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.651,
+        "diff": 0.027,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-silver-pearl.html"
+    },
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-silver-pearl.html"
+  },
+  {
+    "brand": "Pyramid",
+    "name": "Path Rising Solid",
+    "releaseDate": "2022-01-31",
+    "coverstockRaw": "Path Reactive Solid",
+    "factoryFinish": "1500 Grit Abralon",
+    "coreName": "New Era 139",
+    "rg": 2.545,
+    "diff": 0.043,
+    "mbDiff": null,
+    "sourceUrls": [
+      "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-solid.html"
+    ],
+    "weights": [
+      {
+        "weight": 16,
+        "rg": 2.529,
+        "diff": 0.049,
+        "mbDiff": null
+      },
+      {
+        "weight": 15,
+        "rg": 2.545,
+        "diff": 0.043,
+        "mbDiff": null
+      },
+      {
+        "weight": 14,
+        "rg": 2.599,
+        "diff": 0.034,
+        "mbDiff": null
+      },
+      {
+        "weight": 13,
+        "rg": 2.589,
+        "diff": 0.046,
+        "mbDiff": null
+      },
+      {
+        "weight": 12,
+        "rg": 2.651,
+        "diff": 0.027,
+        "mbDiff": null
+      }
+    ],
+    "readAt": {
+      "releaseDate": "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-solid.html"
+    },
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-solid.html"
   }
 ]

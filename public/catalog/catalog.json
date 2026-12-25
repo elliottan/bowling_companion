@@ -35404,8 +35404,8 @@
     "rg": 2.47,
     "diff": 0.056,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-optimum-idol-pearl-2024-p2-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-optimum-idol-pearl-2024-p2-full.webp",
+    "imageThumb": "/catalog/img/roto-grip-optimum-idol-pearl-2024-p3-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-optimum-idol-pearl-2024-p3-full.webp",
     "sourceUrl": "https://www.stormbowling.com/roto-grip-optimum-idol-pearl-bowling-ball",
     "productUrl": "https://www.stormbowling.com/roto-grip-optimum-idol-pearl-bowling-ball",
     "weights": [
@@ -36055,8 +36055,8 @@
     "rg": 2.47,
     "diff": 0.052,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-tnt-infused-2023-p2-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-tnt-infused-2023-p2-full.webp",
+    "imageThumb": "/catalog/img/roto-grip-tnt-infused-2023-p3-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-tnt-infused-2023-p3-full.webp",
     "sourceUrl": "https://web.archive.org/web/20231211030625/https://www.stormbowling.com/tnt-infused-bbmrnf15",
     "weights": [
       {
@@ -40423,7 +40423,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/ebonite-maxim-2020-p2-thumb.webp",
     "imageFull": "/catalog/img/ebonite-maxim-2020-p2-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/ebonite/maxim",
+    "sourceUrl": "https://web.archive.org/web/20200926113714/http://www.ebonite.com/products/balls/polyester/maxim-captain-planet",
     "weights": [
       {
         "weight": 16,
@@ -44880,7 +44880,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/900-global-ordnance-2019-thumb.webp",
     "imageFull": "/catalog/img/900-global-ordnance-2019-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/900-global/ordnance",
+    "sourceUrl": "https://web.archive.org/web/20200930185627/https://www.900global.com/ordnance-solid/",
     "weights": [
       {
         "weight": 16,
@@ -46717,7 +46717,8 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/brunswick-black-rhino-pro-1992-thumb.webp",
     "imageFull": "/catalog/img/brunswick-black-rhino-pro-1992-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/brunswick/black-rhino-pro",
+    "sourceUrl": "https://brunswickbowling.com/uploads/downloads/Ball-Info-Sheets/Archive/Rhino-Pro-Info-Sheet.pdf",
+    "productUrl": "https://brunswickbowling.com/uploads/downloads/Ball-Info-Sheets/Archive/Rhino-Pro-Info-Sheet.pdf",
     "weights": [
       {
         "weight": 16,
@@ -57663,15 +57664,15 @@
     "id": "columbia-300-ran-om-demand-2011",
     "brand": "Columbia 300",
     "name": "Ran$om Demand",
-    "releaseDate": "2011-08-08",
+    "releaseDate": "2011-08-18",
     "releaseYear": 2011,
     "coverstockRaw": "MegaTrac Particle Reactive",
     "coverstockCategory": null,
     "factoryFinish": "1200 Sanded",
-    "coreName": "2-Piece",
+    "coreName": "Full Swing",
     "coreType": "Asymmetric",
-    "rg": 2.53,
-    "diff": 0.055,
+    "rg": 2.52,
+    "diff": 0.056,
     "mbDiff": 0.016,
     "imageThumb": "/catalog/img/columbia-300-ran-om-demand-2011-thumb.webp",
     "imageFull": "/catalog/img/columbia-300-ran-om-demand-2011-full.webp",
@@ -57683,18 +57684,6 @@
         "rg": 2.54,
         "diff": 0.045,
         "mbDiff": null
-      },
-      {
-        "weight": 15,
-        "rg": 2.53,
-        "diff": 0.055,
-        "mbDiff": 0.016
-      },
-      {
-        "weight": 14,
-        "rg": 2.53,
-        "diff": 0.053,
-        "mbDiff": 0.016
       }
     ]
   },
@@ -58160,7 +58149,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/columbia-300-scout-r-reactive-2000-thumb.webp",
     "imageFull": "/catalog/img/columbia-300-scout-r-reactive-2000-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/columbia-300/scoutr-reactive",
+    "sourceUrl": "https://web.archive.org/web/20000824012954/http://www.columbia300.com:80/c300-2000/gear/balls/3p/scoutreactive/default2.asp",
     "weights": [
       {
         "weight": 16,
@@ -66925,7 +66914,7 @@
     "mbDiff": 0.013,
     "imageThumb": "/catalog/img/ebonite-mission-x-2011-thumb.webp",
     "imageFull": "/catalog/img/ebonite-mission-x-2011-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/ebonite/mission-x",
+    "sourceUrl": "https://web.archive.org/web/20110928000145/http://ebonite.com:80/products/product_detail/mission_x",
     "weights": [
       {
         "weight": 16,
@@ -66975,7 +66964,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/ebonite-nvd-2008-thumb.webp",
     "imageFull": "/catalog/img/ebonite-nvd-2008-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/ebonite/nvd",
+    "sourceUrl": "https://web.archive.org/web/20080912013435/http://ebonite.com:80/products/product_detail/nvd",
     "weights": [
       {
         "weight": 16,
@@ -67304,9 +67293,9 @@
     "rg": 2.48,
     "diff": 0.049,
     "mbDiff": 0.017,
-    "imageThumb": "/catalog/img/ebonite-pivot-2013-thumb.webp",
-    "imageFull": "/catalog/img/ebonite-pivot-2013-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/ebonite/pivot",
+    "imageThumb": "/catalog/img/ebonite-pivot-2013-p2-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-pivot-2013-p2-full.webp",
+    "sourceUrl": "https://web.archive.org/web/20130817210921/http://www.ebonite.com:80/products/balls/high-performance/pivot",
     "weights": [
       {
         "weight": 16,
@@ -68344,9 +68333,9 @@
     "rg": 2.48,
     "diff": 0.055,
     "mbDiff": 0.018,
-    "imageThumb": "/catalog/img/ebonite-warning-sign-2011-thumb.webp",
-    "imageFull": "/catalog/img/ebonite-warning-sign-2011-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/ebonite/warning-sign",
+    "imageThumb": "/catalog/img/ebonite-warning-sign-2011-p2-thumb.webp",
+    "imageFull": "/catalog/img/ebonite-warning-sign-2011-p2-full.webp",
+    "sourceUrl": "https://web.archive.org/web/20111028201002/http://ebonite.com:80/products/product_detail/warning_sign",
     "weights": [
       {
         "weight": 16,
@@ -79867,41 +79856,42 @@
     "factoryFinish": "1500 Polished",
     "coreName": "New Era 139 (2.55 RG)",
     "coreType": "Symmetric",
-    "rg": 2.55,
-    "diff": 0.032,
+    "rg": 2.545,
+    "diff": 0.043,
     "mbDiff": null,
     "imageThumb": "/catalog/img/pyramid-path-rising-pearl-2013-thumb.webp",
     "imageFull": "/catalog/img/pyramid-path-rising-pearl-2013-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/pyramid/path-rising-pearl-various-colors",
+    "sourceUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-silver-pearl.html",
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-silver-pearl.html",
     "weights": [
       {
         "weight": 16,
-        "rg": null,
-        "diff": null,
+        "rg": 2.529,
+        "diff": 0.049,
         "mbDiff": null
       },
       {
         "weight": 15,
-        "rg": 2.55,
-        "diff": 0.032,
+        "rg": 2.545,
+        "diff": 0.043,
         "mbDiff": null
       },
       {
         "weight": 14,
-        "rg": null,
-        "diff": null,
+        "rg": 2.599,
+        "diff": 0.034,
         "mbDiff": null
       },
       {
         "weight": 13,
-        "rg": null,
-        "diff": null,
+        "rg": 2.589,
+        "diff": 0.046,
         "mbDiff": null
       },
       {
         "weight": 12,
-        "rg": null,
-        "diff": null,
+        "rg": 2.651,
+        "diff": 0.027,
         "mbDiff": null
       }
     ]
@@ -79917,41 +79907,42 @@
     "factoryFinish": "1500 Abralon",
     "coreName": "New Era 139 (2.54 RG)",
     "coreType": "Symmetric",
-    "rg": 2.54,
-    "diff": 0.032,
+    "rg": 2.545,
+    "diff": 0.043,
     "mbDiff": null,
     "imageThumb": "/catalog/img/pyramid-path-rising-solid-2022-thumb.webp",
     "imageFull": "/catalog/img/pyramid-path-rising-solid-2022-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/pyramid/path-rising-solid-various-colors",
+    "sourceUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-solid.html",
+    "productUrl": "https://pyramidbowling.com/bowling-balls/PathPerformance/path-rising-black-solid.html",
     "weights": [
       {
         "weight": 16,
-        "rg": null,
-        "diff": null,
+        "rg": 2.529,
+        "diff": 0.049,
         "mbDiff": null
       },
       {
         "weight": 15,
-        "rg": 2.54,
-        "diff": 0.032,
+        "rg": 2.545,
+        "diff": 0.043,
         "mbDiff": null
       },
       {
         "weight": 14,
-        "rg": null,
-        "diff": null,
+        "rg": 2.599,
+        "diff": 0.034,
         "mbDiff": null
       },
       {
         "weight": 13,
-        "rg": null,
-        "diff": null,
+        "rg": 2.589,
+        "diff": 0.046,
         "mbDiff": null
       },
       {
         "weight": 12,
-        "rg": null,
-        "diff": null,
+        "rg": 2.651,
+        "diff": 0.027,
         "mbDiff": null
       }
     ]
@@ -86251,7 +86242,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/roto-grip-hustle-pink-2020-thumb.webp",
     "imageFull": "/catalog/img/roto-grip-hustle-pink-2020-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/hustle-pink",
+    "sourceUrl": "https://web.archive.org/web/20210302022852/https://www.stormbowling.com/roto-grip-balls/hustlepink-5",
     "weights": [
       {
         "weight": 16,
@@ -87711,8 +87702,8 @@
     "rg": 2.55,
     "diff": 0.04,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/roto-grip-mvp-attitude-2020-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-mvp-attitude-2020-full.webp",
+    "imageThumb": "/catalog/img/roto-grip-mvp-attitude-2020-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-mvp-attitude-2020-p2-full.webp",
     "sourceUrl": "https://web.archive.org/web/20211027234133/https://www.stormbowling.com/mvp-attitude-bbmrvy10",
     "weights": [
       {
@@ -89850,8 +89841,8 @@
     "rg": 2.52,
     "diff": 0.054,
     "mbDiff": 0.016,
-    "imageThumb": "/catalog/img/roto-grip-ufo-2-2021-thumb.webp",
-    "imageFull": "/catalog/img/roto-grip-ufo-2-2021-full.webp",
+    "imageThumb": "/catalog/img/roto-grip-ufo-2-2021-p2-thumb.webp",
+    "imageFull": "/catalog/img/roto-grip-ufo-2-2021-p2-full.webp",
     "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/roto-grip/ufo-ii",
     "weights": [
       {
@@ -90557,8 +90548,8 @@
     "rg": 2.47,
     "diff": 0.055,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/storm-agent-2006-thumb.webp",
-    "imageFull": "/catalog/img/storm-agent-2006-full.webp",
+    "imageThumb": "/catalog/img/storm-agent-2006-p2-thumb.webp",
+    "imageFull": "/catalog/img/storm-agent-2006-p2-full.webp",
     "sourceUrl": "https://web.archive.org/web/20170414062333/http://www.stormbowling.com:80/agent-bbmtag15"
   },
   {
@@ -90713,8 +90704,8 @@
     "rg": 2.48,
     "diff": 0.05,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/storm-axiom-tour-2020-thumb.webp",
-    "imageFull": "/catalog/img/storm-axiom-tour-2020-full.webp",
+    "imageThumb": "/catalog/img/storm-axiom-tour-2020-p2-thumb.webp",
+    "imageFull": "/catalog/img/storm-axiom-tour-2020-p2-full.webp",
     "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/axiom-tour",
     "weights": [
       {
@@ -91246,8 +91237,8 @@
     "rg": 2.48,
     "diff": 0.053,
     "mbDiff": 0.017,
-    "imageThumb": "/catalog/img/storm-complete-physix-2020-thumb.webp",
-    "imageFull": "/catalog/img/storm-complete-physix-2020-full.webp",
+    "imageThumb": "/catalog/img/storm-complete-physix-2020-p2-thumb.webp",
+    "imageFull": "/catalog/img/storm-complete-physix-2020-p2-full.webp",
     "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/complete-physix",
     "weights": [
       {
@@ -91666,7 +91657,7 @@
     "mbDiff": 0.026,
     "imageThumb": "/catalog/img/storm-domination-2020-2020-thumb.webp",
     "imageFull": "/catalog/img/storm-domination-2020-2020-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/domination-2020",
+    "sourceUrl": "https://web.archive.org/web/20211203050341/https://www.stormbowling.com/storm-balls/domination2020-1",
     "weights": [
       {
         "weight": 16,
@@ -92389,8 +92380,8 @@
     "rg": 2.53,
     "diff": 0.055,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/storm-fire-road-2012-thumb.webp",
-    "imageFull": "/catalog/img/storm-fire-road-2012-full.webp",
+    "imageThumb": "/catalog/img/storm-fire-road-2012-p2-thumb.webp",
+    "imageFull": "/catalog/img/storm-fire-road-2012-p2-full.webp",
     "sourceUrl": "https://web.archive.org/web/20170313231805/http://www.stormbowling.com:80/fire-road-bbmtfy15"
   },
   {
@@ -92409,7 +92400,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/storm-flame-urethane-purple-pearl-1997-thumb.webp",
     "imageFull": "/catalog/img/storm-flame-urethane-purple-pearl-1997-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/flame-urethane-purple-pearl",
+    "sourceUrl": "https://web.archive.org/web/20170706142412/http://www.stormbowling.com:80/classic/purple-pearl-flame-bbmspp15",
     "weights": [
       {
         "weight": 16,
@@ -92459,7 +92450,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/storm-flame-urethane-teal-pearl-2001-thumb.webp",
     "imageFull": "/catalog/img/storm-flame-urethane-teal-pearl-2001-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/flame-urethane-teal-pearl",
+    "sourceUrl": "https://web.archive.org/web/20180309194620/http://www.stormbowling.com:80/products/classic/teal-pearl-flame-bbmsfl15",
     "weights": [
       {
         "weight": 16,
@@ -92525,8 +92516,8 @@
     "rg": 2.53,
     "diff": 0.044,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/storm-freak-n-frantic-2013-thumb.webp",
-    "imageFull": "/catalog/img/storm-freak-n-frantic-2013-full.webp",
+    "imageThumb": "/catalog/img/storm-freak-n-frantic-2013-p2-thumb.webp",
+    "imageFull": "/catalog/img/storm-freak-n-frantic-2013-p2-full.webp",
     "sourceUrl": "https://web.archive.org/web/20161005112932/http://www.stormbowling.com:80/balls/freak-n-frantic-bbmtkf15"
   },
   {
@@ -92571,7 +92562,7 @@
     "name": "Glow",
     "releaseDate": "2002-07-01",
     "releaseYear": 2002,
-    "coverstockRaw": "Polyester",
+    "coverstockRaw": "Polyester Pearl",
     "coverstockCategory": "Polyester",
     "factoryFinish": "1500 Polished",
     "coreName": "Storm Traditional 3-piece",
@@ -92581,7 +92572,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/storm-glow-2002-thumb.webp",
     "imageFull": "/catalog/img/storm-glow-2002-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/glow-various-colors",
+    "sourceUrl": "https://web.archive.org/web/20231004035512/https://www.stormbowling.com/storm-balls/glow-purple-royal-silver-bb4prs15",
     "weights": [
       {
         "weight": 16,
@@ -94690,7 +94681,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/storm-pba-60-2018-thumb.webp",
     "imageFull": "/catalog/img/storm-pba-60-2018-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/pba-60",
+    "sourceUrl": "https://web.archive.org/web/20180119064854/http://www.stormbowling.com:80/pba60-4",
     "weights": [
       {
         "weight": 16,
@@ -94840,7 +94831,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/storm-phaze-pink-2018-thumb.webp",
     "imageFull": "/catalog/img/storm-phaze-pink-2018-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/phaze-pink",
+    "sourceUrl": "https://web.archive.org/web/20180920084153/http://www.stormbowling.com:80/phazepink-4",
     "weights": [
       {
         "weight": 16,
@@ -95156,8 +95147,8 @@
     "rg": 2.57,
     "diff": 0.046,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/storm-pink-hy-road-2017-thumb.webp",
-    "imageFull": "/catalog/img/storm-pink-hy-road-2017-full.webp",
+    "imageThumb": "/catalog/img/storm-pink-hy-road-2017-p2-thumb.webp",
+    "imageFull": "/catalog/img/storm-pink-hy-road-2017-p2-full.webp",
     "sourceUrl": "https://web.archive.org/web/20170912192745/http://www.stormbowling.com:80/pink-hyroad",
     "weights": [
       {
@@ -95447,7 +95438,7 @@
     "id": "storm-polar-ice-hybrid-black-blue-2013",
     "brand": "Storm",
     "name": "Polar Ice Hybrid Black/Blue",
-    "releaseDate": "2013-06-01",
+    "releaseDate": "2013-04",
     "releaseYear": 2013,
     "coverstockRaw": "U1S Hybrid Urethane",
     "coverstockCategory": "Urethane",
@@ -95457,9 +95448,9 @@
     "rg": 2.69,
     "diff": 0.006,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/storm-polar-ice-hybrid-black-blue-2013-thumb.webp",
-    "imageFull": "/catalog/img/storm-polar-ice-hybrid-black-blue-2013-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/polar-ice-hybrid-blackblue",
+    "imageThumb": "/catalog/img/storm-polar-ice-hybrid-black-blue-2013-p2-thumb.webp",
+    "imageFull": "/catalog/img/storm-polar-ice-hybrid-black-blue-2013-p2-full.webp",
+    "sourceUrl": "https://web.archive.org/web/20170307091207/http://www.stormbowling.com:80/polar-ice-black-blue-bbptic15",
     "weights": [
       {
         "weight": 16,
@@ -96179,8 +96170,8 @@
     "rg": 2.55,
     "diff": 0.052,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/storm-reign-2009-thumb.webp",
-    "imageFull": "/catalog/img/storm-reign-2009-full.webp",
+    "imageThumb": "/catalog/img/storm-reign-2009-p2-thumb.webp",
+    "imageFull": "/catalog/img/storm-reign-2009-p2-full.webp",
     "sourceUrl": "https://web.archive.org/web/20180815133015/http://www.stormbowling.com:80/balls-1/reign-bbmtgn15"
   },
   {
@@ -97511,7 +97502,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/storm-tropical-breeze-pearl-2011-thumb.webp",
     "imageFull": "/catalog/img/storm-tropical-breeze-pearl-2011-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-breeze-pearl-various-colors",
+    "sourceUrl": "https://web.archive.org/web/20110429064540/http://www.stormbowling.com:80/products/balls/tropicalbreezepink-purple",
     "weights": [
       {
         "weight": 16,
@@ -97559,9 +97550,9 @@
     "rg": 2.57,
     "diff": 0.009,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/storm-tropical-breeze-solid-black-teal-2011-thumb.webp",
-    "imageFull": "/catalog/img/storm-tropical-breeze-solid-black-teal-2011-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-breeze-solid-black-teal",
+    "imageThumb": "/catalog/img/storm-tropical-breeze-solid-black-teal-2011-p2-thumb.webp",
+    "imageFull": "/catalog/img/storm-tropical-breeze-solid-black-teal-2011-p2-full.webp",
+    "sourceUrl": "https://web.archive.org/web/20161004114622/http://www.stormbowling.com:80/balls/tropical-breeze-black-teal-bbmtbk15",
     "weights": [
       {
         "weight": 16,
@@ -97609,9 +97600,9 @@
     "rg": 2.55,
     "diff": 0.038,
     "mbDiff": null,
-    "imageThumb": "/catalog/img/storm-tropical-heat-hybrid-2010-thumb.webp",
-    "imageFull": "/catalog/img/storm-tropical-heat-hybrid-2010-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-heat-hybrid-various-colors",
+    "imageThumb": "/catalog/img/storm-tropical-heat-hybrid-2010-p2-thumb.webp",
+    "imageFull": "/catalog/img/storm-tropical-heat-hybrid-2010-p2-full.webp",
+    "sourceUrl": "https://web.archive.org/web/20161012135220/http://www.stormbowling.com:80/tropical-heat-black-silver-bbmttk15",
     "weights": [
       {
         "weight": 16,
@@ -97649,7 +97640,7 @@
     "id": "storm-tropical-heat-hybrid-black-purple-2012",
     "brand": "Storm",
     "name": "Tropical Heat Hybrid Black / Purple",
-    "releaseDate": "2012-05-22",
+    "releaseDate": "2012-05-08",
     "releaseYear": 2012,
     "coverstockRaw": "Reactor Hybrid Reactive",
     "coverstockCategory": "Hybrid",
@@ -97661,7 +97652,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/storm-tropical-heat-hybrid-black-purple-2012-thumb.webp",
     "imageFull": "/catalog/img/storm-tropical-heat-hybrid-black-purple-2012-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-heat-hybrid-black-purple",
+    "sourceUrl": "https://web.archive.org/web/20120402081809/http://stormbowling.com:80/products/balls/tropicalheatblackpurple",
     "weights": [
       {
         "weight": 16,
@@ -97711,7 +97702,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/storm-tropical-heat-pearl-2010-thumb.webp",
     "imageFull": "/catalog/img/storm-tropical-heat-pearl-2010-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-heat-pearl-various-colors",
+    "sourceUrl": "https://web.archive.org/web/20161005113005/http://www.stormbowling.com:80/balls/tropical-heat-orange-purple-bbmtto15",
     "weights": [
       {
         "weight": 16,
@@ -97761,7 +97752,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/storm-tropical-heat-solid-indigo-violet-2011-thumb.webp",
     "imageFull": "/catalog/img/storm-tropical-heat-solid-indigo-violet-2011-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-heat-solid-indigo-violet",
+    "sourceUrl": "https://web.archive.org/web/20110502154922/http://www.stormbowling.com:80/products/balls/tropicalheatindigo-violet",
     "weights": [
       {
         "weight": 16,
@@ -97911,7 +97902,7 @@
     "mbDiff": null,
     "imageThumb": "/catalog/img/storm-tropical-surge-purple-navy-solid-2024-thumb.webp",
     "imageFull": "/catalog/img/storm-tropical-surge-purple-navy-solid-2024-full.webp",
-    "sourceUrl": "https://www.bowwwl.com/bowling-ball-database/storm/tropical-surge-purplenavy-solid",
+    "sourceUrl": "https://web.archive.org/web/20241208134349/https://www.stormbowling.com/tropical-surge-purple-navy-bbmvpv15",
     "weights": [
       {
         "weight": 16,
