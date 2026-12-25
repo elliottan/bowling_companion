@@ -722,6 +722,63 @@ await take("spare246", {
   }
 });
 
+// The 3-6-9 spare system from the 10 pin line (Elliot 25 Dec): the target
+// kept at 20 and only the feet moved, 36, 33 and 30, each line seen on the
+// whole lane down to the pins (shorts/spare369.mjs). Needs 0.135.4, where
+// the spare line is drawn from the feet through the target.
+await take("spare369", {
+  async setup({ page, app }) {
+    await seedHistory(page, app);
+    await spareSystem(app, { line: false });
+  },
+  async run({ app, tap, type, mark, wait }) {
+    await tap(app.getByRole("button", { name: "Spare lines", exact: true }), "tap-spares", 1000);
+    for (const [pin, stance] of [[10, "36"], [6, "33"], [3, "30"]]) {
+      await tap(app.getByRole("button", { name: `Open spare line for pins ${pin}` }).first(), `tap-${pin}`, 1100);
+      const sheet = app.getByRole("dialog").last();
+      const edit = sheet.getByRole("button", { name: "Edit spare line" });
+      if (await edit.count()) await tap(edit, `edit-${pin}`, 800);
+      await mark(`sheet-${pin}`, { x: 0, y: 300, w: 390, h: 544 });
+      const boards = sheet.locator('input[type="number"]');
+      await tap(boards.nth(0), `stance-${pin}`, 200);
+      await boards.nth(0).fill("");
+      await type(stance, 160);
+      await wait(250);
+      await tap(boards.nth(1), `target-${pin}`, 200);
+      await boards.nth(1).fill("");
+      await type("20", 160);
+      await boards.nth(1).blur();
+      await mark(`typed-${pin}`, { x: 0, y: 300, w: 390, h: 544 });
+      await wait(800);
+      await tap(sheet.getByRole("button", { name: "View line on the lane" }), `tap-eye-${pin}`, 1500);
+      const view = app.getByRole("button", { name: "Top-down" });
+      if (await view.count()) { await view.click(); await wait(1000); }
+      await laneClean(app);
+      await wait(300);
+      await mark(`lane-${pin}`, { x: 0, y: 0, w: 390, h: 844 });
+      await wait(2200);
+      await app.locator("body").press("Escape");
+      await wait(900);
+      await tap(app.getByRole("dialog").last().getByRole("button", { name: "Save spare line" }), `save-${pin}`, 1000);
+      await wait(600);
+      const close = app.getByRole("dialog").last().getByRole("button", { name: "Close" });
+      if (await close.count()) await tap(close, `close-${pin}`, 900);
+    }
+    await mark("done", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1500);
+    // Then a game where the 6 pin is left: its line fills in on its own.
+    await back(app);
+    await sessionToFrame8(app, []);
+    await wait(800);
+    await mark("game", { x: 0, y: 0, w: 390, h: 844 });
+    await mark("lineset", app.locator('input[title="Stance board"]').first().locator("xpath=ancestor::div[./div[contains(@class,'mb-1.5')]][1]"));
+    await tap(pinDown(app, 6), "pin-6", 700);
+    await tap(app.getByRole("button", { name: RECORD }), "tap-next", 1400);
+    await mark("filled", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1800);
+  }
+});
+
 // The ball catalog: search, a ball's page.
 await take("catalog", {
   async run({ page, app, tap, type, mark, wait }) {
