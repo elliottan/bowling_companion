@@ -1199,6 +1199,77 @@ await take("lanenotes2", {
   }
 });
 
+// lanenotes2, then the Lane notes list with notes for several alleys and
+// lanes (d08 v3, Elliot 25 Dec: end on every alley and lane in one place).
+// The other alleys' notes are written straight to the database while the
+// session sheet is open, then the app reloads, so the list opens with them
+// beside the new one.
+await take("lanenotes3", {
+  async run({ page, app, tap, type, mark, wait }) {
+    await tap(app.getByRole("button", { name: "Lane notes" }).first(), "tap-notes", 1100);
+    await mark("empty", { x: 0, y: 0, w: 390, h: 844 });
+    await tap(app.getByRole("button", { name: "Add a lane note" }), "tap-add", 1000);
+    await mark("sheet", { x: 0, y: 0, w: 390, h: 844 });
+    await tap(app.getByPlaceholder("Pinecrest Lanes"), "tap-alley", 300);
+    await type("Sunset Lanes", 60);
+    await tap(app.getByRole("dialog").getByPlaceholder("12"), "tap-lane", 300);
+    await type("11", 90);
+    await tap(app.getByPlaceholder(/How this lane plays/), "tap-text", 400);
+    await type("Dry outside 8 by game 2. Moved 2 left.", 55);
+    await mark("typed", app.getByPlaceholder(/How this lane plays/));
+    await wait(700);
+    await tap(app.getByRole("dialog").getByRole("button", { name: "Add", exact: true }), "tap-save", 1200);
+    await mark("saved", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1200);
+    await back(app);
+    await sessionToFrame8(app, []);
+    await mark("session", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1200);
+    await tap(app.getByRole("button", { name: "Open session sheet and lane notes" }), "tap-sheet", 1000);
+    await tap(app.getByText("Lanes", { exact: true }).first(), "tap-lanes", 1000);
+    await mark("panel", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(2000);
+    const frame = page.frames().find((f) => f.url().includes("/app?pro"));
+    await frame.evaluate(() => new Promise((done, fail) => {
+      const notes = [
+        ["Sunset Lanes", "12", "Hooks early. Stand 3 right of 11."],
+        ["Sunset Lanes", "21", "Tight. Hold the line, more speed."],
+        ["Pinecrest Lanes", "3", "Pair plays wide. Fine at 10 on the arrows."],
+        ["Pinecrest Lanes", "4", "Carry is weak. Ball down."],
+        ["Pinecrest Lanes", "17", "Fresh at 7 PM, tight by game 3."],
+        ["Riverside Bowl", "7", "Left lane dries fast. Move left by game 2."],
+        ["Riverside Bowl", "8", "Holds well. Stay at 15."],
+        ["Starlight Lanes", "15", "Long oil. Play straighter."]
+      ];
+      const open = indexedDB.open("BowlingCompanionDB");
+      open.onerror = () => fail(open.error);
+      open.onsuccess = () => {
+        const tx = open.result.transaction("lane_notes", "readwrite");
+        for (const [alley, lane, text] of notes) tx.objectStore("lane_notes").add({ alley, lane, notes: text });
+        tx.oncomplete = () => { open.result.close(); done(); };
+        tx.onerror = () => fail(tx.error);
+      };
+    }));
+    // Dexie caches its live queries and never sees a raw write, so reload.
+    await frame.evaluate(() => location.reload());
+    await wait(1500);
+    await app.getByRole("navigation").first().waitFor();
+    await wait(800);
+    // The reload brings back the session with its sheet open: close it, go Home.
+    await page.keyboard.press("Escape");
+    await wait(800);
+    await tap(app.getByRole("navigation").getByRole("button", { name: "Home" }), "tap-home", 1200);
+    await mark("home");
+    await tap(app.getByRole("button", { name: "Lane notes" }).first(), "tap-notes2", 1200);
+    await mark("list", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1500);
+    await page.mouse.move(195 * 2, 600 * 2);
+    for (let k = 0; k < 6; k++) { await page.mouse.wheel(0, 90); await wait(160); }
+    await mark("scrolled", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(2000);
+  }
+});
+
 // History as a calendar, then a night reopened.
 await take("calendar", {
   async setup({ page, app }) {
