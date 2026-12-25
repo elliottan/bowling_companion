@@ -7,8 +7,10 @@ export const endCard = { tag: "", cta: "Get the app", note: "headpin.app" };
 
 export const voice = {
   hook: { parts: [{ text: "Can't read a pattern sheet?", tone: "question" }] },
-  dist: "Distance is where the oil ends. On longer oil, your ball goes longer before it hooks.",
-  ratio: "Ratio is how forgiving it is. Three to one or less is a sport pattern, so misses hurt more.",
+  dist: "Distance is where the oil ends.",
+  dist2: "On longer oil, your ball goes longer before it hooks.",
+  ratio: "Ratio is how forgiving it is.",
+  ratio2: "Three to one or less is a sport pattern, so misses hurt more.",
   chart: "The chart shows where the oil sits, board by board.",
   look: "Look up any pattern in Head pin, and go in ready for your next game.",
   end: "Head pin. Get the app."
@@ -25,7 +27,13 @@ export const beats = ({ FULL }) => [
   { id: "dist", take: "highstreet", from: "sheet+0.6", to: "sheet+0.62", freeze: "sheet+0.6", dur: 1, caption: "Distance is|<em>where the oil ends</em>.", vo: "dist", trans: "cut",
     cam: [{ at: "sheet", box: TILES, z: 1.6, ease: 0 }],
     spots: [{ from: "sheet", to: "sheet+20", dim: 0.8, instant: true, boxes: [{ x: 12, y: 112, w: 178, h: 60 }] }] },
+  { id: "dist2", take: "highstreet", from: "sheet+0.6", to: "sheet+0.62", freeze: "sheet+0.6", dur: 1, capSize: 64, caption: "On longer oil, your ball|goes <em>longer before it hooks</em>.", vo: "dist2", trans: "cut",
+    cam: [{ at: "sheet", box: TILES, z: 1.6, ease: 0 }],
+    spots: [{ from: "sheet", to: "sheet+20", dim: 0.8, instant: true, boxes: [{ x: 12, y: 112, w: 178, h: 60 }] }] },
   { id: "ratio", take: "highstreet", from: "sheet+0.6", to: "sheet+0.62", freeze: "sheet+0.6", dur: 1, caption: "Ratio is|<em>how forgiving it is</em>.", vo: "ratio", trans: "cut",
+    cam: [{ at: "sheet", box: TILES, z: 1.6, ease: 0 }],
+    spots: [{ from: "sheet", to: "sheet+20", dim: 0.8, instant: true, boxes: [{ x: 12, y: 182, w: 178, h: 60 }] }] },
+  { id: "ratio2", take: "highstreet", from: "sheet+0.6", to: "sheet+0.62", freeze: "sheet+0.6", dur: 1, capSize: 64, caption: "3 to 1 or less is a sport pattern,|so <em>misses hurt more</em>.", vo: "ratio2", trans: "cut",
     cam: [{ at: "sheet", box: TILES, z: 1.6, ease: 0 }],
     spots: [{ from: "sheet", to: "sheet+20", dim: 0.8, instant: true, boxes: [{ x: 12, y: 182, w: 178, h: 60 }] }] },
   { id: "chart", take: "highstreet", from: "sheet+0.6", to: "sheet+0.62", freeze: "sheet+0.6", dur: 1, caption: "Where the oil sits,|<em>board by board</em>.", vo: "chart", trans: "cut",
