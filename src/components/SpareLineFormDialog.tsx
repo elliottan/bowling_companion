@@ -8,7 +8,7 @@ import { PinGrid } from "./PinGrid";
 import { LaneVisualizerLazy } from "./LaneVisualizerLazy";
 import { SpareLinePickerSheet } from "./SpareLinePickerSheet";
 import { useDriftModel } from "../lib/driftModelContext";
-import { deriveLaydown, deriveSlide, syncStanceLaydown } from "../lib/driftModel";
+import { spareLaydown, spareSlide, syncSpareLine, withSpareLaydown } from "../lib/spareWalk";
 import { useHandedness } from "../lib/handednessContext";
 import { formatLeave, isPocketLeave } from "../lib/pins";
 import { describeMove, hasAnswer, spareLinesShown } from "../lib/spareLines";
@@ -96,11 +96,10 @@ export function SpareLineFormDialog({
   const [showPicker, setShowPicker] = useState(false);
   const driftModel = useDriftModel();
 
-  const applyLine = (next: LineSpec) => setLine(syncStanceLaydown(line, next, driftModel));
+  const applyLine = (next: LineSpec) => setLine(syncSpareLine(line, next, driftModel));
 
-  const derivedSlide = line.stance != null ? deriveSlide(line.stance, driftModel) : undefined;
-  const derivedLaydown =
-    line.laydown ?? (line.stance != null ? deriveLaydown(line.stance, driftModel) : undefined);
+  const derivedSlide = spareSlide(line, driftModel);
+  const derivedLaydown = spareLaydown(line, driftModel);
 
   // Lines worth borrowing: another leave's, with a board or a strike-ball move
   // on it.
@@ -369,7 +368,7 @@ export function SpareLineFormDialog({
       {showViz && (
         <LaneVisualizerLazy
           title={t`Spare line`}
-          line={line}
+          line={withSpareLaydown(line, driftModel)}
           leave={pins}
           spare
           // Reading, the lane only shows the line: changes there are edits,
@@ -377,7 +376,7 @@ export function SpareLineFormDialog({
           // (ADR-165, ADR-199): without it the line is drawn, its controls sit
           // under the lock, and the boards are still typed in the fields, as
           // they are in score entry.
-          onChange={editing && !proLocked ? (l) => applyLine(l ?? {}) : undefined}
+          onChange={editing && !proLocked ? (l) => setLine(syncSpareLine(line, l ?? {}, driftModel, { onLane: true })) : undefined}
           editLocked={editing && proLocked}
           onClose={() => setShowViz(false)}
         />

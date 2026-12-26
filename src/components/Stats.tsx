@@ -12,6 +12,7 @@ import { CatalogBallImage } from "./CatalogBallImage";
 import { MiniPins } from "./MiniPins";
 import { LoadingCard } from "./ui/LoadingCard";
 import { EmptyState } from "./ui/EmptyState";
+import { Measure } from "./ui/Measure";
 import type { Manufacturer } from "../types/catalog";
 import { formatLeave, SPARE_GROUP_LABEL, SPARE_GROUPS, spareGroup } from "../lib/pins";
 import { SpareDetailsSheet } from "./SpareDetailsSheet";
@@ -72,6 +73,8 @@ interface StatsProps {
   isLoading?: boolean;
   leaves?: LeaveStats[];
   ballPerformance?: BallPerformanceReport;
+  /** What tells copies of one ball apart, by ball id (`copyDetails`). */
+  ballDetails?: Map<number, string>;
   /** Open a specific game of a session. Wired where there is somewhere to go:
    *  a game-number column then opens the games behind it. The ball travels
    *  with it so the destination can show which shots it threw. */
@@ -118,6 +121,7 @@ export function Stats({
   isLoading = false,
   leaves,
   ballPerformance,
+  ballDetails,
   onOpenGame,
   games,
   sessionTrend,
@@ -405,10 +409,10 @@ export function Stats({
                         <button
                           type="button"
                           onClick={() => setBallsOpen({ focus: b.ballId })}
-                          aria-label={t`Open ${{ name: b.name }}`}
+                          aria-label={t`Open ${{ name: spokenName(b, ballDetails) }}`}
                           className="group flex w-full py-2 active:bg-surface-muted"
                         >
-                          <BallSummary ball={b} />
+                          <BallSummary ball={b} detail={ballDetails?.get(b.ballId)} />
                         </button>
                       </li>
                     ))}
@@ -416,7 +420,7 @@ export function Stats({
                       <li>
                         <ProBlur what={t`How each of your balls strikes, carries and spares`}>
                           <div className="flex py-2">
-                            <BallSummary ball={standInBall(ballPreview.blurred)} />
+                            <BallSummary ball={standInBall(ballPreview.blurred)} detail={ballDetails?.get(ballPreview.blurred.ballId)} />
                           </div>
                         </ProBlur>
                       </li>
@@ -442,10 +446,10 @@ export function Stats({
                       <button
                         type="button"
                         onClick={() => setBallsOpen({ focus: b.ballId })}
-                        aria-label={t`Open ${{ name: b.name }}`}
+                        aria-label={t`Open ${{ name: spokenName(b, ballDetails) }}`}
                         className="group flex w-full py-2 active:bg-surface-muted"
                       >
-                        <BallSummary ball={b} />
+                        <BallSummary ball={b} detail={ballDetails?.get(b.ballId)} />
                       </button>
                     </li>
                   ))}
@@ -469,6 +473,7 @@ export function Stats({
           <AllBallsSheet
             locked={proLocked}
             balls={ranked}
+            ballDetails={ballDetails}
             focusId={ballsOpen.focus}
             scopeLabel={scopeLabel}
             onOpenGame={onOpenGame}
@@ -910,6 +915,10 @@ function BallRateHeadings() {
   );
 }
 
+/** A ball's name as read aloud, with what tells it apart from its copies. */
+const spokenName = (ball: BallPerformance, details?: Map<number, string>) =>
+  [ball.name, details?.get(ball.ballId)].filter(Boolean).join(", ");
+
 /** One ball's line: picture, name, how many balls are behind it, and its
  *  columns. A thin sample is greyed, since it ranks nothing.
  *
@@ -918,10 +927,22 @@ function BallRateHeadings() {
  *  heading pinned over the list was tried there and read as a bar cutting the
  *  balls in half (ADR-130). Labelled, the line scrolls sideways on its own;
  *  on the card the rows share one scroller so the columns stay aligned. */
-function BallSummary({ ball, labelled = false }: { ball: BallPerformance; labelled?: boolean }) {
+function BallSummary({
+  ball,
+  detail,
+  spoken = ball.name,
+  labelled = false
+}: {
+  ball: BallPerformance;
+  /** Its weight or layout, on a ball the bowler has another copy of. */
+  detail?: string;
+  /** The name read aloud, which carries the detail too. */
+  spoken?: string;
+  labelled?: boolean;
+}) {
   const thin = ball.firstBalls < RATE_LEADER_MIN_BALLS;
   const tone = thin ? "text-ink-tertiary" : "text-ink";
-  const line = (
+  const row = (
     <span className={`${BALL_ROW} w-full items-end text-left text-footnote`}>
       <span className={`${BALL_NAME_CELL} self-center`}>
         <span className="h-7 w-7 shrink-0">
@@ -962,11 +983,24 @@ function BallSummary({ ball, labelled = false }: { ball: BallPerformance; labell
       ))}
     </span>
   );
+  // On a line of its own under the row, level with the name: a layout is wider
+  // than the name's cell, where it wrapped onto three lines. It stays put with
+  // the name when the columns scroll sideways.
+  const line = detail ? (
+    <span className="block w-full text-left">
+      {row}
+      <span className="sticky left-0 mt-0.5 block w-fit whitespace-nowrap pl-[2.125rem] text-caption-2 tabular-nums text-ink-secondary">
+        <Measure>{detail}</Measure>
+      </span>
+    </span>
+  ) : (
+    row
+  );
   if (!labelled) return line;
   return (
     <div
       role="region"
-      aria-label={t`${{ name: ball.name }} columns`}
+      aria-label={t`${{ name: spoken }} columns`}
       className="scrollbar-none overflow-x-auto overscroll-x-none"
     >
       {line}
@@ -978,9 +1012,12 @@ function BallSummary({ ball, labelled = false }: { ball: BallPerformance; labell
  *  left. Shown open for every ball on the All balls sheet. */
 function BallDetails({
   ball,
+  spoken,
   onDrill
 }: {
   ball: BallPerformance;
+  /** The name read aloud, told apart from other copies of the ball. */
+  spoken: string;
   /** Open the games behind one column, where there is somewhere to go. */
   onDrill?: (cell: BallGameCell) => void;
 }) {
@@ -994,7 +1031,7 @@ function BallDetails({
           spare room, and "1 2 3 4" landed at uneven gaps. */}
       <div
         role="region"
-        aria-label={t`${{ name: ball.name }} by game`}
+        aria-label={t`${{ name: spoken }} by game`}
         className="scrollbar-none overflow-x-auto overscroll-x-none"
       >
         <table className="min-w-full whitespace-nowrap text-caption-2 tabular-nums">
@@ -1007,7 +1044,7 @@ function BallDetails({
                     <button
                       type="button"
                       onClick={() => onDrill(c)}
-                      aria-label={t`Games behind ${{ name: ball.name }}, game ${{ gameNumber: c.gameNumber }}`}
+                      aria-label={t`Games behind ${{ name: spoken }}, game ${{ gameNumber: c.gameNumber }}`}
                       className="underline decoration-dotted underline-offset-2"
                     >
                       {c.gameNumber}
@@ -1098,6 +1135,7 @@ function scrollUnderBar(el: HTMLElement) {
 function AllBallsSheet({
   locked,
   balls,
+  ballDetails,
   focusId,
   scopeLabel,
   onOpenGame,
@@ -1107,6 +1145,7 @@ function AllBallsSheet({
    *  and nothing after it, as on the card (ADR-174). */
   locked: boolean;
   balls: BallPerformance[];
+  ballDetails?: Map<number, string>;
   focusId: number | null;
   scopeLabel?: string;
   onOpenGame?: (sessionId: number, gameId: number, ballId?: number) => void;
@@ -1135,14 +1174,14 @@ function AllBallsSheet({
           <ul ref={listRef} className="-mt-3 divide-y divide-edge">
             {shown.map((b) => (
               <li key={b.ballId} data-ball={b.ballId} className="py-3">
-                <BallSummary ball={b} labelled />
-                <BallDetails ball={b} onDrill={onOpenGame && ((cell) => setDrill({ ball: b, cell }))} />
+                <BallSummary ball={b} detail={ballDetails?.get(b.ballId)} spoken={spokenName(b, ballDetails)} labelled />
+                <BallDetails ball={b} spoken={spokenName(b, ballDetails)} onDrill={onOpenGame && ((cell) => setDrill({ ball: b, cell }))} />
               </li>
             ))}
             {blurred && (
               <li className="py-3">
                 <ProBlur what={t`How each of your balls strikes, carries and spares`}>
-                  <BallSummary ball={standInBall(blurred)} labelled />
+                  <BallSummary ball={standInBall(blurred)} detail={ballDetails?.get(blurred.ballId)} labelled />
                 </ProBlur>
               </li>
             )}

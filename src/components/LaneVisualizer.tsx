@@ -20,7 +20,9 @@ import type { OilPattern } from "../types/bowling";
 import { BREAK_PAST_OIL_FT, headlineRatio, oilBands, oilExitPoint, oilStats, oilZones, patternLabel, peakUnits, type OilStats } from "../lib/oilPattern";
 import { useOverlay } from "../lib/useOverlay";
 import { registerPushExit } from "../lib/backGesture";
-import { deriveLaydown, deriveLaydownFromSlide, deriveSlide } from "../lib/driftModel";
+import { deriveLaydown, deriveLaydownFromSlide, deriveSlide, deriveSlideFromLaydown } from "../lib/driftModel";
+import { walksToTarget } from "../lib/spareWalk";
+import { isPocketLeave } from "../lib/pins";
 import { spareAimPoint } from "../lib/spareAim";
 import { LaneSurface, type OilOverlay } from "./LaneSurface";
 import { ChoiceInput } from "./ui/SuggestInput";
@@ -61,6 +63,18 @@ function pegValue(l: LineSpec | undefined, k: LockablePeg): number | undefined {
   if (k === "final") return l?.final_board ?? POCKET_BOARD;
   if (k === "laydown") return l?.laydown ?? l?.stance;
   return l?.target;
+}
+
+/** A spare line with no end of its own, ended at the leave's aim. */
+function endAtLeave(line: LineSpec | undefined, leave: PinNumber[] | undefined, hand: Handedness): LineSpec | undefined {
+  if (!line || line.final_board != null || !leave?.length || isPocketLeave(leave)) return line;
+  const aim = spareAimPoint(leave, hand);
+  if (!aim) return line;
+  return {
+    ...line,
+    final_board: snapBoard(aim.board),
+    final_distance: line.final_distance ?? Math.round(aim.feet * 10) / 10,
+  };
 }
 
 /** Matches PushScreen's exit, so a pushed lane leaves like any pushed screen. */
@@ -123,7 +137,7 @@ interface LaneVisualizerProps {
   editLocked?: boolean;
 }
 
-export function LaneVisualizer({ line, onClose, onChange, leave, spare = false, showStance = false, title = t`Line`, onEditAttempt, defaultLocks, suspended = false, handSwitchable = false, seedHand, seedPatternCatalogId, seedPatternId, editLocked, presentation = "cover" }: LaneVisualizerProps) {
+export function LaneVisualizer({ line: givenLine, onClose, onChange, leave, spare = false, showStance = false, title = t`Line`, onEditAttempt, defaultLocks, suspended = false, handSwitchable = false, seedHand, seedPatternCatalogId, seedPatternId, editLocked, presentation = "cover" }: LaneVisualizerProps) {
   const appHand = useHandedness();
   const pushed = presentation === "push";
   // A pushed lane renders from the app shell's screen stack, but has to sit
@@ -161,6 +175,10 @@ export function LaneVisualizer({ line, onClose, onChange, leave, spare = false, 
   // and reading it as your own would be reading a different shot (ADR-110).
   const [handOverride, setHandOverride] = useState<Handedness | null>(seedHand ?? null);
   const hand = handSwitchable ? handOverride ?? appHand : appHand;
+  // A line that can move is written an end at its leave when the lane opens
+  // (below). One that is only shown gets the same end here, for the drawing
+  // alone: without it a saved 10 pin line was drawn into the pocket (ADR-291).
+  const line = onChange || !spare ? givenLine : endAtLeave(givenLine, leave, hand);
   const driftModel = useDriftModel();
   // A session names its pattern, and that is not the visualizer's to override.
   // Without one, the lane can still be tried against a pattern you have saved:
@@ -421,8 +439,15 @@ export function LaneVisualizer({ line, onClose, onChange, leave, spare = false, 
   // foul line, distinct from the (draggable) laydown peg. Shown on spare lines
   // too: they carry a stance now, and the tick is how the drift step reads.
   // An actual line records the slide directly (ADR-032); a planned one derives it.
+  // On a spare the feet drift toward the target, so the slide is read back from
+  // the laydown (ADR-291).
   const slideBoard =
-    line?.slide ?? (line?.stance != null ? deriveSlide(line.stance, driftModel) : undefined);
+    line?.slide ??
+    (line?.stance == null
+      ? undefined
+      : spare && line.laydown != null && walksToTarget(driftModel)
+        ? deriveSlideFromLaydown(line.laydown, driftModel)
+        : deriveSlide(line.stance, driftModel));
 
   // Re-run the ball animation shortly after the line settles, so an edit visibly
   // replays the shot. Debounced so mid-drag churn doesn't restart it every frame.

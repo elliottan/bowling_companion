@@ -513,6 +513,9 @@ function LinePanelInfoSheet({ onClose }: { onClose: () => void }) {
             </div>
           ))}
         </dl>
+        <p className="text-sm text-ink-secondary">
+          {t({ message: "On a spare with no drift set, the app has your feet move toward your target as you walk.", comment: "Bowling: explains how the slide and laydown are worked out for a spare ball line. Drift is how far the feet move sideways during the approach." })}
+        </p>
         <figure className="rounded-2xl border border-edge bg-surface p-4">
           <figcaption className="text-xs font-semibold text-ink-secondary">
             {t`Example: no drift, release offset 6`}

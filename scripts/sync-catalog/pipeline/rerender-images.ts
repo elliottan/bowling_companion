@@ -54,7 +54,7 @@ async function main(): Promise<void> {
       const entry = await renderBallPair(readFileSync(file(old.imageFull)), nextStem(id, old.imageFull), IMG_DIR);
       copyFileSync(file(entry.imageThumb), file(old.imageThumb));
       if (existsSync(file(old.imageFull))) rmSync(file(old.imageFull));
-      images[id] = entry;
+      images[id] = { ...entry, source: old.source ?? null };
     } catch (err) {
       failed.push(id);
       console.log(`✗ ${id}: ${(err as Error).message}`);

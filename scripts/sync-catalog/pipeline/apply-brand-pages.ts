@@ -10,8 +10,11 @@
  * says. `fill-from-seed` only fills gaps. This one replaces, because the maker's
  * word outranks the database a row was first read from (ADR-043).
  *
+ * data/seed/brand-archive-seed.json is the same thing for makers' pages read by
+ * another agent, most of them old captures at web.archive.org (ADR-290).
+ *
  * What it will not do:
- *  - Change an id. A row whose date moves keeps the year its id was made from.
+ *  - Change an id. A row whose year moves has its id written down first (ADR-137).
  *  - Swap a value for a vaguer form of itself. A page that prints "2.55" agrees
  *    with a row holding 2.557, and "Reflex Solid" says less than "Reflex Solid
  *    Reactive", so both rows keep what they have.
@@ -23,16 +26,35 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type { WeightSpec } from "../../../src/types/catalog.js";
-import { mapCoverstock } from "../normalize.js";
+import { ballId, mapCoverstock } from "../normalize.js";
 import type { RawBall } from "../types.js";
 
-export type BrandReading = Omit<RawBall, "coverstockRaw"> & { coverstockRaw: string | null };
+/** The parts of a row a source can back, as `field-sources.json` names them. */
+export const SPEC_FIELDS = [
+  "releaseDate",
+  "coverstockRaw",
+  "factoryFinish",
+  "coreName",
+  "rg",
+  "diff",
+  "mbDiff",
+  "weights",
+] as const;
+export type SpecField = (typeof SPEC_FIELDS)[number];
+
+export type BrandReading = Omit<RawBall, "coverstockRaw"> & {
+  coverstockRaw: string | null;
+  /** Where a field was read, when that is not `sourceUrls[0]`: a spec sheet the page links, say. */
+  readAt?: Partial<Record<SpecField, string>>;
+};
 
 export interface ApplyResult {
   row: RawBall;
   changes: string[];
   /** The numbers where the maker and the row disagreed. */
   corrected: string[];
+  /** The fields the page states and the row now agrees with. */
+  backed: Set<SpecField>;
 }
 
 const words = (s: string) => s.toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean);
@@ -127,7 +149,7 @@ export function applyReading(row: RawBall, page: BrandReading): ApplyResult {
   const changes: string[] = [];
   const corrected: string[] = [];
   /** Fields the page backs. What is left still rests on the row's old source. */
-  const backed = new Set<string>();
+  const backed = new Set<SpecField>();
 
   for (const k of ["rg", "diff", "mbDiff"] as const) {
     const seen = page[k];
@@ -138,6 +160,14 @@ export function applyReading(row: RawBall, page: BrandReading): ApplyResult {
     if (have === seen || (have != null && isRounding(have, seen))) continue;
     out[k] = seen;
     (have == null ? changes : corrected).push(`${k} ${have} to ${seen}`);
+  }
+
+  // A maker's table with no mass bias column is a symmetric ball. That is news
+  // only when the row held another ball's numbers; otherwise it is silence.
+  const at15 = page.weights?.find((w) => w.weight === 15);
+  if (corrected.length > 0 && row.mbDiff != null && page.mbDiff == null && at15 && at15.mbDiff == null) {
+    out.mbDiff = null;
+    corrected.push(`mbDiff ${row.mbDiff} to null`);
   }
 
   if (page.weights?.length) {
@@ -187,27 +217,77 @@ export function applyReading(row: RawBall, page: BrandReading): ApplyResult {
   }
 
   if (page.releaseDate) {
-    const year = page.releaseDate.slice(0, 4);
-    if (row.releaseDate?.slice(0, 4) === year) {
+    // Most dates come from when a shop page went up, which for an old ball can be
+    // years late, so they count only inside the year the row already has. A date
+    // with its own `readAt` is one the maker prints as the release date.
+    const printed = page.readAt?.releaseDate != null;
+    const sameYear = row.releaseDate?.slice(0, 4) === page.releaseDate.slice(0, 4);
+    if (printed || sameYear) {
       backed.add("releaseDate");
-      if (page.releaseDate.length >= row.releaseDate.length && page.releaseDate !== row.releaseDate) {
+      // "2006-07" says less than "2006-07-05" but contradicts "2006-05-20", and
+      // a month the maker prints outranks a day it does not.
+      const vaguer = row.releaseDate?.startsWith(page.releaseDate) ?? false;
+      const longer = page.releaseDate.length >= (row.releaseDate?.length ?? 0);
+      if (!vaguer && (printed || longer)) {
         out.releaseDate = page.releaseDate;
+        if (!sameYear) out.id = row.id ?? ballId(row);
         changes.push(`releaseDate ${row.releaseDate} to ${page.releaseDate}`);
       }
     }
   }
 
-  const rests = (["rg", "diff", "mbDiff", "weights", "coverstockRaw", "factoryFinish", "coreName", "releaseDate"] as const).some(
-    (k) => out[k] != null && !backed.has(k),
-  );
+  const rests = SPEC_FIELDS.some((k) => out[k] != null && !backed.has(k));
   out.sourceUrls = [...new Set([...page.sourceUrls, ...(rests ? row.sourceUrls : [])])];
   if (page.productUrl) out.productUrl = page.productUrl;
-  return { row: out, changes, corrected };
+  return { row: out, changes, corrected, backed };
+}
+
+/** `first`, with the facts only `second` states, each noting where it was read. */
+export function mergeReadings(first: BrandReading, second: BrandReading): BrandReading {
+  const out: BrandReading = { ...first, readAt: { ...first.readAt } };
+  const take = (k: SpecField) => {
+    if (out[k] != null || second[k] == null) return;
+    Object.assign(out, { [k]: second[k] });
+    out.readAt![k] = second.readAt?.[k] ?? second.sourceUrls[0];
+  };
+  // One ball's numbers come from one place, never half from each.
+  if (first.rg == null && first.diff == null) (["rg", "diff", "mbDiff", "weights"] as const).forEach(take);
+  (["coverstockRaw", "factoryFinish", "coreName"] as const).forEach(take);
+  if (second.readAt?.releaseDate && !first.readAt?.releaseDate) {
+    out.releaseDate = second.releaseDate;
+    out.readAt!.releaseDate = second.readAt.releaseDate;
+  }
+  const added = Object.values(out.readAt!).filter((u) => second.sourceUrls.includes(u));
+  out.sourceUrls = [...new Set([...first.sourceUrls, ...added])];
+  return out;
+}
+
+const readSeeds = (dataDir: string, seeds: string[]): Map<string, BrandReading> => {
+  const out = new Map<string, BrandReading>();
+  for (const f of seeds) {
+    for (const r of JSON.parse(readFileSync(resolve(dataDir, `seed/${f}-seed.json`), "utf-8")) as BrandReading[]) {
+      const key = `${r.brand}|${r.name}`;
+      const have = out.get(key);
+      out.set(key, have ? mergeReadings(have, r) : r);
+    }
+  }
+  return out;
+};
+
+/** The seeds that hold a maker's word on rows already in the catalog. */
+const APPLIED = ["brand-pages", "brand-archive"];
+
+/**
+ * What each ball's maker says, keyed `brand|name`. The seeds read for rows
+ * already in come first; the others are the pages a maker's balls were added from.
+ */
+export function makerReadings(dataDir: string): Map<string, BrandReading> {
+  return readSeeds(dataDir, [...APPLIED, "brand-new", "motiv", "pyramid"]);
 }
 
 function main(): void {
   const DATA = resolve(fileURLToPath(new URL(".", import.meta.url)), "../data");
-  const readings: BrandReading[] = JSON.parse(readFileSync(resolve(DATA, "seed/brand-pages-seed.json"), "utf-8"));
+  const readings = readSeeds(DATA, APPLIED).values();
   const balls: RawBall[] = JSON.parse(readFileSync(resolve(DATA, "balls.json"), "utf-8"));
   let applied = 0;
   let corrected = 0;

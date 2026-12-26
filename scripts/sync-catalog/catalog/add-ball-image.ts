@@ -62,7 +62,7 @@ async function main(): Promise<void> {
   const images: Record<string, ImageEntry> = existsSync(IMAGES_JSON)
     ? JSON.parse(readFileSync(IMAGES_JSON, "utf-8"))
     : {};
-  images[id] = entry;
+  images[id] = { ...entry, source: url };
   writeFileSync(IMAGES_JSON, JSON.stringify(images, null, 2) + "\n");
 
   console.log(

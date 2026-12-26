@@ -6,6 +6,133 @@ access (ADR-137). It replaces the earlier handout, which described a run done
 from web search summaries alone (ADR-135); everything that run found has since
 been re-read against the real pages.
 
+## 2026-12-25, the balls only a distributor had confirmed (0.135.3)
+
+- Another agent looked for 162 balls and found a brand page for 138. 120 are new
+  readings in `data/seed/brand-archive-seed.json` (103 with
+  numbers); 40 of them were read again
+  here on stormbowling.com and every 15 lb number matched. MOTIV's numbers are
+  from its ball comparison page and flip cards. 15 MOTIV pages said nothing the
+  row did not already have from MOTIV.
+- **900 Global Volt was two balls.** The brand's Volt is a sapphire pearl; the
+  row, from bowwwl, was the neon green Volt Solid. That row is now Volt Solid and
+  keeps its id (`900-global-volt-2020`), so nobody's green ball turns blue, and
+  Volt is a new row. Volt Solid still rests on bowwwl and two shops: its archived
+  brand page has no numbers, and its photo was never archived.
+- **Five MOTIV dates** were wrong. 2023-01-04 on Iron Forge, Pride and Blue Tank
+  is the day MOTIV marked them retired. MOTIV prints no release date for any of
+  the five, so these are the dates two or more shops agree on, as exact as they
+  agree: Iron Forge 2021-11-24, Pride 2021-10-13, Blue Tank 2022-05-18, Alpha
+  Jackal 2020-01 (one says the 15th, one the 16th), Forge 2019. Blue Tank's two
+  shops were read through web search.
+- **Held:** Evoke Hysteria's flip card prints 0.036 and 0.013, while every other
+  Overload ball is 0.050 and 0.015. Hy-Road Solid's and Code Green's pages print
+  the 16 lb numbers with no weight. The pages for Dare Devil Danger, Dare Devil
+  Trick and Halo Vision repeat another ball's date. Zen/U's spec lines are
+  another ball's, its text is right. Zen Master's say pearl, its text solid.
+  Badger Infused's cover is "S28 Pearl" in one place, "Blended Pearl" in another.
+- **PSA on a symmetric core:** stormbowling.com prints one (0.012 to 0.018) for
+  symmetric balls too. It is left out, or the app would call them asymmetric.
+- 47 photos are in. Honey Badger's archived photo is orange, while the ball is
+  sold as gold pearl, so it keeps the photo it had.
+- RG now: maker 1,691, distributor 160, database 448. Photos: brand 1,527,
+  bowwwl 496, unrecorded 280.
+
+## 2026-12-25, last: the search for the balls with no page (0.135.2)
+
+- Another agent looked for 235 of the 295 balls left and found something for 34:
+  26 are new readings in `data/seed/brand-archive-seed.json`, 4 had been read
+  before, 2 had only a photo (UFO II, Complete PhysiX) and 2 had nothing to use
+  (Hammer Blade, PhysiX Paint the Lanes Pink). It marked 183 as sold overseas
+  only and left 60 untried after long runs with no result.
+- **Held:** Ebonite Warning Sign's page prints an RG of 2.52 at 15 lb, while
+  Ebonite's other balls with the Vital core are 2.48. Ebonite NVD's page names
+  the core "Spike Core Version 1A", the row "Spike Version 2". Storm Flame
+  Urethane (both) and Glow print 2.68 with no weight, the row has 2.69 at 15 lb,
+  and their "January" dates are Storm's stand-in for a year.
+- 16 photos are in, 9 of them from the 11 that would not download before. MVP
+  Pearl and Scream (2012) are 92 pixels wide. The archive's photos of both Flame
+  Urethanes, NVD, Tropical Heat Hybrid Black / Purple and Tropical Heat Solid
+  Indigo / Violet are under 420 pixels.
+- RG now: maker 1,599, distributor 252, database 447. Photos: brand 1,479,
+  bowwwl 516, unrecorded 307.
+
+## 2026-12-25, later: the archived photos and seven more pages (0.135.1)
+
+- **The 67 archived photos** were fetched by another agent and looked at here.
+  17 are in. 33 Roto Grip ones are 92 pixels wide, so those balls keep the photo
+  they had. Storm Tropical Storm's is a different ball (white and blue, another
+  logo). 5 were not clean: Roto Grip Grenade (2010) and Silver Streak, Storm
+  Anarchy, Clear Storm Gold Belmo and Lucid. 11 would not download: Roto Grip
+  MVP Attitude, MVP Pearl, Optimum Idol Pearl, Scream (2012), TNT Infused; Storm
+  Agent, Axiom Tour, Fire Road, Freak'n Frantic, Pink Hy-Road, Reign.
+- **Seven more pages** for balls with no page before: Polar Ice Solid, Messenger
+  2019, Elevate and Path agree with their rows. Hammer Big Blue's page confirms
+  the RG but prints a differential of 0.031, while the Gas Mask core is 0.058 on
+  nearly every other ball Hammer lists, so that one is held. Storm Absolute Paint
+  the Lanes Pink's page has no specs, and Radical Katana Yasha was found only at
+  Sunbridge, with no numbers.
+- **Photos seen only at web.archive.org:** Polar Ice Solid, Elevate, Absolute
+  Paint the Lanes Pink.
+- RG now: maker 1,581, distributor 252, database 465. Photos: brand 1,463,
+  bowwwl 530, unrecorded 309. 308 balls are still with no page.
+
+## 2026-12-25: pages another agent read (ADR-290)
+
+- 334 pages came back for the 668 balls that rested on a database; 325 were
+  used, in `data/seed/brand-archive-seed.json`. RG now: maker 1,577,
+  distributor 252, database 469. Photos: brand 1,446, bowwwl 544, unrecorded 312.
+- **Numbers held back** (16 or 12 lb, or no weight stated, and different from
+  the row):
+  Storm !Q, Storm !Q Tour Fusion, Storm Clear Storm Gold Belmo, Storm Clear
+  Storm Pink PWBA, Storm El Niño, Storm Thunder Road, Storm Thunder Road
+  Pearl, Storm Victory Road, Brunswick Absolute Inferno, Brunswick Fury,
+  Brunswick Inferno, Brunswick Intense Inferno, Brunswick Radical Inferno,
+  Brunswick Smokin' Inferno, Brunswick Total Inferno, Brunswick Twisted Fury,
+  Brunswick Ultimate Inferno, Brunswick Ultra Zone, Columbia 300 Full
+  Throttle, Columbia 300 Throttle Up, Columbia 300 Throttle/R, Columbia 300
+  Violent Eruption, Hammer Hot Sauce Pearl, Hammer Jigsaw Corner, Hammer
+  Midnight Vibe, Hammer Raw Hammer Burn.
+- **Track 300T:** its page prints a differential of 0.090, not believable.
+- **Not opened that day:** 67 photos that exist only at web.archive.org (Roto Grip
+  41, Storm 25, 900 Global 1). Nine Hammer photos have a core drawn over the
+  ball, so those balls keep the photo they had.
+- **No page found anywhere for 315**, mostly overseas balls. Those need the
+  brand or its distributor to answer.
+
+## 2026-12-24: the older rows, distributors, and a source for everything (ADR-289)
+
+- **`npm run catalog-sources`** prints what each field rests on;
+  `-- --database` lists what is left, `-- "Storm:Phaze V"` shows one ball. On
+  this day the RG came from the maker for 1,382 balls, a distributor for 252 and
+  a database for 664. Photos: 1,401 from the brand, 565 from bowwwl, 336 nobody
+  wrote down.
+- **RG still on a database:** Storm 183, Roto Grip 113, Hammer 87, 900 Global
+  75, Ebonite 65, Brunswick 30, Columbia 300 30, Pyramid 27, Swag 19, Motiv 18,
+  Track 13, DV8 3, Radical 3. Mostly overseas balls and retired Storm family
+  ones. **1,779 release dates** are the database's, since makers rarely print
+  one.
+- **Storm's files:** a ball's page on stormbowling.com links its tech data PDF
+  (every weight) and a clean photo. Retired balls' website photos are still at
+  `assets.1.commercebuild.com/<site>/contents/BBM<SKU>/BBM<SKU>.png`, but balls
+  with an A.I. core have a badge laid over them; the 2022 to 2025 printed
+  catalogs embed the same shots clean at about 850 pixels.
+- **Distributors in Japan:** ABS (absbowling.co.jp, 900 Global and MOTIV),
+  Sunbridge (sunbridge-group.com, Brunswick family), HI-SP (hi-sp.co.jp, Storm
+  and Roto Grip, slow). Numbers only. Their release months are Japan's, so they
+  are not used.
+- **A distributor disagrees** and the maker has not settled it: Storm Code
+  Crush; MOTIV Frenzy, Purple Tank, Tank Rampage Pearl; 900 Global Zen GPT,
+  Honey Badger Extreme 2022 and 2024, Ordnance Pearl.
+- **Do not promote `spi-2022` to `spi-2025` seeds again:** their weight rows are
+  shifted by a line for some balls.
+- **Not read by machine:** swagbowling.com (its terms forbid it),
+  motivbowling.com (403 from a cloud session), bowlingthismonth.com,
+  bowlingball.com and bowlersmart.com (bot checks). web.archive.org is blocked
+  by the session's network policy.
+- **At the maker but not in the catalog:** Roto Grip Hustle VP and RG Jester
+  Clear Polyester.
+
 ## 2026-12-23, later: the makers' own pages (ADR-288)
 
 - **883 of the 1,376 below now rest on their maker**, 82 more were added from

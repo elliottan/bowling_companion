@@ -5,7 +5,7 @@ import { ErrorBanner } from "./ErrorBanner";
 import { MiniPins } from "./MiniPins";
 import { MoveStepper } from "./SpareLineFormDialog";
 import { useDriftModel } from "../lib/driftModelContext";
-import { deriveLaydown, deriveSlide, syncStanceLaydown } from "../lib/driftModel";
+import { spareLaydown, spareSlide, syncSpareLine } from "../lib/spareWalk";
 import { formatNumber } from "../lib/format";
 import { formatLeave } from "../lib/pins";
 import type { LineRow } from "../lib/spareLines";
@@ -49,9 +49,10 @@ export function SpareLineBulkSheet({ row, onClose }: { row: LineRow; onClose: ()
 
   const leaves = row.tiles.map((tile) => tile.spareLine);
 
-  const stanceBoard = board(stance);
-  const slide = stanceBoard != null ? deriveSlide(stanceBoard, driftModel) : undefined;
-  const laydown = stanceBoard != null ? deriveLaydown(stanceBoard, driftModel) : undefined;
+  const typed = { stance: board(stance), target: board(target) };
+  const preview = syncSpareLine(from?.line, { ...from?.line, ...typed }, driftModel);
+  const slide = spareSlide(preview, driftModel);
+  const laydown = typed.stance != null ? spareLaydown(preview, driftModel) : undefined;
 
   /** This leave with the row's new answer on it, and the rest of it as it was. */
   function nextFor(sl: SpareLine): Pick<SpareLine, "line" | "strike_offset"> {
@@ -63,10 +64,10 @@ export function SpareLineBulkSheet({ row, onClose }: { row: LineRow; onClose: ()
       return { line: sl.line, strike_offset: Object.keys(moved).length ? moved : undefined };
     }
     const prev = sl.line ?? {};
-    // The laydown follows the stance as it does on a single leave's sheet.
-    const next: LineSpec = syncStanceLaydown(
+    // The laydown follows the boards as it does on a single leave's sheet.
+    const next: LineSpec = syncSpareLine(
       prev,
-      { ...prev, stance: board(stance), target: board(target) },
+      { ...prev, ...typed },
       driftModel
     );
     if (next.stance == null) delete next.laydown;

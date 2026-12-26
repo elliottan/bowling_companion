@@ -56,6 +56,8 @@ export interface ImageEntry {
   imageFull: string;
   /** The `NORMALISER` it was rendered with; absent means before ADR-169. */
   normaliser?: number;
+  /** The page or file the photo came from. Null for photos older than ADR-289, which did not write it down. */
+  source?: string | null;
 }
 
 export interface Circle {

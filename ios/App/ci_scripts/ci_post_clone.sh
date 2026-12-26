@@ -9,11 +9,28 @@
 # `npm ci` and `npm run build:ios` (ADR-155).
 set -eu
 
-# The Node the rest of the project builds with (.github/workflows/ci.yml).
-export HOMEBREW_NO_AUTO_UPDATE=1
-export HOMEBREW_NO_INSTALL_CLEANUP=1
-brew install node@22
-export PATH="$(brew --prefix node@22)/bin:$PATH"
+# Node 22, which the rest of the project builds with (.github/workflows/ci.yml),
+# straight from nodejs.org. Homebrew's Node links to a dozen other Homebrew
+# packages, so it can break on this machine with no change here. The official
+# build stands alone. To move to a newer one, copy its version and both sums
+# from https://nodejs.org/dist/latest-v22.x/SHASUMS256.txt.
+NODE_VERSION=22.24.0
+case "$(uname -m)" in
+  arm64)
+    arch=arm64
+    sum=3c50870c74752340f1413be9b5005f1b1d71dbbe8e1a890a9425568614a75b5b
+    ;;
+  *)
+    arch=x64
+    sum=c31d8e8e0312aa534472f9bbc08745cc00df11ec32038a29a52c34a486478741
+    ;;
+esac
+node_dir="$(mktemp -d)"
+curl -fsSL --retry 5 --retry-delay 5 -o "$node_dir/node.tar.gz" \
+  "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-darwin-$arch.tar.gz"
+echo "$sum  $node_dir/node.tar.gz" | shasum -a 256 -c -
+tar -xzf "$node_dir/node.tar.gz" -C "$node_dir" --strip-components 1
+export PATH="$node_dir/bin:$PATH"
 node --version
 
 cd "$CI_PRIMARY_REPOSITORY_PATH"

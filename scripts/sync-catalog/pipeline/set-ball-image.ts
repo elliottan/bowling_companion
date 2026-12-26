@@ -4,8 +4,8 @@
  * Usage:
  *   npm run set-ball-image -- <map.json>
  *
- * `map.json` is `{ "<ball-id>": "<path to a png/jpg/webp>" }`. For each ball
- * the file is rendered through the normaliser (`renderBallPair`) and recorded
+ * `map.json` is `{ "<ball-id>": { "file": "<path to a png/jpg/webp>", "source":
+ * "<url it came from>" } }`. For each ball the file is rendered through the normaliser (`renderBallPair`) and recorded
  * in data/images.json, and two things are done that a plain overwrite would not:
  *
  *  1. The new files get a new name (`<id>-p2-thumb.webp`, then `-p3`). The app
@@ -39,11 +39,12 @@ async function main(): Promise<void> {
     console.error("Usage: npm run set-ball-image -- <map.json>");
     process.exit(1);
   }
-  const map: Record<string, string> = JSON.parse(readFileSync(mapFile, "utf-8"));
+  const map: Record<string, { file: string; source: string }> = JSON.parse(readFileSync(mapFile, "utf-8"));
   const images: Record<string, ImageEntry> = existsSync(imagesPath) ? JSON.parse(readFileSync(imagesPath, "utf-8")) : {};
 
   let n = 0;
-  for (const [id, file] of Object.entries(map)) {
+  for (const [id, { file, source }] of Object.entries(map)) {
+    if (!source) throw new Error(`${id} has no source: say where the photo came from`);
     const old = images[id];
     const stem = nextStem(id, old?.imageFull);
     const entry = await renderBallPair(readFileSync(file), stem, IMG_DIR);
@@ -55,7 +56,7 @@ async function main(): Promise<void> {
         }
       }
     }
-    images[id] = entry;
+    images[id] = { ...entry, source };
     n++;
   }
   writeFileSync(imagesPath, JSON.stringify(images, null, 2) + "\n");

@@ -5,6 +5,8 @@ import type { Manufacturer } from "../types/catalog";
 import { CatalogBallImage } from "./CatalogBallImage";
 import { FormSheet } from "./ui/FormSheet";
 import { activeBalls } from "../lib/arsenal";
+import { useCopyDetails } from "./useCopyDetails";
+import { Measure } from "./ui/Measure";
 
 interface BallPickerSheetProps {
   balls: Ball[];
@@ -30,6 +32,8 @@ export function BallPickerSheet({
   // Retired balls are out of the bag (ADR-133), except the one already on this
   // shot: an old shot thrown with a ball since retired still shows its ball.
   const offered = [...activeBalls(balls), ...balls.filter((b) => b.retired && b.id === ballId)];
+  // Two copies of one ball are told apart by weight and layout.
+  const details = useCopyDetails(offered);
   const pick = (id: number | undefined) => {
     onSelect(id);
     onClose();
@@ -43,6 +47,7 @@ export function BallPickerSheet({
           {offered.map((b) => {
             const snap = b.catalog_snapshot;
             const selected = b.id === ballId;
+            const detail = b.id != null ? details.get(b.id) : undefined;
             return (
               <li key={b.id}>
                 <button
@@ -67,10 +72,17 @@ export function BallPickerSheet({
                       <div className="h-full w-full rounded-full bg-edge" aria-hidden="true" />
                     )}
                   </div>
-                  <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">
-                    {b.name}
-                    {b.is_spare_ball && (
-                      <span className="ml-1.5 text-xs font-normal text-ink-secondary">{t`spare`}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-semibold text-ink">
+                      {b.name}
+                      {b.is_spare_ball && (
+                        <span className="ml-1.5 text-xs font-normal text-ink-secondary">{t`spare`}</span>
+                      )}
+                    </span>
+                    {detail && (
+                      <span className="block truncate text-xs tabular-nums text-ink-secondary">
+                        <Measure>{detail}</Measure>
+                      </span>
                     )}
                   </span>
                   {selected && <Check size={16} className="shrink-0 text-accent" aria-hidden="true" />}

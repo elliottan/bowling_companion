@@ -25,6 +25,7 @@ import { buildStatsCard, describeFilter } from "../lib/shareCard";
 import { getBalls } from "../services/ballRepository";
 import { useLiveQuery } from "dexie-react-hooks";
 import { useHandedness } from "../lib/handednessContext";
+import { useCopyDetails } from "../components/useCopyDetails";
 import { useSessionFilters } from "./useSessionFilters";
 import type { Ball } from "../types/bowling";
 import { ErrorBanner } from "../components/ErrorBanner";
@@ -152,6 +153,7 @@ export function StatsView({
     () => calculateRecentForm(filtered, stats.averageScore, activeLanes, handedness),
     [filtered, stats.averageScore, activeLanes, handedness]
   );
+  const ballDetails = useCopyDetails(balls);
   const ballPerformance = useMemo(
     () => calculateBallPerformance(filtered, balls, activeLanes, handedness),
     [filtered, balls, activeLanes, handedness]
@@ -247,6 +249,7 @@ export function StatsView({
             isLoading={isLoading}
             leaves={leaves}
             ballPerformance={ballPerformance}
+            ballDetails={ballDetails}
             sessionTrend={sessionTrend}
             sessionMetrics={sessionMetrics}
             gameNumberMetrics={gameNumberMetrics}

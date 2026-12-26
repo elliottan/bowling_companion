@@ -17,6 +17,7 @@ import {
   deriveStanceFromLaydown
 } from "../lib/driftModel";
 import { derivedApexForDisplay } from "../lib/laneGeometry";
+import { spareLaydown, spareSlide, syncSpareLine, withSpareLaydown } from "../lib/spareWalk";
 import { lineHasValue } from "../lib/lanes";
 import { isPocketLeave } from "../lib/pins";
 import { savedSpareLine } from "../lib/shotSeeding";
@@ -118,11 +119,24 @@ export function ShotDetailBar({
   // rather than at a board down the lane, has no breakpoint to read.
   const hidesBreakpoint = isSpareAttempt && !!selectedBall?.is_spare_ball;
 
-  const derivedSlide =
-    intended?.stance != null ? deriveSlide(intended.stance, driftModel) : undefined;
-  const derivedLaydown =
-    intended?.laydown ??
-    (intended?.stance != null ? deriveLaydown(intended.stance, driftModel) : undefined);
+  // A spare thrown straight, so its laydown follows the walk toward the target
+  // (ADR-291). A strike ball at a leave, or a pocket leave, is a strike line.
+  const straightSpare =
+    !!spareLeave?.length &&
+    !isPocketLeave(spareLeave) &&
+    (!selectedBall || !!selectedBall.is_spare_ball);
+
+  const slideOf = (line: LineSpec) =>
+    straightSpare
+      ? spareSlide(line, driftModel)
+      : line.stance != null
+        ? deriveSlide(line.stance, driftModel)
+        : undefined;
+  const derivedSlide = intended && slideOf(intended);
+  const derivedLaydown = straightSpare
+    ? intended && spareLaydown(intended, driftModel)
+    : intended?.laydown ??
+      (intended?.stance != null ? deriveLaydown(intended.stance, driftModel) : undefined);
 
   // Legacy Actual lines (ADR-032) stored a stance. Show its derived slide so the
   // box is never blank; the stored row is left alone until the shot is edited.
@@ -143,7 +157,7 @@ export function ShotDetailBar({
   const apexFor = (line: LineSpec | undefined, laydown: number | undefined) =>
     hidesBreakpoint || !line
       ? null
-      : derivedApexForDisplay({ ...line, laydown: line.laydown ?? laydown });
+      : derivedApexForDisplay({ ...line, laydown });
   const derivedBreakpoint = apexFor(intended, derivedLaydown);
   const actualBreakpoint = apexFor(actualView, actualLaydown);
 
@@ -154,8 +168,12 @@ export function ShotDetailBar({
   // No guard here: every caller is already gated, the LineInput vets its own
   // edits, and the visualizer routes user drags through its onEditAttempt (its
   // auto-seed effects call onChange directly and must NOT raise the prompt).
-  function handleIntendedChange(next: LineSpec | undefined) {
+  function handleIntendedChange(next: LineSpec | undefined, onLane = false) {
     if (!next) { onIntendedChange(next); return; }
+    if (straightSpare) {
+      onIntendedChange(syncSpareLine(intended, next, driftModel, { onLane }));
+      return;
+    }
     const merged = { ...next };
     if (merged.stance !== intended?.stance && merged.stance != null) {
       merged.laydown = deriveLaydown(merged.stance, driftModel);
@@ -237,11 +255,8 @@ export function ShotDetailBar({
   function copyIntended() {
     if (!intended) return;
     if (onEditAttempt && !onEditAttempt()) return;
-    const { stance, ...rest } = intended;
-    handleActualChange({
-      ...rest,
-      slide: stance != null ? deriveSlide(stance, driftModel) : undefined
-    });
+    const { stance: _stance, ...rest } = intended;
+    handleActualChange({ ...rest, slide: slideOf(intended) });
   }
 
   return (
@@ -310,7 +325,7 @@ export function ShotDetailBar({
         <LineInput
           label={t`Intended`}
           value={intended}
-          onChange={handleIntendedChange}
+          onChange={(l) => handleIntendedChange(l)}
           showPresets
           onEditAttempt={onEditAttempt}
           locked={locked}
@@ -375,12 +390,18 @@ export function ShotDetailBar({
       {showViz && (
         <LaneVisualizerLazy
           title={showViz === "actual" ? t`Actual line` : t`Intended line`}
-          line={showViz === "actual" ? actualView : intended}
+          line={
+            showViz === "actual"
+              ? actualView
+              : straightSpare && intended
+                ? withSpareLaydown(intended, driftModel)
+                : intended
+          }
           // Drawn in full and not movable without Pro, here as in the sandbox:
           // the boards are still typed into the fields above, which is
           // recording and stays free (ADR-165).
           onChange={
-            proLocked ? undefined : showViz === "actual" ? handleActualChange : handleIntendedChange
+            proLocked ? undefined : showViz === "actual" ? handleActualChange : (l) => handleIntendedChange(l, true)
           }
           // The Pro page opens above the lane, so back returns to it (ADR-175).
           editLocked={proLocked}
