@@ -70,7 +70,9 @@ def reshape(path_in, path_out, tone):
         for t, f in pts:
             if t < a:
                 call(tier, "Add point", t, f)
-        top = max(f_a, median) * 1.45
+        # About four semitones: a real yes or no question lifts, it doesn't
+        # leap. Wh-questions (which, what, where) fall, so they get no tone.
+        top = max(f_a, median) * 1.25
         for i in range(11):
             k = i / 10
             call(tier, "Add point", a + k * (end - a), f_a + (top - f_a) * k ** 1.4)

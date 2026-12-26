@@ -26,6 +26,9 @@ const BASE = process.env.REEL_BASE ?? "http://localhost:5173";
 const OUT = resolve(process.env.REEL_OUT ?? "reel-out");
 const FPS = 30;
 const PREVIEW = process.env.REEL_PREVIEW; // "t1,t2,..." renders only those stills
+// Another edit of the same takes: a module whose `beats(helpers)` and `voice`
+// replace BEATS and VOICE below, and whose `name` names the file (shorts/).
+const EDIT = process.env.REEL_EDIT ? await import(resolve(process.env.REEL_EDIT)) : null;
 
 // --- Geometry ------------------------------------------------------------------
 
@@ -121,7 +124,7 @@ const box = (name, ref, i = 0) => markOf(name, ref).boxes[i];
 // so a beat that opens on it shows where on the screen it is before going in.
 const WIDE = { x: 0, y: 56, w: 390, h: 340 };
 
-const BEATS = [
+const BEATS = EDIT ? EDIT.beats({ box, boxesOf, WIDE, FULL }) : [
   // Hook: the line drawn over a PBA pattern's oil, captioned from frame one,
   // the lane filling the frame from the caption down.
   { id: "hook", take: "patterns", from: "tap-try+0.36", to: "tap-try+1.75", dur: 1.75, caption: "Still guessing|<em>your line</em>?", vo: "hook", instant: true,
@@ -206,7 +209,7 @@ const BEATS = [
 
 /** What the voice says, keyed by beat. Written to be heard: "Head pin" is two
  *  words so the p is not swallowed. */
-const VOICE = {
+const VOICE = EDIT ? EDIT.voice : {
   // Kokoro says this flat, like a statement: tone.py lifts the last word.
   hook: { parts: [{ text: "Still guessing your line?", tone: "question" }] },
   all: "Head pin tracks it all.",
@@ -232,18 +235,39 @@ const VOICE = {
 // --- Voice -----------------------------------------------------------------------
 
 function speak() {
+  // A recorded voice (EDIT.recorded: { file, clips: { key: [from, to] } }) is
+  // cut into one clip per beat, in place of Kokoro.
+  if (EDIT?.recorded) {
+    const dir = join(OUT, "voice");
+    execFileSync("mkdir", ["-p", dir]);
+    const { file, clips } = EDIT.recorded;
+    return Object.fromEntries(Object.entries(clips).map(([key, [from, to]]) => {
+      const out = join(dir, `${key}-rec-${createHash("sha1").update(`${file}@${from}-${to}`).digest("hex").slice(0, 12)}.wav`);
+      execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", file, "-ss", String(from), "-to", String(to), "-ac", "1", "-ar", "24000", out]);
+      return [key, { file: out, seconds: to - from }];
+    }));
+  }
   const python = process.env.ADS_TTS_PYTHON;
   if (!python || !process.env.ADS_TTS_MODELS) throw new Error("ADS_TTS_PYTHON and ADS_TTS_MODELS must be set (see ../voice.py).");
   const dir = join(OUT, "voice");
   execFileSync("mkdir", ["-p", dir]);
-  const base = Number(process.env.ADS_TTS_SPEED ?? "1.08");
+  const base = Number(process.env.ADS_TTS_SPEED ?? "1.0");
   const voiceName = process.env.ADS_TTS_VOICE ?? "af_heart";
   const hash = (s) => createHash("sha1").update(s).digest("hex").slice(0, 12);
-  // A line is a string, [text, speed], or { parts: [{ text, speed, tone }], gap }.
-  const lines = Object.entries(VOICE).map(([key, line]) => {
+  // A line is a string, [text, speed], { parts: [{ text, speed, tone }], gap },
+  // or { flow: [[key, text], ...] }: one breath, said once and cut at its
+  // pauses, one clip to each key's beat, so a sentence that runs over several
+  // shots keeps the shape a person gives it instead of restarting on every cut.
+  const flows = Object.entries(VOICE).filter(([, line]) => line.flow).map(([, line]) => {
+    const speed = line.speed ?? base;
+    const text = line.flow.map(([, t]) => t).join(" ");
+    const id = hash(`v2:${voiceName}@${speed}\n${text}`);
+    return { text, speed, phrases: line.flow.map(([, t]) => t), keys: line.flow.map(([k]) => k), outs: line.flow.map(([k]) => join(dir, `${k}-${id}-flow.wav`)) };
+  });
+  const lines = Object.entries(VOICE).filter(([, line]) => !line.flow).map(([key, line]) => {
     const parts = (line.parts ?? [{ text: [line].flat()[0], speed: [line].flat()[1] }]).map((p) => {
       const speed = p.speed ?? base;
-      return { ...p, speed, out: join(dir, `${key}-${hash(`${voiceName}@${speed}\n${p.text}`)}.wav`) };
+      return { ...p, speed, out: join(dir, `${key}-${hash(`v2:${voiceName}@${speed}\n${p.text}`)}.wav`) };
     });
     const plain = parts.length === 1 && !parts[0].tone;
     const out = plain ? parts[0].out : join(dir, `${key}-${hash(JSON.stringify([parts, line.gap ?? 0.15]))}-toned.wav`);
@@ -252,12 +276,18 @@ function speak() {
   const run = (script, jobs) =>
     Object.fromEntries(
       execFileSync(python, [script], { input: JSON.stringify(jobs), encoding: "utf8", env: process.env })
-        .trim().split("\n").map((l) => JSON.parse(l)).map((r) => [r.out, r.seconds])
+        .trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)).map((r) => [r.out, r.seconds])
     );
-  const seconds = run(join(HERE, "..", "voice.py"), lines.flatMap((l) => l.parts.map(({ text, speed, out }) => ({ text, speed, out }))));
+  const seconds = run(join(HERE, "..", "voice.py"), [
+    ...lines.flatMap((l) => l.parts.map(({ text, speed, out }) => ({ text, speed, out }))),
+    ...flows.map(({ text, speed, outs, phrases }) => ({ text, speed, outs, phrases }))
+  ]);
   const toned = lines.filter((l) => !l.plain);
   Object.assign(seconds, run(join(HERE, "tone.py"), toned.map((l) => ({ parts: l.parts.map((p) => ({ in: p.out, tone: p.tone ?? null })), gap: l.gap, out: l.out }))));
-  return Object.fromEntries(lines.map((l) => [l.key, { file: l.out, seconds: seconds[l.out] }]));
+  return Object.fromEntries([
+    ...lines.map((l) => [l.key, { file: l.out, seconds: seconds[l.out] }]),
+    ...flows.flatMap((f) => f.keys.map((k, i) => [k, { file: f.outs[i], seconds: seconds[f.outs[i]] }]))
+  ]);
 }
 
 // --- Timeline ------------------------------------------------------------------------
@@ -268,13 +298,16 @@ const GRID = 0.25;
 function timeline(voice) {
   const out = BEATS.map((b0) => {
     const b = { ...b0 };
-    const line = b.vo && !b.captionKey ? voice[b.vo].seconds + (b.pad ?? 0.15) : 0;
+    // The clip carries no silence of its own, so the pad is the whole pause.
+    const line = b.vo && !b.captionKey ? voice[b.vo].seconds + (b.pad ?? 0.3) : 0;
     let natural;
     if (b.end) natural = Math.max(b.min ?? 3, voice[b.vo].seconds + 0.7);
     else if (b.fan) natural = Math.max(b.min ?? 1, line);
     else {
       const span = timeOf(b.take, b.to) - timeOf(b.take, b.from);
-      natural = Math.max(b.dur ?? Math.max(span / 1.6, 0.9), line);
+      // `rate` lets a beat play its take faster than the usual 1.6, so the
+      // picture keeps up with a voice that no longer waits for it.
+      natural = Math.max(b.dur ?? Math.max(span / (b.rate ?? 1.6), 0.9), line);
     }
     b.dur = Math.ceil(natural / GRID - 1e-6) * GRID;
     return b;
@@ -296,7 +329,9 @@ function timeline(voice) {
     if (b.take) {
       b.src0 = timeOf(b.take, b.from);
       b.src1 = timeOf(b.take, b.to);
-      b.speed = clamp((b.src1 - b.src0) / b.dur, 0.25, 3);
+      // `rate` pins the playback speed (1 = real time), so a long beat over a
+      // still screen can time its camera stops in plain seconds after `from`.
+      b.speed = b.rate ?? clamp((b.src1 - b.src0) / b.dur, 0.25, 3);
     }
     t += b.dur;
   }
@@ -323,7 +358,7 @@ function cameraAt(beat, u) {
     p = { cx: lerp(p.cx, q.cx, k), cy: lerp(p.cy, q.cy, k), z: lerp(p.z, q.z, k), fy: lerp(p.fy, q.fy, k) };
   }
   // A slow push the whole beat long, so no shot is ever quite still.
-  const z = p.z * (1 + 0.025 * (u / beat.dur));
+  const z = p.z * (beat.zFix ?? 1) * (1 + 0.025 * (u / beat.dur));
   const s = S_FULL * z;
   const k = smooth(clamp((z - 1.04) / 0.3));
   // x, y is the app's own top left; the device's edges are BEZEL (and BAR)
@@ -341,7 +376,7 @@ function cameraAt(beat, u) {
     if (top > FULL_TOP) y -= top - FULL_TOP;
     else if (bottom < 1920) y += Math.min(1920 - bottom, FULL_TOP - top);
   }
-  return { s, x, y };
+  return { s, x, y: y + (beat.dyFix ?? 0) };
 }
 const toCanvas = (cam, b, pad = 0) => ({
   x: cam.x + cam.s * b.x - pad,
@@ -375,7 +410,11 @@ function words(html) {
     if (part === "<em>") em = true;
     else if (part === "</em>") em = false;
     else if (part === "|") out.push({ br: true });
-    else for (const w of part.split(/(?<= )/)) if (w.trim()) out.push({ text: w.replace(/ $/, " "), em });
+    else for (const w of part.split(/(?<= )/)) {
+      if (w.trim()) out.push({ text: w, em });
+      // A space right after </em> belongs to the lit word before it.
+      else if (out.length && !out[out.length - 1].br && !out[out.length - 1].text.endsWith(" ")) out[out.length - 1].text += " ";
+    }
   }
   return out;
 }
@@ -457,7 +496,7 @@ function beatFrame(beats, i, u) {
     const pad = joinedIn || sp.instant ? 10 : 10 + (1 - easeOut(clamp((u - a) / 0.25))) * 26;
     f.spot = {
       alpha: (sp.dim ?? 0.64) * k,
-      rim: k,
+      rim: sp.rim === false ? 0 : k,
       holes: boxesOf(b.take, sp.boxes).map((bx) => ({ ...toCanvas(cam, bx, pad), r: 22 }))
     };
   });
@@ -472,7 +511,7 @@ function beatFrame(beats, i, u) {
   // Finger and ripples for the taps in range.
   const taps = take(b.take).marks.filter((m) => m.tap && m.t >= b.src0 - 0.02 && m.t <= b.src1);
   if (taps.length) {
-    const ts = taps.map((m) => ({ u: (m.t - b.src0) / b.speed, x: m.tap.x, y: m.tap.y }));
+    const ts = taps.map((m) => ({ u: (m.t - b.src0) / b.speed, x: m.tap.x, y: m.tap.y, drag: !!m.drag }));
     const first = ts[0];
     const last = ts[ts.length - 1];
     if (u >= first.u - LEAD - 0.15 && u <= last.u + 0.35) {
@@ -482,16 +521,21 @@ function beatFrame(beats, i, u) {
       for (let j = 0; j < ts.length; j++) {
         const tp = ts[j];
         const prev = j ? { x: ts[j - 1].x, y: ts[j - 1].y } : { x: first.x, y: first.y + 160 };
-        if (u < tp.u - LEAD) { pos = prev; break; }
-        if (u < tp.u) { const k = easeInOut((u - (tp.u - LEAD)) / LEAD); pos = { x: lerp(prev.x, tp.x, k), y: lerp(prev.y, tp.y, k) }; break; }
+        // A drag step follows the one before it as it happened, held down.
+        const lead = tp.drag && j ? Math.max(0.001, tp.u - ts[j - 1].u) : LEAD;
+        if (u < tp.u - lead) { pos = prev; break; }
+        if (u < tp.u) { const k = tp.drag ? (u - (tp.u - lead)) / lead : easeInOut((u - (tp.u - lead)) / lead); pos = { x: lerp(prev.x, tp.x, k), y: lerp(prev.y, tp.y, k) }; if (tp.drag && j && ts[j - 1].drag) press = 1; break; }
         pos = { x: tp.x, y: tp.y };
-        if (u < tp.u + 0.18) press = Math.sin(((u - tp.u) / 0.18) * Math.PI);
+        const next = ts[j + 1];
+        if (tp.drag && next?.drag && u < next.u) press = 1;
+        else if (u < tp.u + 0.18) press = Math.sin(((u - tp.u) / 0.18) * Math.PI);
       }
       const c = toCanvas(cam, { x: pos.x, y: pos.y, w: 0, h: 0 });
       const vis = Math.min(clamp((u - (first.u - LEAD - 0.15)) / 0.15), clamp((last.u + 0.35 - u) / 0.15));
       f.finger = { x: c.x + 18, y: c.y + 22, opacity: 0.95 * vis, scale: 1 - 0.22 * press };
     }
-    for (const tp of ts) {
+    for (const [j, tp] of ts.entries()) {
+      if (tp.drag && j && ts[j - 1].drag) continue;
       if (u < tp.u || u > tp.u + RIPPLE) continue;
       const k = (u - tp.u) / RIPPLE;
       const c = toCanvas(cam, { x: tp.x, y: tp.y, w: 0, h: 0 });
@@ -512,6 +556,9 @@ function frameAtTime(beats, t) {
   const cap = captionAt(beats, i, u);
   f.caption = cap;
   f.kicker = kickerAt(beats, i, u);
+  // `brandOpen` puts the App Store icon and name over the opening beat, so the
+  // first second already says whose app this is.
+  f.brand = i === 0 && !b.end && !!EDIT?.brandOpen;
   if (f.kicker && f.caption) f.caption.top = 372;
   // Two lines under the pill run lower: the solid band behind them does too.
   f.scrim = f.kicker && f.caption?.words.some((w) => w.br) ? 700 : 610;
@@ -521,7 +568,10 @@ function frameAtTime(beats, t) {
   if (nb && b.dur - u < T && nb.trans !== "cut" && nb.trans !== "none") {
     const k = 1 - (b.dur - u) / T;
     for (const p of f.phones) applyOut(p, nb.trans, k);
-    f.spot = null; f.circles = []; f.finger = null; f.ripples = [];
+    // A lit box goes on the way out, but the dimming stays, so what it hid
+    // (a Pro number, say) never shows in the blur of the cut.
+    if (f.spot) f.spot = { ...f.spot, holes: [], rim: 0 };
+    f.circles = []; f.finger = null; f.ripples = [];
   }
   // In.
   if (u < T && b.trans !== "cut" && b.trans !== "none" && i > 0) {
@@ -550,7 +600,7 @@ function frameAtTime(beats, t) {
 /** The pill over the caption, held across a run of beats with the same one:
  *  it comes in with the first, stays put through the cuts, and goes with the
  *  last, so the montage reads as one list. */
-const KICKERS = { free: "Free" };
+const KICKERS = { free: "Free", pro: "Pro" };
 function kickerAt(beats, i, u) {
   const kind = beats[i].kicker;
   if (!kind) return null;
@@ -583,7 +633,7 @@ function cues(beats, voice) {
     if (b.vo && voice[b.vo]) out.push({ t: b.start + 0.06, kind: "vo", file: voice[b.vo].file });
     if (b.end) out.push({ t: b.start, kind: "impact" }, { t: b.start - 1.6, kind: "riser" });
     if (!b.take) continue;
-    for (const m of take(b.take).marks.filter((m) => m.tap && m.t >= b.src0 && m.t <= b.src1)) out.push({ t: b.start + (m.t - b.src0) / b.speed, kind: "tick" });
+    for (const m of take(b.take).marks.filter((m) => m.tap && !m.dragging && m.t >= b.src0 && m.t <= b.src1)) out.push({ t: b.start + (m.t - b.src0) / b.speed, kind: "tick" });
     // A pop when a spotlight comes on, not when one takes over from another.
     (b.spots ?? []).forEach((sp, j, all) => {
       if (j > 0 && Math.abs(timeOf(b.take, all[j - 1].to) - timeOf(b.take, sp.from)) < 0.12) return;
@@ -594,10 +644,71 @@ function cues(beats, voice) {
   return out.filter((c) => c.t >= 0);
 }
 
+// A lit box or a drawn ring never rises into the caption: where one would,
+// the camera for that whole beat sits lower by just enough, so the words
+// never cross a highlight (d42's layout beat once did).
+const CAP_TOP = 300;
+const CAP_LINE = 86 * 1.04;
+const CAP_GAP = 34;
+function capBottom(beats, i) {
+  const b = beats[i];
+  if (!b.caption && !b.captionKey) return 0;
+  const key = b.captionKey ?? b.id;
+  const html = beats.find((x) => (x.captionKey ?? x.id) === key).caption ?? "";
+  return (b.kicker ? 372 : CAP_TOP) + html.split("|").length * CAP_LINE + CAP_GAP;
+}
+function litTops(b, u, cam) {
+  const local = (ref) => (timeOf(b.take, ref) - b.src0) / b.speed;
+  const tops = [];
+  for (const sp of b.spots ?? []) {
+    // A spot with no rim only masks the screen around what it leaves lit.
+    if (sp.rim === false) continue;
+    if (u < local(sp.from) || u > local(sp.to)) continue;
+    for (const bx of boxesOf(b.take, sp.boxes)) { const r = toCanvas(cam, bx, 10); tops.push([r.y, r.y + r.h, r.x, r.x + r.w]); }
+  }
+  for (const c of b.circles ?? []) {
+    const a = local(c.at);
+    if (u < a || u > a + (c.dur ?? 0.6) + 0.5) continue;
+    const r = toCanvas(cam, union(boxesOf(b.take, c.box)));
+    tops.push([r.y - 24, r.y + r.h + 24, r.x - 24, r.x + r.w + 24]);
+  }
+  return tops;
+}
+function clearCaption(beats) {
+  // The apps' own caption strip and side buttons: a lit box stays above the
+  // first, and clear of the second where they sit.
+  const fits = (b, floor) => {
+    let top = Infinity, ok = true;
+    for (let u = 0; u <= b.dur; u += 0.04) for (const [y0, y1, , x1] of litTops(b, u, cameraAt(b, u))) {
+      top = Math.min(top, y0);
+      if (y1 > 1560 || (x1 > 960 && y1 > 1180)) ok = false;
+    }
+    return { top, ok };
+  };
+  beats.forEach((b, i) => {
+    if (b.end || b.fan || !b.take || (!b.spots && !b.circles)) return;
+    const floor = capBottom(beats, i) || 0;
+    // Zoom out a step at a time until the lit boxes fit between the words
+    // and the apps' buttons; the camera then sits just low enough.
+    for (let z = 1; z >= 0.6; z -= 0.05) {
+      b.zFix = z === 1 ? undefined : z;
+      b.dyFix = undefined;
+      const { top } = fits(b, floor);
+      if (top < floor) b.dyFix = Math.ceil(floor - top);
+      if (fits(b, floor).ok) return;
+    }
+    b.zFix = undefined;
+    b.dyFix = undefined;
+    const { top } = fits(b, floor);
+    if (top < floor) b.dyFix = Math.ceil(floor - top);
+  });
+}
+
 // --- Render --------------------------------------------------------------------------
 
 const voice = speak();
 const beats = timeline(voice);
+clearCaption(beats);
 const total = beats.reduce((a, b) => a + b.dur, 0);
 console.log(beats.map((b) => `${b.id} ${b.start.toFixed(2)}+${b.dur.toFixed(2)}${b.speed ? ` x${b.speed.toFixed(2)}` : ""}`).join("\n"));
 console.log("total", total.toFixed(2), "s");
@@ -613,6 +724,54 @@ await page.route("**/takes/**", async (route) => {
 });
 await page.goto(`${BASE}/scripts/ad-content/reel/reel.html`);
 await page.evaluate(() => window.ready);
+// An edit can reword the end card: `endCard` maps a line (tag, cta, note) to
+// its HTML, and an empty string hides that line.
+if (EDIT?.endCard) {
+  await page.evaluate((card) => {
+    for (const [k, html] of Object.entries(card)) {
+      const el = document.querySelector(`#end .${k}`);
+      if (!el) continue;
+      el.innerHTML = html;
+      el.style.display = html ? "" : "none";
+    }
+  }, EDIT.endCard);
+}
+
+if (process.env.REEL_QC) {
+  // Geometry check, no video: the caption's drawn box against every lit box
+  // and ring, the screen edges, and the apps' own buttons and caption strip.
+  const issues = [];
+  for (let n = 0; n < Math.round(total * 10); n++) {
+    const t = n / 10;
+    const f = frameAtTime(beats, t);
+    await page.evaluate((fr) => window.draw(fr), f);
+    const cap = await page.evaluate(() => {
+      const ws = [...document.querySelectorAll("#cap .w")].filter((w) => +getComputedStyle(w).opacity > 0.3 && w.textContent.trim());
+      if (!ws.length) return null;
+      const rs = ws.map((w) => w.getBoundingClientRect());
+      return { x0: Math.min(...rs.map((r) => r.left)), x1: Math.max(...rs.map((r) => r.right)), y0: Math.min(...rs.map((r) => r.top)), y1: Math.max(...rs.map((r) => r.bottom)) };
+    });
+    const i = beats.findIndex((b) => t < b.start + b.dur);
+    const b = beats[i < 0 ? beats.length - 1 : i];
+    const lit = b.take && !b.end && !b.fan && (f.spot || f.circles.length) ? litTops(b, t - b.start, cameraAt(b, t - b.start)) : [];
+    if (cap) {
+      if (cap.x0 < 40 || cap.x1 > 1040) issues.push(`${t.toFixed(1)} ${b.id}: caption runs to the edge`);
+      if (cap.y1 > 1400) issues.push(`${t.toFixed(1)} ${b.id}: caption low (${cap.y1.toFixed(0)})`);
+      for (const [y0, y1] of lit) if (y0 < cap.y1 + 8 && y1 > cap.y0) issues.push(`${t.toFixed(1)} ${b.id}: caption (to ${cap.y1.toFixed(0)}) meets a highlight (from ${y0.toFixed(0)})`);
+    }
+    // Reels and TikTok lay their caption over the bottom fifth, and their
+    // like and share buttons down the right side from about two thirds up.
+    for (const [, y1, , x1] of lit) {
+      if (y1 > 1560) issues.push(`${t.toFixed(1)} ${b.id}: highlight in the apps' caption strip (to ${y1.toFixed(0)})`);
+      else if (x1 > 960 && y1 > 1180) issues.push(`${t.toFixed(1)} ${b.id}: highlight under the apps' side buttons (x ${x1.toFixed(0)}, y ${y1.toFixed(0)})`);
+    }
+  }
+  const seen = new Set();
+  for (const s of issues) { const k = s.replace(/^\S+ /, "").replace(/\(.*\)/, ""); if (seen.has(k)) continue; seen.add(k); console.log("QC", s); }
+  console.log("QC done", EDIT?.name, issues.length, "frames flagged", beats.filter((b) => b.dyFix || b.zFix).map((b) => `${b.id}+${b.dyFix ?? 0}${b.zFix ? ` z${b.zFix.toFixed(2)}` : ""}`).join(" "));
+  await browser.close();
+  process.exit(0);
+}
 
 if (PREVIEW) {
   for (const t of PREVIEW.split(",").map(Number)) {
@@ -641,7 +800,7 @@ await browser.close();
 const cueFile = join(OUT, "render", "cues.json");
 await writeFile(cueFile, JSON.stringify({ duration: total, cues: cues(beats, voice) }, null, 1));
 execFileSync(process.env.ADS_TTS_PYTHON, [join(HERE, "music.py"), cueFile, join(OUT, "render")], { stdio: "inherit" });
-const mp4 = join(OUT, "headpin-reel.mp4");
+const mp4 = join(OUT, `${EDIT?.name ?? "headpin-reel"}.mp4`);
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", video, "-i", join(OUT, "render", "mix.wav"),
   "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", mp4]);
 console.log("wrote", mp4);
