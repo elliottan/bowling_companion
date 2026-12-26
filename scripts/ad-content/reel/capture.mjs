@@ -1411,42 +1411,50 @@ await take("patternstats", {
       const hs = (await db.oil_patterns.toArray()).find((p) => /High Street V2/.test(p.name));
       const sessions = (await db.sessions.toArray()).sort((a, b) => a.date.localeCompare(b.date));
       const bag = (await db.balls.toArray()).filter((b) => !b.is_spare_ball).map((b) => b.id);
-      const alley = sessions[sessions.length - 1].alley_name;
-      // The three lowest nights go on High Street, so its average reads
-      // lower than the all-patterns one, as a tougher pattern does.
-      const avgOf = async (s) => {
-        const gs = await db.games.where("session_id").equals(s.id).toArray();
-        return gs.reduce((n, g) => n + (g.final_score ?? 0), 0) / Math.max(1, gs.length);
-      };
-      const scored = [];
-      for (const s of sessions.slice(0, -1)) scored.push([await avgOf(s), s]);
-      const low = scored.sort((a, b) => a[0] - b[0]).slice(0, 3).map(([, s]) => s).sort((a, b) => a.date.localeCompare(b.date));
-      for (const [k, s] of low.entries()) {
-        await db.sessions.update(s.id, { oil_pattern_id: hs.id, alley_name: alley });
-        const lanes = k === 2 ? ["11", "12"] : ["7", "8"];
-        const games = (await db.games.where("session_id").equals(s.id).toArray()).sort((a, b) => a.game_number - b.game_number);
-        for (const [j, g] of games.entries()) {
-          await db.games.update(g.id, { lanes, start_lane: lanes[0] });
-          if (lanes[0] !== "7") continue;
-          // Two balls most games and a third now and then, as a league
-          // bowler does, so each row counts enough frames to look real.
-          const ball = bag[j === 2 ? 2 : (j + k) % 2];
-          for (const fr of await db.frames.where("game_id").equals(g.id).toArray())
-            await db.frames.update(fr.id, { shots: fr.shots.map((sh, n) => (n === 0 ? { ...sh, ball_id: ball } : sh)) });
-        }
+      const last = sessions[sessions.length - 1];
+      const alley = last.alley_name;
+      // Elliot's board note (26 Dec): a season of High Street nights, enough
+      // to fill the calendar and scroll a long list, with plenty of games on
+      // the lane 7-8 pair, where the main ball strikes more on 7 than on 8.
+      // Each new night reuses real games of the sample bowler (lower half
+      // of the scores, as a tougher pattern reads), with their frames.
+      const pool = [];
+      for (const g of await db.games.toArray()) {
+        const frames = (await db.frames.where("game_id").equals(g.id).toArray()).sort((x, y) => x.frame_number - y.frame_number);
+        if (frames.length === 10 && g.final_score) pool.push({ g, frames });
       }
-      // More High Street nights at the same house, so the list scrolls: the
-      // other nights again, eight weeks earlier, with their games and frames.
-      const shift = (d) => { const x = new Date(d); x.setDate(x.getDate() - 56); return typeof d === "string" && d.length === 10 ? x.toISOString().slice(0, 10) : (typeof d === "string" ? x.toISOString() : x); };
-      for (const s of sessions.slice(0, -1).filter((x) => !low.includes(x))) {
-        const { id, ...rest } = s;
-        const sid = await db.sessions.add({ ...rest, date: shift(s.date), oil_pattern_id: hs.id, alley_name: alley });
-        for (const g of await db.games.where("session_id").equals(id).toArray()) {
-          const { id: gid, ...grest } = g;
-          const ng = await db.games.add({ ...grest, session_id: sid });
-          for (const fr of await db.frames.where("game_id").equals(gid).toArray()) {
+      pool.sort((x, y) => x.g.final_score - y.g.final_score);
+      const low = pool.slice(0, Math.max(6, Math.ceil(pool.length * 0.6)));
+      let seed = 7;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const fmt = (d) => (last.date.length === 10 ? d.toISOString().slice(0, 10) : d.toISOString());
+      const end = new Date(last.date);
+      const pairs = [["7", "8"], ["7", "8"], ["7", "8"], ["11", "12"], ["3", "4"]];
+      // Two or three nights a week for eleven weeks, ending the day before
+      // the last saved night.
+      const days = [];
+      for (let back = 1; back <= 77; back++) if ([1, 3, 6].includes(back % 7)) days.push(back);
+      for (const [k, back] of days.entries()) {
+        const d = new Date(end); d.setDate(d.getDate() - back);
+        const lanes = pairs[k % pairs.length];
+        const sid = await db.sessions.add({ ...Object.fromEntries(Object.entries(last).filter(([key]) => key !== "id")), date: fmt(d), oil_pattern_id: hs.id, alley_name: alley });
+        const n = 3 + (k % 3 === 0 ? 1 : 0);
+        for (let gn = 1; gn <= n; gn++) {
+          const src = low[Math.floor(rnd() * low.length)];
+          // The main ball on the 7-8 pair, so one ball reads on both lanes;
+          // the second ball now and then on the other pairs.
+          const ball = lanes[0] !== "7" && rnd() < 0.5 ? bag[1] : bag[0];
+          // Start the game on whichever lane puts more of its strikes on 7,
+          // most of the time, so lane 7 reads stronger than lane 8.
+          const odd = src.frames.filter((f) => f.frame_number % 2 === 1 && f.is_strike).length;
+          const even = src.frames.filter((f) => f.frame_number % 2 === 0 && f.is_strike).length;
+          const favour7 = rnd() < 0.85;
+          const start = lanes[0] !== "7" ? lanes[0] : ((odd >= even) === favour7 ? "7" : "8");
+          const { id: gid, ...grest } = src.g;
+          const ng = await db.games.add({ ...grest, session_id: sid, game_number: gn, lanes, start_lane: start, lane_number: lanes[0] });
+          for (const fr of src.frames) {
             const { id: fid, ...frest } = fr;
-            await db.frames.add({ ...frest, game_id: ng });
+            await db.frames.add({ ...frest, game_id: ng, shots: fr.shots.map((sh, m) => (m === 0 ? { ...sh, ball_id: ball } : sh)) });
           }
         }
       }
@@ -1467,8 +1475,8 @@ await take("patternstats", {
     await mark("sheet", { x: 0, y: 0, w: 390, h: 844 });
     const home = await page.frames().find((f) => f.url().includes("/app")).evaluate(async () => {
       const { db } = await import("/src/db/bowlingDb.ts");
-      const g = (await db.games.toArray()).find((x) => (x.lanes ?? []).includes("8"));
-      return (await db.sessions.get(g.session_id)).alley_name;
+      const hs = (await db.oil_patterns.toArray()).find((p) => /High Street V2/.test(p.name));
+      return (await db.sessions.toArray()).find((x) => x.oil_pattern_id === hs.id).alley_name;
     });
     const alleyField = app.locator("#filter-alley");
     await tap(alleyField, "tap-alley0", 500);
@@ -1481,16 +1489,17 @@ await take("patternstats", {
     await tap(app.getByRole("option").filter({ hasText: "High Street V2" }).first().locator("button, [role=button]").first().or(app.getByRole("option").filter({ hasText: "High Street V2" }).first()).first(), "pick-pattern", 800);
     await tap(app.getByRole("button", { name: "Done" }).last(), "tap-done", 1200);
     await mark("nights", { x: 0, y: 0, w: 390, h: 844 });
-    await wait(1200);
+    await wait(2200);
     await tap(app.getByRole("button", { name: "Calendar" }).first(), "tap-calendar", 1100);
     await mark("list", { x: 0, y: 0, w: 390, h: 844 });
-    await wait(1000);
+    await wait(700);
+    // A long, even scroll down the nights.
     await page.mouse.move(195 * SCALE, 500 * SCALE);
-    for (let n = 0; n < 8; n++) { await page.mouse.wheel(0, 90); await wait(70); }
-    await wait(900);
+    for (let n = 0; n < 60; n++) { await page.mouse.wheel(0, 45); await wait(40); }
+    await wait(700);
     await mark("scrolled", { x: 0, y: 0, w: 390, h: 844 });
-    await wait(1400);
-    for (let n = 0; n < 8; n++) { await page.mouse.wheel(0, -90); await wait(40); }
+    await wait(1000);
+    for (let n = 0; n < 30; n++) { await page.mouse.wheel(0, -200); await wait(20); }
     await wait(500);
     await tap(app.getByRole("navigation").getByRole("button", { name: "Stats" }), "tap-stats", 1400);
     await mark("stats", { x: 0, y: 0, w: 390, h: 844 });
@@ -1500,8 +1509,8 @@ await take("patternstats", {
     // so the house goes straight into the field; its lanes then appear.
     const house = await page.frames().find((f) => f.url().includes("/app")).evaluate(async () => {
       const { db } = await import("/src/db/bowlingDb.ts");
-      const g = (await db.games.toArray()).find((x) => (x.lanes ?? []).includes("8"));
-      return (await db.sessions.get(g.session_id)).alley_name;
+      const hs = (await db.oil_patterns.toArray()).find((p) => /High Street V2/.test(p.name));
+      return (await db.sessions.toArray()).find((x) => x.oil_pattern_id === hs.id).alley_name;
     });
     const field = app.locator("#filter-alley");
     await mark("alley", field);
@@ -1510,20 +1519,32 @@ await take("patternstats", {
       await field.selectOption({ label: house });
       await wait(900);
     }
-    const eight = app.getByRole("dialog").getByRole("button", { name: "8", exact: true });
-    await reveal(eight);
+    const chip = (n) => app.getByRole("dialog").getByRole("button", { name: n, exact: true });
+    const ballsCard = () => app.getByText("Balls", { exact: true }).first().locator("xpath=ancestor::*[contains(@class,'rounded')][1]");
+    await reveal(chip("7"));
     await wait(400);
-    await mark("lanes", eight.locator("xpath=.."));
-    await tap(eight, "tap-eight", 900);
+    await mark("lanes", chip("7").locator("xpath=.."));
+    await tap(chip("7"), "tap-seven", 900);
     await tap(app.getByRole("button", { name: "Done" }).last(), "tap-done2", 1400);
-    await mark("lane8", { x: 0, y: 0, w: 390, h: 844 });
-    await wait(2400);
+    await mark("lane7", { x: 0, y: 0, w: 390, h: 844 });
+    await wait(1600);
     await page.mouse.move(195 * SCALE, 500 * SCALE);
-    const balls = app.getByText("Balls", { exact: true }).first().locator("xpath=ancestor::*[contains(@class,'rounded')][1]");
-    await reveal(balls);
+    await reveal(ballsCard());
     await wait(900);
-    await mark("balls", balls);
+    await mark("balls", ballsCard());
     await wait(2200);
+    // The other lane of the pair: the same ball strikes less on 8.
+    await tap(app.getByRole("button", { name: /^Filters/ }).first(), "tap-filters3", 900);
+    await reveal(chip("8"));
+    await wait(300);
+    await tap(chip("7"), "tap-seven-off", 500);
+    await tap(chip("8"), "tap-eight", 900);
+    await tap(app.getByRole("button", { name: "Done" }).last(), "tap-done3", 1400);
+    await mark("lane8", { x: 0, y: 0, w: 390, h: 844 });
+    await reveal(ballsCard());
+    await wait(900);
+    await mark("balls8", ballsCard());
+    await wait(2400);
   }
 });
 
