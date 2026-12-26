@@ -30,6 +30,7 @@ shape to drift, by design.
 | Add patterns to the catalog | `scripts/sync-patterns/` (ingest, then promote); ADR-104 for the trust rules, ADR-044 for the routing, ADR-112 for a KOSI program file, ADR-136 for the kept sheet PDFs |
 | Viewport, rotation or scroll handling | `docs/VIEWPORT-BUG.md`, in full, before writing a line |
 | Add or edit a guide article | `src/lib/guides.ts` (static content, block union, sources) |
+| A social post: reel, Short, TikTok, carousel, cover, Story, caption | `docs/SOCIAL-STYLE.md`, before a script or a render |
 | Anything else | `docs/README.md` routes everything |
 
 ## Load-bearing files

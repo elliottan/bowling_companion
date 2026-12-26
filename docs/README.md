@@ -28,6 +28,7 @@ reasoning and invariants the code cannot express.
 | Pick up the shot tracer's next work (the lane found with no lines: where it stands, how it works, what is next) | [SHOT-TRACKER-HANDOFF.md](./SHOT-TRACKER-HANDOFF.md) |
 | Work on Pro, its gating, or the store apps | [PRO-LAUNCH.md](./PRO-LAUNCH.md) and [DECISIONS.md](./DECISIONS.md) ADR-154, ADR-155 for the iOS app |
 | Write a release note | [CHANGELOG.md](./CHANGELOG.md) |
+| Write, draw or check a social post | [SOCIAL-STYLE.md](./SOCIAL-STYLE.md) |
 | Remake the ads or the App Store screenshots | `scripts/ad-content/reel/README.md` for the reel, `scripts/app-store/screenshots.mjs` for the store set, [APP-STORE-LISTING.md](./APP-STORE-LISTING.md) for the captions and the listing, [PLAY-LISTING.md](./PLAY-LISTING.md) for Google Play's |
 
 [archive/](./archive/) holds delivered plans and specs. They are history, not

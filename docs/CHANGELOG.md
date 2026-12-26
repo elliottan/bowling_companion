@@ -9,6 +9,11 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.135.5: A style guide for social posts (2026-12-27)
+
+- Nothing changes in the app. `docs/SOCIAL-STYLE.md` sets how Headpin's posts
+  look and sound, and the agent guides point to it.
+
 ## 0.135.4: Spare lines end at the right pins (2026-12-25)
 
 - A spare ball line is now drawn for a bowler who walks toward their target, so

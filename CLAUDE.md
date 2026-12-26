@@ -36,6 +36,7 @@ shape to drift, by design.
 | Add or edit a guide article | `src/lib/guides.ts` (static content, block union, sources), then `npm run site-pages` |
 | The website's guide and pattern pages, sitemap, structured data (SEO) | `src/site/` + `scripts/generate-site-pages.mjs`; ADR-286 |
 | Ads or App Store screenshots | `scripts/ad-content/reel/README.md` (the reel), `scripts/app-store/screenshots.mjs` (the store set), `docs/APP-STORE-LISTING.md` (captions, listing text); ADR-154 for what is free and what is Pro |
+| A social post: reel, Short, TikTok, carousel, cover, Story, caption | `docs/SOCIAL-STYLE.md`, before a script or a render |
 | Anything else | `docs/README.md` routes everything |
 
 ## Load-bearing files
