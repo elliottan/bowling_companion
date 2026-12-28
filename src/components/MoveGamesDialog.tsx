@@ -1,4 +1,5 @@
 import { t } from "@lingui/core/macro";
+import { createPortal } from "react-dom";
 import { useOverlay } from "../lib/useOverlay";
 import { useSheetDismiss } from "../lib/useSheetDismiss";
 import { moveGamesTitle } from "../lib/moveGames";
@@ -9,12 +10,17 @@ import { MoveGamesSteps } from "./MoveGamesSteps";
  * Shown on the web when a bowler taps "Get the app", before the App Store opens:
  * their games live in this browser, and these are the steps that carry them
  * over. Continuing is the only way on, so it is the one primary button.
+ *
+ * On the body, not where it is opened: the get-the-app capsule blurs what is
+ * behind it, and a `backdrop-filter` makes a box the frame for any `fixed`
+ * child, so the dialog was laid out in the capsule, with the tab bar over its
+ * buttons.
  */
 export function MoveGamesDialog({ onContinue, onCancel }: { onContinue: () => void; onCancel: () => void }) {
   const { dismiss, backdropStyle, rootStyle, panelStyle, exiting } = useSheetDismiss(onCancel, "center");
   const overlayRef = useOverlay<HTMLDivElement>(dismiss, true);
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-[80] flex items-center justify-center bg-black/40 p-4"
       role="dialog"
@@ -41,6 +47,7 @@ export function MoveGamesDialog({ onContinue, onCancel }: { onContinue: () => vo
           </Button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

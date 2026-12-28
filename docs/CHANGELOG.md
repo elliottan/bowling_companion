@@ -9,6 +9,12 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.135.5: The Get the app steps open in the middle of the screen (2026-12-28)
+
+- On the web app, tapping Get opens the steps for moving your games in the
+  middle of the screen, over everything. They opened at the bottom, with the tab
+  bar covering the last step and the buttons.
+
 ## 0.135.4: Spare lines end at the right pins (2026-12-25)
 
 - A spare ball line is now drawn for a bowler who walks toward their target, so
