@@ -2099,6 +2099,15 @@ from many frames still carries it through the clip. Dropped.
    41). Now the found lane with the most weight (the finder's quality) is
    the anchor, and a lane more than 12 boards from it, carried to its frame,
    or that cannot be carried there, is dropped (`SAME_LANE_BOARDS`).
+   So is one more than 4.5 boards from the last lane taken on the way out
+   from the anchor (`SAME_EDGE_BOARDS`, 2026-12-28): on IMG_2949 the finder
+   took the gutter's far edge for the lane's, 8 boards over, on some frames
+   where the bowler stood in the way. Three such frames in a row agree with
+   each other and passed the next check, and the drawn lane jumped (shown by
+   giving the tracer that lane from frame 105 on: it then draws the lane and
+   reads the boards the owner's screenshot shows). On the
+   six clips a right lane is within 3.4 boards of the anchor's, a gutter's
+   5.6 or more; no clip's readings changed.
 3. **A wrong lane among right ones.** Then each lane is checked against its
    8 nearest (carried, within 1 board at every corner and 1.5 ft along): it
    is kept when it agrees with at least two and with more than half as many
