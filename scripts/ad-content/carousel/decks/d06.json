@@ -1,0 +1,69 @@
+[
+ {
+  "kicker": "Spare system",
+  "title": "Every corner on <em>one page</em>",
+  "body": "Right-handed. Lefties, flip every move.",
+  "foot": "Save for league night"
+ },
+ {
+  "kicker": "The rule",
+  "title": "Move your <em>feet</em>, not your eyes",
+  "body": "Keep your strike target. Each spare is a move of your feet off your strike stance, the same move every time."
+ },
+ {
+  "kicker": "Left side",
+  "title": "Pins left of the <em>headpin</em>",
+  "rows": [
+   [
+    "2 or 8 pin",
+    "3 boards right"
+   ],
+   [
+    "4 pin",
+    "6 boards right"
+   ],
+   [
+    "7 pin",
+    "9 boards right"
+   ]
+  ]
+ },
+ {
+  "kicker": "Right side",
+  "title": "The headpin's <em>right side</em>",
+  "rows": [
+   [
+    "5 pin",
+    "Your strike line"
+   ],
+   [
+    "3 or 9 pin",
+    "4 boards left"
+   ],
+   [
+    "6 pin",
+    "8 boards left"
+   ],
+   [
+    "10 pin",
+    "12 boards left"
+   ]
+  ]
+ },
+ {
+  "kicker": "Corners",
+  "title": "Or take the <em>hook out</em>",
+  "body": "A plastic spare ball thrown straight barely reacts to the oil. Cross the lane for the 10 and the 7, and the move is the same every week."
+ },
+ {
+  "title": "Save each line <em>once</em>",
+  "body": "Set a spare line for a leave in Headpin, and it's there the next time you leave it. Free.",
+  "rows": [
+   [
+    "Free on iPhone",
+    "Link in bio"
+   ]
+  ],
+  "foot": "headpin.app"
+ }
+]

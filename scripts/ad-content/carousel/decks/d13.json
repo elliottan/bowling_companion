@@ -1,0 +1,39 @@
+[
+ {
+  "kicker": "Ball reaction 101",
+  "title": "RG, differential, <em>cover</em>",
+  "body": "Three numbers on every spec sheet, and what they mean on the lane.",
+  "foot": "Save this"
+ },
+ {
+  "kicker": "RG",
+  "title": "When it <em>starts</em> to roll",
+  "body": "Radius of gyration. Lower RG revs up sooner; higher RG goes longer before it turns."
+ },
+ {
+  "kicker": "Differential",
+  "title": "How much it <em>can</em> hook",
+  "body": "Higher differential means more flare and more hook potential. Lower is smoother and easier to control."
+ },
+ {
+  "kicker": "Coverstock",
+  "title": "How much it <em>grips</em>",
+  "body": "Solid grips the oil earlier. Pearl skids longer and turns harder. Hybrid sits in between."
+ },
+ {
+  "kicker": "Surface",
+  "title": "The number you <em>change</em>",
+  "body": "Grit changes the same ball. A lower grit reads the lane sooner; polish pushes it further."
+ },
+ {
+  "title": "Every ball's specs, <em>free</em>",
+  "body": "RG, differential and cover for hundreds of balls in Headpin's catalog.",
+  "rows": [
+   [
+    "Free on iPhone",
+    "Link in bio"
+   ]
+  ],
+  "foot": "headpin.app"
+ }
+]

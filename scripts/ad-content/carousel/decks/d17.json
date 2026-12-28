@@ -1,0 +1,39 @@
+[
+ {
+  "kicker": "Layouts",
+  "title": "Layout notation, <em>decoded</em>",
+  "body": "Three numbers: drill angle, pin to PAP, VAL angle.",
+  "foot": "Save before you drill"
+ },
+ {
+  "kicker": "Drill angle",
+  "title": "How <em>soon</em> it rolls",
+  "body": "Lower drill angles roll earlier and read the midlane. Higher ones go longer and turn harder."
+ },
+ {
+  "kicker": "Pin to PAP",
+  "title": "How much it <em>flares</em>",
+  "body": "In inches. Around 3 1/2 to 4 1/2 gives the most flare; shorter or longer gives less."
+ },
+ {
+  "kicker": "VAL angle",
+  "title": "How it <em>finishes</em>",
+  "body": "Lower VAL angles are quicker and more angular off the breakpoint. Higher ones arc smoother."
+ },
+ {
+  "kicker": "Example",
+  "title": "45 x 4 1/2 x 45 vs <em>70 x 4 1/2 x 70</em>",
+  "body": "Same flare, but the second saves more for the back. Where the pin lands depends on your PAP. Ask your driller before you drill."
+ },
+ {
+  "title": "See any layout <em>drawn</em>",
+  "body": "Read a layout on the ball in Headpin, free. Trying your own numbers is Pro.",
+  "rows": [
+   [
+    "Free on iPhone",
+    "Link in bio"
+   ]
+  ],
+  "foot": "headpin.app"
+ }
+]

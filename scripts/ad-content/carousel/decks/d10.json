@@ -1,0 +1,44 @@
+[
+ {
+  "kicker": "Patterns",
+  "title": "Short, medium, long: <em>where to start</em>",
+  "body": "One rule of thumb gets you to a first shot on any pattern.",
+  "foot": "Swipe"
+ },
+ {
+  "kicker": "The rule of 31",
+  "title": "Length minus 31 = <em>breakpoint</em>",
+  "body": "Take the pattern's length in feet, subtract 31, and that's roughly the board to send the ball out to."
+ },
+ {
+  "kicker": "Short",
+  "title": "36 ft: around <em>board 5</em>",
+  "body": "Less oil down the lane means the ball reads early. Play closer to the edge and keep it there."
+ },
+ {
+  "kicker": "Medium",
+  "title": "41 ft: around <em>board 10</em>",
+  "body": "Most house shots live here. Aim to get the ball out to board 10, and adjust from your first ball."
+ },
+ {
+  "kicker": "Long",
+  "title": "45 ft: around <em>board 14</em>",
+  "body": "Longer oil pushes the ball further. Move deeper, and give it room to get back."
+ },
+ {
+  "kicker": "Then",
+  "title": "It's a <em>starting point</em>",
+  "body": "Your speed, your rev rate and your ball all move it. Watch the first three shots and adjust."
+ },
+ {
+  "title": "Every pattern's sheet, <em>free</em>",
+  "body": "Look up tonight's pattern in Headpin and see its oil drawn on the lane.",
+  "rows": [
+   [
+    "Free on iPhone",
+    "Link in bio"
+   ]
+  ],
+  "foot": "headpin.app"
+ }
+]

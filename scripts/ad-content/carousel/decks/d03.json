@@ -1,0 +1,49 @@
+[
+ {
+  "kicker": "League night",
+  "title": "5 numbers to track in the <em>second half</em>",
+  "body": "Your average says where you are. These say why.",
+  "foot": "Save this"
+ },
+ {
+  "kicker": "1 of 5",
+  "pill": "free",
+  "title": "Spare <em>%</em>",
+  "body": "Spares made over spares tried. Most league averages move more from here than from strikes."
+ },
+ {
+  "kicker": "2 of 5",
+  "pill": "free",
+  "title": "Conversion <em>by leave</em>",
+  "body": "The 10 pin, the 7, the 3-6-10. Most bowlers lose more pins to one leave than to any other."
+ },
+ {
+  "kicker": "3 of 5",
+  "pill": "free",
+  "title": "Pocket <em>%</em>",
+  "body": "How often your first ball gets to the pocket. If this is low, it's your line, not your luck."
+ },
+ {
+  "kicker": "4 of 5",
+  "pill": "pro",
+  "title": "Carry <em>%</em>",
+  "body": "Strikes when you hit the pocket. Low carry with a good pocket % points at your ball or your speed."
+ },
+ {
+  "kicker": "5 of 5",
+  "pill": "free",
+  "title": "Game 3 <em>vs</em> game 1",
+  "body": "If game 3 drops every week, the lane is changing and you aren't moving with it."
+ },
+ {
+  "title": "Headpin keeps <em>every game</em>",
+  "body": "Four of these are free. Carry % is in Headpin Pro, one purchase.",
+  "rows": [
+   [
+    "Free on iPhone",
+    "Link in bio"
+   ]
+  ],
+  "foot": "headpin.app"
+ }
+]

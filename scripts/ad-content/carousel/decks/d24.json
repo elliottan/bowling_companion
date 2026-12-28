@@ -1,0 +1,39 @@
+[
+ {
+  "kicker": "Transition",
+  "title": "Game 3 <em>moves</em>",
+  "body": "The lane changes under you. Right-handed; lefties, flip it.",
+  "foot": "Save for game 3"
+ },
+ {
+  "kicker": "Going high",
+  "title": "Move <em>left</em>, 2-1",
+  "body": "The track is drying up and the ball reads earlier. Feet two left, eyes one."
+ },
+ {
+  "kicker": "Going light",
+  "title": "Move <em>right</em>, 1-1",
+  "body": "Rare by game 3, but carrydown can push the ball long. Feet one right, eyes one."
+ },
+ {
+  "kicker": "Still high",
+  "title": "Change the <em>ball</em>",
+  "body": "A weaker cover or a polished ball keeps its energy for the back."
+ },
+ {
+  "kicker": "Or",
+  "title": "A touch more <em>speed</em>",
+  "body": "Same line, a little faster, and the ball gets further before it reads."
+ },
+ {
+  "title": "Remember <em>when you moved</em>",
+  "body": "Headpin keeps every move, frame by frame, free. Next week you know when the lane turns.",
+  "rows": [
+   [
+    "Free on iPhone",
+    "Link in bio"
+   ]
+  ],
+  "foot": "headpin.app"
+ }
+]

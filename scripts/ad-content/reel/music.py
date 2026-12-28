@@ -234,11 +234,12 @@ for c in cues:
 # The music ducks under the voice: a smoothed envelope of the voice.
 venv = lp(np.abs(voice), 6)
 venv = venv / (venv.max() + 1e-9)
-music_gain = 0.42 * (1 - 0.55 * np.clip(venv * 3, 0, 1))
+# REEL_MUSIC_GAIN turns the bed down for a long, talky edit (long-form demos).
+music_gain = float(os.environ.get("REEL_MUSIC_GAIN", "0.42")) * (1 - 0.55 * np.clip(venv * 3, 0, 1))
 
 mix = np.zeros((N, 2))
 for side in (0, 1):
-    mix[:, side] = voice * 1.0 + music[:, side] * music_gain + sfx[:, side] * 0.7
+    mix[:, side] = voice * 1.0 + music[:, side] * music_gain + sfx[:, side] * float(os.environ.get("REEL_SFX_GAIN", "0.7"))
 
 # Fade the tail.
 tail = int(0.8 * SR)
