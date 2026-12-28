@@ -1411,6 +1411,7 @@ await take("patternstats", {
       const hs = (await db.oil_patterns.toArray()).find((p) => /High Street V2/.test(p.name));
       const sessions = (await db.sessions.toArray()).sort((a, b) => a.date.localeCompare(b.date));
       const bag = (await db.balls.toArray()).filter((b) => !b.is_spare_ball).map((b) => b.id);
+      const spareIds = new Set((await db.balls.toArray()).filter((b) => b.is_spare_ball).map((b) => b.id));
       const last = sessions[sessions.length - 1];
       const alley = last.alley_name;
       // Elliot's board note (26 Dec): a season of High Street nights, enough
@@ -1424,9 +1425,21 @@ await take("patternstats", {
         if (frames.length === 10 && g.final_score) pool.push({ g, frames });
       }
       pool.sort((x, y) => x.g.final_score - y.g.final_score);
-      const low = pool.slice(0, Math.max(6, Math.ceil(pool.length * 0.6)));
       let seed = 7;
       const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const low = pool.slice(0, Math.max(6, Math.ceil(pool.length * 0.55)));
+      // The second ball gets the games with the fewest strikes, so the main
+      // ball stays the best on both lanes.
+      const strikes = (x) => x.frames.filter((f) => f.is_strike).length;
+      const fewStrikes = low.slice().sort((x, y) => strikes(x) - strikes(y)).slice(0, Math.ceil(low.length / 4));
+      // Deal games from a shuffled deck, so the same score doesn't come
+      // back night after night.
+      let deck = [];
+      const deal = (from) => {
+        if (!deck.length) deck = low.map((x) => x).sort(() => rnd() - 0.5);
+        const i = deck.findIndex((x) => from.includes(x));
+        return deck.splice(i < 0 ? 0 : i, 1)[0];
+      };
       const fmt = (d) => (last.date.length === 10 ? d.toISOString().slice(0, 10) : d.toISOString());
       const end = new Date(last.date);
       const pairs = [["7", "8"], ["7", "8"], ["7", "8"], ["11", "12"], ["3", "4"]];
@@ -1434,27 +1447,52 @@ await take("patternstats", {
       // the last saved night.
       const days = [];
       for (let back = 1; back <= 77; back++) if ([1, 3, 6].includes(back % 7)) days.push(back);
+      // House-shot nights in between (other days of the week, the last
+      // night's own pattern), from the better games, so the bowler's overall
+      // numbers sit clearly above their High Street ones.
+      const high = pool.slice(Math.floor(pool.length * 0.5));
+      let hdeck = [];
+      for (let back = 1; back <= 77; back++) {
+        if (![2, 5].includes(back % 7)) continue;
+        const d = new Date(end); d.setDate(d.getDate() - back);
+        const sid = await db.sessions.add({ ...Object.fromEntries(Object.entries(last).filter(([key]) => key !== "id")), date: fmt(d) });
+        for (let gn = 1; gn <= 3; gn++) {
+          if (!hdeck.length) hdeck = high.map((x) => x).sort(() => rnd() - 0.5);
+          const src = hdeck.pop();
+          const { id: gid, ...grest } = src.g;
+          const ng = await db.games.add({ ...grest, session_id: sid, game_number: gn });
+          for (const fr of src.frames) {
+            const { id: fid, ...frest } = fr;
+            await db.frames.add({ ...frest, game_id: ng, shots: fr.shots.map((sh) => (spareIds.has(sh.ball_id) ? sh : { ...sh, ball_id: bag[0] })) });
+          }
+        }
+      }
       for (const [k, back] of days.entries()) {
         const d = new Date(end); d.setDate(d.getDate() - back);
         const lanes = pairs[k % pairs.length];
         const sid = await db.sessions.add({ ...Object.fromEntries(Object.entries(last).filter(([key]) => key !== "id")), date: fmt(d), oil_pattern_id: hs.id, alley_name: alley });
         const n = 3 + (k % 3 === 0 ? 1 : 0);
         for (let gn = 1; gn <= n; gn++) {
-          const src = low[Math.floor(rnd() * low.length)];
+          // The main ball most games; the second ball now and then, in its
+          // weaker games, so the main ball stays the best on both lanes.
+          const ball = rnd() < (lanes[0] === "7" ? 0.25 : 0.5) ? bag[1] : bag[0];
+          const src = deal(ball === bag[0] ? low : fewStrikes);
           // The main ball on the 7-8 pair, so one ball reads on both lanes;
           // the second ball now and then on the other pairs.
-          const ball = lanes[0] !== "7" && rnd() < 0.5 ? bag[1] : bag[0];
+
           // Start the game on whichever lane puts more of its strikes on 7,
           // most of the time, so lane 7 reads stronger than lane 8.
           const odd = src.frames.filter((f) => f.frame_number % 2 === 1 && f.is_strike).length;
           const even = src.frames.filter((f) => f.frame_number % 2 === 0 && f.is_strike).length;
-          const favour7 = rnd() < 0.85;
+          const favour7 = rnd() < 0.8;
           const start = lanes[0] !== "7" ? lanes[0] : ((odd >= even) === favour7 ? "7" : "8");
           const { id: gid, ...grest } = src.g;
           const ng = await db.games.add({ ...grest, session_id: sid, game_number: gn, lanes, start_lane: start, lane_number: lanes[0] });
           for (const fr of src.frames) {
             const { id: fid, ...frest } = fr;
-            await db.frames.add({ ...frest, game_id: ng, shots: fr.shots.map((sh, m) => (m === 0 ? { ...sh, ball_id: ball } : sh)) });
+            // Every shot with that ball except a spare-ball shot, so no other
+            // ball picks up a stray handful of throws.
+            await db.frames.add({ ...frest, game_id: ng, shots: fr.shots.map((sh) => (spareIds.has(sh.ball_id) ? sh : { ...sh, ball_id: ball })) });
           }
         }
       }
