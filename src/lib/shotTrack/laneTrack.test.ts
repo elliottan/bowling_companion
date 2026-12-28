@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { apply, invert, multiply, normalize } from "./homography";
-import { blendLanes, laneDisagreement, laneTrack, SAME_LENGTH_FEET, type FrameLane } from "./laneTrack";
+import { blendLanes, laneDisagreement, laneTrack, SAME_EDGE_BOARDS, SAME_LENGTH_FEET, type FrameLane } from "./laneTrack";
 import { cameraAt, laneHomography } from "./synthetic";
 import { standardShot } from "./syntheticSource";
 import type { Mat3 } from "./types";
@@ -95,6 +95,27 @@ describe("laneTrack", () => {
     expect(uncut.dropped.map((l) => l.frame)).toEqual([0, 5, 10, 15]);
     // Unchecked is not elsewhere.
     expect(uncut.elsewhere).toEqual([]);
+  });
+
+  it("drops a run of frames that took the gutter's far edge for the lane's, on the way out from the anchor", () => {
+    // IMG_2949: from the middle of the shot on, 8 boards over, frame after frame.
+    const gutter = (k: number) => normalize(multiply(truth(k), shift(8)));
+    const lanes: FrameLane[] = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45].map((k) => ({ frame: k, H: k >= 25 ? gutter(k) : truth(k), weight: k === 10 ? 1.3 : k >= 25 ? 0.7 : 1 }));
+    const r = laneTrack(lanes, carry, frames);
+    expect(r.kept.map((l) => l.frame)).toEqual([0, 5, 10, 15, 20]);
+    expect(r.elsewhere.map((l) => l.frame)).toEqual([25, 30, 35, 40, 45]);
+    for (const k of frames) expect(boards(r.H.get(k)!, truth(k))).toBeLessThan(1e-6);
+    // Before the anchor too, and a run in the middle does not cut off the right lanes past it.
+    const middle = lanes.map((l) => ({ ...l, H: l.frame >= 15 && l.frame <= 25 ? gutter(l.frame) : truth(l.frame), weight: l.frame === 40 ? 1.3 : 1 }));
+    expect(laneTrack(middle, carry, frames).kept.map((l) => l.frame)).toEqual([0, 5, 10, 30, 35, 40, 45]);
+  });
+
+  it("keeps lanes a slow drift takes further from the anchor than one step may", () => {
+    // A registration 0.6 pixels a frame off: 0.75 boards a step, 6.75 over the clip.
+    const drifting = (from: number, to: number) => normalize(multiply(shift(0.6 * (to - from)), carry(from, to)));
+    const lanes: FrameLane[] = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45].map((k) => ({ frame: k, H: truth(k) }));
+    expect(boards(normalize(multiply(drifting(45, 0), truth(45))), truth(0))).toBeGreaterThan(SAME_EDGE_BOARDS);
+    expect(laneTrack(lanes, drifting, frames, { anchor: 0 }).elsewhere).toEqual([]);
   });
 
   it("drops a run of lanes that agree with each other but put the foul line feet from the anchor's", () => {

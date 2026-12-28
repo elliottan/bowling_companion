@@ -66,6 +66,19 @@ export function laneDisagreement(A: Mat3, B: Mat3): { boards: number; feet: numb
 export const SAME_LANE_BOARDS = 12;
 
 /**
+ * A found lane further than this from the last one taken, stepping out from
+ * the anchor's in time, is on another line than the lane's edge, boards. A
+ * gutter's far edge taken for the lane's puts the lane 6 to 11 boards over:
+ * inside `SAME_LANE_BOARDS`, and frame after frame while the bowler stands in
+ * the way, so those frames agree with each other and passed the check against
+ * their neighbours (IMG_2949, 2026-12-28: the lane drawn, and the pins'
+ * board, 8 boards right from the middle of the shot on). Drift grows slowly
+ * and is small from one found lane to the next: on the sample clips a right
+ * lane is within 3.4 boards even of the anchor's, and a gutter's is 5.6 or more.
+ */
+export const SAME_EDGE_BOARDS = 4.5;
+
+/**
  * A found lane further than this from the anchor's along the lane, carried to
  * its frame, has the lane's length wrong, feet, and is dropped. On IMG_2438
  * the bowler's shoe stood over the foul line's far end on the first 90
@@ -115,7 +128,8 @@ export interface LaneTrack {
   dropped: FrameLane[];
   /**
    * Of `dropped`, those further than `SAME_LANE_BOARDS` from the anchor's,
-   * carried to its frame: not the anchor's lane at all. 12 of the 16
+   * carried to its frame, or `SAME_EDGE_BOARDS` from the last one taken on
+   * the way out from it: not the anchor's lane at all. 12 of the 16
    * regression clips have some, mostly 18 to 33 boards over, on frames where
    * the bowler stands over an edge and the finder pairs the lane's other edge
    * with the next gutter's (IMG_2986: 18 of 25 found lanes).
@@ -167,7 +181,7 @@ export function laneTrack(
     ? finite.find((l) => l.frame === opts.anchor)
     : finite.reduce<FrameLane | undefined>((a, l) => (!a || (l.weight ?? 1) > (a.weight ?? 1) ? l : a), undefined);
   const elsewhere: FrameLane[] = [];
-  const all = anchor
+  const near = anchor
     ? finite.filter((l) => {
         if (l === anchor) return true;
         const S = l.frame === anchor.frame ? I : carry(l.frame, anchor.frame);
@@ -180,6 +194,20 @@ export function laneTrack(
         return d.feet <= SAME_LENGTH_FEET;
       })
     : finite;
+  // Out from the anchor both ways, each against the last one taken.
+  const taken = new Set(near);
+  for (const dir of [1, -1]) {
+    let last = anchor;
+    const way = near.filter((l) => anchor && dir * (l.frame - anchor.frame) > 0).sort((a, b) => dir * (a.frame - b.frame));
+    for (const l of way) {
+      const S = carry(l.frame, last!.frame);
+      if (S && laneDisagreement(last!.H, normalize(multiply(S, l.H))).boards > SAME_EDGE_BOARDS) {
+        elsewhere.push(l);
+        taken.delete(l);
+      } else last = l;
+    }
+  }
+  const all = near.filter((l) => taken.has(l));
   const nearest = (l: FrameLane) => all.filter((o) => o !== l).sort((x, y) => Math.abs(x.frame - l.frame) - Math.abs(y.frame - l.frame)).slice(0, NEIGHBORS);
   const checks = all.map((l) => {
     const d = nearest(l).flatMap((o) => {

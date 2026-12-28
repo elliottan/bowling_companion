@@ -9,6 +9,15 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.135.5: The tracer's lane stays on your lane (2026-12-29)
+
+- The lane outline and the ball's path no longer jump sideways partway through
+  a shot tracer replay. When the bowler stood over the edge of the lane, the
+  tracer could take the gutter's far edge for the lane's and shift everything
+  about 8 boards over.
+- The board at the pins was read off that shifted lane too, so on those shots
+  it was several boards wrong.
+
 ## 0.135.4: Spare lines end at the right pins (2026-12-25)
 
 - A spare ball line is now drawn for a bowler who walks toward their target, so
