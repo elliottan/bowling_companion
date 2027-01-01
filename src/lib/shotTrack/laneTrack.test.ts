@@ -110,6 +110,14 @@ describe("laneTrack", () => {
     expect(laneTrack(middle, carry, frames).kept.map((l) => l.frame)).toEqual([0, 5, 10, 30, 35, 40, 45]);
   });
 
+  it("leaves the lanes to their neighbors where the anchor is the odd one out (IMG_9960's first look)", () => {
+    const off = (k: number) => normalize(multiply(truth(k), shift(8)));
+    const lanes: FrameLane[] = [0, 5, 10, 15, 20, 25, 30].map((k) => ({ frame: k, H: k === 15 ? off(k) : truth(k), weight: k === 15 ? 1.3 : 1 }));
+    const r = laneTrack(lanes, carry, frames);
+    expect(r.elsewhere).toEqual([]);
+    expect(r.kept.map((l) => l.frame)).toEqual(expect.arrayContaining([0, 5, 25, 30]));
+  });
+
   it("keeps lanes a slow drift takes further from the anchor than one step may", () => {
     // A registration 0.6 pixels a frame off: 0.75 boards a step, 6.75 over the clip.
     const drifting = (from: number, to: number) => normalize(multiply(shift(0.6 * (to - from)), carry(from, to)));

@@ -231,9 +231,9 @@ it reached. IMG_1450 then reads laydown 6.24, touchdown 6.15, arrows 5.08
 other 25 videos read exactly as before.
 
 The seven joined the regression set with the owner's counts as `known`
-values. The release is `shot-clips-v3` (20 videos: the 13 of v2 and these
-seven). `shot-clips-v2` was never published, so until v3 is, CI reads the six
-repo clips only.
+values. Neither `shot-clips-v2` nor `shot-clips-v3` (20 videos: the 13 of v2 and
+these seven) was ever published, so CI reads the six repo clips and the ten of
+`shot-clips-v1`.
 
 Against the owner's counts, two gaps stay open:
 
@@ -2142,6 +2142,31 @@ from many frames still carries it through the clip. Dropped.
    board stays unsure on that clip (7.7 to 15.3, once not read): the bowler
    hides the ball. The six sample clips read the same as before.
 
+6. **The older clips again** (2027-01-02). Items 4 and 5 shipped on a CI check
+   that had read the six repo clips alone: release `shot-clips-v3` was never
+   published, and the job passed with a warning. Run on the ten clips of
+   `shot-clips-v1`, they had moved 15 readings on five videos. What changed:
+   - The step check (`SAME_EDGE_BOARDS`) counts only while half the lanes are
+     kept (IMG_9960's first look has the anchor itself 6 to 9 boards off).
+   - Whole lanes need plain edges (`WHOLE_EDGE`), and the rule that dropped
+     frames with a strong line inside the lane is gone: IMG_3387 reads the
+     same without it.
+   - The edge lines' corners stand in only where no gutter end is backed by an
+     edge line or far off it (`CAP_SPAN`); a brightness line already there is
+     kept (`CORNER_PAIR_TOL`); and they count toward the clip's camera and tilt
+     only where the gutters' own lines are too few (`laneSteps`).
+   All 16 read within their margins again. CI now reads `shot-clips-v1` and
+   fails without it; the ten clips marked `local` are in no release.
+
+7. **The ring and the line's head at the release** (IMG_3387, 2027-01-02).
+   `followBack` put the ball where its motion put it, frame after frame, each
+   guess carried on from the last: two radii under a ball let go above the lane,
+   laydown 7.5 for 8.6. Now one frame at most (`MAX_HELD`). The replay's rings
+   before the ball is settled on the lane are walked back along its movement
+   (`ringsBack`), and a sighting off the run no longer times it (`RUN_STRAY`):
+   one held the head ahead for 13 frames. From 17 sets of frames the laydown
+   reads 8.2 to 8.8 (7.2 to 9.1 before). No ring on the six sample clips moved.
+
 ### The hidden foul line
 
 The owner's steer: when the foul line is hidden or below the picture, guess
@@ -3140,11 +3165,13 @@ npx tsx scripts/shot-tracker/regress.ts --update          # an intended change: 
 npx tsx scripts/shot-tracker/regress.ts --gray phone      # the HDR videos as a phone decodes them (app-read's --gray phone), held to the same margins
 ```
 
-The six repo clips need nothing else. The rest are the release asset
-`shot-clips-v3.zip` (tag `shot-clips-v3`, 182,567,499 bytes: the ten of v1, the owner's IMG_2435, IMG_2436 and IMG_2438, and the seven counted on 2026-12-15), unzipped into `SHOT_CLIPS_DIR`; each
-is checked against its sha256 in the manifest. Without a clip the run skips it
-with a warning, or fails when `SHOT_CLIPS_REQUIRED=1` (CI sets it when the
-release exists). After an intended change, run `--update`, read the diff, and
+The six repo clips need nothing else. Ten more are the release asset
+`shot-clips-v1.zip` (tag `shot-clips-v1`, 92,368,962 bytes), unzipped into
+`SHOT_CLIPS_DIR`; each is checked against its sha256 in the manifest. Without
+one the run skips it with a warning, or fails when `SHOT_CLIPS_REQUIRED=1` (CI
+sets it). The other ten (the owner's IMG_2435, IMG_2436 and IMG_2438, and the
+seven counted on 2026-12-15) are marked `local`: they are in no release, and
+are read only where a copy is in `SHOT_CLIPS_DIR`. After an intended change, run `--update`, read the diff, and
 commit `expected.json` with the change.
 
 Half of a run was ffmpeg decoding the same frames every time, so the decoded
@@ -3160,6 +3187,6 @@ fourth decimal (`--update` changed nothing).
 
 To add a clip: put it in a new zip with every video of the old one (top level,
 `zip -0`), upload it as the next release (`shot-clips-v4` with the asset
-`shot-clips-v4.zip`), add the clip to `expected.json` (`"from": "release"`, its
+`shot-clips-v4.zip`; the repository is public, so anyone can download it), add the clip to `expected.json` (`"from": "release"`, its
 `sha256` and `bytes`; `--update` fills the readings) and set `release.tag` and
 `release.asset` there and `SHOT_RELEASE` in the workflow to the new tag.

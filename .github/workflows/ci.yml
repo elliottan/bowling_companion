@@ -133,7 +133,7 @@ jobs:
     permissions:
       contents: read
     env:
-      SHOT_RELEASE: shot-clips-v3
+      SHOT_RELEASE: shot-clips-v1
     steps:
       - uses: actions/checkout@v4
 
@@ -206,7 +206,8 @@ jobs:
           key: shot-frames-${{ hashFiles('scripts/shot-tracker/app-read.ts', 'src/lib/shotTrack/marking.ts', 'src/lib/shotTrack/grayRange.ts', 'src/lib/shotTrack/mp4.ts') }}-${{ steps.key.outputs.key }}
 
       # The release holds the videos too big or too private for the repo.
-      # Without it (the first run, a fork) the repo's own clips are still read.
+      # Without it the job fails: it once passed on the repo's six clips alone
+      # for weeks, and two fixes that broke four of the others were shipped.
       - name: Fetch the clips release
         if: steps.filter.outputs.run == 'true' && steps.cache.outputs.cache-hit != 'true'
         env:
@@ -215,20 +216,17 @@ jobs:
           if gh release view "$SHOT_RELEASE" --repo "${{ github.repository }}" > /dev/null 2>&1; then
             gh release download "$SHOT_RELEASE" --repo "${{ github.repository }}" --pattern "$SHOT_RELEASE.zip" --dir .shot-clips-cache
           else
-            echo "::warning::Release $SHOT_RELEASE is missing: the shot tracer check reads only the clips in the repo."
+            echo "::error::Release $SHOT_RELEASE is missing, so its clips cannot be checked."
+            exit 1
           fi
 
       - name: Check the shot tracer
         if: steps.filter.outputs.run == 'true'
         run: |
           zip=".shot-clips-cache/$SHOT_RELEASE.zip"
-          if [ -f "$zip" ]; then
-            mkdir -p .shot-clips
-            unzip -o -q "$zip" -d .shot-clips
-            export SHOT_CLIPS_DIR="$PWD/.shot-clips" SHOT_CLIPS_REQUIRED=1
-          else
-            echo "::notice::Release $SHOT_RELEASE is missing, so only the repo clips are checked and the release clips are skipped."
-          fi
+          mkdir -p .shot-clips
+          unzip -o -q "$zip" -d .shot-clips
+          export SHOT_CLIPS_DIR="$PWD/.shot-clips" SHOT_CLIPS_REQUIRED=1
           export SHOT_FRAME_CACHE="$PWD/.shot-frame-cache"
           start=$SECONDS
           # The shell runs with -e, so keep the status to print the time first.

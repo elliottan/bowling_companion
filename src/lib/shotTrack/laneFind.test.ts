@@ -58,6 +58,7 @@ import {
   prepare,
   rankLanes,
   wholeLanes,
+  WHOLE_EDGE,
   cornerFoulLine,
   CORNER_DEPTH,
   interiorPeak,
@@ -570,6 +571,9 @@ describe("laneWidth, lanePairs and rankLanes on built profiles", () => {
     const hidden = fakeLanes(new Float32Array(1000), { candidates: [cand(380, 580)] });
     expect(rankLanes([quiet, hidden], 960).map((p) => p.index)).toEqual([0]);
     expect(rankLanes([quiet, hidden, hidden, hidden], 960)).toHaveLength(4);
+    // A stretch of the lane's width between two streaks is not one.
+    const streaks = fakeLanes(new Float32Array(1000), { candidates: [{ ...cand(380, 580), leftEdge: WHOLE_EDGE - 1, rightEdge: 1 - WHOLE_EDGE }] });
+    expect(rankLanes([quiet, hidden, streaks, hidden], 960).map((p) => p.index).sort()).toEqual([0, 1, 3]);
   });
 
   it("rankLanes scores a pair nearer the middle above an equal one further out", () => {
@@ -1297,12 +1301,16 @@ describe("the foul line held to the clip's tilt", () => {
       const attempts = steps.next(sums.slice(0, n));
       return attempts.done ? null : (attempts.value as { tilt: number }[]);
     };
-    const g = (tilt: number, gutters = true): MeasureSummary => ({ ends: 2, camera: 19.3, gutters, tilt });
+    const g = (tilt: number, gutters = true, corners = false): MeasureSummary => ({ ends: 2, camera: 19.3, gutters, corners, tilt });
     const jobs = run([g(0.006), g(0.0065), g(0.0058), g(-0.02), g(0.03, false)]);
     expect(jobs).not.toBeNull();
     for (const j of jobs!) expect(j.tilt).toBeCloseTo(0.0061, 3);
     // Fewer than three such frames: no tilt to hold to.
     for (const j of run([g(0.006), g(0.0065), g(0.03, false)])!) expect(j.tilt).toBeNaN();
+    // Lines through the edge lines' ends count only where the gutters' own are too few.
+    const c = (tilt: number) => g(tilt, true, true);
+    for (const j of run([g(0.006), g(0.0065), g(0.0058), c(0.02), c(0.02), c(0.02), c(0.02)])!) expect(j.tilt).toBeCloseTo(0.0061, 3);
+    for (const j of run([g(0.006), c(0.0065), c(0.0058)])!) expect(j.tilt).toBeCloseTo(0.0061, 3);
   });
 });
 

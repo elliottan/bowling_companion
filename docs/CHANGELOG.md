@@ -9,6 +9,17 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.135.8: The tracer's circle and line stay on the ball (2027-01-02)
+
+- In the shot tracer's replay, the circle stays on the ball as you let it go. It
+  could sit above or below the ball there. Where the tracer can't tell, it draws
+  no circle until the ball is clear.
+- The red line no longer runs ahead of the ball.
+- Laydown reads closer to where the ball crosses the foul line when you let go
+  of the ball above the lane.
+- 0.135.5 and 0.135.7 made the readings worse on some videos that read well
+  before. Those read as they did again.
+
 ## 0.135.7: The tracer finds the foul line beside a ball return (2027-01-02)
 
 - When you film from behind the ball return, the shot tracer now draws the foul

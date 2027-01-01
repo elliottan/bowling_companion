@@ -145,7 +145,8 @@ export const TAIL_S = 0.8;
  * (`followedPins`). Across is the fitted path's u (the laydown's and the
  * pins' own boards at their ends, met in a straight line), so the line is
  * smooth where the sightings scatter; the down lane distance at a time is the
- * sightings' own, never past where the tracer has them. Each point is later
+ * sightings' own, less those off the smooth run through them (`RUN_STRAY`),
+ * never past where the tracer has them. Each point is later
  * and further than the one before.
  */
 export function ballTrack(output: TraceOutput, times: readonly number[]): TrackPoint[] {
@@ -161,7 +162,14 @@ export function ballTrack(output: TraceOutput, times: readonly number[]): TrackP
     if (t !== null && Number.isFinite(t)) anchors.push({ t, v: 0 });
   }
   const seen = r.sightings.filter((s) => !s.airborne && s.v >= r.from - 1e-9 && s.v <= end + 1e-9).sort((a, b) => a.t - b.t);
+  // A sighting well off the curve the ring is placed by (`laneDiscs`) is left
+  // out: one read a few feet too far kept out every one after it until the
+  // ball caught up, and the line's head ran ahead of the ball for 13 frames
+  // (IMG_3387, 2027-01-01).
+  const on = r.sightings.filter((s) => !s.airborne);
   for (const s of seen) {
+    const run = runAt(on, s.t);
+    if (run !== null && Math.abs(s.v - run) > Math.max(0.5, RUN_STRAY * run)) continue;
     const last = anchors[anchors.length - 1];
     if (!last || (s.t > last.t && s.v > last.v)) anchors.push({ t: s.t, v: s.v });
   }
@@ -599,7 +607,7 @@ export function laneDiscs(
   const on = sightings.filter((s) => !s.airborne).sort((a, b) => a.t - b.t);
   if (on.length < 5 || track.length < 2) return [];
   const atLane = (t: number, h: Mat3) => {
-    const v = robustQuadAt(on.filter((o) => Math.abs(o.t - t) <= DISC_REACH_V_S + 1e-9).map((o) => ({ x: o.t - t, y: o.v })), 0.3, "drop");
+    const v = runAt(on, t);
     if (v === null) return null;
     const u = uOnTrack(track, v);
     const under = apply(h, { x: u, y: v });
@@ -627,6 +635,57 @@ export function laneDiscs(
     if (near.length < 3) continue;
     const mid = (k: "ex" | "ey" | "q") => median(near.map((e) => e[k]));
     out.push({ frame: i, cx: m.x + mid("ex"), cy: m.y + mid("ey"), r: m.r * mid("q") });
+  }
+  return out;
+}
+
+/** How far down the lane the ball is at `t`, feet: a curve in time through the sightings on the lane within `DISC_REACH_V_S`, far ones left out. */
+function runAt(on: readonly { t: number; v: number }[], t: number): number | null {
+  return robustQuadAt(on.filter((o) => Math.abs(o.t - t) <= DISC_REACH_V_S + 1e-9).map((o) => ({ x: o.t - t, y: o.v })), 0.3, "drop");
+}
+
+/** A sighting this share of the distance off the run through its neighbours (half a foot at least) does not time the ball (`ballTrack`). */
+const RUN_STRAY = 0.05;
+
+/** A ring further than this share of its radius from where the ball's own movement puts it is not on the ball (`ringsBack`). */
+export const RING_STRAY = 0.35;
+/** The rings the movement is read from, and the frames in a row with none on the ball before the walk back stops. */
+const RING_RUN = 5;
+const RING_MISSES = 3;
+
+/**
+ * The rings on the frames before `from`, walked back from it: where the ball
+ * is let go the tracer has more than one idea of where it is (a sighting, the
+ * ball followed back to the foul line, the lane's ring), and each can take
+ * the hand, the reflection or the floor under a ball still in the air for it.
+ * On IMG_3387 (the owner, 2027-01-01) the ring sat up to a radius and a half
+ * above the ball and two below it there. The ball moves smoothly across the
+ * picture, so each frame keeps the ring nearest where the last `RING_RUN`
+ * frames' movement puts it, within `RING_STRAY` of its radius, and a frame
+ * with none has no ring: none is better than one off the ball.
+ */
+export function ringsBack(options: readonly (readonly Disc[])[], times: readonly number[], from: number): (Disc | null)[] {
+  const out: (Disc | null)[] = options.slice(0, from).map(() => null);
+  const run: { t: number; d: Disc }[] = [];
+  for (let i = Math.min(from + RING_RUN, options.length) - 1; i >= from; i--) if (options[i][0]) run.push({ t: times[i], d: options[i][0] });
+  if (run.length < 3) return options.slice(0, from).map((o) => o[0] ?? null);
+  for (let i = from - 1, misses = 0; i >= 0 && misses < RING_MISSES; i--) {
+    const last = run.slice(-RING_RUN);
+    const line = (k: "cx" | "cy") => {
+      const mt = last.reduce((a, o) => a + o.t, 0) / last.length;
+      const my = last.reduce((a, o) => a + o.d[k], 0) / last.length;
+      const slope = last.reduce((a, o) => a + (o.t - mt) * (o.d[k] - my), 0) / last.reduce((a, o) => a + (o.t - mt) ** 2, 0);
+      return my + slope * (times[i] - mt);
+    };
+    const x = line("cx");
+    const y = line("cy");
+    const off = (d: Disc) => Math.hypot(d.cx - x, d.cy - y) / d.r;
+    const best = options[i].reduce<Disc | null>((a, d) => (!a || off(d) < off(a) ? d : a), null);
+    if (best && off(best) <= RING_STRAY) {
+      out[i] = best;
+      run.push({ t: times[i], d: best });
+      misses = 0;
+    } else misses++;
   }
   return out;
 }
@@ -697,10 +756,13 @@ export function replayOf(output: TraceOutput, times: readonly number[], picture:
       return g && g.ok !== false && g.H ? g.H : null;
     })
   );
-  const discs: (Disc | null)[] = Array(n).fill(null);
+  // Each frame's rings, the one to draw first.
+  const options: Disc[][] = Array.from({ length: n }, () => []);
   const put = (frame: number, d: Disc, over: boolean) => {
     if (frame < 0 || frame >= n || !(d.r > 0)) return;
-    if (over || !discs[frame]) discs[frame] = { cx: d.cx, cy: d.cy, r: d.r };
+    const o = { cx: d.cx, cy: d.cy, r: d.r };
+    if (over) options[frame].unshift(o);
+    else options[frame].push(o);
   };
   for (const d of debug.release?.track ?? []) put(d.frame, d, false);
   for (const d of debug.toPins ?? []) put(d.frame, d, false);
@@ -720,9 +782,13 @@ export function replayOf(output: TraceOutput, times: readonly number[], picture:
   for (const d of onLane) {
     const w = Math.min(1, (times[d.frame] - landed) / LAND_BLEND_S);
     const o = own.get(d.frame);
+    if (o && w < 1) put(d.frame, d, true);
     put(d.frame, o && w < 1 ? { cx: o.cx + w * (d.cx - o.cx), cy: o.cy + w * (d.cy - o.cy), r: o.r + w * (d.r - o.r) } : d, true);
   }
   if (track.length < 2) return null;
+  const discs: (Disc | null)[] = options.map((o) => o[0] ?? null);
+  const settled = onLane.find((d) => times[d.frame] - landed >= LAND_BLEND_S);
+  if (settled) ringsBack(options, times, settled.frame).forEach((d, i) => (discs[i] = d));
   const marks = replayMarks(r, track);
   // Each end on a frame, so the replay opens and rests on a frame the overlay is drawn for.
   const from = Math.max(times[0], track[0].t - LEAD_S);
