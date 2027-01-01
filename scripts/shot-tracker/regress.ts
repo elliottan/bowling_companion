@@ -9,7 +9,8 @@
  *   npx tsx scripts/shot-tracker/regress.ts --gray phone    # an HDR video decoded as a phone's decoder gives it (`app-read.ts`)
  *   npx tsx scripts/shot-tracker/regress.ts --fresh         # decode every video afresh, keeping nothing
  *
- * Videos come from the repo (`fixtures/clips/`) or from the release asset
+ * Videos come from the repo (`fixtures/clips/`), the private repository
+ * `headpin-shot-clips` (`SHOT_PRIVATE_CLIPS_DIR`) or from the release asset
  * unzipped into `SHOT_CLIPS_DIR` (default `scripts/shot-tracker/out/shot-clips`),
  * each release video checked against its sha256 in the manifest. A release
  * video that is absent is skipped with a warning, or fails when
@@ -58,8 +59,8 @@ interface Expect {
 }
 interface Entry {
   file: string;
-  /** `local`: in no release yet, so read only where a copy is in `SHOT_CLIPS_DIR`. */
-  from: "repo" | "release" | "local";
+  /** `private`: in the private repository `headpin-shot-clips`, checked out at `SHOT_PRIVATE_CLIPS_DIR`. `local`: in no release yet, so read only where a copy is in `SHOT_CLIPS_DIR`. */
+  from: "repo" | "release" | "private" | "local";
   hand?: "left" | "right";
   sha256?: string;
   bytes?: number;
@@ -246,16 +247,18 @@ async function main() {
   const only = opt("--only");
   const required = process.env.SHOT_CLIPS_REQUIRED === "1";
   const clipsDir = resolve(ROOT, process.env.SHOT_CLIPS_DIR ?? "scripts/shot-tracker/out/shot-clips");
+  const privateDir = resolve(ROOT, process.env.SHOT_PRIVATE_CLIPS_DIR ?? "../headpin-shot-clips");
+  const privateRequired = process.env.SHOT_PRIVATE_CLIPS_REQUIRED === "1";
   const warnings: string[] = [];
   const failures: string[] = [];
   const todo: { entry: Entry; path: string }[] = [];
 
   for (const entry of manifest.videos) {
     if (only && !entry.file.includes(only)) continue;
-    const path = join(entry.from === "repo" ? REPO_CLIPS : clipsDir, entry.file);
+    const path = join(entry.from === "repo" ? REPO_CLIPS : entry.from === "private" ? privateDir : clipsDir, entry.file);
     if (!existsSync(path)) {
-      const msg = `${entry.file}: not found at ${path}${entry.from === "release" ? ` (release ${manifest.release.tag}, SHOT_CLIPS_DIR)` : entry.from === "local" ? " (in no release)" : ""}`;
-      if (entry.from === "local" || (entry.from === "release" && !required)) warnings.push(`skipped, ${msg}`);
+      const msg = `${entry.file}: not found at ${path}${entry.from === "release" ? ` (release ${manifest.release.tag}, SHOT_CLIPS_DIR)` : entry.from === "private" ? " (the private clips, SHOT_PRIVATE_CLIPS_DIR)" : entry.from === "local" ? " (in no release)" : ""}`;
+      if (entry.from === "local" || (entry.from === "release" && !required) || (entry.from === "private" && !privateRequired)) warnings.push(`skipped, ${msg}`);
       else failures.push(msg);
       continue;
     }
@@ -273,7 +276,9 @@ async function main() {
   const t0 = Date.now();
   const results = await pool(todo, workers, async ({ entry, path }) => {
     try {
-      const r = await readInChild(path, gray, flag("--fresh") ? "" : FRAME_CACHE);
+      // A private clip's frames are never kept: CI saves the frame cache, and a
+      // pull request from anyone's fork of this public repository can read it.
+      const r = await readInChild(path, gray, flag("--fresh") || entry.from === "private" ? "" : FRAME_CACHE);
       console.log(`read ${entry.file} (${r.seconds.toFixed(1)} s)`);
       return r;
     } catch (e) {
