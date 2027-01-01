@@ -9,6 +9,14 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.135.7: The tracer finds the foul line beside a ball return (2027-01-02)
+
+- When you film from behind the ball return, the shot tracer now draws the foul
+  line where it is. It could take the edge of a band of shine about a foot up
+  the lane for it, which put the laydown board out as well.
+- On those videos the tracer also took the ball return's gutters for a lane on
+  many frames. It now uses the frames where your lane shows.
+
 ## 0.135.6: The Get the app steps open in the middle of the screen (2026-12-29)
 
 - On the web app, tapping Get opens the steps for moving your games in the
