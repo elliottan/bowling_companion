@@ -9,6 +9,11 @@ shipped as. The dated sections below `0.2.0` were all shipped as `0.1.0`.
 Thirty of them used to be headed `[Unreleased]`, which said nothing once they
 had all shipped.
 
+## 0.135.9: Two more videos in the tracer's checks (2027-01-02)
+
+- Nothing changes in the app. The shot tracer's automatic checks now read two
+  more videos that it got wrong before.
+
 ## 0.135.8: The tracer's circle and line stay on the ball (2027-01-02)
 
 - In the shot tracer's replay, the circle stays on the ball as you let it go. It

@@ -134,6 +134,9 @@ jobs:
       contents: read
     env:
       SHOT_RELEASE: shot-clips-v1
+      # GitHub gives the secret to no fork's pull request and none of Dependabot's.
+      HAS_CLIPS_TOKEN: ${{ secrets.SHOT_CLIPS_TOKEN != '' }}
+      NEEDS_CLIPS_TOKEN: ${{ github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -183,7 +186,7 @@ jobs:
         if: steps.filter.outputs.run == 'true'
         id: key
         run: |
-          key=$(node -e 'const m=require("./scripts/shot-tracker/regress/expected.json");const s=m.videos.filter(v=>v.sha256).map(v=>v.sha256).sort().join(",");console.log(m.release.tag+"-"+require("crypto").createHash("sha256").update(s).digest("hex").slice(0,16))')
+          key=$(node -e 'const m=require("./scripts/shot-tracker/regress/expected.json");const s=m.videos.filter(v=>v.from==="release").map(v=>v.sha256).sort().join(",");console.log(m.release.tag+"-"+require("crypto").createHash("sha256").update(s).digest("hex").slice(0,16))')
           echo "key=shot-clips-$key" >> "$GITHUB_OUTPUT"
 
       - name: Cache the clips
@@ -220,6 +223,17 @@ jobs:
             exit 1
           fi
 
+      # The owner's private videos. They are never cached and never uploaded:
+      # this repository is public, and so is what its jobs save.
+      - name: Fetch the private clips
+        if: steps.filter.outputs.run == 'true' && env.HAS_CLIPS_TOKEN == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: elliottan/headpin-shot-clips
+          token: ${{ secrets.SHOT_CLIPS_TOKEN }}
+          path: .shot-private-clips
+          persist-credentials: false
+
       - name: Check the shot tracer
         if: steps.filter.outputs.run == 'true'
         run: |
@@ -228,6 +242,8 @@ jobs:
           unzip -o -q "$zip" -d .shot-clips
           export SHOT_CLIPS_DIR="$PWD/.shot-clips" SHOT_CLIPS_REQUIRED=1
           export SHOT_FRAME_CACHE="$PWD/.shot-frame-cache"
+          export SHOT_PRIVATE_CLIPS_DIR="$PWD/.shot-private-clips"
+          if [ "$NEEDS_CLIPS_TOKEN" = true ]; then export SHOT_PRIVATE_CLIPS_REQUIRED=1; fi
           start=$SECONDS
           # The shell runs with -e, so keep the status to print the time first.
           status=0

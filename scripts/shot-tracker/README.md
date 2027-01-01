@@ -3169,7 +3169,14 @@ The six repo clips need nothing else. Ten more are the release asset
 `shot-clips-v1.zip` (tag `shot-clips-v1`, 92,368,962 bytes), unzipped into
 `SHOT_CLIPS_DIR`; each is checked against its sha256 in the manifest. Without
 one the run skips it with a warning, or fails when `SHOT_CLIPS_REQUIRED=1` (CI
-sets it). The other ten (the owner's IMG_2435, IMG_2436 and IMG_2438, and the
+sets it). Two more (IMG_2949 and IMG_3387, marked `private`) are in the
+private repository `elliottan/headpin-shot-clips`, read from
+`SHOT_PRIVATE_CLIPS_DIR` (by default a clone beside this one). CI fetches them
+with the secret `SHOT_CLIPS_TOKEN`, a read-only key that expires on 2 January
+2028, and fails without them, except on a fork's pull request or Dependabot's,
+which get no secrets. Their frames are never cached: this repository is public,
+and any fork can read its caches. IMG_3387's pins and entry speed have wide margins: the
+bowler hides the ball there. The other ten (the owner's IMG_2435, IMG_2436 and IMG_2438, and the
 seven counted on 2026-12-15) are marked `local`: they are in no release, and
 are read only where a copy is in `SHOT_CLIPS_DIR`. After an intended change, run `--update`, read the diff, and
 commit `expected.json` with the change.

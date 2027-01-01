@@ -55,3 +55,4 @@ scripts/shot-tracker/out/
 # Shot tracer regression: the unzipped release clips and the downloaded zip (CI, or by hand)
 .shot-clips/
 .shot-clips-cache/
+.shot-private-clips/
