@@ -1,7 +1,7 @@
 {
   "release": {
-    "tag": "shot-clips-v3",
-    "asset": "shot-clips-v3.zip"
+    "tag": "shot-clips-v1",
+    "asset": "shot-clips-v1.zip"
   },
   "tolerance": {
     "laydown": 0.5,
@@ -731,7 +731,7 @@
     },
     {
       "file": "IMG_2435.mov",
-      "from": "release",
+      "from": "local",
       "sha256": "0da388749cf86b236b53ea324f567fc53911d081e74ffb0f4b7acdc10368c2ea",
       "bytes": 10020482,
       "readings": {
@@ -781,7 +781,7 @@
     },
     {
       "file": "IMG_2436.mov",
-      "from": "release",
+      "from": "local",
       "sha256": "262f2da32bb7b3484c7424a7bfd3a9e3914a2c35b5528e8463c2045bcab8cda7",
       "bytes": 8171373,
       "readings": {
@@ -828,7 +828,7 @@
     },
     {
       "file": "IMG_2438.mov",
-      "from": "release",
+      "from": "local",
       "sha256": "61318db274dd7ff7e6aa0769f84e2524af3ed719bbbc0d4183810e8658ff716c",
       "bytes": 9296021,
       "readings": {
@@ -885,7 +885,7 @@
     },
     {
       "file": "IMG_2434.mov",
-      "from": "release",
+      "from": "local",
       "sha256": "46841a58d028c98fff2e01c3688eff28bf214fec98df74bec6417932c96e758b",
       "bytes": 8454765,
       "readings": {
@@ -942,7 +942,7 @@
     },
     {
       "file": "IMG_2432.mov",
-      "from": "release",
+      "from": "local",
       "sha256": "066e05f4a5ff53921851334ab37171a52ad0b3f30a5e930b47511b52e8bda7d3",
       "bytes": 13527392,
       "readings": {
@@ -992,7 +992,7 @@
     },
     {
       "file": "IMG_2431.mov",
-      "from": "release",
+      "from": "local",
       "sha256": "fba46f643ff62e694df10d4bfe13061506cdf2bfc5d0ea7a4d3f4806c1006f44",
       "bytes": 11800524,
       "readings": {
@@ -1049,7 +1049,7 @@
     },
     {
       "file": "5624116129184861288.mov",
-      "from": "release",
+      "from": "local",
       "sha256": "1dbd77801b4f7d3559d4a84fa6ea8578c9629b51a0430c62b5e35a98178c8b1d",
       "bytes": 2562382,
       "readings": {
@@ -1106,7 +1106,7 @@
     },
     {
       "file": "6602189354812137706.mp4",
-      "from": "release",
+      "from": "local",
       "sha256": "f3e27d3d10ebe8136726d51b033a4592ae4a7d8dfb7c279b10debaca5f02fb25",
       "bytes": 5875536,
       "readings": {
@@ -1163,7 +1163,7 @@
     },
     {
       "file": "IMG_9365.mov",
-      "from": "release",
+      "from": "local",
       "sha256": "59f22ae0a41f6da3360eae4b759ba5ff5917ee93287406bc4f668cb569675edd",
       "bytes": 10573890,
       "readings": {
@@ -1220,7 +1220,7 @@
     },
     {
       "file": "IMG_1450.mov",
-      "from": "release",
+      "from": "local",
       "sha256": "d03bd96cd5165cd3804739bbec549a9bef0e5b16d5afc70beee211e00e5e3f36",
       "bytes": 9914608,
       "readings": {

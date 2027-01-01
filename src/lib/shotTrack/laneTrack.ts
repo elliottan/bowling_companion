@@ -75,6 +75,8 @@ export const SAME_LANE_BOARDS = 12;
  * board, 8 boards right from the middle of the shot on). Drift grows slowly
  * and is small from one found lane to the next: on the sample clips a right
  * lane is within 3.4 boards even of the anchor's, and a gutter's is 5.6 or more.
+ * It counts only while at least half the lanes are kept: on IMG_9960's first
+ * look the anchor itself was 6 to 9 boards off five of the other six.
  */
 export const SAME_EDGE_BOARDS = 4.5;
 
@@ -202,12 +204,15 @@ export function laneTrack(
     for (const l of way) {
       const S = carry(l.frame, last!.frame);
       if (S && laneDisagreement(last!.H, normalize(multiply(S, l.H))).boards > SAME_EDGE_BOARDS) {
-        elsewhere.push(l);
         taken.delete(l);
       } else last = l;
     }
   }
-  const all = near.filter((l) => taken.has(l));
+  // Where that would drop more than half, the anchor is the odd one out, or
+  // there is no telling: the check against the neighbors below decides.
+  const most = 2 * taken.size >= near.length;
+  const all = most ? near.filter((l) => taken.has(l)) : near;
+  if (most) elsewhere.push(...near.filter((l) => !taken.has(l)));
   const nearest = (l: FrameLane) => all.filter((o) => o !== l).sort((x, y) => Math.abs(x.frame - l.frame) - Math.abs(y.frame - l.frame)).slice(0, NEIGHBORS);
   const checks = all.map((l) => {
     const d = nearest(l).flatMap((o) => {

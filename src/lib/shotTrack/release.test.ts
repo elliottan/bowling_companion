@@ -296,6 +296,14 @@ describe("a followed-back ball keeps a ball's size", () => {
     expect(Math.abs(clear.cx - 100)).toBeLessThan(1);
   });
 
+  it("believes the disc found after a frame put where the motion put it (IMG_3387, the ball let go above the lane)", () => {
+    const track = [{ cx: 118, cy: 100, r: 20 }, { cx: 112, cy: 100, r: 20 }, { cx: 106, cy: 100, r: 20, held: true }];
+    const found = followBack(smeared(20, 14), track)!;
+    expect(found.held).toBeUndefined();
+    expect(Math.abs(found.cx - 100)).toBeGreaterThan(FOLLOW_STRAY * 20);
+    expect(followBack(smeared(20, 14), track.map((t) => ({ ...t, held: false })))!.held).toBe(true);
+  });
+
   it("does not judge by motion that is still bending fast (the ball coming down onto the lane)", () => {
     // Steps of 2 then 8: carried on, the curve would put it at 116; too bent to go by.
     const kinked = [{ cx: 90, cy: 100, r: 20 }, { cx: 92, cy: 100, r: 20 }, { cx: 100, cy: 100, r: 20 }];

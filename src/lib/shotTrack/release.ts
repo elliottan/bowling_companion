@@ -31,6 +31,8 @@ export interface ReleaseFrame {
   r: number;
   /** How much darker the disc is than the lane round it, grey levels. */
   contrast: number;
+  /** Put where the ball's motion puts it, the disc found having strayed (`followBack`). */
+  held?: boolean;
 }
 
 export interface OverFoulLine {
@@ -275,6 +277,15 @@ export function followedDisc(
 export const FOLLOW_STRAY = 0.15;
 
 /**
+ * Frames in a row the ball is put where its motion puts it (`followBack`)
+ * before the disc found is believed again. Each guess carries the last one
+ * on, so they always look smooth: on IMG_3387 (2027-01-01), the ball let go
+ * above the lane, the guesses went on down for six frames, two radii under
+ * the ball in plain sight, and the laydown read 7.5 for 8.6.
+ */
+export const MAX_HELD = 1;
+
+/**
  * Where the ball should be on the frame before the track's last, by its
  * motion: carried on from its last three frames along the curve through them
  * (the swing bends its path; at the bottom of it the ball turns from falling
@@ -314,11 +325,12 @@ function smoothly(track: { cx: number; cy: number }[], stray: number): boolean {
  * more than `FOLLOW_STRAY` of a radius, the ball is
  * put where its motion puts it. Searching again near that point does not
  * do: the smear is darker than the ball's own edge, and the match slides to
- * the edge of whatever window it is given. `contrast` is the wide search's,
+ * the edge of whatever window it is given. After `MAX_HELD` frames put there
+ * the disc found is taken as it is. `contrast` is the wide search's,
  * which says whether the ball is still there at all. Null when it is not
  * found.
  */
-export function followBack(f: GrayFrame, track: { cx: number; cy: number; r: number }[]): { cx: number; cy: number; r: number; contrast: number } | null {
+export function followBack(f: GrayFrame, track: { cx: number; cy: number; r: number; held?: boolean }[]): { cx: number; cy: number; r: number; contrast: number; held?: boolean } | null {
   const last = track[track.length - 1];
   const rough = findDisc(f, { x: last.cx, y: last.cy }, [last.r, last.r * 1.04, last.r * 1.08], Math.max(4, 0.9 * last.r));
   if (!rough) return null;
@@ -327,7 +339,8 @@ export function followBack(f: GrayFrame, track: { cx: number; cy: number; r: num
   if (!smoothly(track, stray)) return d;
   const p = followPrediction(track)!;
   if (Math.hypot(d.cx - p.cx, d.cy - p.cy) <= stray) return d;
-  return { ...p, contrast: rough.contrast };
+  if (track.slice(-MAX_HELD).filter((t) => t.held).length >= MAX_HELD) return d;
+  return { ...p, contrast: rough.contrast, held: true };
 }
 
 /** Least-squares circle through points (Kasa), or null when they do not fix one. */

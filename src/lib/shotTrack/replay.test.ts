@@ -21,6 +21,7 @@ import {
   replayMarks,
   replayOf,
   replayView,
+  ringsBack,
   SEEK_PAST_S,
   seekTime,
   shownTime,
@@ -33,6 +34,7 @@ import {
   toVideo,
   trailAt,
   uOnTrack,
+  type Disc,
   type ReplayPicture,
   type TrackPoint
 } from "./replay";
@@ -217,6 +219,15 @@ describe("ballTrack", () => {
     const track = ballTrack(out(r), TIMES);
     expect(track[0].v).toBe(4);
     expect(track.some((p) => p.t === 0.85)).toBe(false);
+  });
+
+  it("leaves out a sighting read feet too far, which held the ball's place ahead until it caught up (IMG_3387)", () => {
+    const r = result();
+    const at = r.sightings.findIndex((s) => !s.airborne) + 8;
+    r.sightings[at] = { ...r.sightings[at], v: r.sightings[at].v + 5 };
+    const track = ballTrack(out(r), TIMES);
+    expect(track.some((p) => p.t === r.sightings[at].t)).toBe(false);
+    expect(track.some((p) => p.t === r.sightings[at + 1].t)).toBe(true);
   });
 
   it("has nothing for a failed trace or a single point", () => {
@@ -410,6 +421,33 @@ describe("steadyDiscs", () => {
     const bad = moving.map((s) => (s.frame === 10 ? { ...s, v: s.v - 2, cy: s.cy + 20 } : s));
     const out = steadyDiscs(bad, shiftedY);
     expect(out[10].cy).toBeCloseTo(moving[10].cy, 6);
+  });
+});
+
+describe("ringsBack", () => {
+  const ball = (i: number): Disc => ({ cx: 100 + i, cy: 300 - 2 * i, r: 15 });
+  const times = Array.from({ length: 20 }, (_, i) => i / 60);
+
+  it("keeps the ring nearest the ball's movement, and none where no ring is on the ball", () => {
+    const options: Disc[][] = times.map((_, i) => [ball(i)]);
+    options[8] = [{ ...ball(8), cy: ball(8).cy - 20 }, ball(8)];
+    options[7] = [{ ...ball(7), cy: ball(7).cy + 25 }];
+    const rings = ringsBack(options, times, 12);
+    expect(rings).toHaveLength(12);
+    expect(rings[8]).toEqual(ball(8));
+    expect(rings[7]).toBeNull();
+    for (const i of [0, 5, 6, 9, 11]) expect(rings[i]).toEqual(ball(i));
+  });
+
+  it("stops after a few frames with none on the ball", () => {
+    const options: Disc[][] = times.map((_, i) => (i >= 5 && i <= 8 ? [] : [ball(i)]));
+    const rings = ringsBack(options, times, 12);
+    expect(rings[9]).toEqual(ball(9));
+    expect(rings.slice(0, 9).every((d) => d === null)).toBe(true);
+  });
+
+  it("leaves the first choices where there is too little to go by", () => {
+    expect(ringsBack([[ball(0)], [], [ball(2)]], times, 2)).toEqual([ball(0), null]);
   });
 });
 

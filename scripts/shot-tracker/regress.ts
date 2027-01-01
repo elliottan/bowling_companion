@@ -58,7 +58,8 @@ interface Expect {
 }
 interface Entry {
   file: string;
-  from: "repo" | "release";
+  /** `local`: in no release yet, so read only where a copy is in `SHOT_CLIPS_DIR`. */
+  from: "repo" | "release" | "local";
   hand?: "left" | "right";
   sha256?: string;
   bytes?: number;
@@ -253,8 +254,8 @@ async function main() {
     if (only && !entry.file.includes(only)) continue;
     const path = join(entry.from === "repo" ? REPO_CLIPS : clipsDir, entry.file);
     if (!existsSync(path)) {
-      const msg = `${entry.file}: not found at ${path}${entry.from === "release" ? ` (release ${manifest.release.tag}, SHOT_CLIPS_DIR)` : ""}`;
-      if (entry.from === "release" && !required) warnings.push(`skipped, ${msg}`);
+      const msg = `${entry.file}: not found at ${path}${entry.from === "release" ? ` (release ${manifest.release.tag}, SHOT_CLIPS_DIR)` : entry.from === "local" ? " (in no release)" : ""}`;
+      if (entry.from === "local" || (entry.from === "release" && !required)) warnings.push(`skipped, ${msg}`);
       else failures.push(msg);
       continue;
     }
