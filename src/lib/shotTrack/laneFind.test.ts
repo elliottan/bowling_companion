@@ -57,6 +57,9 @@ import {
   pinRows,
   prepare,
   rankLanes,
+  wholeLanes,
+  cornerFoulLine,
+  CORNER_DEPTH,
   interiorPeak,
   INTERIOR_MARGIN,
   rayThrough,
@@ -506,7 +509,7 @@ describe("laneWidth, lanePairs and rankLanes on built profiles", () => {
     expect(pick.width).toBe(200);
     expect(pick.left).toEqual(columnLine(both.fan, pick.candidate.left));
     // A frame whose only pair is a lane and a half off-center is not ranked.
-    const off = fakeLanes(lobes(1000, [[640, 10], [840, -10]]), { candidates: [cand(380, 580)] });
+    const off = fakeLanes(lobes(1000, [[640, 10], [840, -10]]), { candidates: [cand(640, 840)] });
     expect(rankLanes([off], 960)).toEqual([]);
   });
 
@@ -544,8 +547,29 @@ describe("laneWidth, lanePairs and rankLanes on built profiles", () => {
     expect(pick.candidate.left).toBeCloseTo(380, 3);
     expect(pick.candidate.right).toBeCloseTo(580, 3);
     // With no quiet pair in the frame, it keeps the best it has.
-    const lone = fakeLanes(lobes(1000, [[300, 25], [330, 24], [350, -20], [500, -4]]), { candidates: [cand(380, 580)] });
+    const lone = fakeLanes(lobes(1000, [[300, 25], [330, 24], [350, -20], [500, -4]]), { candidates: [cand(600, 800)] });
     expect(rankLanes([lone], 960)[0].candidate.left).toBeCloseTo(300, 3);
+  });
+
+  it("rankLanes takes a lane seen whole over the ball return's gutters, and drops frames that show only those", () => {
+    // IMG_3387: the bowler stands over the lane's left edge (280), which the
+    // steadied profile loses; the ball return's gutters make a loud pair
+    // (500 to 700) half over the next lane (540 to 740).
+    const g = lobes(1000, [[480, -20], [500, 20], [520, -18], [540, 20], [700, -4], [740, -10]]);
+    const whole = fakeLanes(g, { candidates: [cand(280, 480), cand(540, 740)] });
+    expect(wholeLanes(whole, 200)).toHaveLength(2);
+    expect(wholeLanes(whole, 300)).toEqual([]);
+    const only = fakeLanes(g, { candidates: [cand(540, 740)] });
+    const picks = rankLanes([only, whole, whole, whole], 960);
+    expect(picks.map((p) => p.index).sort()).toEqual([1, 2, 3]);
+    for (const p of picks) expect([p.candidate.left, p.candidate.right]).toEqual([280, 480]);
+  });
+
+  it("rankLanes leaves lanes seen whole on one frame alone where enough frames show a quiet pair", () => {
+    const quiet = fakeLanes(lobes(1000, [[380, 10], [580, -10]]), { candidates: [cand(380, 580)] });
+    const hidden = fakeLanes(new Float32Array(1000), { candidates: [cand(380, 580)] });
+    expect(rankLanes([quiet, hidden], 960).map((p) => p.index)).toEqual([0]);
+    expect(rankLanes([quiet, hidden, hidden, hidden], 960)).toHaveLength(4);
   });
 
   it("rankLanes scores a pair nearer the middle above an equal one further out", () => {
@@ -939,6 +963,27 @@ describe("findFoulLines on a built picture", () => {
 
     it("findFoulLines goes through the left gutter's corner and the right edge line's end beside a console", () => {
       const f = withEdges({ edgeEnd: 159, gutterEnd: 160, tilt: 3, console: 0 });
+      const fl = findFoulLines(f, L, R, 160, 100, 0.02);
+      expect(fl[0].gutters).toBe(true);
+      expect(Math.abs(rowOf(fl[0].line, 70) - 158.5)).toBeLessThan(1);
+      expect(Math.abs(rowOf(fl[0].line, 230) - 161.5)).toBeLessThan(1);
+    });
+
+    it("cornerFoulLine joins two plain edge ends at the slope, inside the picture", () => {
+      const a = { x: 70, y: 158, depth: CORNER_DEPTH };
+      const b = { x: 230, y: 161.2, depth: 80 };
+      const fl = cornerFoulLine([a, b], 0.02, 200)!;
+      expect(fl.gutters).toBe(true);
+      expect(rowOf(fl.line, 230)).toBeCloseTo(161.2, 6);
+      expect(cornerFoulLine([a, null], 0.02, 200)).toBeNull();
+      expect(cornerFoulLine([{ ...a, depth: CORNER_DEPTH - 1 }, b], 0.02, 200)).toBeNull();
+      expect(cornerFoulLine([a, b], 0.05, 200)).toBeNull();
+      expect(cornerFoulLine([a, b], 0.02, 160)).toBeNull();
+    });
+
+    it("findFoulLines takes both edge lines' ends over a band of shine up the lane, with the gutters' ends of no use", () => {
+      // IMG_3387: the left gutter's strip runs on over the cap at its mouth, a ball return hides the right one's.
+      const f = withEdges({ edgeEnd: 159, gutterEnd: 220, tilt: 3, console: 0, band: 148 });
       const fl = findFoulLines(f, L, R, 160, 100, 0.02);
       expect(fl[0].gutters).toBe(true);
       expect(Math.abs(rowOf(fl[0].line, 70) - 158.5)).toBeLessThan(1);

@@ -744,6 +744,17 @@ export function interiorPeak(r: FrameLanes, c: LaneCandidate): number {
   return peak;
 }
 
+/** The lanes the frame shows whole: its quiet stretches (`laneCandidates`) of one lane width, within 6%. */
+export function wholeLanes(r: FrameLanes, width: number): LaneCandidate[] {
+  return r.candidates.filter((c) => Math.abs(c.right - c.left - width) <= 0.06 * width);
+}
+
+/** Whether pair `c` lies partly over the whole lane `lane`: lanes do not overlap, so it runs over a gutter. */
+function straddles(c: LaneCandidate, lane: LaneCandidate, width: number): boolean {
+  const off = Math.abs((c.left + c.right - lane.left - lane.right) / 2);
+  return off > 0.1 * width && off < 0.9 * width;
+}
+
 /** Center of a candidate at the near end, in lane widths from the picture's center. */
 function centerOffset(r: FrameLanes, c: LaneCandidate, frameWidth: number): number {
   const s = (r.near - r.vp.y) / (r.fan.yRef - r.vp.y);
@@ -757,23 +768,37 @@ function centerOffset(r: FrameLanes, c: LaneCandidate, frameWidth: number): numb
  * picture's center at the near end (the bowler films from behind their own
  * lane; the next lanes' middles are a lane and a half or more away), scored
  * by its weaker edge. Among a frame's pairs, those with no line inside as
- * strong as their edges (`interiorPeak`, `INTERIOR_RATIO`) are preferred.
+ * strong as their edges (`interiorPeak`, `INTERIOR_RATIO`) are preferred,
+ * then lanes seen whole where those are scarce (`SCARCE_SHARE`), then the
+ * other pairs, less those half over a whole lane and, once enough frames
+ * show the lane, those with a stronger line inside than their edges.
  */
 export function rankLanes(all: (FrameLanes | null)[], frameWidth: number): LanePick[] {
   const ok = all.filter((r): r is FrameLanes => !!r);
   const spread = laneSpread(ok);
   if (!spread) return [];
-  const out: { score: number; pick: LanePick }[] = [];
+  const nearLane = (r: FrameLanes, c: LaneCandidate) => Math.abs(centerOffset(r, c, frameWidth)) < 0.75;
+  const isQuiet = (r: FrameLanes, c: LaneCandidate) => interiorPeak(r, c) <= INTERIOR_RATIO * Math.max(c.leftEdge, -c.rightEdge);
+  const quietPairs = all.map((r) => (r ? lanePairs(r, spread * fanDepth(r)).filter((c) => nearLane(r, c) && isQuiet(r, c)) : []));
+  // On most clips the lane shows on plenty of frames as a quiet pair. Where it
+  // does on few (the bowler stands over one edge through the shot), a lane
+  // that one frame's own columns show whole is taken as well.
+  const scarce = quietPairs.filter((q) => q.length).length <= SCARCE_SHARE * ok.length;
+  const out: { score: number; loud: boolean; pick: LanePick }[] = [];
   all.forEach((r, index) => {
     if (!r) return;
     // The lane's columns on this frame.
     const width = spread * fanDepth(r);
-    const near = lanePairs(r, width).filter((c) => Math.abs(centerOffset(r, c, frameWidth)) < 0.75);
+    const near = lanePairs(r, width).filter((c) => nearLane(r, c));
     // A pair with a line inside it as strong as its stronger edge is less
     // likely the lane than one without (`INTERIOR_RATIO`): the frame's pick
     // is made among the quiet pairs when it has any.
-    const quiet = near.filter((c) => interiorPeak(r, c) <= INTERIOR_RATIO * Math.max(c.leftEdge, -c.rightEdge));
-    const pairs = quiet.length ? quiet : near;
+    const quiet = quietPairs[index];
+    // With none, a lane the frame shows whole, then a pair that does not
+    // lie half over one (`wholeLanes`).
+    const whole = quiet.length || !scarce ? [] : wholeLanes(r, width);
+    const centeredWhole = whole.filter((c) => nearLane(r, c));
+    const pairs = quiet.length ? quiet : centeredWhole.length ? centeredWhole : near.filter((c) => !whole.some((w) => straddles(c, w, width)));
     if (!pairs.length) return;
     const centered = (c: LaneCandidate) => 1 - 0.3 * Math.abs(centerOffset(r, c, frameWidth));
     const score = (c: LaneCandidate) => Math.min(c.leftEdge, -c.rightEdge) * centered(c);
@@ -782,10 +807,29 @@ export function rankLanes(all: (FrameLanes | null)[], frameWidth: number): LaneP
     // edge and a faint line beside it (the gutter's lip, a board or two out).
     const both = (c: LaneCandidate) => Math.sqrt(-c.leftEdge * c.rightEdge) * centered(c);
     const c = pairs.reduce((a, b) => (both(a) >= both(b) ? a : b));
-    out.push({ score: score(c), pick: { index, vp: r.vp, far: r.far, near: r.near, candidate: c, left: columnLine(r.fan, c.left), right: columnLine(r.fan, c.right), width } });
+    const loud = !quiet.length && !centeredWhole.length && interiorPeak(r, c) > Math.max(c.leftEdge, -c.rightEdge);
+    out.push({ score: score(c), loud, pick: { index, vp: r.vp, far: r.far, near: r.near, candidate: c, left: columnLine(r.fan, c.left), right: columnLine(r.fan, c.right), width } });
   });
-  return out.sort((a, b) => b.score - a.score).map((o) => o.pick);
+  // A frame whose only pair has a stronger line inside it than its edges
+  // shows no lane, and is left out once enough other frames do: it would
+  // only pull the camera's distance and the foul line's tilt its way.
+  const clear = out.filter((o) => !o.loud);
+  return (clear.length >= MIN_CLEAR_FRAMES ? clear : out).sort((a, b) => b.score - a.score).map((o) => o.pick);
 }
+
+/**
+ * With no more than this share of the frames showing a quiet pair
+ * (`rankLanes`), lanes seen whole on one frame (`wholeLanes`) are taken too.
+ * The steadied profiles lose an edge that the bowler covers on the frames
+ * around: on IMG_3387 2 to 6 frames of 24 had a quiet pair, the rest took a
+ * stretch over the ball return's gutters, and the lane's place while the ball
+ * was rolled came from frames two seconds later. The sample clips have a
+ * quiet pair on 29% of their frames and up.
+ */
+export const SCARCE_SHARE = 0.25;
+
+/** Frames showing a lane plainly needed for `rankLanes` to leave out those whose only pair runs over a gutter. */
+export const MIN_CLEAR_FRAMES = 3;
 
 /**
  * The vanishing point to a fraction of a pixel: every lane-parallel line the
@@ -1040,7 +1084,7 @@ export interface FoulLine {
   /** Where it crosses each strip (one point when one side is hidden). */
   points: Point[];
   strength: number;
-  /** Through both gutters' near ends (`gutterEnds`) rather than a change of brightness. */
+  /** Through both gutters' near ends (`gutterEnds`), or both edge lines' (`cornerFoulLine`), rather than a change of brightness. */
   gutters?: boolean;
   /** Through one gutter's near end and a change of brightness that passes through it (`oneGutterFoulLine`). */
   oneGutter?: boolean;
@@ -1100,6 +1144,26 @@ export function gutterFoulLine(ends: [FoulEnd | null, FoulEnd | null], slope: nu
   if (Math.abs((b.y - a.y) / (b.x - a.x) - slope) > 0.04) return null;
   const strength = Math.min(...[a, b].filter((e) => !e.edgeOnly).map((e) => e.drop));
   return { line: [a.y - b.y, b.x - a.x, a.x * b.y - b.x * a.y], points: [a, b], strength, gutters: true };
+}
+
+/** An edge line's end counts as a corner of its own in `cornerFoulLine` when the line above it is this much darker than the lane, gray levels. */
+export const CORNER_DEPTH = 25;
+
+/**
+ * The foul line through the corners where both of the lane's edge lines stop
+ * (`edgeEnds`), when both lines are plain above them (`CORNER_DEPTH`), run
+ * out inside the picture (a foul line below it ends the lines where the
+ * picture ends) and lie within `FOUL_TILT_TOL` of `slope` across the lane.
+ * It stands in for `gutterFoulLine` when that finds nothing or a line
+ * further off the slope: on IMG_3387 a ball return hid the right gutter's
+ * end and its top was taken for it, and the left gutter's strip ran on over
+ * the cap at its end, while both edge lines stopped at the foul line.
+ */
+export function cornerFoulLine(edges: [EdgeEnd | null, EdgeEnd | null], slope: number, bottom: number): FoulLine | null {
+  const [a, b] = edges;
+  if (!a || !b || Math.min(a.depth, b.depth) < CORNER_DEPTH || Math.max(a.y, b.y) > bottom) return null;
+  if (Math.abs((b.y - a.y) / (b.x - a.x) - slope) > FOUL_TILT_TOL) return null;
+  return { line: [a.y - b.y, b.x - a.x, a.x * b.y - b.x * a.y], points: [{ x: a.x, y: a.y }, { x: b.x, y: b.y }], strength: Math.min(a.depth, b.depth) / 4, gutters: true };
 }
 
 /**
@@ -1339,8 +1403,13 @@ export function findFoulLines(f: GrayFrame, left: Line3, right: Line3, near: num
   // light's housing beside the gutter end it as sharply.
   // Each end is the gutter's end, or the corner where the lane's edge line
   // stops when the two agree (`foulEnds`).
-  const ends = foulEnds(gutterEnds(f, left, right, near, span, slope), edgeEnds(f, left, right, near, span), slope, Math.max(1.5, EDGE_AGREE * span));
-  const gutterLine = gutterFoulLine(ends, slope) ?? oneGutterFoulLine(ends, pairs, slope, Math.max(1.5, ONE_GUTTER_TOL * span));
+  const edges = edgeEnds(f, left, right, near, span);
+  // An edge line that stops this near the picture's bottom may stop with it.
+  const bottom = f.height - 1 - 0.03 * span;
+  const ends = foulEnds(gutterEnds(f, left, right, near, span, slope), edges, slope, Math.max(1.5, EDGE_AGREE * span));
+  const both = gutterFoulLine(ends, slope);
+  const corners = both && Math.abs(-both.line[0] / both.line[1] - slope) <= FOUL_TILT_TOL ? null : cornerFoulLine(edges, slope, bottom);
+  const gutterLine = corners ?? both ?? oneGutterFoulLine(ends, pairs, slope, Math.max(1.5, ONE_GUTTER_TOL * span));
   if (gutterLine) out.push(gutterLine);
   if (pairs.length) {
     // Then, of the pairs nearly as strong as the strongest, the one furthest
@@ -1355,7 +1424,15 @@ export function findFoulLines(f: GrayFrame, left: Line3, right: Line3, near: num
   }
   // With no line through the ends, one end alone at the slope, before the
   // brightness rows of one side.
+  // A plain edge line's end goes ahead of a gutter's that it disagrees with:
+  // the gutter's strip can run on over the cap at its mouth (IMG_3387, 5 to 9
+  // rows). Across the clip the camera's distance decides, as for any of them.
   const lone = gutterLine ? null : loneEndFoulLine(ends, slope);
+  if (!gutterLine) {
+    edges.forEach((e, i) => {
+      if (e && ends[i] && !ends[i].corner && !ends[i].edgeOnly && e.depth >= CORNER_DEPTH && e.y <= bottom) out.push({ line: lineAtSlope(e, slope), points: [{ x: e.x, y: e.y }], strength: e.depth / 16 });
+    });
+  }
   if (lone) out.push(lone);
   // One side only: its rows, strongest first, on the pin row's slope.
   const ones = [...L.peaks.map((p) => ({ ...p, x: L.x(p.y) })), ...R.peaks.map((p) => ({ ...p, x: R.x(p.y) }))].sort((p, q) => q.g - p.g);

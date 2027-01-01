@@ -2128,6 +2128,20 @@ from many frames still carries it through the clip. Dropped.
    synthetic tilt test (`planeTrack.test.ts`) needed both guesses: keeping
    only the last floor broke it.
 
+5. **A ball return beside the lane** (IMG_3387, 2027-01-01). The camera stood
+   behind the ball return, the bowler over the lane's left edge. On 14 of 18
+   frames the finder read, it took a stretch over the return's two gutters for the
+   lane, and on the right lane it took a band of shine a foot up for the foul
+   line: the return's top hid the right gutter's end, and the left gutter's
+   strip ran on over the cap at its mouth. Now lanes that one frame shows
+   whole are taken where quiet pairs are scarce (`SCARCE_SHARE`), a pair half
+   over a whole lane is not, and the two edge lines' ends make the foul line
+   when the gutters' do not (`cornerFoulLine`). On the frames around the
+   release the foul line went from 10 rows high to within 1, and from nine
+   different sets of search frames the arrows read 6.9 to 7.1. The pins'
+   board stays unsure on that clip (7.7 to 15.3, once not read): the bowler
+   hides the ball. The six sample clips read the same as before.
+
 ### The hidden foul line
 
 The owner's steer: when the foul line is hidden or below the picture, guess
